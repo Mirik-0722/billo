@@ -1,0 +1,610 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_dashboard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 09:21+0000\n"
+"PO-Revision-Date: 2026-12-22 09:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uz_UZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_dashboard
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+msgid "Access to this cash desk is not allowed."
+msgstr "Bu kassaga kirish taqiqlangan."
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.xml:0
+msgid "All branches"
+msgstr "Barcha filiallar"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.xml:0
+msgid "All cash desks"
+msgstr "Barcha kassalar"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "Amount"
+msgstr "Summa"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "Average receipt"
+msgstr "O‘rtacha chek"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.xml:0
+msgid "Back"
+msgstr "Orqaga"
+
+#. module: billo_dashboard
+#: model:ir.model,name:billo_dashboard.model_billo_dashboard
+msgid "Billo dashboard"
+msgstr "Billo boshqaruv paneli"
+
+#. module: billo_dashboard
+#: model:ir.model,name:billo_dashboard.model_billo_workspace
+msgid "Billo workspace"
+msgstr "Billo ish muhiti"
+
+#. module: billo_dashboard
+#: model:res.groups,name:billo_dashboard.group_billo_dashboard
+msgid "Billo: dashboard"
+msgstr "Billo: boshqaruv paneli"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.xml:0
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.js:0
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.xml:0
+msgid "Branch"
+msgstr "Filial"
+
+#. module: billo_dashboard
+#: model:res.groups,comment:billo_dashboard.group_billo_dashboard
+msgid "Can open the Billo dashboard (sales figures of the allowed companies)."
+msgstr "Billo boshqaruv panelini ochishi mumkin (ruxsat berilgan kompaniyalar savdosi)."
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.js:0
+msgid "Cancelled"
+msgstr "Bekor qilingan"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.xml:0
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.js:0
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.xml:0
+msgid "Cash desk"
+msgstr "Kassa"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.xml:0
+msgid "Cashier"
+msgstr "Kassir"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.xml:0
+msgid "Close"
+msgstr "Yopish"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "Completed"
+msgstr "Yakunlangan"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.js:0
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.xml:0
+msgid "Customer"
+msgstr "Mijoz"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.xml:0
+#: model:ir.actions.client,name:billo_dashboard.action_billo_dashboard
+#: model:ir.ui.menu,name:billo_dashboard.menu_billo_dashboard
+msgid "Dashboard"
+msgstr "Boshqaruv paneli"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.xml:0
+msgid "Date"
+msgstr "Sana"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.js:0
+msgid "Discount"
+msgstr "Chegirma"
+
+#. module: billo_dashboard
+#: model:ir.model.fields,field_description:billo_dashboard.field_billo_dashboard__display_name
+#: model:ir.model.fields,field_description:billo_dashboard.field_billo_workspace__display_name
+msgid "Display Name"
+msgstr "Ko‘rsatiladigan nom"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.xml:0
+msgid "Export CSV"
+msgstr "CSV eksport"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "Fr"
+msgstr "Ju"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.xml:0
+msgid "From"
+msgstr "Dan"
+
+#. module: billo_dashboard
+#: model:ir.model.fields,field_description:billo_dashboard.field_billo_dashboard__id
+#: model:ir.model.fields,field_description:billo_dashboard.field_billo_workspace__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_dashboard
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+msgid "Invalid cash desk identifier."
+msgstr "Kassa identifikatori noto‘g‘ri."
+
+#. module: billo_dashboard
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+msgid "Invalid order."
+msgstr "Buyurtma noto‘g‘ri."
+
+#. module: billo_dashboard
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+msgid "Invalid page."
+msgstr "Sahifa noto‘g‘ri."
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.js:0
+msgid "Invoiced"
+msgstr "Hisob-faktura berilgan"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.xml:0
+msgid "Last 7 days"
+msgstr "Oxirgi 7 kun"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.xml:0
+msgid "Latest sales"
+msgstr "Oxirgi savdolar"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.xml:0
+msgid "Low stock products"
+msgstr "Kam qolgan mahsulotlar"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "Mo"
+msgstr "Du"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.xml:0
+msgid "Needs attention"
+msgstr "E’tibor talab qiladi"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.js:0
+msgid "New"
+msgstr "Yangi"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "New customers"
+msgstr "Yangi mijozlar"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.xml:0
+msgid "No orders in this period"
+msgstr "Bu davrda buyurtma yo‘q"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.xml:0
+msgid "No product is running low"
+msgstr "Kam qolgan mahsulot yo‘q"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.xml:0
+msgid "No sales in this period"
+msgstr "Bu davrda savdo yo‘q"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "Number of sales"
+msgstr "Savdolar soni"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "Only the first 20 000 orders were exported. Choose a shorter period."
+msgstr "Faqat birinchi 20 000 ta buyurtma eksport qilindi. Qisqaroq davrni tanlang."
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.xml:0
+msgid "Open cash desk"
+msgstr "Kassani ochish"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.js:0
+msgid "Order"
+msgstr "Buyurtma"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.js:0
+msgid "Paid"
+msgstr "To‘langan"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "Payment"
+msgstr "To‘lov"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.xml:0
+msgid "Payments"
+msgstr "To‘lovlar"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.xml:0
+msgid "Period"
+msgstr "Davr"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.js:0
+msgid "Posted"
+msgstr "Yopilgan"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.js:0
+msgid "Price"
+msgstr "Narx"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.js:0
+msgid "Product"
+msgstr "Mahsulot"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.js:0
+msgid "Quantity"
+msgstr "Miqdor"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "Receipt"
+msgstr "Chek"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.xml:0
+msgid "Receipt number"
+msgstr "Chek raqami"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.xml:0
+msgid "Refund"
+msgstr "Qaytarish"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.xml:0
+msgid "Refund of"
+msgstr "Qaytarilgan chek"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.xml:0
+msgid "Refunds"
+msgstr "Qaytarishlar"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "Sa"
+msgstr "Sha"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.xml:0
+msgid "Sales by branch"
+msgstr "Filiallar bo‘yicha savdo"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.xml:0
+msgid "Sales dynamics"
+msgstr "Savdo dinamikasi"
+
+#. module: billo_dashboard
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+msgid "Select the start and end dates."
+msgstr "Boshlanish va tugash sanalarini tanlang."
+
+#. module: billo_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "Status"
+msgstr "Holat"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "Su"
+msgstr "Ya"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "Th"
+msgstr "Pa"
+
+#. module: billo_dashboard
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+msgid "The period cannot be longer than one year."
+msgstr "Davr bir yildan uzun bo‘lishi mumkin emas."
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.xml:0
+msgid ""
+"The selected branches use different currencies: totals are not converted."
+msgstr "Tanlangan filiallar turli valyutalardan foydalanadi: jami summalar konvertatsiya qilinmagan."
+
+#. module: billo_dashboard
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+msgid "The start date must be before the end date."
+msgstr "Boshlanish sanasi tugash sanasidan oldin bo‘lishi kerak."
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "This month"
+msgstr "Shu oy"
+
+#. module: billo_dashboard
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+msgid "This order is not available."
+msgstr "Bu buyurtma mavjud emas yoki unga ruxsat yo‘q."
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "This week"
+msgstr "Shu hafta"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.js:0
+msgid "Time"
+msgstr "Vaqt"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.xml:0
+msgid "To"
+msgstr "Gacha"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "Today"
+msgstr "Bugun"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.js:0
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.xml:0
+msgid "Total"
+msgstr "Jami"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "Total sales"
+msgstr "Umumiy savdo"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "Tu"
+msgstr "Se"
+
+#. module: billo_dashboard
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+msgid "Unknown order list."
+msgstr "Noma’lum buyurtmalar ro‘yxati."
+
+#. module: billo_dashboard
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+msgid "Unknown period."
+msgstr "Noma’lum davr."
+
+#. module: billo_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+#: code:addons/billo_dashboard/static/src/pages/dashboard/orders_dialog.xml:0
+msgid "VAT"
+msgstr "QQS"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "We"
+msgstr "Cho"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "Yesterday"
+msgstr "Kecha"
+
+#. module: billo_dashboard
+#. odoo-python
+#: code:addons/billo_dashboard/models/billo_dashboard.py:0
+msgid "You do not have access to the dashboard."
+msgstr "Sizda boshqaruv paneliga kirish huquqi yo‘q."
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.xml:0
+msgid "Your sales and business in one place."
+msgstr "Savdo va biznes faoliyatingiz bir joyda."
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "in the period"
+msgstr "davrda"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "receipts"
+msgstr "cheklar"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "so‘m"
+msgstr "so‘m"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "this month"
+msgstr "joriy oy"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "this week"
+msgstr "bu hafta"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "today"
+msgstr "bugun"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "vs last month"
+msgstr "o‘tgan oyga nisbatan"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "vs last week"
+msgstr "o‘tgan haftaga nisbatan"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "vs previous period"
+msgstr "oldingi davrga nisbatan"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "vs the day before"
+msgstr "oldingi kunga nisbatan"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "vs yesterday"
+msgstr "kechaga nisbatan"
+
+#. module: billo_dashboard
+#. odoo-javascript
+#: code:addons/billo_dashboard/static/src/pages/dashboard/dashboard_page.js:0
+msgid "yesterday"
+msgstr "kecha"

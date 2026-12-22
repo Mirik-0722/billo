@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="point_of_sale.ReceiptScreen" t-inherit-mode="extension">
+        <!-- Odoo actions stay in the template (other POS modules extend them) but are not rendered. -->
+        <xpath expr="//div[hasclass('actions')]" position="attributes">
+            <attribute name="t-if">false</attribute>
+        </xpath>
+        <xpath expr="//div[@id='action_btn_mobile']" position="attributes">
+            <attribute name="t-if">false</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('actions')]" position="before">
+            <section class="billo-epos-done">
+                <div class="billo-epos-done__card">
+                    <span class="billo-epos-done__icon" aria-hidden="true"><i class="fa fa-check"/></span>
+                    <div class="billo-epos-done__title">
+                        <t t-if="currentOrder.isRefund">The return is done</t>
+                        <t t-else="">Payment received</t>
+                    </div>
+                    <div class="billo-epos-done__amount" t-esc="formatSom(currentOrder.priceIncl)"/>
+                    <div t-if="currentOrder.isUnsyncedPaid" class="billo-epos-offline billo-epos-done__pending" role="status">
+                        <i class="fa fa-cloud-upload me-2" aria-hidden="true"/>
+                        <span>Not sent to the server yet: it is sent automatically when the internet is back.</span>
+                    </div>
+                    <div class="billo-epos-done__rows">
+                        <div t-foreach="billoPayments" t-as="pay" t-key="pay.name" class="billo-epos-done__row">
+                            <span t-esc="pay.name"/>
+                            <strong t-esc="formatSom(pay.amount)"/>
+                        </div>
+                        <div t-if="billoChange" class="billo-epos-done__row billo-epos-done__row--change">
+                            <span>Change</span>
+                            <strong t-esc="formatSom(billoChange)"/>
+                        </div>
+                        <div t-if="currentOrder.getPartner()" class="billo-epos-done__row">
+                            <span>Customer</span>
+                            <strong t-esc="currentOrder.getPartner().name"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="billo-epos-done__actions">
+                    <button type="button" class="billo-epos-btn billo-epos-btn--light print" t-on-click="() => doFullPrint.call()">
+                        <i t-attf-class="fa {{ doFullPrint.status === 'loading' ? 'fa-circle-o-notch fa-spin' : 'fa-print' }} me-2" aria-hidden="true"/>Print the receipt
+                    </button>
+                    <button type="button" class="billo-epos-btn billo-epos-btn--primary billo-epos-done__next next validation" name="done"
+                            t-on-click="() => this.pos.orderDone(this.currentOrder)">New sale</button>
+                </div>
+            </section>
+        </xpath>
+    </t>
+</templates>

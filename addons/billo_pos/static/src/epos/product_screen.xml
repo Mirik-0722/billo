@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="point_of_sale.ProductScreen" t-inherit-mode="extension">
+        <!-- The Odoo screen stays in the template (other POS modules extend it) but is not rendered. -->
+        <xpath expr="//div[hasclass('product-screen')]" position="attributes">
+            <attribute name="t-if">false</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('product-screen')]" position="before">
+            <div class="billo-epos-sale product-screen">
+                <section class="billo-epos-sale__catalog">
+                    <label class="billo-epos-search">
+                        <i class="fa fa-search" aria-hidden="true"/>
+                        <span class="visually-hidden">Search</span>
+                        <input type="search" class="billo-epos-search__input" t-att-value="billoSearch"
+                               t-on-input="billoOnSearch" t-on-keydown="billoOnSearchKey" autocomplete="off"
+                               placeholder="Scan the barcode or type the name"/>
+                        <button t-if="billoSearch" type="button" class="billo-epos-search__clear" t-on-click="billoClearSearch"
+                                aria-label="Clear" title="Clear">
+                            <i class="fa fa-times" aria-hidden="true"/>
+                        </button>
+                    </label>
+                    <div class="billo-epos-tabs" role="tablist">
+                        <button type="button" role="tab" class="billo-epos-tab" t-att-class="{ 'billo-epos-tab--active': !state.billoCateg }"
+                                t-att-aria-selected="!state.billoCateg ? 'true' : 'false'" t-on-click="() => this.billoSelectCateg(0)">All</button>
+                        <button t-foreach="billoCategories" t-as="categ" t-key="categ.id" type="button" role="tab" class="billo-epos-tab"
+                                t-att-class="{ 'billo-epos-tab--active': state.billoCateg === categ.id }"
+                                t-att-aria-selected="state.billoCateg === categ.id ? 'true' : 'false'"
+                                t-on-click="() => this.billoSelectCateg(categ.id)" t-esc="categ.name"/>
+                    </div>
+                    <t t-set="products" t-value="billoProducts"/>
+                    <div t-if="products.length" class="billo-epos-products" t-on-scroll="onScroll">
+                        <button t-foreach="products" t-as="product" t-key="product.id" type="button"
+                                class="billo-epos-product product" t-att-data-product-id="product.id"
+                                t-on-click="() => this.addProductToOrder(product)">
+                            <span class="billo-epos-product__top">
+                                <span class="billo-epos-product__icon" t-att-style="billoIconColor(product)" aria-hidden="true">
+                                    <svg class="billo-epos-product__glyph" width="26" height="26" focusable="false"><use href="/billo_web/static/src/img/icons.svg#box"/></svg>
+                                </span>
+                                <span class="billo-epos-product__stock" t-att-class="{ 'billo-epos-product__stock--low': billoStockLow(product) }"
+                                      t-esc="billoStockLabel(product)"/>
+                            </span>
+                            <span class="billo-epos-product__name" t-esc="getProductName(product)"/>
+                            <span class="billo-epos-product__bottom">
+                                <span class="billo-epos-product__price" t-esc="billoProductPrice(product)"/>
+                                <span class="billo-epos-product__add" aria-hidden="true">+</span>
+                            </span>
+                        </button>
+                    </div>
+                    <div t-else="" class="billo-epos-empty">
+                        <i class="fa fa-search" aria-hidden="true"/>
+                        <p t-if="billoSearch" t-esc="billoNotFound"/>
+                        <p t-else="">There are no products for sale here yet.</p>
+                        <button t-if="billoSearch" type="button" class="billo-epos-btn billo-epos-btn--light" t-on-click="onPressEnterKey">
+                            Search in the whole catalogue
+                        </button>
+                    </div>
+                </section>
+                <aside class="billo-epos-cart" aria-label="Cart">
+                    <div class="billo-epos-cart__head">
+                        <span class="billo-epos-cart__title">Cart</span>
+                        <span aria-hidden="true">·</span>
+                        <span><t t-esc="billoItemCount"/> pcs</span>
+                    </div>
+                    <div t-if="billoPartner" class="billo-epos-cart__customer">
+                        <i class="fa fa-user-o" aria-hidden="true"/>
+                        <span class="billo-epos-cart__customer-name" t-esc="billoPartner.name"/>
+                        <button type="button" class="billo-epos-cart__customer-x" t-on-click="billoRemoveCustomer" aria-label="Remove the customer" title="Remove the customer">
+                            <i class="fa fa-times" aria-hidden="true"/>
+                        </button>
+                    </div>
+                    <button t-else="" type="button" class="billo-epos-cart__add-customer" t-on-click="billoAddCustomer">+ Add customer</button>
+                    <div class="billo-epos-cart__lines">
+                        <div t-if="!billoLines.length" class="billo-epos-cart__empty">Scan a product or tap its card.</div>
+                        <div t-foreach="billoLines" t-as="line" t-key="line.uuid" class="billo-epos-line orderline">
+                            <div class="billo-epos-line__name">
+                                <span class="product-name" t-esc="line.getFullProductName()"/>
+                                <button type="button" class="billo-epos-line__remove" t-on-click="() => this.billoRemoveLine(line)"
+                                        aria-label="Remove" title="Remove"><i class="fa fa-trash-o" aria-hidden="true"/></button>
+                            </div>
+                            <div class="billo-epos-line__row">
+                                <button type="button" class="billo-epos-qty" t-on-click="() => this.billoChangeQty(line, -1)" aria-label="Less">−</button>
+                                <span class="billo-epos-line__qty qty" t-esc="billoLineQty(line)"/>
+                                <button type="button" class="billo-epos-qty" t-on-click="() => this.billoChangeQty(line, 1)" aria-label="More">+</button>
+                                <button t-if="billoCanDiscount" type="button" class="billo-epos-line__discount"
+                                        t-att-class="line.discount ? 'billo-epos-line__discount--on' : ''"
+                                        t-on-click="() => this.billoDiscount(line)" title="Discount" aria-label="Discount">
+                                    <t t-if="line.discount" t-esc="billoLineDiscount(line)"/><t t-else="">%</t>
+                                </button>
+                                <span class="billo-epos-line__total price" t-esc="billoLineTotal(line)"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="billo-epos-cart__foot">
+                        <div class="billo-epos-cart__total">
+                            <span>Total</span>
+                            <strong t-esc="billoTotal"/>
+                        </div>
+                        <button type="button" class="billo-epos-btn billo-epos-btn--primary billo-epos-cart__pay pay-order-button"
+                                t-att-disabled="currentOrder.isEmpty() ? 'disabled' : None" t-on-click="billoPay">Go to payment</button>
+                    </div>
+                </aside>
+            </div>
+        </xpath>
+    </t>
+</templates>

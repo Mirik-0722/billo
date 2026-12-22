@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_billo_integrations" model="ir.actions.client">
+        <field name="name">Integrations</field>
+        <field name="tag">billo.app</field>
+        <field name="path">billo-integrations</field>
+        <field name="params" eval="{'page': 'integrations'}"/>
+    </record>
+    <menuitem id="menu_billo_integrations"
+              name="Integrations"
+              parent="billo_web.menu_billo_root"
+              sequence="86"
+              groups="billo_core.group_billo_network_head"
+              action="action_billo_integrations"/>
+</odoo>

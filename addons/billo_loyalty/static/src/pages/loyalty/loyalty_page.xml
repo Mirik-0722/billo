@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_loyalty.LoyaltyPage">
+        <div class="billo-page billo-loyalty">
+            <BilloState t-if="state.status === 'loading'" type="'loading'"/>
+            <BilloState t-elif="state.status !== 'ready'" type="state.status" message="state.error" onRetry.bind="load"/>
+            <t t-else="">
+                <t t-set="data" t-value="state.data"/>
+                <BilloPageHeader title.translate="Loyalty program"
+                                 subtitle.translate="Bonuses of all branches are collected on one customer account.">
+                    <t t-set-slot="actions">
+                        <button t-if="data.can_edit" type="button" class="btn btn-primary billo-btn billo-loyalty__rules-btn" t-on-click="openRules">
+                            <BilloIcon name="'plus'" size="17"/>Bonus rules
+                        </button>
+                    </t>
+                </BilloPageHeader>
+                <section class="billo-loyalty__banner">
+                    <div>
+                        <h2 class="billo-loyalty__banner-title">Billo Bonus</h2>
+                        <p class="billo-loyalty__banner-text">Find the customer by phone number. Bonuses can be used in any branch.</p>
+                        <button t-if="data.can_edit" type="button" class="btn billo-loyalty__banner-btn" t-on-click="openRules">
+                            <BilloIcon name="'settings'" size="17"/>Set up the rules
+                        </button>
+                        <span t-if="!rule.enabled" class="badge text-bg-warning ms-2">The program is switched off</span>
+                    </div>
+                    <div class="billo-loyalty__rate">
+                        <div class="billo-loyalty__rate-value" t-esc="percent(rule.accrual_percent)"/>
+                        <div>Bonus from every purchase</div>
+                    </div>
+                </section>
+                <div class="billo-grid billo-grid--4">
+                    <BilloKpiCard t-foreach="kpis" t-as="kpi" t-key="kpi.key" label="kpi.label" value="kpi.value"
+                                  icon="kpi.icon" hint="kpi.hint"/>
+                </div>
+                <div class="billo-loyalty__grid">
+                    <section class="billo-card billo-card--flush billo-loyalty__ops">
+                        <div class="billo-card__head">
+                            <h2 class="billo-card__title">Bonus operations</h2>
+                        </div>
+                        <BilloState t-if="!data.moves.length" type="'empty'" compact="true"
+                                    title.translate="No operations yet"
+                                    message.translate="Bonuses are accrued when a customer with a phone number buys at the cash desk."/>
+                        <div t-else="" class="billo-loyalty__table-wrap">
+                            <table class="billo-table">
+                                <thead>
+                                    <tr><th>Customer</th><th>Branch</th><th>Operation</th><th>Bonus</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="data.moves" t-as="m" t-key="m.id">
+                                        <td class="fw-semibold" t-esc="m.customer"/>
+                                        <td t-esc="m.branch or '—'"/>
+                                        <td><span class="billo-loyalty__op" t-att-class="kindClass(m)" t-esc="kindLabel(m.kind)"/></td>
+                                        <td class="billo-num" t-esc="points(m)"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="billo-card billo-loyalty__rules">
+                        <h2 class="billo-card__title">Program rules</h2>
+                        <dl class="billo-loyalty__facts">
+                            <div><dt>One bonus account</dt><dd t-if="rule.enabled">On</dd><dd t-else="">Off</dd></div>
+                            <div><dt>Accrual rate</dt><dd t-esc="percent(rule.accrual_percent)"/></div>
+                            <div><dt>1 point</dt><dd t-esc="money(1)"/></div>
+                            <div><dt>Minimal check</dt><dd t-esc="rule.min_order ? money(rule.min_order / data.point_value) : '—'"/></div>
+                            <div><dt>Limit of payment with bonus</dt><dd t-esc="percent(rule.max_redeem_percent)"/></div>
+                            <div><dt>Expiry</dt><dd><t t-if="rule.expiry_days"><t t-esc="rule.expiry_days"/> days</t><t t-else="">never</t></dd></div>
+                            <div><dt>Cross-branch bonuses</dt><dd>On</dd></div>
+                        </dl>
+                    </section>
+                </div>
+                <section class="billo-card billo-loyalty__branches" t-att-class="{ 'billo-busy': state.busy }">
+                    <div class="billo-loyalty__branches-head">
+                        <h2 class="billo-card__title mb-0">Bonuses by branch</h2>
+                        <div class="billo-loyalty__period">
+                            <input type="date" class="form-control" aria-label="From" t-model="state.dateFrom" t-on-change="onPeriod"/>
+                            <span>—</span>
+                            <input type="date" class="form-control" aria-label="To" t-model="state.dateTo" t-on-change="onPeriod"/>
+                        </div>
+                    </div>
+                    <p class="text-muted small mb-2">Accrued in a branch is a liability of that branch, spent is paid by the branch where it is used. The settlement between companies (STIR) is confirmed by the accountant.</p>
+                    <BilloState t-if="!data.branches.length" type="'empty'" compact="true" title.translate="No bonus operations in this period"/>
+                    <table t-else="" class="billo-table">
+                        <thead>
+                            <tr><th>Branch</th><th class="text-end">Accrued</th><th class="text-end">Spent</th><th class="text-end">Returned</th><th class="text-end">Difference</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="data.branches" t-as="b" t-key="b.company_id">
+                                <td class="fw-semibold" t-esc="b.branch"/>
+                                <td class="billo-num text-end" t-esc="money(b.earned)"/>
+                                <td class="billo-num text-end" t-esc="money(b.spent)"/>
+                                <td class="billo-num text-end" t-esc="money(b.returned)"/>
+                                <td class="billo-num text-end fw-semibold" t-esc="money(b.net)"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <section class="billo-card billo-loyalty__customer">
+                    <h2 class="billo-card__title">Customer bonus</h2>
+                    <form class="billo-loyalty__find" t-on-submit.prevent="findCustomer">
+                        <input class="form-control" inputmode="tel" placeholder="+998 90 123 45 67" aria-label="Phone number"
+                               t-model="state.phone"/>
+                        <button type="submit" class="btn btn-light billo-btn"><i class="fa fa-search me-1" aria-hidden="true"/>Find</button>
+                    </form>
+                    <div t-if="state.customerError" class="alert alert-danger mt-2 mb-0" role="alert" t-esc="state.customerError"/>
+                    <t t-if="state.customer">
+                        <t t-set="c" t-value="state.customer"/>
+                        <div class="billo-loyalty__balance">
+                            <div>
+                                <div class="fw-semibold" t-esc="c.name"/>
+                                <div class="text-muted small" t-if="c.hold">Reserved: <t t-esc="money(c.hold)"/></div>
+                            </div>
+                            <div class="billo-loyalty__balance-value" t-esc="money(c.balance)"/>
+                        </div>
+                        <form t-if="data.can_edit" class="billo-loyalty__adjust" t-on-submit.prevent="adjust">
+                            <input class="form-control" inputmode="numeric" placeholder="+5000 / -2000" aria-label="Correction, so‘m"
+                                   t-model="state.adjustPoints"/>
+                            <input class="form-control" maxlength="200" placeholder="Reason" aria-label="Reason" t-model="state.adjustReason"/>
+                            <button type="submit" class="btn btn-light billo-btn" t-att-disabled="state.adjusting">Correct the balance</button>
+                        </form>
+                        <table t-if="c.moves.length" class="billo-table mt-2">
+                            <thead>
+                                <tr><th>Date</th><th>Operation</th><th>Branch</th><th>Reason</th><th class="text-end">Bonus</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="c.moves" t-as="m" t-key="m.id">
+                                    <td class="billo-num" t-esc="date(m.date)"/>
+                                    <td t-esc="kindLabel(m.kind)"/>
+                                    <td t-esc="m.branch or '—'"/>
+                                    <td class="text-muted" t-esc="m.reason"/>
+                                    <td class="billo-num text-end" t-esc="m.points ? points(m) : money(m.hold)"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </t>
+                </section>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="billo_loyalty.RulesDialog">
+        <Dialog title.translate="Bonus rules" size="'lg'" contentClass="'billo-dialog billo-loyalty-rules'">
+            <form class="billo-loyalty-rules__form" t-on-submit.prevent="save">
+                <div class="form-check form-switch mb-3">
+                    <input id="billo_bonus_enabled" type="checkbox" class="form-check-input" t-model="state.form.enabled"/>
+                    <label class="form-check-label" for="billo_bonus_enabled">Program enabled</label>
+                </div>
+                <div class="billo-loyalty-rules__grid">
+                    <label>Accrual, % of the purchase
+                        <input class="form-control" type="number" min="0" max="100" step="0.1" t-model.number="state.form.accrual_percent"/></label>
+                    <label>Value of 1 point, so‘m
+                        <input class="form-control" type="number" min="0.01" step="0.01" t-model.number="state.form.point_value"/></label>
+                    <label>Minimal check, so‘m
+                        <input class="form-control" type="number" min="0" step="1000" t-model.number="state.form.min_order"/></label>
+                    <label>Bonus pays at most, % of the check
+                        <input class="form-control" type="number" min="0" max="100" step="1" t-model.number="state.form.max_redeem_percent"/></label>
+                    <label>Points expire after, days (0 = never)
+                        <input class="form-control" type="number" min="0" step="1" t-model.number="state.form.expiry_days"/></label>
+                    <label>Round accrued points down to
+                        <select class="form-select" t-model="state.form.rounding">
+                            <option value="1">1</option><option value="10">10</option>
+                            <option value="100">100</option><option value="1000">1000</option>
+                        </select></label>
+                    <label>A reservation at the cash desk is kept, minutes
+                        <input class="form-control" type="number" min="1" max="1440" step="1" t-model.number="state.form.reserve_minutes"/></label>
+                </div>
+                <h3 class="h6 mt-3">Categories without bonus</h3>
+                <div class="billo-loyalty-rules__categs">
+                    <span t-if="!state.categories.length" class="text-muted small">No categories yet.</span>
+                    <label t-foreach="state.categories" t-as="c" t-key="c.id" class="form-check">
+                        <input type="checkbox" class="form-check-input" t-att-checked="hasCateg(c.id)" t-on-change="() => this.toggleCateg(c.id)"/>
+                        <span class="form-check-label" t-esc="c.name"/>
+                    </label>
+                </div>
+                <h3 class="h6 mt-3">Products without bonus</h3>
+                <div class="billo-loyalty-rules__chips">
+                    <span t-foreach="state.products" t-as="p" t-key="p.id" class="billo-chip">
+                        <t t-esc="p.name"/>
+                        <button type="button" class="btn btn-link p-0 ms-1" t-on-click="() => this.removeProduct(p)" aria-label="Remove"><i class="fa fa-times" aria-hidden="true"/></button>
+                    </span>
+                </div>
+                <input class="form-control mt-2" placeholder="Search a product by name or barcode..." aria-label="Search a product"
+                       t-att-value="state.query" t-on-input="searchProducts"/>
+                <div t-if="state.found.length" class="list-group mt-1">
+                    <button t-foreach="state.found" t-as="p" t-key="p.id" type="button" class="list-group-item list-group-item-action"
+                            t-on-click="() => this.addProduct(p)" t-esc="p.name"/>
+                </div>
+                <div t-if="state.error" class="alert alert-danger mt-3 mb-0" role="alert" t-esc="state.error"/>
+                <button type="submit" class="d-none" aria-hidden="true" tabindex="-1"/>
+            </form>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary billo-btn" t-att-disabled="state.busy" t-on-click="save">Save</button>
+                <button type="button" class="btn btn-light billo-btn" t-on-click="props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

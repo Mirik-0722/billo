@@ -1,0 +1,235 @@
+.billo-app .billo-accounting {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; // Figma Buxgalteriya: 20 px between the blocks
+    .billo-page-header {
+        margin-bottom: 4px;
+    }
+    .billo-page-header__actions {
+        gap: 10px;
+    }
+    .billo-accounting__select {
+        min-width: 132px;
+    }
+    .billo-accounting__head {
+        margin: 0;
+        min-height: 110px;
+        padding: 14px 53px 0 19px;
+    }
+    .billo-accounting__entity {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px 31px;
+        strong {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        span {
+            color: var(--billo-muted, #61747B);
+            font-size: 13px;
+        }
+    }
+    .billo-accounting__tabs {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px 24px;
+        overflow-x: auto;
+        margin-top: 37px;
+    }
+    .billo-accounting__tab {
+        padding: 0 0 17px;
+        border: 0;
+        border-bottom: 3px solid transparent;
+        background: none;
+        color: var(--billo-text-muted);
+        font-weight: 600;
+        white-space: nowrap;
+        &:hover,
+        &:focus-visible {
+            color: var(--billo-text);
+        }
+    }
+    .billo-accounting__tab--active {
+        color: var(--billo-primary, #087F5B);
+        border-bottom-color: var(--billo-primary, #087F5B);
+    }
+    .billo-grid {
+        margin: 0;
+    }
+    .billo-accounting__two {
+        display: grid;
+        grid-template-columns: minmax(0, 672fr) minmax(0, 442fr);
+        gap: 18px;
+        > .billo-card {
+            margin: 0;
+            min-height: 300px;
+            padding: 18px 19px 20px 20px;
+        }
+    }
+    .billo-accounting__two--even {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .billo-accounting__muted {
+        color: var(--billo-muted, #61747B);
+        font-size: 13px;
+    }
+    // Figma: 44 px bars, 150 px max, 148 px apart, labels 13 px below.
+    .billo-accounting__bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 104px;
+        height: 178px;
+        margin-top: 36px;
+        padding-left: 30px;
+    }
+    .billo-accounting__bar {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        height: 100%;
+        gap: 13px;
+        width: 44px;
+    }
+    .billo-accounting__bar-fill {
+        width: 44px;
+        max-height: 150px;
+        border-radius: 5px;
+        background: #087F5B;
+    }
+    .billo-accounting__bar--cogs .billo-accounting__bar-fill {
+        background: #4FB3E3;
+    }
+    .billo-accounting__bar--opex .billo-accounting__bar-fill {
+        background: #F2B451;
+    }
+    .billo-accounting__bar--profit .billo-accounting__bar-fill {
+        background: #8B63D0;
+    }
+    .billo-accounting__bar-label {
+        font-size: 12px;
+        color: var(--billo-text-muted);
+        white-space: nowrap;
+    }
+    // Month end rows (Figma "Oy yakuni"): label, status, 1 px rule.
+    .billo-accounting__check {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin: 18px -1px 0 -1px;
+        padding: 0 2px 14px 1px;
+        border-bottom: 1px solid var(--billo-border);
+        .billo-card__title + & {
+            margin-top: 20px;
+        }
+    }
+    .billo-accounting__check-label {
+        color: var(--billo-text-muted);
+    }
+    .billo-accounting__row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin: 0 -1px;
+        padding: 23px 2px 14px 1px; // Figma 5:1626: 14 px to the rule, 23 px to the next row
+        border-bottom: 1px solid var(--billo-border, #E3EBEE);
+        > span {
+            color: var(--billo-text-muted);
+        }
+        > strong {
+            font-weight: 600;
+        }
+        > div {
+            display: flex;
+            flex-direction: column;
+        }
+        small {
+            color: var(--billo-muted, #61747B);
+        }
+    }
+    .billo-accounting__row--strong span {
+        font-weight: 700;
+    }
+    .billo-accounting__ok {
+        color: var(--billo-primary, #087F5B);
+        font-weight: 600;
+    }
+    .billo-accounting__todo {
+        color: var(--billo-text);
+        font-weight: 600;
+    }
+    .billo-accounting__table-title {
+        padding: 18px 20px 17px;
+        margin: 0;
+    }
+    .billo-accounting__table-note {
+        padding: 0 20px 12px;
+        margin: -8px 0 0;
+    }
+    .billo-accounting__empty {
+        color: var(--billo-muted, #61747B);
+        font-weight: 600;
+    }
+    .billo-accounting__move td {
+        background: #F7FAFB;
+    }
+    .billo-accounting__lines {
+        width: 100%;
+        font-size: 13px;
+        td {
+            padding: 4px 8px;
+            border: 0;
+        }
+    }
+    .billo-accounting__two--even {
+        gap: 18px;
+    }
+    .billo-accounting__statement {
+        display: flex;
+        flex-direction: column;
+        min-height: 572px;
+        padding: 18px 20px 28px;
+        > .billo-accounting__muted {
+            margin: -2px 0 6px;
+        }
+        > div.billo-accounting__row:last-of-type {
+            margin-bottom: 24px;
+        }
+    }
+    .billo-accounting__csv {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        align-self: flex-start;
+        min-width: 159px;
+        height: 40px;
+        margin-top: auto;
+        padding: 0 14px;
+        border: 1px solid var(--billo-border);
+        border-radius: 9px;
+        background: #fff;
+        font-weight: 600;
+    }
+    .billo-accounting__crumbs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        color: var(--billo-muted, #61747B);
+    }
+    .billo-accounting__tax {
+        position: relative;
+    }
+    .billo-accounting__draft {
+        color: #B45309;
+        font-weight: 600;
+        font-size: 14px;
+    }
+    @media (max-width: 1100px) {
+        .billo-accounting__two,
+        .billo-accounting__two--even {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}

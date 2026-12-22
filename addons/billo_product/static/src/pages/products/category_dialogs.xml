@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_product.CategoryEditDialog">
+        <Dialog title="title" size="'md'" contentClass="'billo-dialog billo-category-edit'">
+            <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+            <form class="billo-profile__form" t-on-submit.prevent="save">
+                <label class="form-label" for="billo_categ_name">Name</label>
+                <input id="billo_categ_name" class="form-control" t-model="state.name" maxlength="100" required="1"
+                       placeholder="For example: Diapers" autofocus="1"/>
+                <label class="form-label" for="billo_categ_parent">Parent category</label>
+                <select id="billo_categ_parent" class="form-select" t-model="state.parentId">
+                    <option value="">— (top level)</option>
+                    <option t-foreach="parents" t-as="c" t-key="c.id" t-att-value="c.id" t-esc="c.complete_name or c.name"/>
+                </select>
+                <button type="submit" class="d-none" aria-hidden="true" tabindex="-1"/>
+            </form>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-light billo-btn" t-on-click="props.close">Cancel</button>
+                <button type="button" class="btn btn-primary billo-btn ms-auto" t-att-disabled="state.busy" t-on-click="save">
+                    <i t-if="state.busy" class="fa fa-circle-o-notch fa-spin" aria-hidden="true"/> Save
+                </button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="billo_product.CategoriesDialog">
+        <Dialog title.translate="Categories" size="'lg'" contentClass="'billo-dialog billo-categories-dialog'">
+            <div class="d-flex align-items-center mb-3">
+                <span class="text-muted">Products are grouped by category in the list, reports and the cash desk.</span>
+                <button t-if="state.canEdit" type="button" class="btn btn-primary billo-btn ms-auto" t-on-click="() => this.edit()">
+                    <i class="fa fa-plus" aria-hidden="true"/> New category
+                </button>
+            </div>
+            <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+            <div t-if="state.loading" class="text-center text-muted py-4">
+                <i class="fa fa-circle-o-notch fa-spin" aria-hidden="true"/>
+            </div>
+            <div t-elif="!state.categories.length" class="text-center text-muted py-4">No categories yet.</div>
+            <div t-else="" class="billo-table-wrap billo-dialog__table billo-categories__table">
+                <table class="billo-table">
+                    <thead>
+                        <tr><th>Category</th><th class="text-end">Products</th><th/></tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="state.categories" t-as="categ" t-key="categ.id">
+                            <td>
+                                <span t-attf-style="padding-left: {{ depth(categ) * 22 }}px" class="billo-categories__name">
+                                    <i t-if="depth(categ)" class="fa fa-level-up fa-rotate-90 text-muted me-2" aria-hidden="true"/>
+                                    <span class="fw-semibold" t-esc="categ.name"/>
+                                </span>
+                            </td>
+                            <td class="text-end billo-num" t-esc="categ.product_count"/>
+                            <td class="text-end">
+                                <div t-if="state.canEdit" class="d-inline-flex gap-1">
+                                    <button type="button" class="btn billo-btn-icon" title="Edit" aria-label="Edit"
+                                            t-on-click="() => this.edit(categ)">
+                                        <i class="fa fa-pencil" aria-hidden="true"/>
+                                    </button>
+                                    <button type="button" class="btn billo-btn-icon" title="Delete" aria-label="Delete"
+                                            t-att-disabled="categ.product_count or categ.child_count"
+                                            t-on-click="() => this.remove(categ)">
+                                        <i class="fa fa-trash-o" aria-hidden="true"/>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary billo-btn ms-auto" t-on-click="close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

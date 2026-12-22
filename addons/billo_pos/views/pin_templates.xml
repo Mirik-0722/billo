@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Unregistered computer: one button leads the head straight to “Cash desks”. -->
+    <template id="pin_connect_button" inherit_id="billo_brand.pin_login">
+        <xpath expr="//p[hasclass('billo-pin__unregistered')]" position="after">
+            <a class="btn btn-primary billo-auth__submit billo-pin__connect d-flex align-items-center justify-content-center text-decoration-none" href="/web/login?redirect=/odoo/billo-cash-desks">
+                Connect this computer to a cash desk
+            </a>
+        </xpath>
+    </template>
+</odoo>

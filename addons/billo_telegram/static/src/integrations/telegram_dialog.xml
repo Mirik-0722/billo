@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_telegram.Dialog">
+        <Dialog title.translate="Telegram bot" size="'lg'" contentClass="'billo-dialog billo-telegram-dialog'">
+            <div t-if="!state.data" class="text-muted">Loading…</div>
+            <t t-else="">
+                <div t-if="state.data.test_database" class="alert alert-warning">This is a test database: messages stay in the queue and are not sent to Telegram.</div>
+                <t t-if="state.companyId">
+                    <form class="billo-telegram-dialog__form" t-on-submit.prevent="() => this.save()">
+                        <h3 class="h6" t-esc="company.name"/>
+                        <div class="billo-telegram-dialog__grid">
+                            <label>Bot token
+                                <input class="form-control" type="password" autocomplete="new-password" maxlength="100" t-model="state.form.token"
+                                       t-att-placeholder="state.hasToken ? '••••••••' : '123456789:AA…'"/>
+                                <small class="text-muted">From @BotFather. Kept on the server only; leave empty to keep the current one.</small></label>
+                            <label>Chat
+                                <input class="form-control" maxlength="40" t-model="state.form.chat_id" placeholder="-100…"/>
+                                <small class="text-muted">Add the bot to the group, then write the group number (or @channel).</small></label>
+                            <label>Language
+                                <select class="form-select" t-model="state.form.lang">
+                                    <option value="uz_UZ">O‘zbekcha</option>
+                                    <option value="ru_RU">Русский</option>
+                                </select></label>
+                        </div>
+                        <div class="billo-telegram-dialog__checks">
+                            <label class="form-check"><input type="checkbox" class="form-check-input" t-model="state.form.notify_sales"/> <span>Sales</span></label>
+                            <label class="form-check"><input type="checkbox" class="form-check-input" t-model="state.form.notify_refunds"/> <span>Returns</span></label>
+                        </div>
+                        <p class="billo-telegram-dialog__hint">The message has the branch, cash desk, order, time, amount and payment types. The phone of the customer is never sent.</p>
+                        <div t-if="company.bot?.last_error" class="small text-danger">Last error: <t t-esc="company.bot.last_error"/></div>
+                        <div t-if="company.bot?.chat_title" class="small text-muted">Chat: <t t-esc="company.bot.chat_title"/></div>
+                        <div t-if="state.info" class="alert alert-success mt-2 mb-0" t-esc="state.info"/>
+                        <div t-if="state.error" class="alert alert-danger mt-2 mb-0" role="alert" t-esc="state.error"/>
+                    </form>
+                </t>
+                <t t-else="">
+                    <div class="billo-telegram-dialog__counts">
+                        <span>Sent: <b t-esc="state.data.counts.sent"/></span>
+                        <span>Waiting: <b t-esc="state.data.counts.retry"/></span>
+                        <span t-att-class="{ 'text-danger': state.data.counts.failed }">Not sent: <b t-esc="state.data.counts.failed"/></span>
+                    </div>
+                    <table class="table billo-telegram-dialog__companies">
+                        <thead><tr><th>Branch</th><th>Chat</th><th/></tr></thead>
+                        <tbody>
+                            <tr t-foreach="state.data.companies" t-as="c" t-key="c.id">
+                                <td t-esc="c.name"/>
+                                <td>
+                                    <t t-if="c.bot and c.bot.chat_id"><t t-esc="c.bot.chat_title or c.bot.chat_id"/>
+                                        <span t-if="c.bot.last_error" class="badge text-bg-danger ms-1">Error</span></t>
+                                    <span t-else="" class="text-muted">Not connected</span>
+                                </td>
+                                <td class="text-end"><button type="button" class="btn btn-link p-0" t-on-click="() => this.edit(c)">
+                                    <t t-if="c.bot">Edit</t><t t-else="">Connect</t></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <t t-if="state.data.problems.length">
+                        <h3 class="h6 mt-3">Messages not sent</h3>
+                        <div t-foreach="state.data.problems" t-as="m" t-key="m.id" class="billo-telegram-dialog__problem">
+                            <div>
+                                <strong t-esc="m.company"/> · <t t-esc="m.order or m.kind"/>
+                                <span class="badge ms-1 text-bg-warning" t-esc="m.state"/>
+                                <span t-if="m.possible_duplicate" class="badge ms-1 text-bg-secondary">May be a duplicate</span>
+                                <div class="small text-muted"><t t-esc="m.date"/> · <t t-esc="m.error"/></div>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-light" t-att-disabled="state.busy" t-on-click="() => this.resend(m)">Send again</button>
+                        </div>
+                    </t>
+                    <div t-if="state.error" class="alert alert-danger mt-2" role="alert" t-esc="state.error"/>
+                </t>
+            </t>
+            <t t-set-slot="footer">
+                <t t-if="state.companyId">
+                    <button type="button" class="btn btn-primary" t-att-disabled="state.busy" t-on-click="() => this.save()">Save</button>
+                    <button t-if="company?.bot" type="button" class="btn btn-light" t-att-disabled="state.busy" t-on-click="checkChat">Check the chat</button>
+                    <button t-if="company?.bot" type="button" class="btn btn-light" t-att-disabled="state.busy" t-on-click="sendTest">Send a test message</button>
+                    <button t-if="company?.bot" type="button" class="btn btn-outline-danger" t-att-disabled="state.busy" t-on-click="() => this.save(true)">Disconnect</button>
+                    <button type="button" class="btn btn-light" t-on-click="back">Back</button>
+                </t>
+                <button t-else="" type="button" class="btn btn-light" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

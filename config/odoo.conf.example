@@ -1,0 +1,23 @@
+[options]
+; Local development only. scripts/setup.sh generates config/odoo.conf from this file.
+; The database password is passed by the container entrypoint from the PASSWORD env var.
+admin_passwd = __MASTER_PASSWORD__
+addons_path = /mnt/extra-addons
+data_dir = /var/lib/odoo
+
+db_host = postgres
+db_port = 5432
+db_user = odoo
+db_maxconn = 100
+
+; Only the client database is served; customers never see Odoo's database list.
+; Set the name of your database here (SaaS later: ^%d$ by subdomain).
+; db_name also keeps scheduled jobs (cron) away from other databases on the server.
+db_name = billo
+dbfilter = ^billo$
+list_db = False
+
+workers = 0
+max_cron_threads = 5
+proxy_mode = False
+log_level = info

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_web.BilloHeader">
+        <header class="billo-header">
+            <button type="button" class="btn billo-btn-icon billo-header__menu-toggle"
+                    title="Menu" aria-label="Menu" t-on-click="() => props.onToggleSidebar()">
+                <i class="fa fa-bars" aria-hidden="true"/>
+            </button>
+            <span class="billo-logo billo-header__logo" aria-hidden="true">b</span>
+            <nav class="billo-breadcrumb" aria-label="Breadcrumb">
+                <span class="billo-breadcrumb__root">Billo</span>
+                <t t-if="props.title">
+                    <BilloIcon name="'chevron'" size="14" class="'billo-breadcrumb__sep'"/>
+                    <span class="billo-breadcrumb__current" aria-current="page" t-esc="props.title"/>
+                </t>
+            </nav>
+
+            <div class="billo-header__actions" t-if="data">
+                <!-- Section search: Ctrl+K / Cmd+K -->
+                <div class="billo-quicksearch" role="search">
+                    <BilloIcon name="'search'" size="18" class="'billo-quicksearch__icon'"/>
+                    <input t-ref="search" type="search" class="billo-quicksearch__input"
+                           autocomplete="off" spellcheck="false"
+                           t-att-placeholder="searchPlaceholder" t-att-aria-label="searchPlaceholder"
+                           role="combobox" aria-autocomplete="list" aria-controls="billo-quicksearch-list"
+                           t-att-aria-expanded="search.open ? 'true' : 'false'"
+                           t-att-value="search.query"
+                           t-on-input="onSearchInput" t-on-focus="onSearchFocus" t-on-blur="onSearchBlur"
+                           t-on-keydown="onSearchKeydown"/>
+                    <kbd class="billo-quicksearch__kbd" t-esc="isMac ? '⌘ K' : 'Ctrl K'"/>
+                    <ul t-if="search.open" id="billo-quicksearch-list" class="billo-quicksearch__list" role="listbox">
+                        <li t-foreach="searchResults" t-as="item" t-key="item.id" role="option"
+                            t-att-aria-selected="item_index === search.active ? 'true' : 'false'">
+                            <button type="button" class="billo-quicksearch__item"
+                                    t-att-class="{ 'billo-quicksearch__item--active': item_index === search.active }"
+                                    t-on-mousedown.prevent="() => this.openSection(item)">
+                                <BilloIcon name="item.icon" size="17"/>
+                                <span t-esc="item.name"/>
+                            </button>
+                        </li>
+                        <li t-if="!searchResults.length" class="billo-quicksearch__empty">No section found</li>
+                    </ul>
+                </div>
+
+                <!-- Notifications: none are produced yet -->
+                <Dropdown position="'bottom-end'" menuClass="'billo-dropdown'">
+                    <button type="button" class="btn billo-header__icon-btn" title="Notifications" aria-label="Notifications">
+                        <BilloIcon name="'bell'" size="21"/>
+                    </button>
+                    <t t-set-slot="content">
+                        <div class="billo-dropdown__empty">No new notifications</div>
+                    </t>
+                </Dropdown>
+
+                <!-- Profile -->
+                <Dropdown position="'bottom-end'" menuClass="'billo-dropdown'">
+                    <button type="button" class="btn billo-avatar" t-att-title="data.user.name" aria-label="Profile">
+                        <span t-esc="userInitials"/>
+                    </button>
+                    <t t-set-slot="content">
+                        <div class="dropdown-header">
+                            <div class="fw-semibold text-body" t-esc="data.user.name"/>
+                            <small class="text-muted" t-esc="data.user.login"/>
+                        </div>
+                        <t t-if="data.languages.length > 1">
+                            <div class="dropdown-divider"/>
+                            <div class="dropdown-header">Language</div>
+                            <DropdownItem t-foreach="data.languages" t-as="lang" t-key="lang.code"
+                                          class="'billo-dropdown__item billo-dropdown__lang'"
+                                          onSelected="() => this.selectLanguage(lang.code)">
+                                <BilloIcon name="'check'" size="16" class="lang.code === data.user.lang ? 'billo-dropdown__check' : 'billo-dropdown__check invisible'"/>
+                                <span t-esc="lang.name"/>
+                            </DropdownItem>
+                        </t>
+                        <div class="dropdown-divider"/>
+                        <DropdownItem class="'billo-dropdown__item'" onSelected.bind="openPreferences">
+                            <i class="fa fa-fw fa-user-o" aria-hidden="true"/> My profile
+                        </DropdownItem>
+                        <DropdownItem t-if="canOpenOdoo" class="'billo-dropdown__item'" onSelected.bind="openOdoo">
+                            <i class="fa fa-fw fa-th" aria-hidden="true"/> All Odoo apps
+                        </DropdownItem>
+                        <div class="dropdown-divider"/>
+                        <DropdownItem class="'billo-dropdown__item'" onSelected.bind="logout">
+                            <i class="fa fa-fw fa-sign-out" aria-hidden="true"/> Log out
+                        </DropdownItem>
+                    </t>
+                </Dropdown>
+            </div>
+        </header>
+    </t>
+</templates>

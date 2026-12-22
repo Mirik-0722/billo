@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_brand.DeviceDialog">
+        <Dialog title.translate="Register this device as a cash desk" size="'md'" contentClass="'billo-dialog billo-device-dialog'">
+            <p class="text-muted">
+                Employees will sign in on this computer with their personal 6-digit PIN instead of email and password.
+                Do this only on the store's own cash desk computer.
+            </p>
+            <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+            <form class="billo-profile__form" t-on-submit.prevent="save">
+                <label class="form-label" for="billo_device_name">Device name</label>
+                <input id="billo_device_name" class="form-control" t-model="state.name" maxlength="64" required="1"/>
+                <label class="form-label" for="billo_device_company">Branch</label>
+                <select id="billo_device_company" class="form-select" t-model="state.companyId">
+                    <option t-foreach="companies" t-as="c" t-key="c.id" t-att-value="c.id" t-esc="c.name"/>
+                </select>
+                <button type="submit" class="d-none" aria-hidden="true" tabindex="-1"/>
+            </form>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-light billo-btn" t-on-click="props.close">Cancel</button>
+                <button type="button" class="btn btn-primary billo-btn ms-auto" t-att-disabled="state.busy" t-on-click="save">
+                    <i t-if="state.busy" class="fa fa-circle-o-notch fa-spin" aria-hidden="true"/> Register
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

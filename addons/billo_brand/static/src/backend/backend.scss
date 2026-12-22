@@ -1,0 +1,31 @@
+// Profile dialog: the new PIN, shown once.
+.billo-dialog .billo-pin-new {
+    padding: 18px;
+    border-radius: 13px;
+    background: var(--billo-primary-tint);
+    text-align: center;
+}
+.billo-dialog .billo-pin-new__label {
+    font-weight: 600;
+    color: var(--billo-primary-ink);
+    margin-bottom: 10px;
+}
+.billo-dialog .billo-pin-new__digits {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    span {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 54px;
+        border-radius: 9px;
+        background: #fff;
+        border: 1px solid var(--billo-border);
+        font-size: 26px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+}

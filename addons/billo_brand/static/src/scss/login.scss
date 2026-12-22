@@ -1,0 +1,566 @@
+// Billo login pages (design screen 01B). Frontend bundle: the backend
+// variables of billo_web are not loaded here, so values are local.
+
+// Inter is bundled by billo_web (literal URLs: Odoo rewrites url() in SCSS).
+@font-face {
+    font-family: "Billo Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/billo_web/static/fonts/inter-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Billo Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/billo_web/static/fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Billo Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/billo_web/static/fonts/inter-cyrillic-wght-normal.woff2") format("woff2");
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+    font-family: "Billo Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/billo_web/static/fonts/inter-cyrillic-ext-wght-normal.woff2") format("woff2");
+    unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+$billo-auth-bg: #f3f8f6;
+$billo-auth-panel: #d8faeb;
+$billo-auth-deep: #103f36;
+$billo-brand: #123c2d;
+$billo-primary: #087f5b;
+$billo-primary-hover: #066b4c;
+$billo-text: #182b2a;
+$billo-muted: #61747b;
+$billo-border: #e2eaf0;
+$billo-danger: #ae423d;
+
+body.billo-auth-body {
+    min-height: 100%;
+    margin: 0;
+    background: $billo-auth-bg;
+    color: $billo-text;
+    font-family: "Billo Inter", Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+
+    #wrapwrap {
+        min-height: 100vh;
+    }
+}
+
+.billo-auth {
+    display: grid;
+    grid-template-columns: minmax(480px, 640px) minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+// ------------------------------------------------------------ brand panel
+.billo-auth__brand {
+    display: flex;
+    flex-direction: column;
+    padding: 43px 56px 40px;
+    background: $billo-auth-panel;
+    overflow: hidden;
+}
+.billo-auth__wordmark {
+    font-weight: 700;
+    font-size: 49px;
+    line-height: 59px;
+    letter-spacing: -2px; // Figma: -2 px
+    color: $billo-auth-deep;
+}
+.billo-auth__headline {
+    max-width: 430px;
+    margin: 54px 0 0;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 62px;
+    line-height: 75px;
+    letter-spacing: -2px; // Figma: -2 px
+    color: $billo-auth-deep;
+}
+.billo-auth__illustration {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    margin: 36px -36px 0;
+    align-self: center;
+}
+
+// ------------------------------------------------------------- sign-in side
+.billo-auth__main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 96px 24px 48px;
+}
+.billo-auth__langs {
+    position: absolute;
+    top: 54px;
+    right: 76px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 600;
+    font-size: 15px;
+}
+.billo-auth__lang {
+    color: $billo-muted;
+    text-decoration: none;
+    &:hover,
+    &:focus-visible {
+        color: $billo-primary;
+    }
+    &.billo-auth__lang--active {
+        color: $billo-primary;
+    }
+}
+.billo-auth__langs-sep {
+    color: $billo-primary;
+}
+.billo-auth__mobile-brand {
+    display: none;
+}
+.billo-auth__card {
+    width: 100%;
+    max-width: 500px;
+    padding: 44px 40px 40px;
+    background: #fff;
+    border: 1px solid $billo-border;
+    border-radius: 22px;
+
+    .billo-auth__title {
+        margin: 0;
+        font-family: inherit;
+        font-weight: 700;
+        font-size: 32px;
+        line-height: 39px;
+        color: $billo-text;
+    }
+    .billo-auth__subtitle {
+        margin: 13px 0 0;
+        font-size: 16px;
+        color: $billo-muted;
+    }
+    .billo-auth__head + .oe_structure {
+        margin-bottom: 0;
+    }
+    .billo-auth__head {
+        margin-bottom: 46px;
+    }
+
+    form {
+        display: block;
+    }
+    .form-label,
+    .col-form-label {
+        margin-bottom: 9px;
+        font-weight: 600;
+        font-size: 13px;
+        color: $billo-muted;
+    }
+    .field-login {
+        margin-bottom: 30px !important;
+    }
+    .form-control {
+        height: 43px;
+        padding: 0 14px;
+        border: 1px solid $billo-border;
+        border-radius: 8px;
+        background: #fff;
+        font-size: 14px;
+        color: $billo-text;
+        &::placeholder {
+            color: $billo-muted;
+            opacity: 0.7;
+        }
+        &:focus {
+            border-color: $billo-primary;
+            box-shadow: 0 0 0 3px rgba(8, 127, 91, 0.12);
+        }
+    }
+
+    // Password block: label, input, then "Forgot your password?" on the right.
+    .o_caps_lock_warning {
+        display: flex;
+        flex-direction: column;
+        > .d-flex {
+            display: contents !important;
+        }
+        .form-label {
+            order: 1;
+        }
+        .input-group {
+            order: 2;
+            margin-bottom: 0 !important;
+        }
+        .billo-auth__forgot {
+            order: 3;
+            align-self: flex-end;
+            margin-top: 17px;
+        }
+    }
+    .input-group {
+        > .form-control {
+            border-right: 0;
+        }
+        > .o_show_password {
+            width: 46px;
+            border: 1px solid $billo-border !important;
+            border-left: 0 !important;
+            border-radius: 0 8px 8px 0;
+            background: #fff;
+            color: $billo-muted;
+        }
+        &:focus-within > .form-control,
+        &:focus-within > .o_show_password {
+            border-color: $billo-primary !important;
+        }
+    }
+    .billo-auth__forgot,
+    .btn-link {
+        font-weight: 600;
+        font-size: 14px;
+        color: $billo-primary;
+        text-decoration: none;
+        &:hover,
+        &:focus-visible {
+            color: $billo-primary-hover;
+            text-decoration: underline;
+        }
+    }
+
+    .oe_login_buttons {
+        padding-top: 41px !important;
+        gap: 12px;
+    }
+    .billo-auth__submit,
+    .btn-primary {
+        height: 54px;
+        border: 0;
+        border-radius: 10px;
+        background: $billo-primary;
+        font-weight: 600;
+        font-size: 17px;
+        color: #fff;
+        &:hover,
+        &:focus-visible {
+            background: $billo-primary-hover;
+        }
+    }
+    .btn-secondary,
+    .list-group-item {
+        border-color: $billo-border;
+        border-radius: 10px;
+        color: $billo-text;
+    }
+    .alert {
+        margin: 20px 0 0;
+        padding: 12px 14px;
+        border: 0;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+    .alert-danger {
+        background: #fbe7e5;
+        color: $billo-danger;
+    }
+    .alert-success {
+        background: #def8e9;
+        color: #087a4e;
+    }
+}
+
+// ------------------------------------------------------------- small screens
+@media (max-width: 991.98px) {
+    .billo-auth {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .billo-auth__brand {
+        display: none;
+    }
+    .billo-auth__main {
+        justify-content: flex-start;
+        padding: 24px 16px 32px;
+    }
+    .billo-auth__langs {
+        position: static;
+        align-self: flex-end;
+        margin-bottom: 24px;
+    }
+    .billo-auth__mobile-brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 24px;
+        .billo-auth__wordmark {
+            font-size: 34px;
+            line-height: 41px;
+            color: $billo-brand;
+        }
+    }
+    .billo-auth__logo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        padding-bottom: 3px;
+        border-radius: 11px;
+        background: $billo-brand;
+        color: #fff;
+        font-weight: 700;
+        font-size: 26px;
+    }
+    .billo-auth__card {
+        padding: 28px 20px 24px;
+        border-radius: 18px;
+        .billo-auth__title {
+            font-size: 26px;
+            line-height: 32px;
+        }
+        .billo-auth__head {
+            margin-bottom: 28px;
+        }
+        .oe_login_buttons {
+            padding-top: 28px !important;
+        }
+    }
+}
+
+// ------------------------------------------------------- PIN sign-in (01A)
+.billo-pin {
+    text-align: center;
+}
+.billo-pin__device {
+    display: inline-flex;
+    gap: 10px;
+    margin: 0 auto 22px;
+    padding: 6px 54px;
+    border-radius: 16px;
+    background: #e4f8ef;
+    color: $billo-primary;
+    font-size: 13px;
+    font-weight: 600;
+}
+.billo-auth__card .billo-pin__head {
+    margin-bottom: 30px;
+    text-align: center;
+    .billo-auth__subtitle {
+        margin-bottom: 0;
+    }
+}
+.billo-pin__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+.billo-pin__dots {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+.billo-pin__dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid $billo-primary;
+    background: transparent;
+    transition: background-color 0.1s;
+    &.billo-pin__dot--filled {
+        background: $billo-primary;
+    }
+}
+.billo-pin__keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 120px);
+    justify-content: center;
+    gap: 14px;
+}
+.billo-pin__key {
+    height: 70px;
+    border: 1px solid $billo-border;
+    border-radius: 11px;
+    background: #f2f7f5;
+    color: $billo-text;
+    font-size: 27px;
+    font-weight: 600;
+    &:hover:not(:disabled),
+    &:focus-visible {
+        border-color: $billo-primary;
+        outline: none;
+    }
+    &:active:not(:disabled) {
+        background: #e4f8ef;
+    }
+    &:disabled {
+        opacity: 0.5;
+    }
+}
+.billo-pin__key--back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.billo-pin__key--submit {
+    border-color: $billo-primary;
+    background: $billo-primary;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    &:hover:not(:disabled),
+    &:focus-visible {
+        background: $billo-primary-hover;
+    }
+    &:active:not(:disabled) {
+        background: $billo-primary-hover;
+    }
+}
+.billo-pin__hint {
+    margin: 30px 0 0;
+    color: $billo-muted;
+    font-size: 13px;
+}
+.billo-pin__hint--left {
+    margin-top: 0;
+    text-align: left;
+    line-height: 1.5;
+}
+.billo-pin__footer {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid $billo-border;
+    text-align: center;
+    a {
+        color: $billo-primary;
+        font-weight: 600;
+        text-decoration: none;
+        &:hover,
+        &:focus-visible {
+            text-decoration: underline;
+        }
+    }
+}
+.billo-pin__form--shake {
+    animation: billo-pin-shake 0.3s;
+}
+@keyframes billo-pin-shake {
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+@media (max-width: 575.98px) {
+    .billo-pin__keypad {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .billo-pin__device {
+        padding: 6px 18px;
+    }
+}
+
+// ------------------------------------------- cash desk PIN (ePOS 13:202 / 13:2)
+// The cash desk computer (1024 or 1366 × 768): a fixed 556 px sign-in column,
+// the brand panel takes the rest and its content scales with it, as in Figma.
+@media (min-width: 1000px) and (max-width: 1400px) and (max-height: 800px) {
+    .billo-auth:has(.billo-pin__form) {
+        grid-template-columns: minmax(0, 1fr) 556px;
+        .billo-auth__brand {
+            position: relative;
+            padding: calc(2.34vw + 7px) 0 0 calc(30.7% - 103px);
+        }
+        .billo-auth__wordmark {
+            font-size: calc(2.58vw + 9.4px);
+            line-height: 1.21;
+            letter-spacing: -1.8px;
+        }
+        .billo-auth__headline {
+            max-width: 8em; // Figma: "Do‘koningizga / xush kelibsiz!" on two lines
+            margin-top: calc(2.63vw + 13px);
+            font-size: calc(3.263vw + 11.9px);
+            line-height: 1.2;
+            letter-spacing: -1.8px;
+        }
+        .billo-auth__illustration {
+            position: absolute;
+            top: calc(18.1vw + 64.4px);
+            left: calc(28.65% - 119px);
+            width: calc(31.6% + 291px);
+            max-width: none;
+            margin: 0;
+        }
+        .billo-auth__main {
+            justify-content: flex-start;
+            padding: 42px 26px 42px 26px;
+        }
+        .billo-auth__langs {
+            top: 12px;
+            right: 26px;
+        }
+        .billo-auth__card {
+            max-width: 504px;
+            min-height: 684px;
+            padding: 31px 41px 30px;
+            border-radius: 13px;
+        }
+        .billo-pin__device {
+            margin: 0 auto 28px;
+            padding: 0;
+            background: none;
+            font-size: 17px;
+            line-height: 21px;
+            gap: 18px;
+        }
+        .billo-pin__head {
+            margin-bottom: 36px;
+            .billo-auth__title {
+                font-size: 31px;
+                line-height: 38px;
+            }
+            .billo-auth__subtitle {
+                display: none;
+            }
+        }
+        .billo-pin__dots {
+            margin-bottom: 40px;
+        }
+        .billo-pin__keypad {
+            grid-template-columns: repeat(3, 132px);
+            gap: 12px;
+        }
+        .billo-pin__key {
+            height: 79px;
+            border-color: #f2f7f5;
+            font-size: 27px;
+        }
+        .billo-pin__key--submit {
+            border-color: $billo-primary;
+            font-size: 19px;
+        }
+        .billo-pin__hint {
+            margin-top: 42px;
+            font-size: 15px;
+        }
+        .billo-pin__footer {
+            margin-top: 20px;
+            padding-top: 16px;
+        }
+    }
+}

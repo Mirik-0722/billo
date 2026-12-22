@@ -1,0 +1,1109 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_product
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 09:21+0000\n"
+"PO-Revision-Date: 2026-12-22 09:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "%(count)s products"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "%(count)s products imported."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+msgid "%(document)s: %(qty)s %(uom)s received."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid "%(field)s cannot be negative."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid "%(field)s does not exist."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid "%(field)s must be a number."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+msgid "%(field)s must be a positive number."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "%(field)s “%(value)s” is ambiguous."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "%(field)s “%(value)s” was not found."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "%(name)s will be available for sale again."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid ""
+"%(name)s will be hidden from sales and search. You can restore it later."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "(optional)"
+msgstr ""
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_pack_count_20
+msgid "20 pcs"
+msgstr ""
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_weight_200
+msgid "200 g"
+msgstr ""
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_weight_250
+msgid "250 g"
+msgstr ""
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_pack_count_40
+msgid "40 pcs"
+msgstr ""
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_weight_400
+msgid "400 g"
+msgstr ""
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_pack_count_60
+msgid "60 pcs"
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_category.py:0
+msgid "A category cannot be placed inside itself."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid ""
+"A product with lots is received in the Warehouse section: the lot and expiry"
+" date are entered there."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "Action"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Add the first product or import a list."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "All"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Archive"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Archive product"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Archived"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Barcode"
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid "Barcode %(barcode)s is already assigned to %(product)s."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid ""
+"Barcode %(barcode)s is already assigned to a product of another branch."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "Barcode repeated in the file (row %s)."
+msgstr ""
+
+#. module: billo_product
+#: model:ir.model,name:billo_product.model_billo_catalog
+msgid "Billo product catalog API"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Cancel"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Catalog"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Categories"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+#: code:addons/billo_product/models/billo_product_category.py:0
+#: code:addons/billo_product/models/billo_product_import.py:0
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Category"
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_category.py:0
+msgid "Category does not exist."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Choose an Excel (.xlsx) or CSV file"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Choose another file"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Close"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Columns found:"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "Comment"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+#: code:addons/billo_product/models/billo_product_import.py:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Cost"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Create this product"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid ""
+"Creates and validates a receipt document. For the opening balance of an "
+"existing stock use the inventory count in the Warehouse section instead."
+msgstr ""
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_porridge_kind_dairy_free
+msgid "Dairy-free"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.js:0
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+msgid "Delete"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.js:0
+msgid "Delete category"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.js:0
+msgid "Delete the category “%(name)s”?"
+msgstr ""
+
+#. module: billo_product
+#: model:product.attribute,name:billo_product.attribute_diaper_size
+msgid "Diaper size"
+msgstr ""
+
+#. module: billo_product
+#: model:ir.model.fields,field_description:billo_product.field_billo_catalog__display_name
+#: model:ir.model.fields,field_description:billo_product.field_product_product__display_name
+#: model:ir.model.fields,field_description:billo_product.field_product_template__display_name
+#: model:ir.model.fields,field_description:billo_product.field_uom_uom__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Done"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Download the template"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Edit"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.js:0
+msgid "Edit category"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+msgid "Edit product"
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_category.py:0
+msgid "Enter the category name."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "Error"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Errors:"
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "Excel files are not supported on this server: use CSV."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Export"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+msgid "For example: Diapers"
+msgstr ""
+
+#. module: billo_product
+#: model:ir.model.fields,field_description:billo_product.field_billo_catalog__id
+#: model:ir.model.fields,field_description:billo_product.field_product_product__id
+#: model:ir.model.fields,field_description:billo_product.field_product_template__id
+#: model:ir.model.fields,field_description:billo_product.field_uom_uom__id
+msgid "ID"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid ""
+"If the barcode already exists, that product is updated; empty cells are not "
+"changed."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Ignored columns:"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Import"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Import products"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "Internal reference"
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid "Invalid pagination."
+msgstr ""
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_diaper_size_l
+msgid "L (9-14 kg)"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Lots and expiry dates"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Low stock"
+msgstr ""
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_diaper_size_m
+msgid "M (6-11 kg)"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "MXIK"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_product.field_product_product__billo_mxik_code
+#: model:ir.model.fields,field_description:billo_product.field_product_template__billo_mxik_code
+msgid "MXIK (IKPU) code"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "MXIK required"
+msgstr ""
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_diaper_size_nb
+msgid "NB (0-5 kg)"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "Name"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "New"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.js:0
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "New category"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "New product"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "New:"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+msgid "No categories yet."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "No product is running low."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "No product matches \"%(query)s\"."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Not entered"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Not received into the warehouse yet."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Not tracked in stock"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "On hand"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid ""
+"Otherwise a new product is created. Nothing is saved until you confirm."
+msgstr ""
+
+#. module: billo_product
+#: model:ir.model.fields,help:billo_product.field_product_product__billo_package_code
+#: model:ir.model.fields,help:billo_product.field_product_template__billo_package_code
+msgid "Package (unit of packaging) code required by the fiscal provider."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+#: model:ir.model.fields,field_description:billo_product.field_product_product__billo_package_code
+#: model:ir.model.fields,field_description:billo_product.field_product_template__billo_package_code
+msgid "Package code"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_category.py:0
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+msgid "Parent category"
+msgstr ""
+
+#. module: billo_product
+#: model:product.attribute,name:billo_product.attribute_pack_count
+msgid "Pieces per pack"
+msgstr ""
+
+#. module: billo_product
+#: model:product.attribute,name:billo_product.attribute_porridge_kind
+msgid "Porridge kind"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+#: model:ir.model,name:billo_product.model_product_template
+msgid "Product"
+msgstr ""
+
+#. module: billo_product
+#: model:ir.model,name:billo_product.model_uom_uom
+msgid "Product Unit of Measure"
+msgstr ""
+
+#. module: billo_product
+#: model:ir.model,name:billo_product.model_product_product
+msgid "Product Variant"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Product archived."
+msgstr ""
+
+#. module: billo_product
+#: model:ir.model.fields,help:billo_product.field_product_product__billo_mxik_code
+#: model:ir.model.fields,help:billo_product.field_product_template__billo_mxik_code
+msgid ""
+"Product classification code for fiscal receipts. Must be checked per product"
+" against the official classifier; do not reuse one code for all diapers or "
+"porridge."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Product name"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Product or barcode..."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Product restored."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Product saved."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Product saved:"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+#: model:ir.actions.client,name:billo_product.action_billo_products
+#: model:ir.ui.menu,name:billo_product.menu_billo_products
+msgid "Products"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+msgid ""
+"Products are grouped by category in the list, reports and the cash desk."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Products, prices, barcodes and MXIK data."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Quantity"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Receive into a warehouse"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+msgid "Received from the quick product form"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Received into the warehouse."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Restore"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Restore product"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Retry receipt"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "Row"
+msgstr ""
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_diaper_size_s
+msgid "S (3-6 kg)"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+#: code:addons/billo_product/models/billo_product_import.py:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Sale price"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Save"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Save and receive"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Scan or type"
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid "Select at least one product."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+msgid "Select the warehouse that receives the goods."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Showing"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Skip the rows with errors and import the others"
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "The CSV file must be saved as UTF-8."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "The Excel file could not be read."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid ""
+"The barcode may contain only letters, digits and symbols, without spaces "
+"(max. 128)."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid "The barcode must be sent as text."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+msgid "The barcode must not contain spaces."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_category.py:0
+msgid "The category has %s products. Move them to another category first."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_category.py:0
+msgid "The category has sub-categories. Delete or move them first."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_category.py:0
+msgid "The category name is too long."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_category.py:0
+msgid "The category “%s” already exists here."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "The file could not be read."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "The file has %s rows with errors. Fix them or skip them."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "The file is empty."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "The file is too large (max. 5 MB)."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid ""
+"The first row contains column titles: Name, Barcode, Sale price, Category, "
+"Unit, MXIK…"
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid ""
+"The first row must contain column titles, at least “Name” or “Barcode”. "
+"Download the template to see the expected columns."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "The product is saved, but the receipt failed:"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+msgid "The product name is required."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+msgid "The quantity must be a positive number."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid ""
+"The unit of measure cannot be changed: the product already has stock moves."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "There are no archived products."
+msgstr ""
+
+#. module: billo_product
+#: model:ir.model.constraint,message:billo_product.constraint_product_product_billo_barcode_unique
+msgid "This barcode is already assigned to another product."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "Too many rows: at most %s products per file."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Track stock quantity"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Unit"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+#: code:addons/billo_product/models/billo_product_import.py:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Unit of measure"
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid "Unknown fields: %s"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Up to 5 000 products, 5 MB"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "Update"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Update:"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "Use an Excel (.xlsx) or CSV file."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Warehouse"
+msgstr ""
+
+#. module: billo_product
+#: model:product.attribute,name:billo_product.attribute_weight
+msgid "Weight"
+msgstr ""
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_porridge_kind_milk
+msgid "With milk"
+msgstr ""
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_diaper_size_xl
+msgid "XL (12-17 kg)"
+msgstr ""
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_diaper_size_xxl
+msgid "XXL (15+ kg)"
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_category.py:0
+msgid "You are not allowed to change categories."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "You are not allowed to change products."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "You are not allowed to create products."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "You are not allowed to import products."
+msgstr ""
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid "You are not allowed to set the product cost."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "active catalog"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "not entered yet"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "of"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "on hand ≤ %(qty)s pcs"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "product groups"
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "rows (errors first)."
+msgstr ""
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+msgid "— (top level)"
+msgstr ""

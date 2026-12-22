@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_web.BilloApp">
+        <div class="billo-app o_action" t-att-class="props.className">
+            <BilloSidebar t-if="billoState.status === 'ready'" currentPage="pageKey"
+                          open="ui.sidebarOpen" onClose.bind="closeSidebar"/>
+            <div class="billo-shell">
+                <BilloHeader title="title" onToggleSidebar.bind="toggleSidebar"/>
+                <div class="billo-scroll" id="billo-main-scroll">
+                    <main class="billo-main" id="billo-main">
+                        <t t-if="status === 'ready'">
+                            <t t-component="pageInfo.component" t-key="pageRenderKey"/>
+                        </t>
+                        <BilloState t-elif="status === 'loading'" type="'loading'"/>
+                        <BilloState t-elif="status === 'missing'" type="'empty'" message="missingText"/>
+                        <BilloState t-elif="status === 'forbidden'" type="'forbidden'" message="forbiddenText"/>
+                        <BilloState t-else="" type="status" message="errorText" onRetry.bind="retry"/>
+                    </main>
+                    <BilloFooter/>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

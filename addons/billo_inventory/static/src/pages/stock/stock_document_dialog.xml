@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_inventory.StockDocumentDialog">
+        <Dialog title="title" size="'lg'" contentClass="'billo-dialog'">
+            <p class="text-muted small">
+                <i class="fa fa-cubes me-1" aria-hidden="true"/><t t-esc="props.warehouse.name"/> · <t t-esc="props.warehouse.company_name"/>
+            </p>
+            <p t-if="props.mode === 'initial'" class="alert alert-info small">Only for products that have no stock history in this warehouse yet. Goods that arrive later are registered with a receipt.</p>
+            <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+
+            <div class="billo-picker" t-ref="picker">
+                <BilloSearch placeholder.translate="Scan a barcode or search a product" icon="'fa-barcode'"
+                             autofocus="true" onSearch.bind="onSearch"/>
+                <ul t-if="state.results.length" class="billo-picker__results" role="listbox">
+                    <li t-foreach="state.results" t-as="product" t-key="product.id">
+                        <button type="button" class="billo-picker__item" role="option" t-on-click="() => this.addProduct(product)">
+                            <span t-esc="product.display_name"/>
+                            <small class="text-muted billo-num" t-esc="product.barcode"/>
+                        </button>
+                    </li>
+                </ul>
+                <div t-elif="state.query and !state.searching" class="small text-muted mt-1">No product found. Create it in the Products section first.</div>
+            </div>
+
+            <table t-if="state.lines.length" class="billo-lines">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th class="text-end">Quantity</th>
+                        <th/>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="state.lines" t-as="line" t-key="line.key">
+                        <td>
+                            <div class="fw-semibold" t-esc="line.name"/>
+                            <small class="text-muted billo-num" t-esc="line.barcode"/>
+                            <div t-if="line.lots" class="billo-lot-fields">
+                                <input type="text" class="form-control form-control-sm billo-lot-fields__lot" maxlength="64"
+                                       placeholder="Lot number" aria-label="Lot number" t-model="line.lot_name"/>
+                                <input t-if="line.expiry" type="date" class="form-control form-control-sm billo-lot-fields__date"
+                                       aria-label="Expiry date" title="Expiry date" t-model="line.expiration_date"/>
+                                <button type="button" class="btn btn-link btn-sm p-0" t-on-click="() => this.addLot(line)">
+                                    <i class="fa fa-plus me-1" aria-hidden="true"/>Another lot
+                                </button>
+                            </div>
+                        </td>
+                        <td class="text-end">
+                            <div class="d-flex align-items-center gap-2 justify-content-end">
+                                <input type="number" min="0" step="any" class="form-control form-control-sm billo-num"
+                                       t-att-aria-label="line.name" t-model="line.qty"/>
+                                <span class="text-muted" t-esc="line.uom"/>
+                            </div>
+                        </td>
+                        <td class="text-end">
+                            <button type="button" class="btn btn-link text-danger p-0" title="Remove" aria-label="Remove"
+                                    t-on-click="() => this.removeLine(line)">
+                                <i class="fa fa-trash-o" aria-hidden="true"/>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="row g-3 mt-2">
+                <div t-if="props.mode === 'receipt'" class="col-md-6 billo-picker">
+                    <label class="form-label small text-muted" for="billo_receipt_partner">Supplier (optional)</label>
+                    <input id="billo_receipt_partner" type="text" class="form-control" autocomplete="off"
+                           t-att-value="state.partnerQuery" t-on-input="searchPartners"/>
+                    <ul t-if="state.partners.length" class="billo-picker__results" role="listbox">
+                        <li t-foreach="state.partners" t-as="partner" t-key="partner.id">
+                            <button type="button" class="billo-picker__item" role="option"
+                                    t-on-click="() => this.selectPartner(partner)" t-esc="partner.name"/>
+                        </li>
+                    </ul>
+                </div>
+                <div t-att-class="props.mode === 'receipt' ? 'col-md-6' : 'col-12'">
+                    <label class="form-label small text-muted" for="billo_receipt_note">
+                        <t t-if="props.mode === 'receipt'">Reason / comment</t>
+                        <t t-else="">Reason</t>
+                    </label>
+                    <input id="billo_receipt_note" type="text" class="form-control" maxlength="500" t-model="state.note"/>
+                </div>
+            </div>
+
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary billo-btn" t-att-disabled="!canSubmit" t-on-click="submit">
+                    <i t-if="state.saving" class="fa fa-circle-o-notch fa-spin me-1" aria-hidden="true"/>
+                    <t t-esc="submitLabel"/>
+                </button>
+                <button type="button" class="btn btn-secondary billo-btn" t-att-disabled="state.saving"
+                        t-on-click="() => props.close()">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

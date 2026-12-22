@@ -1,0 +1,259 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_core
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 20:17+0000\n"
+"PO-Revision-Date: 2026-12-20 20:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_core
+#. odoo-python
+#: code:addons/billo_core/models/billo_workspace.py:0
+msgid "Access to this company is not allowed."
+msgstr "Доступ к этой компании запрещён."
+
+#. module: billo_core
+#: model:res.groups,name:billo_core.group_billo_accountant
+msgid "Accountant"
+msgstr "Бухгалтер"
+
+#. module: billo_core
+#: model:res.groups,name:billo_core.group_billo_admin
+msgid "Administrator"
+msgstr "Администратор"
+
+#. module: billo_core
+#: model:res.groups,comment:billo_core.group_billo_network_head
+msgid "All allowed companies: reports, branch comparison, control."
+msgstr "Все разрешённые компании: отчёты, сравнение филиалов, контроль."
+
+#. module: billo_core
+#: model:res.groups,comment:billo_core.group_billo_cashier
+msgid ""
+"Assigned branch and cash desk: sales, customer search, bonus and receipt."
+msgstr "Закреплённые филиал и касса: продажи, поиск клиента, бонусы и чек."
+
+#. module: billo_core
+#: model:res.groups,comment:billo_core.group_billo_branch_manager
+msgid "Assigned branch: prices, stock, shifts and approved refunds."
+msgstr "Закреплённый филиал: цены, остатки, смены и подтверждённые возвраты."
+
+#. module: billo_core
+#: model:res.groups,comment:billo_core.group_billo_accountant
+msgid ""
+"Assigned tax IDs (companies): journals, reconciliation, reports and export."
+msgstr "Закреплённые ИНН (компании): журналы, сверка, отчёты и экспорт."
+
+#. module: billo_core
+#: model:res.groups,comment:billo_core.group_billo_storekeeper
+msgid "Assigned warehouses: receipts, transfers, inventory."
+msgstr "Закреплённые склады: приёмка, перемещения, инвентаризация."
+
+#. module: billo_core
+#: model:ir.module.category,name:billo_core.module_category_billo
+msgid "Billo"
+msgstr "Billo"
+
+#. module: billo_core
+#: model:ir.model.fields,field_description:billo_core.field_res_company__billo_code
+msgid "Billo internal company code"
+msgstr "Внутренний код компании Billo"
+
+#. module: billo_core
+#: model:ir.model,name:billo_core.model_billo_request
+msgid "Billo request (idempotency key)"
+msgstr "Запрос Billo (ключ идемпотентности)"
+
+#. module: billo_core
+#: model:res.groups,comment:billo_core.group_billo_cost_viewer
+msgid "Billo screens return product cost only to members of this group."
+msgstr "Экраны Billo показывают себестоимость только участникам этой группы."
+
+#. module: billo_core
+#: model:res.groups,name:billo_core.group_billo_user
+msgid "Billo user"
+msgstr "Пользователь Billo"
+
+#. module: billo_core
+#: model:ir.model,name:billo_core.model_billo_workspace
+msgid "Billo workspace"
+msgstr "Рабочее пространство Billo"
+
+#. module: billo_core
+#: model:res.groups.privilege,name:billo_core.privilege_billo_accounting
+msgid "Billo: Accounting"
+msgstr "Billo: Бухгалтерия"
+
+#. module: billo_core
+#: model:res.groups.privilege,name:billo_core.privilege_billo_pos
+msgid "Billo: Cash desk"
+msgstr "Billo: Касса"
+
+#. module: billo_core
+#: model:res.groups.privilege,name:billo_core.privilege_billo_management
+msgid "Billo: Management"
+msgstr "Billo: Управление"
+
+#. module: billo_core
+#: model:res.groups.privilege,name:billo_core.privilege_billo_stock
+msgid "Billo: Warehouse"
+msgstr "Billo: Склад"
+
+#. module: billo_core
+#: model:res.groups,name:billo_core.group_billo_cost_viewer
+msgid "Billo: see product cost"
+msgstr "Billo: просмотр себестоимости"
+
+#. module: billo_core
+#: model:res.groups,name:billo_core.group_billo_branch_manager
+msgid "Branch manager"
+msgstr "Менеджер филиала"
+
+#. module: billo_core
+#: model:res.groups,comment:billo_core.group_billo_user
+msgid "Can open the Billo interface. Implied by every Billo role."
+msgstr "Может открыть интерфейс Billo. Входит в каждую роль Billo."
+
+#. module: billo_core
+#: model:res.groups,name:billo_core.group_billo_cashier
+msgid "Cashier"
+msgstr "Кассир"
+
+#. module: billo_core
+#: model:res.groups,comment:billo_core.group_billo_admin
+msgid "Client database: settings, roles, integrations."
+msgstr "База клиента: настройки, роли, интеграции."
+
+#. module: billo_core
+#: model:ir.model,name:billo_core.model_res_company
+msgid "Companies"
+msgstr "Компании"
+
+#. module: billo_core
+#: model:ir.model.fields,field_description:billo_core.field_billo_request__company_id
+msgid "Company"
+msgstr "Компания"
+
+#. module: billo_core
+#: model:ir.model.fields,field_description:billo_core.field_billo_request__create_uid
+msgid "Created by"
+msgstr "Создал"
+
+#. module: billo_core
+#: model:ir.model.fields,field_description:billo_core.field_billo_request__create_date
+msgid "Created on"
+msgstr "Дата создания"
+
+#. module: billo_core
+#: model:ir.model.fields,field_description:billo_core.field_billo_request__display_name
+#: model:ir.model.fields,field_description:billo_core.field_billo_workspace__display_name
+#: model:ir.model.fields,field_description:billo_core.field_res_company__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: billo_core
+#: model:ir.model.fields,field_description:billo_core.field_billo_request__id
+#: model:ir.model.fields,field_description:billo_core.field_billo_workspace__id
+#: model:ir.model.fields,field_description:billo_core.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_core
+#. odoo-python
+#: code:addons/billo_core/models/billo_workspace.py:0
+msgid "Invalid company identifier."
+msgstr "Неверный идентификатор компании."
+
+#. module: billo_core
+#. odoo-python
+#: code:addons/billo_core/tools/request_key.py:0
+msgid "Invalid request key."
+msgstr "Неверный ключ запроса."
+
+#. module: billo_core
+#: model:ir.model.fields,help:billo_core.field_billo_request__res_ids
+msgid "JSON list of record ids produced by the request."
+msgstr "Список ID записей, созданных запросом (JSON)."
+
+#. module: billo_core
+#: model:ir.model.fields,field_description:billo_core.field_billo_request__key
+msgid "Key"
+msgstr "Ключ"
+
+#. module: billo_core
+#: model:ir.model.fields,field_description:billo_core.field_billo_request__write_uid
+msgid "Last Updated by"
+msgstr "Последнее изменение"
+
+#. module: billo_core
+#: model:ir.model.fields,field_description:billo_core.field_billo_request__write_date
+msgid "Last Updated on"
+msgstr "Дата последнего изменения"
+
+#. module: billo_core
+#: model:res.groups,name:billo_core.group_billo_network_head
+msgid "Network head"
+msgstr "Руководитель сети"
+
+#. module: billo_core
+#: model:ir.model.fields,field_description:billo_core.field_billo_request__operation
+msgid "Operation"
+msgstr "Операция"
+
+#. module: billo_core
+#: model:ir.model.fields,help:billo_core.field_res_company__billo_code
+msgid "Optional internal identifier for Billo integrations; not a tax ID."
+msgstr "Необязательный внутренний идентификатор для интеграций Billo; это не ИНН."
+
+#. module: billo_core
+#: model:ir.model.fields,field_description:billo_core.field_billo_request__res_ids
+msgid "Res"
+msgstr "Записи"
+
+#. module: billo_core
+#: model:ir.model.fields,field_description:billo_core.field_billo_request__res_model
+msgid "Res Model"
+msgstr "Модель"
+
+#. module: billo_core
+#: model:res.groups,name:billo_core.group_billo_storekeeper
+msgid "Storekeeper"
+msgstr "Кладовщик"
+
+#. module: billo_core
+#. odoo-python
+#: code:addons/billo_core/models/billo_workspace.py:0
+msgid "This language is not installed."
+msgstr "Этот язык не установлен."
+
+#. module: billo_core
+#. odoo-python
+#: code:addons/billo_core/models/billo_request.py:0
+msgid "This request key was already used."
+msgstr "Этот ключ запроса уже использован."
+
+#. module: billo_core
+#: model:ir.model.constraint,message:billo_core.constraint_billo_request_key_unique
+msgid "This request was already processed."
+msgstr "Этот запрос уже обработан."
+
+#. module: billo_core
+#: model:ir.model.fields,field_description:billo_core.field_billo_request__user_id
+msgid "User"
+msgstr "Пользователь"
+
+#. module: billo_core
+#. odoo-python
+#: code:addons/billo_core/models/billo_workspace.py:0
+msgid "You do not have access to Billo."
+msgstr "У вас нет доступа к Billo."

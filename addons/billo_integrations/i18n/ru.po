@@ -1,0 +1,160 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_integrations
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 09:21+0000\n"
+"PO-Revision-Date: 2026-12-22 09:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_integrations
+#. odoo-python
+#: code:addons/billo_integrations/models/billo_integrations.py:0
+msgid "Bank terminal"
+msgstr "Банковский терминал"
+
+#. module: billo_integrations
+#. odoo-python
+#: code:addons/billo_integrations/models/billo_integrations.py:0
+msgid "Barcode scanner"
+msgstr "Сканер штрихкодов"
+
+#. module: billo_integrations
+#: model:ir.model,name:billo_integrations.model_billo_integrations
+msgid "Billo integrations"
+msgstr "Интеграции Billo"
+
+#. module: billo_integrations
+#. odoo-python
+#: code:addons/billo_integrations/models/billo_integrations.py:0
+msgid "Browser printing"
+msgstr "Печать через браузер"
+
+#. module: billo_integrations
+#. odoo-python
+#: code:addons/billo_integrations/models/billo_integrations.py:0
+msgid "Click / Payme"
+msgstr "Click / Payme"
+
+#. module: billo_integrations
+#. odoo-javascript
+#: code:addons/billo_integrations/static/src/pages/integrations/integrations_page.xml:0
+msgid "Connection settings for providers and devices"
+msgstr "Настройки подключения провайдеров и устройств"
+
+#. module: billo_integrations
+#: model:ir.model.fields,field_description:billo_integrations.field_billo_integrations__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: billo_integrations
+#. odoo-python
+#: code:addons/billo_integrations/models/billo_integrations.py:0
+msgid "Find a product by its barcode."
+msgstr "Быстрый поиск товара по штрихкоду."
+
+#. module: billo_integrations
+#: model:ir.model.fields,field_description:billo_integrations.field_billo_integrations__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_integrations
+#. odoo-javascript
+#: code:addons/billo_integrations/static/src/pages/integrations/integrations_page.xml:0
+#: model:ir.actions.client,name:billo_integrations.action_billo_integrations
+#: model:ir.ui.menu,name:billo_integrations.menu_billo_integrations
+msgid "Integrations"
+msgstr "Интеграции"
+
+#. module: billo_integrations
+#. odoo-python
+#: code:addons/billo_integrations/models/billo_integrations.py:0
+msgid "MXIK, fiscal receipt, QR code and the tax operator."
+msgstr "МХИК, фискальный чек, QR-код и налоговый оператор."
+
+#. module: billo_integrations
+#. odoo-python
+#: code:addons/billo_integrations/models/billo_integrations.py:0
+msgid "Not connected"
+msgstr "Не подключено"
+
+#. module: billo_integrations
+#. odoo-python
+#: code:addons/billo_integrations/models/billo_integrations.py:0
+msgid "Online payment providers."
+msgstr "Интеграция онлайн-платёжных провайдеров."
+
+#. module: billo_integrations
+#. odoo-python
+#: code:addons/billo_integrations/models/billo_integrations.py:0
+msgid "Only the head of the network sets up integrations."
+msgstr "Интеграции настраивает только руководитель сети."
+
+#. module: billo_integrations
+#. odoo-python
+#: code:addons/billo_integrations/models/billo_integrations.py:0
+msgid "Order and sales notifications for the company."
+msgstr "Уведомления о заказах и продажах для компании."
+
+#. module: billo_integrations
+#. odoo-javascript
+#: code:addons/billo_integrations/static/src/pages/integrations/integrations_page.xml:0
+msgid "Planned"
+msgstr "В планах"
+
+#. module: billo_integrations
+#. odoo-python
+#: code:addons/billo_integrations/models/billo_integrations.py:0
+msgid "Receipt printer"
+msgstr "Чековый принтер"
+
+#. module: billo_integrations
+#. odoo-python
+#: code:addons/billo_integrations/models/billo_integrations.py:0
+msgid "Send the payment amount to the terminal and receive the result."
+msgstr "Отправка суммы на терминал и получение результата."
+
+#. module: billo_integrations
+#. odoo-javascript
+#: code:addons/billo_integrations/static/src/pages/integrations/integrations_page.xml:0
+msgid "Set up"
+msgstr "Настроить"
+
+#. module: billo_integrations
+#. odoo-javascript
+#: code:addons/billo_integrations/static/src/pages/integrations/integrations_page.xml:0
+msgid "Set up external services and devices."
+msgstr "Настройка внешних сервисов и устройств."
+
+#. module: billo_integrations
+#. odoo-python
+#: code:addons/billo_integrations/models/billo_integrations.py:0
+msgid "Tax and fiscalization"
+msgstr "Налоги и фискализация"
+
+#. module: billo_integrations
+#. odoo-python
+#: code:addons/billo_integrations/models/billo_integrations.py:0
+msgid "Telegram bot"
+msgstr "Telegram-бот"
+
+#. module: billo_integrations
+#. odoo-python
+#: code:addons/billo_integrations/models/billo_integrations.py:0
+msgid "Thermal printer, paper width and test receipt."
+msgstr "Термопринтер, ширина бумаги и тестовый чек."
+
+#. module: billo_integrations
+#. odoo-python
+#: code:addons/billo_integrations/models/billo_integrations.py:0
+msgid "Works as a keyboard"
+msgstr "Работает как клавиатура"

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_accounting.TransfersTab">
+        <div class="billo-card billo-accounting-transfers">
+            <div class="billo-card__head">
+                <h2 class="billo-card__title">Transfers between legal entities</h2>
+                <p class="small text-muted mb-0">Goods go to another STIR only after your approval. Make the sale and purchase documents between the companies in the accounting.</p>
+            </div>
+            <div t-if="state.error" class="alert alert-danger" t-esc="state.error"/>
+            <p t-elif="state.loaded and !state.rows.length" class="text-muted p-3 mb-0">No transfer waits for approval.</p>
+            <table t-elif="state.rows.length" class="table billo-table">
+                <thead>
+                    <tr><th>Transfer</th><th>From</th><th>To</th><th>Date</th><th class="text-end">Quantity</th><th/></tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="state.rows" t-as="row" t-key="row.id">
+                        <td class="fw-semibold" t-esc="row.name"/>
+                        <td><t t-esc="row.source"/><br/><small class="text-muted" t-esc="row.source_company"/></td>
+                        <td><t t-esc="row.dest"/><br/><small class="text-muted" t-esc="row.dest_company"/></td>
+                        <td class="billo-num"><t t-esc="date(row.date)"/><br/><small class="text-muted" t-esc="row.user"/></td>
+                        <td class="text-end billo-num" t-esc="qty(row.qty)"/>
+                        <td class="text-end">
+                            <button type="button" class="btn btn-primary btn-sm billo-btn" t-on-click="() => this.open(row)">View</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </t>
+</templates>

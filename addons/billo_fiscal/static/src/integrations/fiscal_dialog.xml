@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_fiscal.Dialog">
+        <Dialog title.translate="Tax and fiscalization" size="'lg'" contentClass="'billo-dialog billo-fiscal-dialog'">
+            <div t-if="!state.data" class="text-muted">Loading…</div>
+            <t t-elif="state.companyId">
+                <form class="billo-fiscal-dialog__form" t-on-submit.prevent="() => this.save()">
+                    <h3 class="h6" t-esc="company.name"/>
+                    <div class="billo-fiscal-dialog__grid">
+                        <label>STIR<input class="form-control" inputmode="numeric" maxlength="14" t-model="state.form.tin"/></label>
+                        <label>Provider
+                            <select class="form-select" t-model="state.form.provider">
+                                <option value="demo">DEMO (test environment only)</option>
+                            </select></label>
+                        <label>Fiscal module<input class="form-control" maxlength="40" t-model="state.form.device_id"/></label>
+                        <label>Responsible
+                            <select class="form-select" t-model="state.form.responsible_id">
+                                <option value="">—</option>
+                                <option t-foreach="state.data.users" t-as="u" t-key="u.id" t-att-value="u.id" t-esc="u.name"/>
+                            </select></label>
+                        <label>Secret key
+                            <input class="form-control" type="password" autocomplete="new-password" maxlength="200" t-model="state.form.secret"
+                                   t-att-placeholder="state.hasSecret ? '••••••••' : ''"/></label>
+                        <label t-if="state.form.provider === 'demo'">Test answer of the DEMO provider
+                            <select class="form-select" t-model="state.form.demo_scenario">
+                                <option value="ok">Registered</option>
+                                <option value="timeout_registered">No answer, but registered</option>
+                                <option value="timeout_lost">No answer, not registered</option>
+                                <option value="reject">Refused</option>
+                            </select></label>
+                    </div>
+                    <h4 class="h6 mt-3">Cash desks</h4>
+                    <div class="billo-fiscal-dialog__desks">
+                        <span t-if="!company.desks.length" class="text-muted small">The branch has no cash desk.</span>
+                        <label t-foreach="company.desks" t-as="d" t-key="d.id" class="form-check">
+                            <input type="checkbox" class="form-check-input" t-att-checked="state.form.pos_config_ids.includes(d.id)"
+                                   t-on-change="() => this.toggleDesk(d.id)"/>
+                            <span class="form-check-label" t-esc="d.name"/>
+                        </label>
+                        <small class="text-muted">None chosen: every cash desk of the branch.</small>
+                    </div>
+                    <div class="billo-fiscal-dialog__checks">
+                        <label class="form-check"><input type="checkbox" class="form-check-input" t-model="state.form.test_mode"/> <span>Test environment</span></label>
+                        <label class="form-check"><input type="checkbox" class="form-check-input" t-model="state.form.certified"/> <span>Official approval received</span></label>
+                        <label class="form-check"><input type="checkbox" class="form-check-input" t-model="state.form.device_tested"/> <span>Tested with the real device</span></label>
+                    </div>
+                    <p class="billo-fiscal-dialog__warn">Production is switched on only with the official approval and after a test with the real device. DEMO receipts are marked TEST and have no QR code.</p>
+                    <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+                </form>
+            </t>
+            <t t-else="">
+                <div class="billo-fiscal-dialog__counts">
+                    <span>Registered: <b t-esc="state.data.counts.registered"/></span>
+                    <span>Waiting: <b t-esc="state.data.counts.waiting"/></span>
+                    <span t-att-class="{ 'text-danger': state.data.counts.failed }">Need attention: <b t-esc="state.data.counts.failed"/></span>
+                    <span t-att-class="{ 'text-danger': state.data.missing_mxik }">Products without a valid MXIK / package code: <b t-esc="state.data.missing_mxik"/></span>
+                </div>
+                <table class="table billo-fiscal-dialog__companies">
+                    <thead><tr><th>Branch</th><th>STIR</th><th>Fiscal setting</th><th/></tr></thead>
+                    <tbody>
+                        <tr t-foreach="state.data.companies" t-as="c" t-key="c.id">
+                            <td t-esc="c.name"/>
+                            <td t-esc="c.config ? c.config.tin : (c.vat or '—')"/>
+                            <td>
+                                <t t-if="c.config"><t t-esc="c.config.provider.toUpperCase()"/>
+                                    <span t-if="c.config.test_mode" class="badge text-bg-warning ms-1">Test</span></t>
+                                <span t-else="" class="text-muted">Not connected</span>
+                            </td>
+                            <td class="text-end"><button type="button" class="btn btn-link p-0" t-on-click="() => this.edit(c)">
+                                <t t-if="c.config">Edit</t><t t-else="">Connect</t></button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <t t-if="state.data.problems.length">
+                    <h3 class="h6 mt-3">Receipts that need attention</h3>
+                    <div t-foreach="state.data.problems" t-as="p" t-key="p.id" class="billo-fiscal-dialog__problem">
+                        <div>
+                            <strong t-esc="p.order"/> · <t t-esc="p.desk"/> · <t t-esc="p.amount"/>
+                            <span class="badge ms-1" t-att-class="p.state === 'failed' ? 'text-bg-danger' : 'text-bg-warning'" t-esc="p.state"/>
+                            <div class="small text-muted"><t t-esc="p.date"/> · <t t-esc="p.error"/></div>
+                        </div>
+                        <button t-if="p.state === 'failed'" type="button" class="btn btn-sm btn-light" t-on-click="() => this.retry(p)">Send again</button>
+                    </div>
+                </t>
+                <div t-if="state.error" class="alert alert-danger mt-2" role="alert" t-esc="state.error"/>
+            </t>
+            <t t-set-slot="footer">
+                <t t-if="state.companyId">
+                    <button type="button" class="btn btn-primary" t-att-disabled="state.busy" t-on-click="() => this.save()">Save</button>
+                    <button t-if="company?.config" type="button" class="btn btn-outline-danger" t-att-disabled="state.busy" t-on-click="() => this.save(true)">Disconnect</button>
+                    <button type="button" class="btn btn-light" t-on-click="back">Back</button>
+                </t>
+                <button t-else="" type="button" class="btn btn-light" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

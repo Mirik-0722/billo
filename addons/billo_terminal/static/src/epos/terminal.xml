@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="point_of_sale.PaymentScreen" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('billo-epos-pay__actions')]" position="before">
+            <div t-if="billoNeedsTerminal or billoTerminal.unknown" class="billo-epos-terminal"
+                 t-att-class="{ 'billo-epos-terminal--warn': billoTerminal.unknown, 'billo-epos-terminal--ok': billoTerminal.approved }">
+                <i class="fa fa-credit-card-alt" aria-hidden="true"/>
+                <div class="billo-epos-terminal__text">
+                    <strong t-esc="billoTerminal.info?.name"/>
+                    <t t-if="billoTerminal.busy">
+                        <span>Waiting for the terminal… Do not close the page.</span>
+                    </t>
+                    <t t-elif="billoTerminal.unknown">
+                        <span>The result is unknown. Check the status before charging again.</span>
+                    </t>
+                    <t t-elif="billoTerminal.approved">
+                        <span>Approved: <b t-esc="formatSom(billoTerminal.approved.amount)"/> <t t-esc="billoTerminal.approved.card_mask"/></span>
+                    </t>
+                    <t t-else="">
+                        <span>The amount is sent to the terminal. The sale is completed when the bank approves it.</span>
+                    </t>
+                    <span t-if="billoTerminal.info?.test_mode" class="billo-epos-terminal__test">Test terminal</span>
+                </div>
+                <button t-if="billoTerminal.unknown" type="button" class="billo-epos-btn billo-epos-btn--light billo-epos-terminal__check"
+                        t-att-disabled="billoTerminal.busy" t-on-click="billoTerminalCheck">Check the status</button>
+            </div>
+            <div t-if="billoTerminal.error" class="alert alert-danger mb-0 billo-epos-terminal__error" role="alert" t-esc="billoTerminal.error"/>
+        </xpath>
+    </t>
+</templates>

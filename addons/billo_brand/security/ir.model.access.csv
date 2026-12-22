@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_billo_device_manager,billo.device manager,model_billo_device,billo_core.group_billo_branch_manager,1,1,1,0
+access_billo_device_admin,billo.device admin,model_billo_device,base.group_system,1,1,1,1

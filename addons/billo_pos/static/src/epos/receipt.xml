@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension">
+        <!-- The Odoo receipt stays in the template (other POS modules extend it) but is not rendered. -->
+        <xpath expr="//div[hasclass('pos-receipt')]" position="attributes">
+            <attribute name="t-if">false</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('pos-receipt')]" position="before">
+            <div class="pos-receipt billo-receipt" t-att-class="billoWidthClass">
+                <div class="billo-receipt__shop" t-esc="billoShop"/>
+                <div t-if="billoBranchLine" class="billo-receipt__center" t-esc="billoBranchLine"/>
+                <div class="billo-receipt__meta">
+                    <span t-esc="billoDate"/>
+                    <span>·</span>
+                    <span t-esc="order.config.name"/>
+                    <span>·</span>
+                    <span t-esc="billoNumber"/>
+                </div>
+                <div t-if="billoCashier" class="billo-receipt__center billo-receipt__small">Cashier: <t t-esc="billoCashier"/></div>
+                <div t-if="order.partner_id" class="billo-receipt__center billo-receipt__small">Customer: <t t-esc="order.partner_id.name"/></div>
+                <div class="billo-receipt__lines">
+                    <div t-foreach="billoLines" t-as="line" t-key="line.key" class="billo-receipt__row">
+                        <div class="billo-receipt__name">
+                            <t t-esc="line.name"/>
+                            <div t-if="line.qty !== 1 or line.discount" class="billo-receipt__small">
+                                <t t-esc="line.qtyLabel"/> × <t t-esc="line.unit"/>
+                                <t t-if="line.discount"> · −<t t-esc="line.discount"/>%</t>
+                            </div>
+                        </div>
+                        <div class="billo-receipt__amount" t-esc="line.total"/>
+                    </div>
+                </div>
+                <div class="billo-receipt__row billo-receipt__row--total">
+                    <span>TOTAL</span>
+                    <span class="billo-receipt__amount"><t t-esc="billoTotal"/> UZS</span>
+                </div>
+                <div t-foreach="billoPayments" t-as="pay" t-key="pay_index" class="billo-receipt__row">
+                    <span t-esc="pay.name"/>
+                    <span class="billo-receipt__amount" t-esc="pay.amount"/>
+                </div>
+                <div t-if="billoChange" class="billo-receipt__row">
+                    <span>Change</span>
+                    <span class="billo-receipt__amount" t-esc="billoChange"/>
+                </div>
+                <t t-set="bonus" t-value="billoBonus"/>
+                <div t-if="bonus and bonus.earned" class="billo-receipt__row">
+                    <span>Accrued bonus</span>
+                    <span class="billo-receipt__amount" t-esc="bonus.earned"/>
+                </div>
+                <div t-if="billoFiscal" class="billo-receipt__fiscal">
+                    <img t-if="billoFiscal.qr" t-att-src="billoFiscal.qr" alt="Fiscal QR" class="billo-receipt__qr"/>
+                    <div t-foreach="billoFiscal.fields or []" t-as="f" t-key="f_index" class="billo-receipt__small">
+                        <t t-esc="f.label"/>: <t t-esc="f.value"/>
+                    </div>
+                </div>
+                <div t-else="" class="billo-receipt__center billo-receipt__fiscal">NOT A FISCAL RECEIPT</div>
+                <div class="billo-receipt__footer" t-esc="billoFooter"/>
+            </div>
+        </xpath>
+    </t>
+</templates>

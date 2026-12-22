@@ -1,0 +1,97 @@
+.billo-app .billo-integrations {
+    .billo-integrations__lead {
+        margin: 0 0 5px 2px; // Figma: 24 px under the subtitle, 27 px above the cards
+        font-size: 15px;
+        line-height: 18px;
+        color: var(--billo-text-muted);
+    }
+    .billo-integrations__grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+    }
+    .billo-integrations__card {
+        display: flex;
+        flex-direction: column;
+        min-height: 236px;
+        margin: 0;
+        padding: 15px 18px 17px;
+    }
+    .billo-integrations__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 11px;
+    }
+    .billo-integrations__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        background: var(--billo-primary-tint);
+        color: var(--billo-primary);
+    }
+    .billo-integrations__status {
+        margin-right: 32px; // Figma: status ends 50 px from the card edge
+        font-size: 13px;
+        color: var(--billo-text-muted);
+    }
+    .billo-integrations__status--on {
+        color: var(--billo-primary, #087F5B);
+        font-weight: 600;
+    }
+    .billo-integrations__status--warning {
+        color: #B45309;
+        font-weight: 600;
+    }
+    .billo-integrations__status--error {
+        color: #C0392B;
+        font-weight: 600;
+    }
+    .billo-integrations__title {
+        margin: 0 0 8px;
+        font-size: 17px;
+        line-height: 21px;
+        font-weight: 600;
+    }
+    .billo-integrations__text {
+        margin: 0;
+        color: var(--billo-text-muted);
+        font-size: 14px;
+        line-height: 17px;
+    }
+    .billo-integrations__note {
+        margin: 8px 0 0;
+        font-size: 13px;
+        color: #B45309;
+    }
+    .billo-integrations__open,
+    .billo-integrations__soon {
+        margin-top: auto;
+        padding: 0;
+        align-self: flex-start;
+        font-size: 14px;
+        line-height: 17px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+    .billo-integrations__open {
+        color: var(--billo-primary, #087F5B);
+    }
+    .billo-integrations__soon {
+        color: var(--billo-muted, #61747B);
+        font-size: 14px;
+    }
+    @media (max-width: 1100px) {
+        .billo-integrations__grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+    @media (max-width: 700px) {
+        .billo-integrations__grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}

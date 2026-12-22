@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Cashiers sell through the Odoo Point of Sale. -->
+    <record id="billo_core.group_billo_cashier" model="res.groups">
+        <field name="implied_ids" eval="[Command.link(ref('point_of_sale.group_pos_user'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="point_of_sale.PaymentScreen" t-inherit-mode="extension">
+        <!-- The Odoo screen stays in the template (other POS modules extend it) but is not rendered. -->
+        <xpath expr="//t[@t-else='']" position="attributes">
+            <attribute name="t-else"/>
+            <attribute name="t-if">false</attribute>
+        </xpath>
+        <xpath expr="//t[@t-if='ui.isSmall']" position="attributes">
+            <attribute name="t-if">false</attribute>
+        </xpath>
+        <xpath expr="//t[@t-if='false']" position="before">
+            <div class="billo-epos-pay payment-screen screen">
+                <section class="billo-epos-pay__card">
+                    <div class="billo-epos-pay__label">
+                        <t t-if="billoIsRefund">Return</t>
+                        <t t-else="">Payment method</t>
+                    </div>
+                    <div class="billo-epos-pay__total total" t-esc="formatSom(billoDue)"/>
+                    <div t-if="pos.data.network.offline" class="billo-epos-offline" role="alert">
+                        <i class="fa fa-wifi me-2" aria-hidden="true"/>
+                        <span>No internet. The sale is saved on this computer and sent when the internet is back. Card: confirm only after the terminal has approved the payment. Bonus points cannot be used.</span>
+                    </div>
+                    <div class="billo-epos-pay__meta">
+                        <span><t t-esc="billoItems"/> pcs</span>
+                        <span aria-hidden="true">·</span>
+                        <span t-esc="billoBranch"/>
+                        <span aria-hidden="true">/</span>
+                        <span t-esc="pos.config.name"/>
+                        <t t-if="currentOrder.getPartner()">
+                            <span aria-hidden="true">·</span>
+                            <span><i class="fa fa-user-o me-1" aria-hidden="true"/><t t-esc="currentOrder.getPartner().name"/></span>
+                        </t>
+                    </div>
+                    <div class="billo-epos-pay__extra"/>
+                    <div class="billo-epos-pay__modes" role="tablist">
+                        <button type="button" role="tab" class="billo-epos-mode" t-att-class="{ 'billo-epos-mode--active': billoForm.mode === 'cash' }"
+                                t-att-disabled="billoCash ? None : 'disabled'" t-on-click="() => this.billoSetMode('cash')">Cash</button>
+                        <button type="button" role="tab" class="billo-epos-mode" t-att-class="{ 'billo-epos-mode--active': billoForm.mode === 'card' }"
+                                t-att-disabled="billoCard ? None : 'disabled'" t-on-click="() => this.billoSetMode('card')">Terminal</button>
+                        <button t-if="!billoIsRefund" type="button" role="tab" class="billo-epos-mode"
+                                t-att-class="{ 'billo-epos-mode--active': billoForm.mode === 'mixed' }"
+                                t-att-disabled="billoCash and billoCard ? None : 'disabled'" t-on-click="() => this.billoSetMode('mixed')">Mixed</button>
+                    </div>
+                    <div class="billo-epos-pay__body">
+                        <t t-if="billoIsRefund">
+                            <div class="billo-epos-pay__sub">Amount to return to the customer</div>
+                            <div class="billo-epos-pay__amount" t-esc="formatSom(-billoToPay)"/>
+                        </t>
+                        <t t-elif="billoForm.mode === 'cash'">
+                            <label class="billo-epos-pay__sub" for="billo_epos_received">Cash received</label>
+                            <input id="billo_epos_received" class="billo-epos-pay__input" inputmode="numeric" autocomplete="off"
+                                   t-att-placeholder="formatSom(billoToPay, false)" t-att-value="billoForm.received" t-on-input="billoOnReceived"/>
+                            <div class="billo-epos-pay__quick">
+                                <button t-foreach="billoQuickAmounts" t-as="amount" t-key="amount" type="button" class="billo-epos-chip"
+                                        t-on-click="() => this.billoQuick(amount)" t-esc="formatSom(amount)"/>
+                            </div>
+                            <div class="billo-epos-pay__change" t-att-class="{ 'billo-epos-pay__change--short': billoReceived lt billoToPay }">
+                                <t t-if="billoReceived lt billoToPay">Not enough: <t t-esc="formatSom(billoToPay - billoReceived)"/></t>
+                                <t t-else="">Change: <strong t-esc="formatSom(billoChange)"/></t>
+                            </div>
+                        </t>
+                        <t t-elif="billoForm.mode === 'card'">
+                            <div class="billo-epos-pay__sub">Amount to send to the terminal</div>
+                            <div class="billo-epos-pay__amount" t-esc="formatSom(billoToPay)"/>
+                            <p t-if="billoManualCard" class="billo-epos-pay__note">Enter this amount on the bank terminal. Press the button only after the terminal shows “Approved”.</p>
+                        </t>
+                        <t t-else="">
+                            <label class="billo-epos-pay__sub" for="billo_epos_cash_part">Cash part</label>
+                            <input id="billo_epos_cash_part" class="billo-epos-pay__input" inputmode="numeric" autocomplete="off"
+                                   placeholder="0" t-att-value="billoForm.cashPart" t-on-input="billoOnCashPart"/>
+                            <div class="billo-epos-pay__split">
+                                <span>Terminal part</span>
+                                <strong t-esc="formatSom(billoCardPart)"/>
+                            </div>
+                            <p t-if="billoManualCard" class="billo-epos-pay__note">Take the cash, then pay the terminal part. Complete after the terminal shows “Approved”.</p>
+                        </t>
+                    </div>
+                    <div t-if="billoForm.error" class="alert alert-danger mb-0" role="alert" t-esc="billoForm.error"/>
+                    <div class="billo-epos-pay__actions">
+                        <button type="button" class="billo-epos-btn billo-epos-btn--light back-button" t-on-click="billoBack">Back to the cart</button>
+                        <button type="button" class="billo-epos-btn billo-epos-btn--primary validation-button"
+                                t-att-disabled="billoCanPay ? None : 'disabled'" t-on-click="billoComplete">
+                            <i t-if="billoForm.busy" class="fa fa-circle-o-notch fa-spin me-2" aria-hidden="true"/>
+                            <t t-esc="billoActionLabel"/>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </xpath>
+    </t>
+</templates>

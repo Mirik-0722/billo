@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_web.BilloSearch">
+        <div class="billo-search" t-att-class="{ 'billo-search--plain': !props.icon }">
+            <BilloIcon t-if="props.icon" name="props.icon" size="18" class="'billo-search__icon'"/>
+            <input t-ref="input" type="search" class="form-control billo-search__input"
+                   autocomplete="off" spellcheck="false" inputmode="search"
+                   t-att-placeholder="props.placeholder"
+                   t-att-aria-label="props.placeholder"
+                   t-att-value="state.value"
+                   t-on-input="onInput" t-on-keydown="onKeydown"/>
+            <button t-if="state.value" type="button" class="btn btn-link billo-search__clear"
+                    title="Clear" aria-label="Clear" t-on-click="clear">
+                <i class="fa fa-times" aria-hidden="true"/>
+            </button>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="billo_web.BilloHeader" t-inherit-mode="extension">
+        <xpath expr="//DropdownItem[@onSelected.bind='openPreferences']" position="after">
+            <t t-if="billoPin.can_manage_devices">
+                <DropdownItem t-if="!billoPin.device" class="'billo-dropdown__item'" onSelected.bind="registerDevice">
+                    <i class="fa fa-fw fa-desktop" aria-hidden="true"/> Register this device as a cash desk
+                </DropdownItem>
+                <DropdownItem t-else="" class="'billo-dropdown__item'" onSelected.bind="forgetDevice">
+                    <i class="fa fa-fw fa-desktop" aria-hidden="true"/>
+                    <span>Cash desk: <t t-esc="billoPin.device.name"/></span>
+                </DropdownItem>
+            </t>
+        </xpath>
+    </t>
+</templates>

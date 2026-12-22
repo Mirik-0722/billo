@@ -1,0 +1,835 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_terminal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 09:21+0000\n"
+"PO-Revision-Date: 2026-12-22 09:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "%s unfinished payment(s)"
+msgstr "Незавершённых платежей: %s"
+
+#. module: billo_terminal
+#: model:ir.model.constraint,message:billo_terminal.constraint_billo_terminal_desk_unique
+msgid "A cash desk has one bank terminal."
+msgstr "У кассы может быть только один банковский терминал."
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__active
+msgid "Active"
+msgstr "Активно"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__endpoint
+msgid "Agent / API address"
+msgstr "Адрес агента / API"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__amount
+msgid "Amount"
+msgstr "Сумма"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__amount_unit
+msgid "Amount Unit"
+msgstr "Единица суммы"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__amount_minor
+msgid "Amount sent"
+msgstr "Отправленная сумма"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Amount unit"
+msgstr "Единица суммы"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.js:0
+msgid ""
+"An earlier terminal payment of this sale is not finished: check its status "
+"first."
+msgstr "Предыдущий платёж по терминалу для этой продажи не завершён: сначала проверьте его статус."
+
+#. module: billo_terminal
+#: model:ir.model.constraint,message:billo_terminal.constraint_billo_terminal_payment_one_open
+msgid "An unfinished terminal payment of this sale already exists."
+msgstr "По этой продаже уже есть незавершённый платёж по терминалу."
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__timeout
+msgid "Answer timeout (s)"
+msgstr "Тайм-аут ответа (с)"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Answer timeout, seconds"
+msgstr "Тайм-аут ответа, секунды"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal__demo_scenario__approve
+msgid "Approve"
+msgstr "Одобрить"
+
+#. module: billo_terminal
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_payment__state__approved
+msgid "Approved"
+msgstr "Одобрено"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.xml:0
+msgid "Approved:"
+msgstr "Одобрено:"
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "At most %(amount)s can be refunded to the card."
+msgstr "На карту можно вернуть не более %(amount)s."
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__auth_code
+msgid "Auth Code"
+msgstr "Код авторизации"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Back"
+msgstr "Назад"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__bank
+msgid "Bank"
+msgstr "Банк"
+
+#. module: billo_terminal
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Bank terminal"
+msgstr "Банковский терминал"
+
+#. module: billo_terminal
+#: model:ir.model,name:billo_terminal.model_billo_terminal
+msgid "Billo bank terminal"
+msgstr "Банковский терминал Billo"
+
+#. module: billo_terminal
+#: model:ir.model,name:billo_terminal.model_billo_pos
+msgid "Billo cash desks API"
+msgstr ""
+
+#. module: billo_terminal
+#: model:ir.model,name:billo_terminal.model_billo_integrations
+msgid "Billo integrations"
+msgstr "Интеграции Billo"
+
+#. module: billo_terminal
+#: model:ir.model,name:billo_terminal.model_billo_terminal_payment
+msgid "Billo terminal payment attempt"
+msgstr "Попытка оплаты по терминалу Billo"
+
+#. module: billo_terminal
+#: model:ir.model,name:billo_terminal.model_billo_terminal_event
+msgid "Billo terminal payment history"
+msgstr "История платежа по терминалу Billo"
+
+#. module: billo_terminal
+#: model:ir.model,name:billo_terminal.model_billo_terminal_settings
+msgid "Billo terminal settings API"
+msgstr "API настроек терминала Billo"
+
+#. module: billo_terminal
+#: model:ir.actions.server,name:billo_terminal.ir_cron_terminal_status_ir_actions_server
+msgid "Billo terminal: ask the status of unfinished card payments"
+msgstr "Терминал Billo: запрос статуса незавершённых карточных платежей"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Branch"
+msgstr "Филиал"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__card_mask
+msgid "Card Mask"
+msgstr "Маска карты"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__pos_config_id
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__pos_config_id
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_event__source__pos
+msgid "Cash desk"
+msgstr "Касса"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.xml:0
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Check the status"
+msgstr "Проверить статус"
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Choose approved or declined."
+msgstr "Выберите «Одобрено» или «Отклонено»."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Close"
+msgstr "Закрыть"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__company_id
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__company_id
+msgid "Company"
+msgstr "Компания"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.js:0
+msgid "Complete the payment"
+msgstr "Завершить оплату"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Conflicting answers"
+msgstr "Противоречивые ответы"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Connect"
+msgstr "Подключить"
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Connected: %s"
+msgstr "Подключено: %s"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__connection
+msgid "Connection"
+msgstr "Подключение"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Create a cash desk first."
+msgstr "Сначала создайте кассу."
+
+#. module: billo_terminal
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_payment__state__created
+msgid "Created"
+msgstr "Создано"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__create_uid
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__create_uid
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__create_uid
+msgid "Created by"
+msgstr "Создал"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__create_date
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__create_date
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__create_date
+msgid "Created on"
+msgstr "Дата создания"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__currency_id
+msgid "Currency"
+msgstr "Валюта"
+
+#. module: billo_terminal
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal__provider__demo
+msgid "DEMO (test environment only)"
+msgstr "DEMO (только тестовая среда)"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid ""
+"DEMO does not charge real cards. The real bank protocol is connected after "
+"the contract and a test with the device."
+msgstr "DEMO не списывает деньги с реальных карт. Реальный протокол банка подключается после договора и проверки на устройстве."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal__demo_scenario__decline
+msgid "Decline"
+msgstr "Отклонить"
+
+#. module: billo_terminal
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_payment__state__declined
+msgid "Declined"
+msgstr "Отклонено"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__demo_scenario
+msgid "Demo Scenario"
+msgstr "Ответ DEMO"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Disconnect"
+msgstr "Отключить"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_integrations__display_name
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_pos__display_name
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__display_name
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__display_name
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__display_name
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_settings__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Edit"
+msgstr "Изменить"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__event_ids
+msgid "Event"
+msgstr "Событие"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__from_state
+msgid "From State"
+msgstr "Из статуса"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "How was it checked?"
+msgstr "Как проверено?"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_integrations__id
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_pos__id
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__id
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__id
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__id
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Invalid amount."
+msgstr "Неверная сумма."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Kept on the server only; leave empty to keep the current one."
+msgstr "Хранится только на сервере; оставьте пустым, чтобы сохранить текущий."
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__kind
+msgid "Kind"
+msgstr "Тип"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__write_uid
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__write_uid
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__write_uid
+msgid "Last Updated by"
+msgstr "Последнее изменение"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__write_date
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__write_date
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__write_date
+msgid "Last Updated on"
+msgstr "Дата последнего изменения"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Loading…"
+msgstr "Загрузка…"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal__connection__agent
+msgid "Local agent at the cash desk"
+msgstr "Локальный агент на кассе"
+
+#. module: billo_terminal
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_event__source__manual
+msgid "Manager"
+msgstr "Управляющий"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__message
+msgid "Message"
+msgstr "Сообщение"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Money received"
+msgstr "Деньги поступили"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__name
+msgid "Name"
+msgstr "Название"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__needs_review
+msgid "Needs Review"
+msgstr "Требует проверки"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal__demo_scenario__timeout_approve
+msgid "No answer, then approved"
+msgstr "Нет ответа, затем одобрено"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal__demo_scenario__timeout_decline
+msgid "No answer, then declined"
+msgstr "Нет ответа, затем отклонено"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.js:0
+msgid "No connection to the server. Try again."
+msgstr "Нет связи с сервером. Попробуйте ещё раз."
+
+#. module: billo_terminal
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Not connected"
+msgstr "Не подключено"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Not received"
+msgstr "Деньги не поступили"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__note
+msgid "Note"
+msgstr "Примечание"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid ""
+"One terminal per cash desk. The card part of a sale is sent to it and "
+"completed only after the bank approves."
+msgstr "Один терминал на кассу. Карточная часть продажи отправляется на него и завершается только после одобрения банка."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Only a manager closes an unknown payment."
+msgstr "Неизвестный платёж закрывает только управляющий."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Only an unfinished payment can be closed."
+msgstr "Закрыть можно только незавершённый платёж."
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__op_id
+msgid "Operation ID"
+msgstr "ID операции"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__order_uuid
+msgid "Order Uuid"
+msgstr "UUID заказа"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__payment_id
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_payment__kind__sale
+msgid "Payment"
+msgstr "Оплата"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Payments that need attention"
+msgstr "Платежи, требующие внимания"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__provider
+msgid "Provider"
+msgstr "Провайдер"
+
+#. module: billo_terminal
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_event__source__callback
+msgid "Provider callback"
+msgstr "Уведомление провайдера"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal__connection__cloud
+msgid "Provider cloud API"
+msgstr "Облачный API провайдера"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__provider_tx_id
+msgid "Provider transaction ID"
+msgstr "ID транзакции провайдера"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__rrn
+msgid "RRN"
+msgstr "RRN"
+
+#. module: billo_terminal
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_payment__kind__refund
+msgid "Refund"
+msgstr "Возврат"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__refund_of_id
+msgid "Refund of"
+msgstr "Возврат по чеку"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.js:0
+msgid "Refund to the card"
+msgstr "Вернуть на карту"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__supports_refund
+msgid "Refunds"
+msgstr "Возвраты"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Save"
+msgstr "Сохранить"
+
+#. module: billo_terminal
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_event__source__cron
+msgid "Scheduled check"
+msgstr "Плановая проверка"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__secret
+msgid "Secret key"
+msgstr "Секретный ключ"
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Send the payment amount to the terminal and receive the result."
+msgstr "Отправка суммы на терминал и получение результата."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.js:0
+msgid "Send to the terminal"
+msgstr "Отправить на терминал"
+
+#. module: billo_terminal
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_payment__state__pending
+msgid "Sent to the terminal"
+msgstr "Отправлено на терминал"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__source
+msgid "Source"
+msgstr "Источник"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal__amount_unit__som
+msgid "So‘m"
+msgstr "Сум"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__state
+msgid "State"
+msgstr "Статус"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__supports_status
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_event__source__status
+msgid "Status query"
+msgstr "Запрос статуса"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__terminal_id
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_event__source__terminal
+msgid "Terminal"
+msgstr "Терминал"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__model
+msgid "Terminal model"
+msgstr "Модель терминала"
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Terminal operation not found."
+msgstr "Операция терминала не найдена."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Terminal payments cannot be changed."
+msgstr "Платежи по терминалу нельзя изменять."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Terminal payments cannot be deleted."
+msgstr "Платежи по терминалу нельзя удалять."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Test"
+msgstr "Тест"
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Test (DEMO)"
+msgstr "Тест (DEMO)"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Test answer of the DEMO terminal"
+msgstr "Тестовый ответ терминала DEMO"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__test_mode
+msgid "Test environment"
+msgstr "Тестовая среда"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.xml:0
+msgid "Test terminal"
+msgstr "Тестовый терминал"
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "The DEMO provider works in the test environment only."
+msgstr "Провайдер DEMO работает только в тестовой среде."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.xml:0
+msgid ""
+"The amount is sent to the terminal. The sale is completed when the bank "
+"approves it."
+msgstr "Сумма отправляется на терминал. Продажа завершается после одобрения банка."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "The amount must be positive."
+msgstr "Сумма должна быть положительной."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.js:0
+msgid "The bank declined the payment: %s. Choose another way to pay."
+msgstr "Банк отклонил платёж: %s. Выберите другой способ оплаты."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "The bank protocol is not confirmed: only the DEMO test terminal works."
+msgstr "Протокол банка не подтверждён: работает только тестовый терминал DEMO."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "The history cannot be changed."
+msgstr "Историю нельзя изменять."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.js:0
+msgid "The payment did not reach the terminal. Send it again."
+msgstr "Платёж не дошёл до терминала. Отправьте ещё раз."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.xml:0
+msgid "The result is unknown. Check the status before charging again."
+msgstr "Результат неизвестен. Проверьте статус перед повторным списанием."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "The sale was not paid at a terminal: return the money in cash."
+msgstr "Продажа оплачена не через терминал: верните деньги наличными."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "The terminal and the cash desk must belong to one branch."
+msgstr "Терминал и касса должны принадлежать одному филиалу."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.js:0
+msgid ""
+"The terminal has already approved %s for this sale. Set the terminal part to"
+" this amount."
+msgstr "Терминал уже одобрил %s по этой продаже. Укажите эту сумму как часть терминала."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid ""
+"The terminal has no status query: check the bank slip with the manager."
+msgstr "У терминала нет запроса статуса: проверьте банковский слип с управляющим."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "The terminal provider is not available."
+msgstr "Провайдер терминала недоступен."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "This cash desk has no bank terminal."
+msgstr "У этой кассы нет банковского терминала."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "This cash desk is not available."
+msgstr "Эта касса недоступна."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "This terminal cannot refund: return the money in cash."
+msgstr "Этот терминал не умеет возвраты: верните наличными."
+
+#. module: billo_terminal
+#: model:ir.model.constraint,message:billo_terminal.constraint_billo_terminal_payment_op_unique
+msgid "This terminal operation already exists."
+msgstr "Эта операция терминала уже существует."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal__amount_unit__tiyin
+msgid "Tiyin (×100)"
+msgstr "Тийин (×100)"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__to_state
+msgid "To State"
+msgstr "В статус"
+
+#. module: billo_terminal
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_payment__state__unknown
+msgid "Unknown"
+msgstr "Неизвестно"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__user_id
+msgid "User"
+msgstr "Пользователь"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.xml:0
+msgid "Waiting for the terminal… Do not close the page."
+msgstr "Ожидание терминала… Не закрывайте страницу."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Write how it was checked."
+msgstr "Напишите, как проверено."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "You are not allowed to take card payments."
+msgstr "Вам не разрешено принимать оплату картой."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "unknown: %(u)s, to review: %(r)s"
+msgstr "неизвестно: %(u)s, к проверке: %(r)s"

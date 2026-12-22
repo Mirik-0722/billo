@@ -1,0 +1,179 @@
+import { onMounted } from "@odoo/owl";
+import { patch } from "@web/core/utils/patch";
+import { _t } from "@web/core/l10n/translation";
+import { ProductScreen } from "@point_of_sale/app/screens/product_screen/product_screen";
+import { NumberPopup } from "@point_of_sale/app/components/popups/number_popup/number_popup";
+import { BilloCustomerDialog } from "./customer_dialog";
+import { categoryColor, formatQty, formatSom } from "./utils";
+
+/**
+ * Billo ePOS sale screen (design "Windows ePOS — Savdo"): search / scanner,
+ * category tabs, product cards with the stock of this cash desk, cart with
+ * customer, quantities and total, "Go to payment".
+ */
+patch(ProductScreen.prototype, {
+    setup() {
+        super.setup();
+        Object.assign(this.state, { billoCateg: 0 });
+        onMounted(() => this.billoLoadStock());
+    },
+    async billoLoadStock() {
+        if (this.pos.data.network.offline) {
+            return;
+        }
+        try {
+            this.pos.billoStock = await this.pos.data.call("billo.pos", "pos_stock", [this.pos.config.id]);
+        } catch {
+            // The stock is a hint for the cashier: the sale works without it.
+        }
+    },
+    formatSom(amount, withCurrency = true) {
+        return formatSom(amount, withCurrency);
+    },
+    billoTemplates() {
+        return this.pos.models["product.template"].getAll();
+    },
+    get billoCategories() {
+        const seen = new Map();
+        for (const product of this.billoTemplates()) {
+            const categ = product.categ_id;
+            if (categ && product.available_in_pos && !seen.has(categ.id)) {
+                seen.set(categ.id, { id: categ.id, name: categ.name });
+            }
+        }
+        return [...seen.values()].sort((a, b) => a.name.localeCompare(b.name));
+    },
+    billoSelectCateg(id) {
+        this.state.billoCateg = id;
+    },
+    get billoSearch() {
+        return this.pos.searchProductWord || "";
+    },
+    billoOnSearch(ev) {
+        this.pos.searchProductWord = ev.target.value;
+    },
+    get billoNotFound() {
+        return _t("Nothing found for “%s”.", this.billoSearch);
+    },
+    billoClearSearch() {
+        this.pos.searchProductWord = "";
+    },
+    billoOnSearchKey(ev) {
+        if (ev.key === "Enter" && this.billoSearch.trim()) {
+            this.onPressEnterKey();
+        }
+    },
+    get billoProducts() {
+        const word = this.billoSearch.trim();
+        let products = this.billoTemplates();
+        if (this.state.billoCateg) {
+            products = products.filter((p) => p.categ_id?.id === this.state.billoCateg);
+        }
+        if (word) {
+            products = this.pos.getProductsBySearchWord(word, products);
+        }
+        return this.pos.orderProductBySequenceAndFav(this.pos.filterExcludedProducts(products));
+    },
+    billoProductPrice(product) {
+        try {
+            return formatSom(product.getTaxDetails().total_included);
+        } catch {
+            return formatSom(product.list_price);
+        }
+    },
+    billoIconColor(product) {
+        return `background-color: ${categoryColor(product.categ_id?.id)}`;
+    },
+    /** Stock of this cash desk minus what is already in the cart. */
+    billoStockLabel(product) {
+        const stock = this.pos.billoStock;
+        if (!stock || !product.is_storable) {
+            return "";
+        }
+        const left = (stock[product.id] || 0) - (this.state.quantityByProductTmplId?.[product.id] || 0);
+        return _t("%s pcs", formatQty(left));
+    },
+    billoStockLow(product) {
+        const stock = this.pos.billoStock;
+        if (!stock || !product.is_storable) {
+            return false;
+        }
+        return (stock[product.id] || 0) - (this.state.quantityByProductTmplId?.[product.id] || 0) <= 0;
+    },
+    // ---------------------------------------------------------------- cart
+    get billoLines() {
+        return (this.currentOrder?.lines || []).filter((line) => !line.combo_parent_id);
+    },
+    get billoItemCount() {
+        return formatQty(this.billoLines.reduce((sum, line) => sum + line.getQuantity(), 0));
+    },
+    billoLineQty(line) {
+        return formatQty(line.getQuantity());
+    },
+    billoLineTotal(line) {
+        return formatSom(line.displayPrice, false);
+    },
+    billoChangeQty(line, delta) {
+        const qty = line.getQuantity() + delta;
+        if (qty <= 0) {
+            this.currentOrder.removeOrderline(line);
+            return;
+        }
+        const result = line.setQuantity(qty);
+        if (result && result !== true && result.title) {
+            this.notification.add(result.body || result.title, { type: "warning" });
+        }
+    },
+    /** Line discount: cashiers up to the limit of the cash desk, managers up to 100%. */
+    get billoCanDiscount() {
+        return Boolean(this.pos.config.manual_discount) && this.billoMaxDiscount > 0;
+    },
+    get billoMaxDiscount() {
+        const cashier = this.pos.getCashier();
+        if (cashier?.billo_discount_unlimited) {
+            return 100;
+        }
+        return Math.max(0, Math.min(100, this.pos.config.billo_cashier_max_discount ?? 0));
+    },
+    billoLineDiscount(line) {
+        return line.discount ? `−${formatQty(line.discount)}%` : "";
+    },
+    billoDiscount(line) {
+        const max = this.billoMaxDiscount;
+        this.dialog.add(NumberPopup, {
+            title: _t("Discount, %"),
+            subtitle: _t("Up to %s%", formatQty(max)),
+            startingValue: line.discount ? String(line.discount) : "",
+            getPayload: (value) => {
+                const pct = parseFloat(String(value).replace(",", "."));
+                if (isNaN(pct) || pct < 0 || pct > max) {
+                    this.notification.add(_t("The discount must be from 0 to %s%.", formatQty(max)), { type: "danger" });
+                    return;
+                }
+                this.pos.setDiscountFromUI(line, pct);
+            },
+        });
+    },
+    billoRemoveLine(line) {
+        this.currentOrder.removeOrderline(line);
+    },
+    get billoTotal() {
+        return formatSom(this.currentOrder?.displayPrice || 0);
+    },
+    get billoPartner() {
+        return this.currentOrder?.getPartner();
+    },
+    billoAddCustomer() {
+        this.dialog.add(BilloCustomerDialog, {
+            onSelect: (partner) => this.currentOrder.setPartner(partner),
+        });
+    },
+    billoRemoveCustomer() {
+        this.currentOrder.setPartner(false);
+    },
+    billoPay() {
+        if (!this.currentOrder.isEmpty()) {
+            this.pos.pay();
+        }
+    },
+});

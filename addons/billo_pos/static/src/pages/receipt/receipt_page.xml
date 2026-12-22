@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_pos.ReceiptPage">
+        <div class="billo-page billo-receipt-page">
+            <BilloState t-if="state.status === 'loading'" type="'loading'"/>
+            <BilloState t-elif="state.status !== 'ready'" type="state.status" message="state.error" onRetry.bind="load"/>
+            <t t-else="">
+                <BilloPageHeader title.translate="Receipt design"
+                                 subtitle.translate="Set up how the receipt looks on the thermal printer (58 or 80 mm).">
+                    <t t-set-slot="actions">
+                        <button type="button" class="btn btn-primary billo-btn" t-att-disabled="state.busy" t-on-click="save">
+                            <BilloIcon name="'check'" size="17"/>Save
+                        </button>
+                    </t>
+                </BilloPageHeader>
+                <div class="billo-receipt-page__grid">
+                    <section class="billo-card billo-receipt-page__form">
+                        <h2 class="billo-card__title">Receipt settings</h2>
+                        <form class="billo-profile__form" t-on-submit.prevent="save">
+                            <label t-if="state.data.receipts.length > 1" class="form-label" for="billo_receipt_company">Branch</label>
+                            <select t-if="state.data.receipts.length > 1" id="billo_receipt_company" class="form-select" t-on-change="onCompany">
+                                <option t-foreach="state.data.receipts" t-as="r" t-key="r.company_id" t-att-value="r.company_id"
+                                        t-att-selected="isCompany(r.company_id)" t-esc="r.company"/>
+                            </select>
+                            <label class="form-label" for="billo_receipt_shop">Shop name</label>
+                            <input id="billo_receipt_shop" class="form-control" maxlength="40" t-model="state.form.shop"/>
+                            <label class="form-label" for="billo_receipt_branch">Branch and address</label>
+                            <input id="billo_receipt_branch" class="form-control" maxlength="80" t-model="state.form.branch_line"
+                                   placeholder="Toshkent, Chilonzor filiali"/>
+                            <label class="form-label" for="billo_receipt_footer">Footer text</label>
+                            <input id="billo_receipt_footer" class="form-control" maxlength="120" t-model="state.form.footer"/>
+                            <label class="form-label" for="billo_receipt_width">Paper width</label>
+                            <select id="billo_receipt_width" class="form-select" t-on-change="setWidth">
+                                <option t-foreach="state.data.widths" t-as="w" t-key="w.value" t-att-value="w.value"
+                                        t-att-selected="isWidth(w.value)" t-esc="w.label"/>
+                            </select>
+                            <div class="form-check mt-3">
+                                <input id="billo_receipt_bonus" type="checkbox" class="form-check-input" t-model="state.form.show_bonus"/>
+                                <label class="form-check-label" for="billo_receipt_bonus">Show the bonus</label>
+                            </div>
+                            <div t-if="state.data.receipts.length > 1" class="form-check">
+                                <input id="billo_receipt_all" type="checkbox" class="form-check-input" t-model="state.allBranches"/>
+                                <label class="form-check-label" for="billo_receipt_all">Apply to all branches (except the branch line)</label>
+                            </div>
+                            <button type="submit" class="d-none" aria-hidden="true" tabindex="-1"/>
+                        </form>
+                    </section>
+                    <section class="billo-card billo-receipt-page__preview">
+                        <h2 class="billo-card__title">Receipt sample</h2>
+                        <div class="billo-receipt-sample" t-att-class="state.form.width === '58' ? 'billo-receipt-sample--58' : 'billo-receipt-sample--80'">
+                            <div class="billo-receipt-sample__shop" t-esc="state.form.shop"/>
+                            <div t-if="state.form.branch_line" class="billo-receipt-sample__branch" t-esc="state.form.branch_line"/>
+                            <div class="billo-receipt-sample__meta">
+                                <span t-esc="today"/><span>·</span><span>Kassa 01</span><span>·</span><span>BL-00285</span>
+                            </div>
+                            <div t-foreach="sampleLines" t-as="line" t-key="line_index" class="billo-receipt-sample__row">
+                                <span><t t-esc="line.name"/><small t-if="line.qty > 1"> <t t-esc="line.qty"/> × <t t-esc="money(line.price)"/></small></span>
+                                <strong t-esc="money(line.qty * line.price)"/>
+                            </div>
+                            <div class="billo-receipt-sample__row billo-receipt-sample__row--total">
+                                <span>TOTAL</span><strong><t t-esc="money(sampleTotal)"/> UZS</strong>
+                            </div>
+                            <div class="billo-receipt-sample__row"><span>Payment</span><strong>Terminal</strong></div>
+                            <div t-if="state.form.show_bonus" class="billo-receipt-sample__row"><span>Bonus</span><strong>+4 330</strong></div>
+                            <div class="billo-receipt-sample__qr" aria-hidden="true">Fiscal QR</div>
+                            <div class="billo-receipt-sample__fiscal">NOT A FISCAL RECEIPT</div>
+                            <div t-if="state.form.footer" class="billo-receipt-sample__footer" t-esc="state.form.footer"/>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

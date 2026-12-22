@@ -1,0 +1,230 @@
+.billo-app {
+    .billo-date {
+        width: auto;
+        height: 40px;
+    }
+    .billo-dashboard .billo-page-header__actions {
+        gap: 10px;
+    }
+    .billo-dashboard__branch .billo-select-btn__input {
+        min-width: 188px;
+    }
+    .billo-dashboard__period .billo-select-btn__input {
+        min-width: 100px;
+    }
+    // Figma 3:2 rows: 672 / 442 and 766 / 347 px wide cards.
+    .billo-dashboard__row {
+        display: grid;
+        gap: 18px;
+        &.billo-dashboard__row--charts {
+            grid-template-columns: minmax(0, 672fr) minmax(0, 442fr);
+        }
+        &.billo-dashboard__row--lists {
+            grid-template-columns: minmax(0, 766fr) minmax(0, 347fr);
+            gap: 19px;
+        }
+    }
+    .billo-dashboard__chart,
+    .billo-dashboard__branches {
+        min-height: 300px;
+        padding: 18px 20px 21px;
+    }
+    // Weekly bars (Figma "Savdo dinamikasi"): 44 px bars, 159 px max height.
+    .billo-chart {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 28px;
+        padding: 0 50px 0 30px;
+    }
+    .billo-chart__col {
+        display: flex;
+        flex-direction: column;
+        width: 44px;
+    }
+    .billo-chart__zone {
+        display: flex;
+        align-items: flex-end;
+        height: 159px;
+    }
+    .billo-chart__bar {
+        display: block;
+        width: 100%;
+        border-radius: 5px;
+        background: var(--billo-primary);
+    }
+    .billo-chart__label {
+        margin-top: 12px;
+        font-size: 12px;
+        color: var(--billo-text-muted);
+    }
+    // Branch meters (Figma "Filiallar bo‘yicha savdo"): label + value, 7 px track.
+    .billo-meters {
+        list-style: none;
+        margin: 25px 0 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+    }
+    .billo-meters__row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        row-gap: 7px;
+        width: 100%;
+        padding: 0 7px 0 1px;
+        border: 0;
+        background: none;
+        text-align: left;
+        color: var(--billo-text);
+        &:hover .billo-meters__fill,
+        &:focus-visible .billo-meters__fill {
+            background: var(--billo-primary-hover);
+        }
+    }
+    .billo-meters__label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .billo-meters__value {
+        padding-right: 21px;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    .billo-meters__track {
+        grid-column: 1 / -1;
+        height: 7px;
+        border-radius: 3px;
+        background: var(--billo-track);
+        overflow: hidden;
+    }
+    .billo-meters__fill {
+        display: block;
+        height: 100%;
+        border-radius: 3px;
+        background: var(--billo-primary);
+    }
+    .billo-dashboard__recent {
+        min-height: 402px;
+    }
+    // "E’tibor talab qiladi": icon, name, amber quantity.
+    .billo-dashboard__attention {
+        padding: 18px 20px 20px;
+    }
+    .billo-attention {
+        list-style: none;
+        margin: 30px 0 0;
+        padding: 0 0 0 1px;
+        display: flex;
+        flex-direction: column;
+        gap: 38px;
+    }
+    .billo-attention__item {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+    }
+    .billo-attention__icon {
+        flex: 0 0 auto;
+        color: var(--billo-primary);
+    }
+    .billo-attention__text {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+    }
+    .billo-attention__name {
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .billo-attention__qty {
+        font-size: 13px;
+        color: var(--billo-attention);
+    }
+    @include media-breakpoint-down(lg) {
+        .billo-dashboard__row.billo-dashboard__row--charts,
+        .billo-dashboard__row.billo-dashboard__row--lists {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .billo-chart {
+            padding: 0 4px;
+        }
+    }
+}
+
+// Drill-down dialog (rendered outside .billo-app).
+.billo-orders-dialog {
+    .billo-busy {
+        opacity: 0.6;
+        pointer-events: none;
+    }
+    .billo-table td {
+        height: 52px;
+    }
+    .billo-receipt__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+    .billo-receipt__total {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--billo-text);
+    }
+    .billo-receipt__facts {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 6px 18px;
+        margin-bottom: 18px;
+        dt {
+            font-weight: 500;
+            color: var(--billo-text-muted);
+        }
+        dd {
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+    }
+    .billo-receipt__link {
+        color: var(--billo-primary);
+        font-weight: 600;
+        vertical-align: baseline;
+    }
+    .billo-receipt__summary {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-top: 18px;
+    }
+    .billo-receipt__subtitle {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--billo-text-muted);
+        margin-bottom: 8px;
+    }
+    .billo-receipt__row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 4px 0;
+    }
+    .billo-receipt__row--total {
+        margin-top: 4px;
+        padding-top: 10px;
+        border-top: 1px solid var(--billo-border);
+        font-size: 16px;
+        font-weight: 700;
+    }
+    @media (max-width: 575.98px) {
+        .billo-receipt__summary {
+            grid-template-columns: 1fr;
+        }
+    }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Runs on install and on every update: base data is noupdate, so this
+         fix is never undone by an Odoo update. -->
+    <function model="res.currency" name="_billo_fix_uzs_symbol"/>
+</odoo>

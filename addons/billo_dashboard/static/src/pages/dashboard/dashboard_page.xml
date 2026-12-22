@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_dashboard.DashboardPage">
+        <div class="billo-page billo-dashboard">
+            <BilloPageHeader title.translate="Dashboard" subtitle.translate="Your sales and business in one place.">
+                <t t-set-slot="actions">
+                    <t t-if="state.filters">
+                        <t t-if="state.period === 'custom'">
+                            <input type="date" class="form-control billo-date" aria-label="From" t-att-value="state.dateFrom"
+                                   t-on-change="(ev) => this.onDateChange('dateFrom', ev)"/>
+                            <input type="date" class="form-control billo-date" aria-label="To" t-att-value="state.dateTo"
+                                   t-on-change="(ev) => this.onDateChange('dateTo', ev)"/>
+                        </t>
+                        <label t-if="state.filters.companies.length > 1" class="billo-select-btn billo-dashboard__branch">
+                            <BilloIcon name="'down'" size="17" class="'billo-select-btn__icon'"/>
+                            <select class="billo-select-btn__input" aria-label="Branch" t-on-change="onCompanyChange">
+                                <option value="">All branches</option>
+                                <option t-foreach="state.filters.companies" t-as="c" t-key="c.id" t-att-value="c.id"
+                                        t-att-selected="isSelected(c.id, state.companyId)" t-esc="c.name"/>
+                            </select>
+                        </label>
+                        <label t-if="configs.length > 1" class="billo-select-btn billo-dashboard__desk">
+                            <BilloIcon name="'down'" size="17" class="'billo-select-btn__icon'"/>
+                            <select class="billo-select-btn__input" aria-label="Cash desk" t-on-change="onConfigChange">
+                                <option value="">All cash desks</option>
+                                <option t-foreach="configs" t-as="c" t-key="c.id" t-att-value="c.id"
+                                        t-att-selected="isSelected(c.id, state.configId)" t-esc="c.name"/>
+                            </select>
+                        </label>
+                        <label class="billo-select-btn billo-dashboard__period">
+                            <BilloIcon name="'down'" size="17" class="'billo-select-btn__icon'"/>
+                            <select class="billo-select-btn__input" aria-label="Period" t-on-change="onPeriodChange">
+                                <option t-foreach="periods" t-as="p" t-key="p.key" t-att-value="p.key"
+                                        t-att-selected="state.period === p.key" t-esc="p.label"/>
+                            </select>
+                        </label>
+                    </t>
+                    <button t-if="canOpenCashDesk" type="button" class="btn btn-primary billo-btn billo-dashboard__pos"
+                            t-on-click="openCashDesk">
+                        <BilloIcon name="'pos'" size="17"/>Open cash desk
+                    </button>
+                </t>
+            </BilloPageHeader>
+
+            <BilloState t-if="state.status === 'loading'" type="'loading'"/>
+            <BilloState t-elif="state.status !== 'ready'" type="state.status" message="state.error" onRetry.bind="load"/>
+            <t t-else="">
+                <t t-set="data" t-value="state.data"/>
+                <div t-if="data.mixed_currencies" class="alert alert-warning small mb-0">
+                    The selected branches use different currencies: totals are not converted.
+                </div>
+                <div class="billo-grid billo-grid--4" t-att-class="{ 'billo-busy': state.busy }">
+                    <BilloKpiCard t-foreach="kpis" t-as="kpi" t-key="kpi.key" label="kpi.label" value="kpi.value"
+                                  icon="kpi.icon" hint="kpi.hint" onClick="kpiClick(kpi)"/>
+                </div>
+
+                <div class="billo-dashboard__row billo-dashboard__row--charts">
+                    <section class="billo-card billo-dashboard__chart">
+                        <h2 class="billo-card__title billo-card__title--sub">Sales dynamics</h2>
+                        <p class="billo-card__subtitle">Last 7 days</p>
+                        <div class="billo-chart" role="img" t-att-aria-label="chartLabel">
+                            <div t-foreach="data.daily" t-as="day" t-key="day.date" class="billo-chart__col"
+                                 t-att-title="day.date + ': ' + money(day.net)">
+                                <div class="billo-chart__zone">
+                                    <span class="billo-chart__bar" t-att-style="'height:' + dayHeight(day)"/>
+                                </div>
+                                <span class="billo-chart__label" t-esc="weekday(day)"/>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="billo-card billo-dashboard__branches">
+                        <h2 class="billo-card__title">Sales by branch</h2>
+                        <BilloState t-if="!data.has_sales" type="'empty'" compact="true"
+                                    title.translate="No sales in this period"/>
+                        <ul t-else="" class="billo-meters">
+                            <li t-foreach="data.branches.slice(0, 5)" t-as="branch" t-key="branch.id">
+                                <button type="button" class="billo-meters__row" t-on-click="() => this.openBranch(branch)">
+                                    <span class="billo-meters__label" t-esc="branch.name"/>
+                                    <span class="billo-meters__value" t-esc="mln(branch.net)"/>
+                                    <span class="billo-meters__track" aria-hidden="true">
+                                        <span class="billo-meters__fill" t-att-style="'width:' + branchWidth(branch)"/>
+                                    </span>
+                                </button>
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+
+                <div class="billo-dashboard__row billo-dashboard__row--lists">
+                    <section class="billo-card billo-card--flush billo-dashboard__recent">
+                        <div class="billo-card__head">
+                            <h2 class="billo-card__title">Latest sales</h2>
+                            <button type="button" class="btn billo-btn-ghost" title="Export CSV" aria-label="Export CSV"
+                                    t-att-disabled="state.exporting" t-on-click="exportCsv">
+                                <BilloIcon name="'download'" size="18"/>
+                            </button>
+                        </div>
+                        <BilloTable t-if="data.recent.length" columns="recentColumns" rows="data.recent.slice(0, 5)"
+                                    stack="true" onRowClick.bind="openOrder">
+                            <t t-set-slot="cell" t-slot-scope="scope">
+                                <t t-if="scope.column.name === 'amount'">
+                                    <span t-attf-class="billo-num {{ scope.row.is_refund ? 'text-danger' : '' }}"
+                                          t-esc="money(scope.row.amount)"/>
+                                </t>
+                                <t t-else="">
+                                    <span t-attf-class="billo-status billo-status--{{ scope.row.is_refund ? 'danger' : 'success' }}"
+                                          t-esc="scope.row.is_refund ? refundLabel : doneLabel"/>
+                                </t>
+                            </t>
+                        </BilloTable>
+                        <BilloState t-else="" type="'empty'" compact="true" title.translate="No sales in this period"/>
+                    </section>
+                    <section class="billo-card billo-dashboard__attention">
+                        <h2 class="billo-card__title billo-card__title--sub">Needs attention</h2>
+                        <p class="billo-card__subtitle">Low stock products</p>
+                        <ul t-if="data.low_stock.length" class="billo-attention">
+                            <li t-foreach="data.low_stock.slice(0, 5)" t-as="item" t-key="item.product_id + '-' + item.warehouse"
+                                class="billo-attention__item">
+                                <BilloIcon name="'box'" size="20" class="'billo-attention__icon'"/>
+                                <span class="billo-attention__text">
+                                    <span class="billo-attention__name" t-esc="item.product"/>
+                                    <span class="billo-attention__qty" t-esc="lowLabel(item)"/>
+                                </span>
+                            </li>
+                        </ul>
+                        <BilloState t-else="" type="'empty'" compact="true" title.translate="No product is running low"/>
+                    </section>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

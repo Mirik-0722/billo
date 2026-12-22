@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_crm.CustomerEditDialog">
+        <Dialog title="title" size="'md'" contentClass="'billo-dialog billo-customer-edit'">
+            <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+            <form class="billo-profile__form" t-on-submit.prevent="save">
+                <label class="form-label" for="billo_customer_phone">Phone number</label>
+                <input id="billo_customer_phone" class="form-control billo-num" type="tel" t-model="state.phone"
+                       placeholder="93 123 45 67" autofocus="1" required="1"/>
+                <label class="form-label" for="billo_customer_name">Full name</label>
+                <input id="billo_customer_name" class="form-control" t-model="state.name" maxlength="100" required="1"
+                       placeholder="Madina Ergasheva"/>
+                <p class="small text-muted mb-0">Uzbek numbers can be typed without +998. One number is one customer for all branches.</p>
+                <button type="submit" class="d-none" aria-hidden="true" tabindex="-1"/>
+            </form>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-light billo-btn" t-on-click="props.close">Cancel</button>
+                <button type="button" class="btn btn-primary billo-btn ms-auto" t-att-disabled="state.busy" t-on-click="save">
+                    <i t-if="state.busy" class="fa fa-circle-o-notch fa-spin" aria-hidden="true"/> Save
+                </button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="billo_crm.CustomerDialog">
+        <Dialog title.translate="Customer" size="'lg'" contentClass="'billo-dialog billo-customer-dialog'">
+            <div t-if="state.loading" class="text-center text-muted py-4"><i class="fa fa-circle-o-notch fa-spin" aria-hidden="true"/></div>
+            <div t-elif="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+            <t t-else="">
+                <t t-set="c" t-value="state.data"/>
+                <div class="billo-dialog__head">
+                    <div>
+                        <h2 class="h4 mb-1" t-esc="c.name"/>
+                        <div class="text-muted billo-num" t-esc="c.phone"/>
+                    </div>
+                    <button type="button" class="btn btn-light billo-btn" t-on-click="edit">
+                        <i class="fa fa-pencil me-1" aria-hidden="true"/>Edit
+                    </button>
+                </div>
+                <dl class="billo-facts">
+                    <div><dt>Purchases</dt><dd class="billo-num" t-esc="count(c.purchases)"/></div>
+                    <div><dt>Total purchases</dt><dd class="billo-num" t-esc="money(c.total)"/></div>
+                    <div><dt>Bonus</dt><dd class="billo-num" t-esc="c.bonus === null or c.bonus === undefined ? '—' : money(c.bonus)"/></div>
+                    <div><dt>Customer since</dt><dd t-esc="date(c.created)"/></div>
+                </dl>
+                <h3 class="h6 mt-3 mb-2">Purchase history <span class="text-muted fw-normal">(your branches)</span></h3>
+                <div t-if="!c.orders.length" class="text-muted py-2">No purchases in your branches yet.</div>
+                <div t-else="" class="billo-table-wrap billo-dialog__table billo-customer-dialog__orders">
+                    <table class="billo-table">
+                        <thead><tr><th>Receipt</th><th>Date</th><th>Branch</th><th class="text-end">Amount</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="c.orders" t-as="o" t-key="o.id">
+                                <td class="billo-num" t-esc="o.name"/>
+                                <td class="billo-num" t-esc="dateTime(o.date)"/>
+                                <td t-esc="o.branch"/>
+                                <td class="text-end billo-num" t-esc="money(o.amount, o.currency_id)"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <form t-if="props.canMerge" class="billo-customer-dialog__merge" t-on-submit.prevent="merge">
+                    <label class="form-label mb-1" for="billo_merge_phone">Duplicate profile? Phone of the other profile</label>
+                    <div class="d-flex gap-2">
+                        <input id="billo_merge_phone" class="form-control billo-num" type="tel" t-model="state.mergePhone" placeholder="93 123 45 67"/>
+                        <button type="submit" class="btn btn-light billo-btn" t-att-disabled="state.merging or !state.mergePhone.trim()">
+                            <i class="fa fa-compress me-1" aria-hidden="true"/>Merge
+                        </button>
+                    </div>
+                </form>
+            </t>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary billo-btn ms-auto" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

@@ -1,0 +1,43 @@
+.billo-fiscal-dialog {
+    .billo-fiscal-dialog__grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 16px;
+        label {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+    }
+    .billo-fiscal-dialog__desks,
+    .billo-fiscal-dialog__checks,
+    .billo-fiscal-dialog__counts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+    }
+    .billo-fiscal-dialog__checks {
+        margin-top: 14px;
+    }
+    .billo-fiscal-dialog__counts {
+        margin-bottom: 12px;
+        font-size: 14px;
+    }
+    .billo-fiscal-dialog__warn {
+        margin: 12px 0 0;
+        font-size: 13px;
+        color: #B45309;
+    }
+    .billo-fiscal-dialog__problem {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 0;
+        border-top: 1px solid #E3EBEE;
+        > div {
+            flex: 1;
+        }
+    }
+}

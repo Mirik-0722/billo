@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_web.BilloSidebar">
+        <div class="billo-sidebar-backdrop" t-if="props.open" t-on-click="() => props.onClose()"/>
+        <aside class="billo-sidebar" t-att-class="{ 'billo-sidebar--open': props.open }">
+            <div class="billo-sidebar__brand">
+                <span class="billo-logo" aria-hidden="true">b</span>
+                <span class="billo-wordmark">billo.</span>
+                <button type="button" class="btn billo-sidebar__close" title="Close menu" aria-label="Close menu"
+                        t-on-click="() => props.onClose()">
+                    <i class="fa fa-times" aria-hidden="true"/>
+                </button>
+            </div>
+
+            <!-- Active branch (company) and warehouse -->
+            <Dropdown t-if="data" position="'bottom-start'" menuClass="'billo-dropdown billo-dropdown--company'">
+                <button type="button" class="btn billo-company" aria-label="Active branch" t-att-title="companyTitle">
+                    <span class="billo-company__avatar" aria-hidden="true" t-esc="companyInitial"/>
+                    <span class="billo-company__text">
+                        <span class="billo-company__name" t-esc="companyTitle"/>
+                        <span class="billo-company__meta" t-esc="companySubtitle"/>
+                    </span>
+                    <BilloIcon name="'down'" size="15" class="'billo-company__caret'"/>
+                </button>
+                <t t-set-slot="content">
+                    <div class="dropdown-header">Branch (company)</div>
+                    <DropdownItem t-foreach="billo.allowedCompanies" t-as="company" t-key="company.id"
+                                  class="'billo-dropdown__item'"
+                                  onSelected="() => this.selectCompany(company.id)">
+                        <BilloIcon name="'check'" size="16" class="isOnlyCompany(company.id) ? 'billo-dropdown__check' : 'billo-dropdown__check invisible'"/>
+                        <span t-esc="company.name"/>
+                        <small t-if="company.vat" class="text-muted ms-auto" t-esc="company.vat"/>
+                    </DropdownItem>
+                    <DropdownItem t-if="canSelectAll" class="'billo-dropdown__item'" onSelected.bind="selectAllCompanies">
+                        <BilloIcon name="'check'" size="16" class="allSelected ? 'billo-dropdown__check' : 'billo-dropdown__check invisible'"/>
+                        <span>All branches</span>
+                    </DropdownItem>
+                    <t t-if="billo.warehouses.length">
+                        <div class="dropdown-divider"/>
+                        <div class="dropdown-header">Warehouse</div>
+                        <DropdownItem t-foreach="billo.warehouses" t-as="wh" t-key="wh.id"
+                                      class="'billo-dropdown__item'"
+                                      onSelected="() => this.selectWarehouse(wh.id)">
+                            <BilloIcon name="'check'" size="16" class="billoState.warehouseId === wh.id ? 'billo-dropdown__check' : 'billo-dropdown__check invisible'"/>
+                            <span t-esc="wh.name"/>
+                            <small t-if="showWarehouseCompany" class="text-muted ms-auto" t-esc="wh.company_name"/>
+                        </DropdownItem>
+                    </t>
+                </t>
+            </Dropdown>
+
+            <nav class="billo-sidebar__nav" aria-label="Billo sections">
+                <section t-foreach="groups" t-as="group" t-key="group.key" class="billo-sidebar__group">
+                    <h2 class="billo-sidebar__group-title" t-esc="group.label"/>
+                    <ul class="billo-sidebar__list">
+                        <li t-foreach="group.items" t-as="item" t-key="item.id">
+                            <a t-att-href="item.href or ('/odoo/' + (item.path or ('action-' + item.action_id)))" class="billo-sidebar__link"
+                               t-att-class="{ 'billo-sidebar__link--active': item.page === props.currentPage }"
+                               t-att-aria-current="item.page === props.currentPage ? 'page' : null"
+                               t-on-click="(ev) => this.onLinkClick(ev, item)">
+                                <BilloIcon name="item.icon" size="19"/>
+                                <span t-esc="item.name"/>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+            </nav>
+
+            <div class="billo-sidebar__user" t-if="data">
+                <span class="billo-avatar billo-avatar--lg" aria-hidden="true" t-esc="userInitials"/>
+                <span class="billo-sidebar__user-text">
+                    <span class="billo-sidebar__user-name" t-esc="data.user.name"/>
+                    <span class="billo-sidebar__user-role" t-esc="userRole"/>
+                </span>
+            </div>
+        </aside>
+    </t>
+</templates>

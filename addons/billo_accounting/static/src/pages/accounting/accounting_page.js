@@ -1,0 +1,193 @@
+import { Component, onWillStart, useState } from "@odoo/owl";
+import { _t } from "@web/core/l10n/translation";
+import { registry } from "@web/core/registry";
+import { useService } from "@web/core/utils/hooks";
+import { billoPages } from "@billo_web/core/registries";
+import { errorKind, errorMessage, formatMln, formatMoney } from "@billo_web/core/utils";
+import { BilloPageHeader } from "@billo_web/components/page_header/billo_page_header";
+import { BilloState } from "@billo_web/components/state/billo_state";
+import { BilloKpiCard } from "@billo_web/components/kpi/billo_kpi_card";
+import { BilloIcon } from "@billo_web/components/icon/billo_icon";
+
+/**
+ * Extra tabs (1C exchange, billo_1c):
+ * ``accountingTabs.add(key, { label, component, sequence, isVisible?(page) })``.
+ */
+export const accountingTabs = registry.category("billo_accounting_tabs");
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+export function periodLabel(period) {
+    const [year, month] = period.split("-").map(Number);
+    const names = [_t("January"), _t("February"), _t("March"), _t("April"), _t("May"), _t("June"), _t("July"),
+        _t("August"), _t("September"), _t("October"), _t("November"), _t("December")];
+    return `${names[month - 1] || MONTHS[month - 1]} ${year}`;
+}
+
+export { formatMln };
+
+/** "Accounting" (design screens "Buxgalteriya"). */
+export class BilloAccountingPage extends Component {
+    static template = "billo_accounting.Page";
+    static components = { BilloIcon, BilloPageHeader, BilloState, BilloKpiCard };
+    static props = {};
+
+    setup() {
+        this.orm = useService("orm");
+        this.state = useState({
+            status: "loading", error: "", filters: null, companyId: false, period: "", tab: "overview",
+            data: null, move: null, moveId: null,
+        });
+        onWillStart(() => this.init());
+    }
+    async init() {
+        try {
+            const filters = await this.orm.call("billo.accounting", "get_filters", []);
+            this.state.filters = filters;
+            this.state.companyId = filters.default_company;
+            this.state.period = filters.periods[0];
+            await this.load();
+        } catch (error) {
+            this.fail(error);
+        }
+    }
+    fail(error) {
+        const kind = errorKind(error);
+        this.state.status = kind === "validation" ? "error" : kind;
+        this.state.error = errorMessage(error);
+    }
+    async load() {
+        try {
+            this.state.data = await this.orm.call("billo.accounting", "get_data", [this.state.companyId || false, this.state.period]);
+            this.state.status = "ready";
+        } catch (error) {
+            this.fail(error);
+        }
+    }
+    get tabs() {
+        const base = [
+            { key: "overview", label: _t("Overview") },
+            { key: "entries", label: _t("Entries") },
+            { key: "invoices", label: _t("Invoices") },
+            { key: "cash_bank", label: _t("Cash and bank") },
+            { key: "statements", label: _t("Balance and profit") },
+            { key: "taxes", label: _t("Tax reports") },
+        ];
+        const extra = accountingTabs.getEntries()
+            .filter(([, tab]) => !tab.isVisible || tab.isVisible(this))
+            .sort((a, b) => (a[1].sequence || 100) - (b[1].sequence || 100))
+            .map(([key, tab]) => ({ key, label: tab.label, component: tab.component }));
+        return [...base, ...extra];
+    }
+    get extraTab() {
+        return this.tabs.find((t) => t.key === this.state.tab && t.component);
+    }
+    setTab(key) {
+        this.state.tab = key;
+        this.state.moveId = null;
+    }
+    async onCompany(ev) {
+        this.state.companyId = Number(ev.target.value) || false;
+        await this.load();
+    }
+    async onPeriod(ev) {
+        this.state.period = ev.target.value;
+        await this.load();
+    }
+    periodLabel(period) {
+        return periodLabel(period);
+    }
+    money(value) {
+        return formatMoney(value, this.state.data?.currency_id);
+    }
+    mln(value) {
+        return formatMln(value);
+    }
+    date(value) {
+        return value ? value.split("-").reverse().join(".") : "";
+    }
+    get kpisOverview() {
+        const pl = this.state.data.pl;
+        return [
+            { key: "revenue", label: _t("Sales revenue"), value: formatMln(pl.revenue), hint: _t("so‘m"), icon: "wallet" },
+            { key: "cogs", label: _t("Cost of goods sold"), value: formatMln(pl.cogs), hint: _t("so‘m"), icon: "box" },
+            { key: "opex", label: _t("Operating expenses"), value: formatMln(pl.opex), hint: _t("so‘m"), icon: "chart" },
+            { key: "profit", label: _t("Profit before tax"), value: formatMln(pl.profit), hint: _t("so‘m"), icon: "file" },
+        ];
+    }
+    get kpisEntries() {
+        const e = this.state.data.entries;
+        return [
+            { key: "debit", label: _t("Debit turnover"), value: formatMln(e.debit), hint: _t("posted entries"), icon: "wallet" },
+            { key: "credit", label: _t("Credit turnover"), value: formatMln(e.credit), hint: _t("posted entries"), icon: "box" },
+            { key: "docs", label: _t("Documents"), value: String(e.count), hint: _t("in the period"), icon: "chart" },
+            { key: "diff", label: _t("Difference"), value: formatMln(e.difference), hint: _t("debit = credit"), icon: "file" },
+        ];
+    }
+    get kpisCash() {
+        const c = this.state.data.cash_bank;
+        return [
+            { key: "cash", label: _t("Cash balance"), value: formatMln(c.cash), hint: _t("so‘m"), icon: "wallet" },
+            { key: "bank", label: _t("Bank balance"), value: formatMln(c.bank), hint: _t("so‘m"), icon: "box" },
+            { key: "in", label: _t("Income in the period"), value: formatMln(c.in), hint: _t("so‘m"), icon: "chart" },
+            { key: "out", label: _t("Expense in the period"), value: formatMln(c.out), hint: _t("so‘m"), icon: "file" },
+        ];
+    }
+    get bars() {
+        const pl = this.state.data.pl;
+        const items = [
+            { key: "revenue", label: _t("Revenue"), value: pl.revenue },
+            { key: "cogs", label: _t("Cost"), value: pl.cogs },
+            { key: "opex", label: _t("Expenses"), value: pl.opex },
+            { key: "profit", label: _t("Profit"), value: pl.profit },
+        ];
+        const max = Math.max(1, ...items.map((i) => Math.abs(i.value)));
+        return items.map((i) => ({ ...i, height: Math.max(2, Math.round((Math.abs(i.value) / max) * 100)) }));
+    }
+    get plRows() {
+        const pl = this.state.data.pl;
+        return [
+            { label: _t("Sales revenue"), value: pl.revenue },
+            { label: _t("Cost of goods sold"), value: -pl.cogs },
+            { label: _t("Gross profit"), value: pl.gross, strong: true },
+            { label: _t("Other income"), value: pl.other_income },
+            { label: _t("Operating expenses"), value: -pl.opex },
+            { label: _t("Profit before tax"), value: pl.profit, strong: true },
+        ];
+    }
+    get balanceRows() {
+        const b = this.state.data.balance;
+        return [
+            { label: _t("Cash and bank"), value: b.cash },
+            { label: _t("Stock and other current assets"), value: b.current },
+            { label: _t("Receivables"), value: b.receivable },
+            { label: _t("Non-current assets"), value: b.non_current },
+            { label: _t("Total assets"), value: b.assets, strong: true },
+            { label: _t("Liabilities"), value: b.liabilities },
+            { label: _t("Equity"), value: b.equity },
+            { label: _t("Total liabilities and equity"), value: b.liabilities_equity, strong: true },
+        ];
+    }
+    async openMove(row) {
+        if (this.state.moveId === row.id) {
+            this.state.moveId = null;
+            return;
+        }
+        this.state.moveId = row.id;
+        this.state.move = await this.orm.call("billo.accounting", "get_move", [row.id]);
+    }
+    exportCsv(kind) {
+        const rows = kind === "pl" ? this.plRows : this.balanceRows;
+        const d = this.state.data;
+        const lines = [[d.company, periodLabel(this.state.period)], [], [_t("Line"), _t("Amount")]]
+            .concat(rows.map((r) => [r.label, r.value.toFixed(2)]));
+        const csv = "\ufeff" + lines.map((l) => l.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\r\n");
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+        link.download = `billo-${kind === "pl" ? "foyda-zarar" : "balans"}-${this.state.period}.csv`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+    }
+}
+
+billoPages.add("accounting", { component: BilloAccountingPage, icon: "file", group: "finance", sequence: 40 });

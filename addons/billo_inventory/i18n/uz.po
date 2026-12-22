@@ -1,0 +1,1203 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_inventory
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 09:21+0000\n"
+"PO-Revision-Date: 2026-12-22 09:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uz_UZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "%(count)s branches"
+msgstr "%(count)s ta filial"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "%(count)s rows"
+msgstr "%(count)s ta qator"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "%(days)s days left"
+msgstr "%(days)s kun qoldi"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+msgid ""
+"%(document)s created. Lots / serial numbers are required: finish it in "
+"Inventory."
+msgstr "%(document)s yaratildi. Partiya / seriya raqamlari talab qilinadi: hujjatni Ombor ilovasida yakunlang."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.js:0
+msgid "%(document)s created: it waits for the accountant."
+msgstr "%(document)s yaratildi: buxgalter tasdig‘ini kutmoqda."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.js:0
+msgid "%(document)s created: ship it when the goods leave."
+msgstr "%(document)s yaratildi: tovar chiqqanda “Jo‘natish”ni bosing."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+msgid "%(document)s validated: stock updated."
+msgstr "%(document)s tasdiqlandi: qoldiq yangilandi."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid ""
+"%(product)s already has stock history in %(warehouse)s. Use a receipt or a "
+"physical inventory count instead."
+msgstr "%(product)s bo‘yicha %(warehouse)s omborida harakatlar tarixi bor. Kirim hujjati yoki inventarizatsiyadan foydalaning."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "%(product)s is not in transit anymore. Reload the transfer."
+msgstr "%(product)s endi yo‘lda emas. Ko‘chirishni qayta oching."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.js:0
+msgid "%(product)s is not tracked in stock."
+msgstr "%(product)s bo‘yicha qoldiq hisobi yuritilmaydi."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid ""
+"%(product)s is not tracked in stock. Enable \"Track stock quantity\" first."
+msgstr "%(product)s bo‘yicha qoldiq hisobi yuritilmaydi. Avval «Qoldiq hisobini yuritish»ni yoqing."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "%(product)s is tracked by serial numbers: Billo works with lots only."
+msgstr "%(product)s seriya raqamlari bilan hisoblanadi: Billo faqat partiyalar bilan ishlaydi."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "%(product)s: you can receive from 0 to %(qty)s."
+msgstr "%(product)s: 0 dan %(qty)s gacha qabul qilish mumkin."
+
+#. module: billo_inventory
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+msgid "Add at least one product."
+msgstr "Kamida bitta mahsulot qo‘shing."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "All"
+msgstr "Barchasi"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "All lots"
+msgstr "Barcha partiyalar"
+
+#. module: billo_inventory
+#: model:ir.model.fields.selection,name:billo_inventory.selection__billo_transfer__kind__intercompany
+msgid "Another legal entity"
+msgstr "Boshqa yuridik shaxs"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+msgid ""
+"Another legal entity (STIR): the accountant approves the transfer before it "
+"is shipped, and makes the sale and purchase documents."
+msgstr "Boshqa yuridik shaxs (STIR): jo‘natishdan oldin buxgalter ko‘chirishni tasdiqlaydi va sotuv hamda xarid hujjatlarini rasmiylashtiradi."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+msgid "Another lot"
+msgstr "Yana partiya"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+msgid "Apply opening balance"
+msgstr "Boshlang‘ich qoldiqni kiritish"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Approve"
+msgstr "Tasdiqlash"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__approved_at
+msgid "Approved At"
+msgstr "Tasdiqlangan vaqt"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__approved_by
+msgid "Approved By"
+msgstr "Tasdiqlagan"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Approved by"
+msgstr "Tasdiqlagan"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.js:0
+msgid "Barcode"
+msgstr "Shtrix-kod"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Between legal entities"
+msgstr "Yuridik shaxslar o‘rtasida"
+
+#. module: billo_inventory
+#: model:ir.model,name:billo_inventory.model_billo_inventory
+msgid "Billo inventory API"
+msgstr "Billo ombor API"
+
+#. module: billo_inventory
+#: model:ir.model,name:billo_inventory.model_billo_catalog
+msgid "Billo product catalog API"
+msgstr "Billo mahsulot katalogi API"
+
+#. module: billo_inventory
+#: model:ir.model,name:billo_inventory.model_billo_transfer
+msgid "Billo transfer between branches"
+msgstr "Billo filiallararo ko‘chirish"
+
+#. module: billo_inventory
+#: model:ir.model,name:billo_inventory.model_billo_transfer_line
+msgid "Billo transfer line"
+msgstr "Billo ko‘chirish satri"
+
+#. module: billo_inventory
+#: model:ir.model,name:billo_inventory.model_billo_workspace
+msgid "Billo workspace"
+msgstr "Billo ish muhiti"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+msgid "Cancel"
+msgstr "Bekor qilish"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Cancel the transfer"
+msgstr "Ko‘chirishni bekor qilish"
+
+#. module: billo_inventory
+#: model:ir.model.fields.selection,name:billo_inventory.selection__billo_transfer__state__cancel
+msgid "Cancelled"
+msgstr "Bekor qilingan"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+msgid "Choose a branch…"
+msgstr "Filialni tanlang…"
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "Choose another warehouse as the destination."
+msgstr "Qabul qiluvchi sifatida boshqa omborni tanlang."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Close"
+msgstr "Yopish"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+msgid "Create transfer"
+msgstr "Ko‘chirish yaratish"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Created"
+msgstr "Yaratildi"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__create_uid
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__create_uid
+msgid "Created by"
+msgstr "Yaratgan"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__create_date
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__create_date
+msgid "Created on"
+msgstr "Yaratilgan sana"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Date"
+msgstr "Sana"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Deliveries"
+msgstr "Jo‘natishlar"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__dest_warehouse_id
+msgid "Dest Warehouse"
+msgstr "Qabul qiluvchi ombor"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__dest_company_id
+msgid "Destination company"
+msgstr "Qabul qiluvchi kompaniya"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_catalog__display_name
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_inventory__display_name
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__display_name
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__display_name
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_workspace__display_name
+#: model:ir.model.fields,field_description:billo_inventory.field_stock_warehouse__display_name
+msgid "Display Name"
+msgstr "Ko‘rsatiladigan nom"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Document"
+msgstr "Hujjat"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Document type"
+msgstr "Hujjat turi"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Documents"
+msgstr "Hujjatlar"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.js:0
+msgid "Done"
+msgstr "Tayyor"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Enough"
+msgstr "Yetarli"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.js:0
+msgid "Enter a quantity greater than zero for %(product)s."
+msgstr "%(product)s uchun noldan katta miqdor kiriting."
+
+#. module: billo_inventory
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+msgid "Enter the expiry date of %(product)s, lot %(lot)s."
+msgstr "%(product)s, %(lot)s partiyasining yaroqlilik muddatini kiriting."
+
+#. module: billo_inventory
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+msgid "Enter the lot number of %(product)s."
+msgstr "%(product)s partiya raqamini kiriting."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "Enter the received quantity."
+msgstr "Qabul qilingan miqdorni kiriting."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Expired"
+msgstr "Muddati tugadi"
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "Expired lots are not transferred: %s. Write them off first."
+msgstr "Muddati o‘tgan partiyalar ko‘chirilmaydi: %s. Avval hisobdan chiqaring."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Expiring soon"
+msgstr "Muddati yaqin"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Expiry date"
+msgstr "Yaroqlilik muddati"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Filter"
+msgstr "Filtr"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Free"
+msgstr "Erkin"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "From"
+msgstr "Dan"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__has_shortage
+msgid "Has Shortage"
+msgstr "Yetishmovchilik bor"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_catalog__id
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_inventory__id
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__id
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__id
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_workspace__id
+#: model:ir.model.fields,field_description:billo_inventory.field_stock_warehouse__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__in_picking_ids
+msgid "In Picking"
+msgstr "Qabul hujjati"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+#: model:ir.model.fields.selection,name:billo_inventory.selection__billo_transfer__state__shipped
+msgid "In transit"
+msgstr "Yo‘lda"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Inside the legal entity"
+msgstr "Yuridik shaxs ichida"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Internal transfers"
+msgstr "Ichki ko‘chirishlar"
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "Invalid document line."
+msgstr "Hujjat satri noto‘g‘ri."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "Invalid document."
+msgstr "Hujjat noto‘g‘ri."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "Invalid expiry date."
+msgstr "Yaroqlilik muddati noto‘g‘ri."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "Invalid pagination."
+msgstr "Sahifalash parametrlari noto‘g‘ri."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "Invalid product or quantity."
+msgstr "Mahsulot yoki miqdor noto‘g‘ri."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Inventory adjustments"
+msgstr "Inventarizatsiya"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__kind
+msgid "Kind"
+msgstr "Turi"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__write_uid
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__write_uid
+msgid "Last Updated by"
+msgstr "Oxirgi o‘zgartirgan"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__write_date
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__write_date
+msgid "Last Updated on"
+msgstr "Oxirgi o‘zgarish sanasi"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__line_ids
+msgid "Line"
+msgstr "Satr"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Lot"
+msgstr "Partiya"
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid ""
+"Lot %(lot)s of %(product)s already exists with the expiry date %(date)s."
+msgstr "%(product)s uchun %(lot)s partiyasi %(date)s muddat bilan allaqachon mavjud."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+msgid "Lot number"
+msgstr "Partiya raqami"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Lots"
+msgstr "Partiyalar"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Lots and expiry"
+msgstr "Partiya va muddat"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Lots:"
+msgstr "Partiyalar:"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Low stock"
+msgstr "Kam qolgan"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__name
+msgid "Name"
+msgstr "Nomi"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Negative"
+msgstr "Manfiy"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+msgid "New receipt"
+msgstr "Yangi kirim"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+msgid "New transfer"
+msgstr "Yangi ko‘chirish"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "No documents yet."
+msgstr "Hozircha hujjatlar yo‘q."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "No inventory adjustments yet."
+msgstr "Hozircha inventarizatsiya yo‘q."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "No lot in this list."
+msgstr "Bu ro‘yxatda partiya yo‘q."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+msgid "No product found. Create it in the Products section first."
+msgstr "Mahsulot topilmadi. Avval uni Mahsulotlar bo‘limida yarating."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "No product is running low."
+msgstr "Kam qolgan mahsulot yo‘q."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "No product with lots in this warehouse."
+msgstr "Bu omborda partiyali mahsulot yo‘q."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "No stock for \"%(query)s\" in this warehouse."
+msgstr "Bu omborda «%(query)s» bo‘yicha qoldiq yo‘q."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "No transfers yet."
+msgstr "Hali ko‘chirish yo‘q."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "No warehouse"
+msgstr "Ombor yo‘q"
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid ""
+"Not enough %(product)s in %(warehouse)s: %(available)s of %(qty)s available."
+msgstr "%(warehouse)s omborida %(product)s yetarli emas: %(qty)s dan %(available)s mavjud."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__note
+msgid "Note"
+msgstr "Izoh"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Nothing more will arrive: record the rest as a shortage"
+msgstr "Boshqa kelmaydi: qolganini yetishmovchilik deb yozish"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "On hand"
+msgstr "Mavjud"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+msgid ""
+"Only for products that have no stock history in this warehouse yet. Goods "
+"that arrive later are registered with a receipt."
+msgstr "Faqat shu omborda hali harakatlar tarixi bo‘lmagan mahsulotlar uchun. Keyin kelgan tovar kirim hujjati bilan rasmiylashtiriladi."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "Only inventory managers can enter opening balances."
+msgstr "Boshlang‘ich qoldiqni faqat ombor menejerlari kirita oladi."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "Only the accountant approves transfers between legal entities."
+msgstr "Yuridik shaxslararo ko‘chirishni faqat buxgalter tasdiqlaydi."
+
+#. module: billo_inventory
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Opening balance"
+msgstr "Boshlang‘ich qoldiq"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+msgid "Opening balance applied."
+msgstr "Boshlang‘ich qoldiq kiritildi."
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__out_picking_id
+msgid "Out Picking"
+msgstr "Jo‘natish hujjati"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Partner"
+msgstr "Kontragent"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.js:0
+msgid "Planned"
+msgstr "Rejada"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__product_id
+msgid "Product"
+msgstr "Mahsulot"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Product stock and transfers between branches."
+msgstr "Mahsulot qoldiqlari va filiallararo harakatlar."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+msgid "Quantity"
+msgstr "Miqdor"
+
+#. module: billo_inventory
+#: model:ir.model.fields.selection,name:billo_inventory.selection__billo_transfer__state__approved
+msgid "Ready to ship"
+msgstr "Jo‘natishga tayyor"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Reason"
+msgstr "Sabab"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+msgid "Reason / comment"
+msgstr "Sabab / izoh"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Receipts"
+msgstr "Kirimlar"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Receive"
+msgstr "Qabul qilish"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Receive goods"
+msgstr "Kirim qilish"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Receive now"
+msgstr "Hozir qabul"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__qty_received
+#: model:ir.model.fields.selection,name:billo_inventory.selection__billo_transfer__state__done
+msgid "Received"
+msgstr "Qabul qilindi"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__received_at
+msgid "Received At"
+msgstr "Qabul vaqti"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__received_by
+msgid "Received By"
+msgstr "Qabul qilgan"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Received by"
+msgstr "Qabul qilgan"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.js:0
+msgid "Received: the stock is updated."
+msgstr "Qabul qilindi: qoldiq yangilandi."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+msgid "Remove"
+msgstr "O‘chirish"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__qty
+msgid "Requested"
+msgstr "So‘ralgan"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Reserved"
+msgstr "Band qilingan"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Responsible"
+msgstr "Mas’ul"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Route"
+msgstr "Yo‘nalish"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Running low"
+msgstr "Kam qoldi"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "STIR"
+msgstr "STIR"
+
+#. module: billo_inventory
+#: model:ir.model.fields.selection,name:billo_inventory.selection__billo_transfer__kind__internal
+msgid "Same legal entity"
+msgstr "Bitta yuridik shaxs"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+msgid "Same legal entity: an internal transfer through the transit location."
+msgstr "Bitta yuridik shaxs: tranzit joylashuvi orqali ichki ko‘chirish."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+msgid "Scan a barcode or search a product"
+msgstr "Shtrix-kodni skanerlang yoki mahsulotni qidiring"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Search the warehouse..."
+msgstr "Ombordan qidirish..."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Ship"
+msgstr "Jo‘natish"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__qty_shipped
+msgid "Shipped"
+msgstr "Jo‘natildi"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__shipped_at
+msgid "Shipped At"
+msgstr "Jo‘natilgan vaqt"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__shipped_by
+msgid "Shipped By"
+msgstr "Jo‘natgan"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Shipped by"
+msgstr "Jo‘natgan"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.js:0
+msgid "Shipped: the goods are in transit."
+msgstr "Jo‘natildi: tovar yo‘lda."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__qty_shortage
+msgid "Shortage"
+msgstr "Yetishmovchilik"
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "Some products do not exist anymore."
+msgstr "Ba’zi mahsulotlar endi mavjud emas."
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__source_warehouse_id
+msgid "Source Warehouse"
+msgstr "Jo‘natuvchi ombor"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__source_company_id
+msgid "Source company"
+msgstr "Jo‘natuvchi kompaniya"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.xml:0
+msgid "Source document"
+msgstr "Asos hujjat"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__state
+msgid "State"
+msgstr "Holat"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Status"
+msgstr "Holat"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Stock"
+msgstr "Qoldiq"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Stock documents"
+msgstr "Ombor hujjatlari"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+msgid "Supplier (optional)"
+msgstr "Yetkazib beruvchi (ixtiyoriy)"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid ""
+"The active branch has no warehouse you can access. Select another branch or "
+"ask an administrator."
+msgstr "Faol filialda sizga ruxsat berilgan ombor yo‘q. Boshqa filialni tanlang yoki administratorga murojaat qiling."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "The company %s has no transit location."
+msgstr "%s kompaniyasida tranzit joylashuvi yo‘q."
+
+#. module: billo_inventory
+#: model:ir.model.fields,help:billo_inventory.field_billo_transfer__dest_company_id
+#: model:ir.model.fields,help:billo_inventory.field_billo_transfer__source_company_id
+msgid "The company is automatically set from your user preferences."
+msgstr "Kompaniya foydalanuvchi sozlamalaridan avtomatik olinadi."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "The lot number is too long (max. 64 characters)."
+msgstr "Partiya raqami juda uzun (ko‘pi bilan 64 belgi)."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "The partner does not exist."
+msgstr "Kontragent mavjud emas."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "The quantity of %(product)s must be greater than zero."
+msgstr "%(product)s miqdori noldan katta bo‘lishi kerak."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "The receipt needs extra confirmation."
+msgstr "Qabul qo‘shimcha tasdiq talab qiladi."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid ""
+"The receipt needs extra confirmation. Open it in Inventory to finish it."
+msgstr "Kirim qo‘shimcha tasdiq talab qiladi. Uni Ombor ilovasida ochib yakunlang."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "The shipment needs extra confirmation."
+msgstr "Jo‘natish qo‘shimcha tasdiq talab qiladi."
+
+#. module: billo_inventory
+#: model:ir.model.constraint,message:billo_inventory.constraint_billo_transfer_different_warehouses
+msgid "The source and the destination must be different warehouses."
+msgstr "Jo‘natuvchi va qabul qiluvchi ombor har xil bo‘lishi kerak."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "The transfer %s is not in transit."
+msgstr "%s ko‘chirish yo‘lda emas."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "The transfer %s is not ready to ship."
+msgstr "%s ko‘chirish jo‘natishga tayyor emas."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "The warehouse %s has no receipt operation type."
+msgstr "%s omborida kirim operatsiyasi turi yo‘q."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "This document is not available."
+msgstr "Bu hujjat mavjud emas yoki unga ruxsat yo‘q."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "This transfer cannot be cancelled anymore."
+msgstr "Bu ko‘chirishni endi bekor qilib bo‘lmaydi."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "This transfer is not available."
+msgstr "Bu ko‘chirish mavjud emas."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "This warehouse is empty. Register a receipt or an opening balance."
+msgstr "Ombor bo‘sh. Kirim yoki boshlang‘ich qoldiqni kiriting."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "To"
+msgstr "Gacha"
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "Too many lines in one document (max. %s)."
+msgstr "Bitta hujjatda satrlar juda ko‘p (ko‘pi bilan %s)."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Total stock"
+msgstr "Umumiy qoldiq"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__transfer_id
+msgid "Transfer"
+msgstr "Ko‘chirish"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.js:0
+msgid "Transfer approved."
+msgstr "Ko‘chirish tasdiqlandi."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.js:0
+msgid "Transfer cancelled."
+msgstr "Ko‘chirish bekor qilindi."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Transfers"
+msgstr "Ko‘chirishlar"
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__transit_location_id
+msgid "Transit Location"
+msgstr "Tranzit joylashuvi"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Type"
+msgstr "Turi"
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "Unknown document type."
+msgstr "Noma’lum hujjat turi."
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "Unknown filter."
+msgstr "Noma’lum filtr."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+msgid "Validate receipt"
+msgstr "Kirimni tasdiqlash"
+
+#. module: billo_inventory
+#: model:ir.model.fields.selection,name:billo_inventory.selection__billo_transfer__state__to_approve
+msgid "Waiting for the accountant"
+msgstr "Buxgalter tasdig‘ini kutmoqda"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid ""
+"Waiting for the accountant: the goods can be shipped after the approval."
+msgstr "Buxgalter tasdig‘i kutilmoqda: tovar tasdiqdan keyin jo‘natiladi."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+#: model:ir.actions.client,name:billo_inventory.action_billo_stock
+#: model:ir.model,name:billo_inventory.model_stock_warehouse
+#: model:ir.ui.menu,name:billo_inventory.menu_billo_stock
+msgid "Warehouse"
+msgstr "Ombor"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Warehouses"
+msgstr "Omborlar"
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "You are not allowed to manage the warehouse."
+msgstr "Sizga omborni boshqarishga ruxsat berilmagan."
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "expired"
+msgstr "muddati o‘tgan"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "in this warehouse, pcs"
+msgstr "shu omborda, dona"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "needs restocking"
+msgstr "to‘ldirish kerak"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "this month"
+msgstr "joriy oy"

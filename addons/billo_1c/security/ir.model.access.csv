@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_billo_onec_package_system,billo.onec.package system,model_billo_onec_package,base.group_system,1,0,0,0

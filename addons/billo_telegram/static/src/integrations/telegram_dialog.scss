@@ -1,0 +1,35 @@
+.billo-telegram-dialog {
+    .billo-telegram-dialog__grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 16px;
+        label {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+    }
+    .billo-telegram-dialog__checks,
+    .billo-telegram-dialog__counts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        margin: 12px 0;
+    }
+    .billo-telegram-dialog__hint {
+        font-size: 13px;
+        color: #61747B;
+    }
+    .billo-telegram-dialog__problem {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 0;
+        border-top: 1px solid #E3EBEE;
+        > div {
+            flex: 1;
+        }
+    }
+}

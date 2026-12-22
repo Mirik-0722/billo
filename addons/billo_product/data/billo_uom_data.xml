@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Runs on every install/update, after languages are loaded. -->
+    <function model="uom.uom" name="_billo_set_unit_names"/>
+</odoo>

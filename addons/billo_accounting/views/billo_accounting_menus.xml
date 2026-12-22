@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_billo_accounting" model="ir.actions.client">
+        <field name="name">Accounting</field>
+        <field name="tag">billo.app</field>
+        <field name="path">billo-accounting</field>
+        <field name="params" eval="{'page': 'accounting'}"/>
+    </record>
+    <menuitem id="menu_billo_accounting"
+              name="Accounting"
+              parent="billo_web.menu_billo_root"
+              sequence="60"
+              groups="billo_core.group_billo_network_head,billo_core.group_billo_accountant"
+              action="action_billo_accounting"/>
+</odoo>

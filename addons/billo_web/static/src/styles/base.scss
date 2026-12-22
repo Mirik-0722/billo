@@ -1,0 +1,1459 @@
+// Billo shell and shared components. Values come from the Figma design
+// (docs/design.md). Everything is scoped under .billo-app (and the overlay
+// classes .billo-dialog / .billo-dropdown) so other Odoo screens are untouched.
+
+// The Billo app replaces Odoo's top bar with its own sidebar and header.
+body:has(.o_action_manager > .billo-app) .o_navbar {
+    display: none !important;
+}
+// Odoo lays out every action as a column (``html .o_web_client >
+// .o_action_manager > .o_action``); Billo needs sidebar + content side by side.
+html .o_web_client > .o_action_manager > .billo-app.o_action {
+    flex-flow: row nowrap;
+}
+
+@mixin billo-wordmark($size) {
+    font-weight: 700;
+    font-size: $size;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+// Components used both inside the app and in dialogs.
+@mixin billo-components {
+    // ---------------------------------------------------------------- buttons
+    .btn {
+        font-family: inherit;
+    }
+    .billo-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: var(--billo-control-h);
+        padding: 0 14px;
+        border-radius: var(--billo-radius-btn);
+        font-weight: 600;
+        font-size: 14px;
+        white-space: nowrap;
+        .me-1 {
+            margin-right: 0 !important;
+        }
+    }
+    .btn-primary {
+        --btn-bg: var(--billo-primary);
+        --btn-border-color: var(--billo-primary);
+        --btn-hover-bg: var(--billo-primary-hover);
+        --btn-hover-border-color: var(--billo-primary-hover);
+        --btn-active-bg: var(--billo-primary-hover);
+        --btn-active-border-color: var(--billo-primary-hover);
+        background-color: var(--billo-primary);
+        border-color: var(--billo-primary);
+        color: #fff;
+    }
+    .btn-light,
+    .btn-secondary {
+        --btn-bg: var(--billo-surface);
+        --btn-border-color: var(--billo-border);
+        --btn-hover-bg: var(--billo-surface-2);
+        --btn-hover-border-color: var(--billo-border);
+        --btn-active-bg: var(--billo-primary-tint);
+        --btn-active-border-color: var(--billo-primary);
+        --btn-color: var(--billo-text);
+        --btn-hover-color: var(--billo-text);
+        --btn-active-color: var(--billo-primary-ink);
+        background-color: var(--billo-surface);
+        border: 1px solid var(--billo-border);
+        color: var(--billo-text);
+        &.active {
+            background-color: var(--billo-primary-tint);
+            border-color: var(--billo-primary);
+            color: var(--billo-primary-ink);
+        }
+    }
+    .billo-btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        border-radius: var(--billo-radius-sm);
+        background: none;
+        color: var(--billo-text-muted);
+        &:hover,
+        &:focus-visible {
+            background: var(--billo-surface-2);
+            color: var(--billo-primary);
+        }
+    }
+    .billo-btn-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border: 1px solid var(--billo-border);
+        border-radius: var(--billo-radius-sm);
+        background: var(--billo-surface);
+        color: var(--billo-text);
+        &:hover,
+        &:focus-visible {
+            border-color: var(--billo-primary);
+            color: var(--billo-primary);
+        }
+        &:disabled {
+            opacity: 0.45;
+        }
+    }
+    .form-control,
+    .form-select {
+        height: var(--billo-control-h);
+        border-color: var(--billo-border);
+        border-radius: var(--billo-radius-sm);
+        color: var(--billo-text);
+        font-size: 14px;
+        &:focus {
+            border-color: var(--billo-primary);
+            box-shadow: 0 0 0 3px rgba(8, 127, 91, 0.12);
+        }
+    }
+
+    // ------------------------------------------------------------------ state
+    .billo-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 6px;
+        padding: 48px 16px;
+        color: var(--billo-text-muted);
+        &.billo-state--compact {
+            padding: 20px 12px;
+        }
+        &.billo-state--error .billo-state__icon,
+        &.billo-state--offline .billo-state__icon {
+            color: var(--billo-danger);
+        }
+        &.billo-state--forbidden .billo-state__icon {
+            color: var(--billo-attention);
+        }
+    }
+    .billo-state__icon {
+        font-size: 32px;
+        margin-bottom: 4px;
+    }
+    .billo-state__title {
+        font-weight: 600;
+        color: var(--billo-text);
+        font-size: 16px;
+    }
+    .billo-state__message {
+        max-width: 520px;
+    }
+    .billo-state__actions {
+        margin-top: 10px;
+        display: flex;
+        gap: 8px;
+    }
+
+    // ------------------------------------------------------------------ table
+    .billo-table-wrap {
+        background: var(--billo-surface);
+        border: 1px solid var(--billo-border);
+        border-radius: var(--billo-radius);
+        overflow-x: auto;
+    }
+    .billo-table {
+        width: 100%;
+        border-collapse: collapse;
+        // Figma (Ombor, Mijozlar, Buxgalteriya…): head 44 px / 12 px semibold,
+        // rows 58 px / 13 px, 13 px side padding. Products uses --lg.
+        th,
+        td {
+            padding: 0 13px;
+            border-bottom: 1px solid var(--billo-border);
+            vertical-align: middle;
+        }
+        th {
+            position: sticky;
+            top: 0;
+            height: 44px;
+            background: var(--billo-surface-2);
+            font-weight: 600;
+            font-size: 12px;
+            color: var(--billo-text-muted);
+            white-space: nowrap;
+        }
+        td {
+            height: 58px;
+            padding-top: 6px;
+            padding-bottom: 6px;
+            font-size: 13px;
+        }
+        &.billo-table--lg {
+            th,
+            td {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            th {
+                font-size: 13px;
+            }
+            td {
+                height: 64px;
+                font-size: 14px;
+            }
+        }
+        tbody tr:last-child td {
+            border-bottom: 0;
+        }
+        .billo-table__row--clickable {
+            cursor: pointer;
+            &:hover,
+            &:focus-visible {
+                background: var(--billo-surface-muted);
+                outline: none;
+            }
+        }
+        .billo-table__row--muted {
+            color: var(--billo-text-muted);
+        }
+    }
+    .billo-badge {
+        display: inline-flex;
+        align-items: center;
+        height: 26px;
+        padding: 0 10px;
+        border-radius: 13px;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+        background: var(--billo-surface-2);
+        color: var(--billo-text-muted);
+        &.billo-badge--success {
+            background: var(--billo-success-soft);
+            color: var(--billo-success);
+        }
+        &.billo-badge--warning {
+            background: var(--billo-warning-soft);
+            color: var(--billo-warning);
+        }
+        &.billo-badge--danger {
+            background: var(--billo-danger-soft);
+            color: var(--billo-danger);
+        }
+        &.billo-badge--primary {
+            background: var(--billo-primary-soft);
+            color: var(--billo-primary-ink);
+        }
+        // Figma Mahsulotlar: stock pill 80 px, MXIK pill 108 px, text centred.
+        &.billo-badge--pill {
+            justify-content: center;
+            min-width: 80px;
+        }
+        &.billo-badge--pill-lg {
+            justify-content: center;
+            min-width: 108px;
+        }
+    }
+    .billo-status {
+        font-weight: 600;
+        &.billo-status--success {
+            color: var(--billo-primary);
+        }
+        &.billo-status--warning {
+            color: var(--billo-attention);
+        }
+        &.billo-status--danger {
+            color: var(--billo-danger);
+        }
+    }
+    .billo-num {
+        white-space: nowrap;
+    }
+
+    // ----------------------------------------------------------------- search
+    .billo-search {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    .billo-search__icon {
+        position: absolute;
+        left: 13px;
+        color: var(--billo-text-muted);
+        pointer-events: none;
+    }
+    .billo-search__input {
+        height: var(--billo-control-h);
+        padding-left: 41px;
+        padding-right: 36px;
+        border-radius: var(--billo-radius-sm);
+        border-color: var(--billo-border);
+        background: var(--billo-surface);
+        &::placeholder {
+            color: var(--billo-text-muted);
+        }
+    }
+    // Figma Mijozlar / Ombor: search field without an icon.
+    .billo-search--plain .billo-search__input {
+        padding-left: 13px;
+    }
+    .billo-search__clear {
+        position: absolute;
+        right: 4px;
+        color: var(--billo-text-muted);
+    }
+    .billo-pager {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: auto;
+    }
+    .billo-pager__value {
+        color: var(--billo-text-muted);
+        white-space: nowrap;
+    }
+}
+
+.billo-app {
+    display: flex;
+    height: 100%;
+    min-height: 0;
+    background: var(--billo-bg);
+    color: var(--billo-text);
+    font-family: var(--billo-font);
+    font-size: 14px;
+    line-height: 1.25;
+    -webkit-font-smoothing: antialiased;
+
+    a {
+        color: var(--billo-primary);
+    }
+    .text-muted {
+        color: var(--billo-text-muted) !important;
+    }
+
+    // ------------------------------------------------------------------ brand
+    .billo-logo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 33px;
+        width: 33px;
+        height: 33px;
+        border-radius: 10px;
+        background: var(--billo-brand);
+        color: #fff;
+        font-weight: 700;
+        font-size: 23px;
+        line-height: 1;
+        padding-bottom: 3px;
+    }
+    .billo-wordmark {
+        @include billo-wordmark(30px);
+        color: var(--billo-brand);
+    }
+    .billo-wordmark--sm {
+        font-size: 18px;
+        color: var(--billo-primary);
+    }
+
+    // ---------------------------------------------------------------- sidebar
+    .billo-sidebar {
+        display: flex;
+        flex-direction: column;
+        flex: 0 0 var(--billo-sidebar-w);
+        width: var(--billo-sidebar-w);
+        min-height: 0;
+        padding: 0 15px 24px;
+        background: var(--billo-surface);
+        border-right: 1px solid var(--billo-border);
+        overflow-y: auto;
+        z-index: 6;
+    }
+    .billo-sidebar__brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex: 0 0 79px;
+        padding-left: 13px;
+    }
+    .billo-sidebar__close {
+        display: none;
+        margin-left: auto;
+        color: var(--billo-text-muted);
+    }
+    .billo-company {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        height: 64px;
+        padding: 0 12px;
+        border: 1px solid var(--billo-border);
+        border-radius: 10px;
+        background: var(--billo-surface-muted);
+        color: var(--billo-text);
+        text-align: left;
+        &:hover,
+        &:focus-visible {
+            border-color: var(--billo-primary);
+        }
+    }
+    .billo-company__avatar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--billo-primary-soft);
+        color: var(--billo-primary-ink);
+        font-weight: 700;
+        font-size: 15px;
+    }
+    .billo-company__text {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+    .billo-company__name {
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .billo-company__meta {
+        font-size: 12px;
+        color: var(--billo-text-muted);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .billo-company__caret {
+        flex: 0 0 auto;
+        color: var(--billo-text-muted);
+    }
+    .billo-sidebar__nav {
+        padding-bottom: 16px;
+    }
+    .billo-sidebar__group-title {
+        margin: 25px 0 11px;
+        padding-left: 13px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--billo-text-muted);
+    }
+    .billo-sidebar__list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+    .billo-sidebar__link {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        height: 41px;
+        padding: 0 13px;
+        border-radius: var(--billo-radius-sm);
+        color: var(--billo-text);
+        text-decoration: none;
+        .billo-icon {
+            flex: 0 0 auto;
+            color: var(--billo-text-muted);
+        }
+        &:hover,
+        &:focus-visible {
+            background: var(--billo-surface-2);
+            color: var(--billo-text);
+        }
+        &.billo-sidebar__link--active {
+            background: var(--billo-primary-soft);
+            color: var(--billo-primary);
+            font-weight: 600;
+            .billo-icon {
+                color: var(--billo-primary);
+            }
+        }
+    }
+    .billo-sidebar__user {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-top: auto;
+        padding: 16px 0 0 9px;
+    }
+    .billo-sidebar__user-text {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        min-width: 0;
+    }
+    .billo-sidebar__user-name {
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .billo-sidebar__user-role {
+        font-size: 12px;
+        color: var(--billo-text-muted);
+    }
+    .billo-sidebar-backdrop {
+        display: none;
+    }
+
+    // ------------------------------------------------------------------ shell
+    .billo-shell {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-width: 0;
+        min-height: 0;
+    }
+    .billo-scroll {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+    }
+    .billo-main {
+        flex: 1 0 auto;
+        min-width: 0;
+        padding: 28px var(--billo-content-pad) 32px;
+    }
+
+    // ----------------------------------------------------------------- header
+    .billo-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 0 0 var(--billo-header-h);
+        height: var(--billo-header-h);
+        padding: 0 var(--billo-content-pad);
+        background: var(--billo-surface);
+        border-bottom: 1px solid var(--billo-border);
+        position: relative;
+        z-index: 3;
+    }
+    .billo-header .billo-header__menu-toggle,
+    .billo-header .billo-header__logo {
+        display: none;
+    }
+    .billo-breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+    }
+    .billo-breadcrumb__root {
+        color: var(--billo-text-muted);
+    }
+    .billo-breadcrumb__sep {
+        flex: 0 0 auto;
+        color: var(--billo-text-muted);
+    }
+    .billo-breadcrumb__current {
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .billo-header__actions {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        margin-left: auto;
+    }
+    .billo-header__icon-btn {
+        padding: 0;
+        border: 0;
+        color: var(--billo-text-muted);
+        &:hover,
+        &:focus-visible {
+            color: var(--billo-text);
+        }
+    }
+    .billo-quicksearch {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 206px;
+        height: 38px;
+        border: 1px solid var(--billo-border);
+        border-radius: var(--billo-radius-sm);
+        background: var(--billo-bg);
+        &:focus-within {
+            border-color: var(--billo-primary);
+            background: var(--billo-surface);
+        }
+    }
+    .billo-quicksearch__icon {
+        position: absolute;
+        left: 12px;
+        color: var(--billo-text-muted);
+        pointer-events: none;
+    }
+    .billo-quicksearch__input {
+        width: 100%;
+        height: 100%;
+        padding: 0 56px 0 39px;
+        border: 0;
+        background: transparent;
+        font-size: 13px;
+        color: var(--billo-text);
+        outline: none;
+        &::placeholder {
+            color: var(--billo-text-muted);
+        }
+        &::-webkit-search-cancel-button {
+            display: none;
+        }
+    }
+    .billo-quicksearch__kbd {
+        position: absolute;
+        right: 12px;
+        padding: 0;
+        background: none;
+        box-shadow: none;
+        font-family: inherit;
+        font-size: 13px;
+        color: var(--billo-text-muted);
+        pointer-events: none;
+    }
+    .billo-quicksearch__list {
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 0;
+        width: 260px;
+        max-height: 320px;
+        overflow-y: auto;
+        margin: 0;
+        padding: 6px;
+        list-style: none;
+        background: var(--billo-surface);
+        border: 1px solid var(--billo-border);
+        border-radius: 10px;
+        box-shadow: var(--billo-shadow-lg);
+        z-index: 10;
+    }
+    .billo-quicksearch__item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        height: 38px;
+        padding: 0 10px;
+        border: 0;
+        border-radius: var(--billo-radius-sm);
+        background: none;
+        color: var(--billo-text);
+        text-align: left;
+        .billo-icon {
+            color: var(--billo-text-muted);
+        }
+        &.billo-quicksearch__item--active,
+        &:hover {
+            background: var(--billo-primary-soft);
+            color: var(--billo-primary-ink);
+        }
+    }
+    .billo-quicksearch__empty {
+        padding: 10px;
+        color: var(--billo-text-muted);
+    }
+    .billo-avatar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--billo-primary-soft);
+        color: var(--billo-primary);
+        font-weight: 600;
+        font-size: 14px;
+        &.billo-avatar--lg {
+            flex-basis: 40px;
+            width: 40px;
+            height: 40px;
+        }
+    }
+
+    // ----------------------------------------------------------------- footer
+    .billo-footer {
+        display: flex;
+        align-items: center;
+        gap: 27px;
+        flex: 0 0 var(--billo-footer-h);
+        height: var(--billo-footer-h);
+        padding: 0 var(--billo-content-pad);
+        border-top: 1px solid var(--billo-border);
+        background: var(--billo-surface);
+        color: var(--billo-text-muted);
+        font-size: 13px;
+    }
+    .billo-footer__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0;
+        border: 0;
+        font-size: 13px;
+        color: var(--billo-text-muted);
+        text-decoration: none;
+        &:hover,
+        &:focus-visible {
+            color: var(--billo-text);
+        }
+        & + & {
+            margin-left: 14px;
+        }
+    }
+
+    // ------------------------------------------------------------------ page
+    .billo-page {
+        max-width: 1600px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+    .billo-page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 2px;
+    }
+    .billo-page-header__title {
+        margin: 0;
+        font-size: 28px;
+        line-height: 34px;
+        font-weight: 700;
+        color: var(--billo-text);
+    }
+    .billo-page-header__subtitle {
+        margin: 7px 0 0;
+        color: var(--billo-text-muted);
+    }
+    .billo-page-header__actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding-top: 9px;
+    }
+    .billo-section-title {
+        font-size: 17px;
+        font-weight: 600;
+        margin: 4px 0 0;
+    }
+    .billo-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        > .billo-search {
+            flex: 0 1 360px;
+        }
+    }
+    .billo-grid {
+        display: grid;
+        gap: var(--billo-gap);
+        &.billo-grid--2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        &.billo-grid--3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        &.billo-grid--4 {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+    // Panel (Figma "Katalog", "Panel"): white card that holds tabs, a toolbar,
+    // a flush table and a footer.
+    .billo-panel {
+        min-width: 0;
+        background: var(--billo-surface);
+        border: 1px solid var(--billo-border);
+        border-radius: var(--billo-radius);
+        > .billo-state {
+            border: 0;
+        }
+        .billo-table-wrap {
+            border: 0;
+            border-radius: 0;
+        }
+    }
+    .billo-panel__tabs {
+        padding: 16px 19px 0;
+    }
+    .billo-panel__toolbar {
+        padding: 17px 19px 17px 18px;
+        > .billo-search {
+            flex: 0 1 360px;
+        }
+        .billo-select {
+            width: 185px;
+            min-width: 0;
+        }
+    }
+    .billo-panel__footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 53px;
+        padding: 6px 19px;
+        border-top: 1px solid var(--billo-border);
+        font-size: 13px;
+        color: var(--billo-text-muted);
+    }
+    // List item: icon tile, title and a muted second line (Figma product row).
+    .billo-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+    }
+    .billo-item__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 36px;
+        height: 36px;
+        border-radius: 9px;
+        background: var(--billo-primary-tint);
+        color: var(--billo-primary);
+    }
+    .billo-item__text {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+    }
+    .billo-item__title {
+        font-weight: 600;
+        color: var(--billo-text);
+    }
+    .billo-item__sub {
+        font-size: 12px;
+        color: var(--billo-text-muted);
+        white-space: nowrap;
+    }
+    // Smaller row item: bare 19 px glyph, 13 px title (Figma Ombor rows).
+    .billo-item--sm {
+        .billo-item__glyph {
+            flex: 0 0 auto;
+            margin-left: 3px;
+            color: var(--billo-primary);
+        }
+        .billo-item__title {
+            font-size: 13px;
+        }
+    }
+    // Text filters next to a search box (Figma Ombor: "Barchasi  Kam qolgan").
+    .billo-filter-links {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        margin-left: 54px;
+    }
+    .billo-filter-link {
+        padding: 0;
+        border: 0;
+        background: none;
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--billo-text-muted);
+        &:hover,
+        &:focus-visible {
+            color: var(--billo-primary);
+        }
+        &.billo-filter-link--active {
+            color: var(--billo-primary);
+        }
+    }
+    .billo-card {
+        background: var(--billo-surface);
+        border: 1px solid var(--billo-border);
+        border-radius: var(--billo-radius);
+        padding: 20px;
+        min-width: 0;
+    }
+    .billo-card__title {
+        font-size: 17px;
+        line-height: 21px;
+        font-weight: 600;
+        color: var(--billo-text);
+        margin: 0 0 14px;
+        &.billo-card__title--sub {
+            margin-bottom: 8px;
+        }
+    }
+    .billo-card__subtitle {
+        margin: 0;
+        font-size: 13px;
+        color: var(--billo-text-muted);
+    }
+    // Card whose table runs edge to edge (Figma "Oxirgi savdolar").
+    .billo-card--flush {
+        padding: 0;
+        overflow: hidden;
+        .billo-table-wrap {
+            border: 0;
+            border-radius: 0;
+        }
+    }
+    .billo-card__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 18px 20px 17px;
+        .billo-card__title {
+            margin: 0;
+            line-height: 21px;
+        }
+    }
+    // Header select that looks like a Figma button: chevron on the left,
+    // semibold label (Figma "Barcha filiallar", "Bugun").
+    .billo-select-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        height: var(--billo-control-h);
+        margin: 0;
+    }
+    .billo-select-btn__icon {
+        position: absolute;
+        left: 14px;
+        color: var(--billo-text);
+        pointer-events: none;
+    }
+    .billo-select-btn__input {
+        height: 100%;
+        max-width: 240px;
+        padding: 0 18px 0 39px;
+        border: 1px solid var(--billo-border);
+        border-radius: var(--billo-radius-btn);
+        background: var(--billo-surface);
+        font: inherit;
+        font-weight: 600;
+        color: var(--billo-text);
+        appearance: none;
+        cursor: pointer;
+        &:hover {
+            background: var(--billo-surface-2);
+        }
+        &:focus-visible {
+            outline: none;
+            border-color: var(--billo-primary);
+            box-shadow: 0 0 0 3px rgba(8, 127, 91, 0.12);
+        }
+    }
+    .billo-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        li + li {
+            margin-top: 8px;
+        }
+    }
+    .billo-tile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px;
+        border: 1px solid var(--billo-border);
+        border-radius: var(--billo-radius);
+        background: var(--billo-surface);
+        color: var(--billo-text);
+        text-align: left;
+        font-weight: 600;
+        &:hover,
+        &:focus-visible {
+            border-color: var(--billo-primary);
+            color: var(--billo-primary-ink);
+        }
+    }
+    .billo-tile__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: var(--billo-primary-tint);
+        color: var(--billo-primary);
+    }
+
+    // Buttons, form controls, states, tables, badges, search and pager are
+    // shared with dialogs (rendered outside .billo-app): see billo-components.
+    @include billo-components;
+
+    // ------------------------------------------------------------------- tabs
+    .billo-tabs {
+        display: flex;
+        gap: 40px;
+        border-bottom: 1px solid var(--billo-border);
+        overflow-x: auto;
+    }
+    .billo-tabs__tab {
+        position: relative;
+        padding: 0 0 15px;
+        border: 0;
+        background: none;
+        font-weight: 600;
+        color: var(--billo-text-muted);
+        white-space: nowrap;
+        .fa,
+        .billo-icon {
+            display: none;
+        }
+        &:hover,
+        &:focus-visible {
+            color: var(--billo-text);
+        }
+        &.billo-tabs__tab--active {
+            color: var(--billo-primary);
+            &::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: -1px;
+                height: 3px;
+                background: var(--billo-primary);
+            }
+        }
+    }
+
+    // -------------------------------------------------------------------- kpi
+    // Cards take the design colours in order (green, blue, amber, purple);
+    // a page can force one with the ``variant`` prop.
+    .billo-kpi {
+        --kpi-bg: var(--billo-kpi-green-bg);
+        --kpi-border: var(--billo-kpi-green-border);
+        --kpi-value: var(--billo-kpi-green-value);
+        --kpi-icon: var(--billo-kpi-green-icon);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-height: 132px;
+        min-width: 0;
+        padding: 23px 18px 16px;
+        background: var(--kpi-bg);
+        border: 1px solid var(--kpi-border);
+        border-radius: var(--billo-radius);
+        color: var(--billo-text);
+        text-align: left;
+        &:nth-child(4n + 2) {
+            --kpi-bg: var(--billo-kpi-blue-bg);
+            --kpi-border: var(--billo-kpi-blue-border);
+            --kpi-value: var(--billo-kpi-blue-value);
+            --kpi-icon: var(--billo-kpi-blue-icon);
+        }
+        &:nth-child(4n + 3) {
+            --kpi-bg: var(--billo-kpi-amber-bg);
+            --kpi-border: var(--billo-kpi-amber-border);
+            --kpi-value: var(--billo-kpi-amber-value);
+            --kpi-icon: var(--billo-kpi-amber-icon);
+        }
+        &:nth-child(4n + 4) {
+            --kpi-bg: var(--billo-kpi-purple-bg);
+            --kpi-border: var(--billo-kpi-purple-border);
+            --kpi-value: var(--billo-kpi-purple-value);
+            --kpi-icon: var(--billo-kpi-purple-icon);
+        }
+        @each $variant in green, blue, amber, purple {
+            &.billo-kpi--#{$variant} {
+                --kpi-bg: var(--billo-kpi-#{$variant}-bg);
+                --kpi-border: var(--billo-kpi-#{$variant}-border);
+                --kpi-value: var(--billo-kpi-#{$variant}-value);
+                --kpi-icon: var(--billo-kpi-#{$variant}-icon);
+            }
+        }
+        &.billo-kpi--clickable:hover,
+        &.billo-kpi--clickable:focus-visible {
+            border-color: var(--kpi-value);
+        }
+    }
+    .billo-kpi__head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    .billo-kpi__label {
+        font-weight: 600;
+        padding-right: 44px;
+    }
+    .billo-kpi__icon {
+        position: absolute;
+        top: 16px;
+        right: 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: var(--kpi-icon);
+        color: var(--kpi-value);
+    }
+    .billo-kpi__value {
+        margin-top: 8px;
+        font-size: 30px;
+        line-height: 36px;
+        font-weight: 700;
+        color: var(--kpi-value);
+        overflow-wrap: anywhere;
+    }
+    .billo-kpi__hint {
+        margin-top: auto;
+        padding-top: 12px;
+        font-size: 13px;
+        color: var(--billo-text-muted);
+    }
+
+    // ------------------------------------------------------------- responsive
+    @include media-breakpoint-down(xl) {
+        .billo-quicksearch {
+            width: 170px;
+        }
+    }
+    @include media-breakpoint-down(lg) {
+        --billo-content-pad: 20px;
+        .billo-grid.billo-grid--4 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .billo-grid--3 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        // Off-canvas sidebar
+        .billo-sidebar {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            transform: translateX(-105%);
+            transition: transform 0.2s ease;
+            box-shadow: var(--billo-shadow-lg);
+            &.billo-sidebar--open {
+                transform: translateX(0);
+            }
+        }
+        .billo-sidebar__close {
+            display: inline-flex;
+        }
+        .billo-sidebar-backdrop {
+            display: block;
+            position: fixed;
+            inset: 0;
+            background: rgba(24, 43, 42, 0.35);
+            z-index: 5;
+        }
+        .billo-header {
+            gap: 10px;
+        }
+        .billo-header .billo-header__menu-toggle {
+            display: inline-flex;
+            flex: 0 0 auto;
+        }
+        .billo-header__actions {
+            gap: 16px;
+        }
+        .billo-main {
+            padding-top: 20px;
+        }
+    }
+    @include media-breakpoint-down(md) {
+        --billo-content-pad: 12px;
+        .billo-header .billo-header__logo {
+            display: inline-flex;
+        }
+        .billo-breadcrumb__root,
+        .billo-breadcrumb__sep,
+        .billo-quicksearch {
+            display: none;
+        }
+        .billo-grid.billo-grid--2,
+        .billo-grid.billo-grid--3 {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .billo-grid.billo-grid--4 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .billo-main {
+            padding-top: 16px;
+            padding-bottom: 20px;
+        }
+        .billo-page {
+            gap: 16px;
+        }
+        .billo-page-header__title {
+            font-size: 22px;
+            line-height: 28px;
+        }
+        .billo-page-header__actions {
+            padding-top: 0;
+        }
+        .billo-kpi {
+            min-height: 112px;
+            padding: 16px 14px 14px;
+        }
+        .billo-kpi__value {
+            font-size: 22px;
+            line-height: 28px;
+        }
+        .billo-kpi__icon {
+            top: 12px;
+            right: 12px;
+            width: 30px;
+            height: 30px;
+        }
+        .billo-footer {
+            gap: 12px;
+        }
+        .billo-footer__copy {
+            display: none;
+        }
+        // Stacked "card" rows instead of a wide table on phones.
+        .billo-table--stack {
+            thead {
+                display: none;
+            }
+            tr {
+                display: block;
+                padding: 8px 0;
+                border-bottom: 1px solid var(--billo-border);
+            }
+            td {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                height: auto;
+                border: 0;
+                padding: 4px 14px;
+                text-align: right;
+                &::before {
+                    content: attr(data-label);
+                    color: var(--billo-text-muted);
+                    font-weight: 500;
+                    text-align: left;
+                }
+            }
+        }
+    }
+}
+
+// Dialogs are rendered in an overlay outside of .billo-app.
+.billo-dialog {
+    font-family: var(--billo-font);
+    color: var(--billo-text);
+    @include billo-components;
+    .btn-primary {
+        background-color: var(--billo-primary);
+        border-color: var(--billo-primary);
+        &:hover,
+        &:focus-visible {
+            background-color: var(--billo-primary-hover);
+            border-color: var(--billo-primary-hover);
+        }
+    }
+    .billo-btn {
+        border-radius: var(--billo-radius-btn);
+        font-weight: 600;
+    }
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--billo-primary);
+        box-shadow: 0 0 0 3px rgba(8, 127, 91, 0.12);
+    }
+    .billo-num {
+    }
+    .billo-logo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 33px;
+        height: 33px;
+        border-radius: 10px;
+        background: var(--billo-brand);
+        color: #fff;
+        font-weight: 700;
+        font-size: 23px;
+        padding-bottom: 3px;
+    }
+    .billo-wordmark {
+        @include billo-wordmark(30px);
+        color: var(--billo-brand);
+    }
+    // Label / value list used by detail dialogs (document, profile...).
+    .billo-facts {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 6px 18px;
+        margin-bottom: 18px;
+        dt {
+            font-weight: 500;
+            color: var(--billo-text-muted);
+        }
+        dd {
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+    }
+    .billo-dialog__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+    .billo-dialog__table td {
+        height: 52px;
+    }
+    .billo-profile__head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+    .billo-profile__avatar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: var(--billo-primary-soft);
+        color: var(--billo-primary-ink);
+        font-weight: 700;
+    }
+    .billo-profile__tabs {
+        display: flex;
+        gap: 28px;
+        margin-bottom: 18px;
+        border-bottom: 1px solid var(--billo-border);
+    }
+    .billo-profile__tab {
+        padding: 0 0 10px;
+        border: 0;
+        border-bottom: 3px solid transparent;
+        background: none;
+        color: var(--billo-text-muted);
+        font-weight: 600;
+        &.billo-profile__tab--active {
+            color: var(--billo-primary);
+            border-bottom-color: var(--billo-primary);
+        }
+    }
+    .billo-profile__form {
+        display: flex;
+        flex-direction: column;
+        .form-label {
+            margin: 12px 0 6px;
+            font-weight: 500;
+            &:first-child {
+                margin-top: 0;
+            }
+        }
+        .form-control {
+            height: var(--billo-control-h);
+        }
+    }
+    .billo-about__brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 14px;
+    }
+    .billo-about__lead {
+        font-size: 15px;
+    }
+    .billo-about__facts {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 6px 16px;
+        dt {
+            font-weight: 500;
+            color: var(--billo-text-muted);
+        }
+        dd {
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+    }
+}
+
+// Dropdown menus are rendered in an overlay outside of .billo-app.
+.billo-dropdown {
+    min-width: 240px;
+    padding: 6px;
+    border: 1px solid var(--billo-border);
+    border-radius: 10px;
+    box-shadow: var(--billo-shadow-lg);
+    font-family: var(--billo-font);
+    font-size: 14px;
+    color: var(--billo-text);
+    .dropdown-header {
+        padding: 8px 10px 4px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--billo-text-muted);
+        &:first-child .fw-semibold {
+            font-size: 14px;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+        small {
+            letter-spacing: 0;
+            text-transform: none;
+        }
+    }
+    .billo-dropdown__item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 38px;
+        padding: 0 10px;
+        border-radius: var(--billo-radius-sm);
+        color: var(--billo-text);
+        &:hover,
+        &:focus,
+        &.focus {
+            background: var(--billo-primary-soft);
+            color: var(--billo-primary-ink);
+        }
+    }
+    .billo-dropdown__check {
+        flex: 0 0 auto;
+        color: var(--billo-primary);
+    }
+    .billo-dropdown__empty {
+        padding: 14px 10px;
+        color: var(--billo-text-muted);
+    }
+}
+.billo-dropdown--company {
+    width: 280px;
+}

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!--
+        Starting set of variant attributes. noupdate: the client edits values
+        (sizes, pack counts, weights) in Odoo; module updates never overwrite them.
+    -->
+    <record id="attribute_diaper_size" model="product.attribute">
+        <field name="name">Diaper size</field>
+        <field name="create_variant">always</field>
+        <field name="display_type">pills</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="attribute_diaper_size_nb" model="product.attribute.value">
+        <field name="name">NB (0-5 kg)</field>
+        <field name="attribute_id" ref="attribute_diaper_size"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="attribute_diaper_size_s" model="product.attribute.value">
+        <field name="name">S (3-6 kg)</field>
+        <field name="attribute_id" ref="attribute_diaper_size"/>
+        <field name="sequence">2</field>
+    </record>
+    <record id="attribute_diaper_size_m" model="product.attribute.value">
+        <field name="name">M (6-11 kg)</field>
+        <field name="attribute_id" ref="attribute_diaper_size"/>
+        <field name="sequence">3</field>
+    </record>
+    <record id="attribute_diaper_size_l" model="product.attribute.value">
+        <field name="name">L (9-14 kg)</field>
+        <field name="attribute_id" ref="attribute_diaper_size"/>
+        <field name="sequence">4</field>
+    </record>
+    <record id="attribute_diaper_size_xl" model="product.attribute.value">
+        <field name="name">XL (12-17 kg)</field>
+        <field name="attribute_id" ref="attribute_diaper_size"/>
+        <field name="sequence">5</field>
+    </record>
+    <record id="attribute_diaper_size_xxl" model="product.attribute.value">
+        <field name="name">XXL (15+ kg)</field>
+        <field name="attribute_id" ref="attribute_diaper_size"/>
+        <field name="sequence">6</field>
+    </record>
+
+    <record id="attribute_pack_count" model="product.attribute">
+        <field name="name">Pieces per pack</field>
+        <field name="create_variant">always</field>
+        <field name="display_type">pills</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="attribute_pack_count_20" model="product.attribute.value">
+        <field name="name">20 pcs</field>
+        <field name="attribute_id" ref="attribute_pack_count"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="attribute_pack_count_40" model="product.attribute.value">
+        <field name="name">40 pcs</field>
+        <field name="attribute_id" ref="attribute_pack_count"/>
+        <field name="sequence">2</field>
+    </record>
+    <record id="attribute_pack_count_60" model="product.attribute.value">
+        <field name="name">60 pcs</field>
+        <field name="attribute_id" ref="attribute_pack_count"/>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="attribute_weight" model="product.attribute">
+        <field name="name">Weight</field>
+        <field name="create_variant">always</field>
+        <field name="display_type">pills</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="attribute_weight_200" model="product.attribute.value">
+        <field name="name">200 g</field>
+        <field name="attribute_id" ref="attribute_weight"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="attribute_weight_250" model="product.attribute.value">
+        <field name="name">250 g</field>
+        <field name="attribute_id" ref="attribute_weight"/>
+        <field name="sequence">2</field>
+    </record>
+    <record id="attribute_weight_400" model="product.attribute.value">
+        <field name="name">400 g</field>
+        <field name="attribute_id" ref="attribute_weight"/>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="attribute_porridge_kind" model="product.attribute">
+        <field name="name">Porridge kind</field>
+        <field name="create_variant">always</field>
+        <field name="display_type">pills</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="attribute_porridge_kind_milk" model="product.attribute.value">
+        <field name="name">With milk</field>
+        <field name="attribute_id" ref="attribute_porridge_kind"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="attribute_porridge_kind_dairy_free" model="product.attribute.value">
+        <field name="name">Dairy-free</field>
+        <field name="attribute_id" ref="attribute_porridge_kind"/>
+        <field name="sequence">2</field>
+    </record>
+</odoo>

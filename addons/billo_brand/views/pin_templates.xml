@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- PIN sign-in on a registered cash desk (design screen 01A). -->
+    <template id="pin_login" name="Billo PIN sign-in">
+        <t t-call="web.login_layout">
+            <t t-set="title">Billo</t>
+            <div class="billo-pin">
+                <t t-if="device">
+                    <div class="billo-pin__device">
+                        <span t-out="device.company_id.name"/>
+                        <span aria-hidden="true">·</span>
+                        <span t-out="device.name"/>
+                    </div>
+                    <div class="billo-auth__head billo-pin__head">
+                        <h2 class="billo-auth__title">Enter your PIN</h2>
+                        <p class="billo-auth__subtitle">Enter your personal 6-digit code</p>
+                    </div>
+                    <div t-if="locked_minutes" class="alert alert-danger billo-pin__locked" role="alert">
+                        Too many wrong attempts. Try again in <t t-out="locked_minutes"/> min.
+                    </div>
+                    <div t-elif="error" class="alert alert-danger" role="alert" t-out="error"/>
+                    <form class="billo-pin__form" method="post" t-att-action="'/web/login/pin'" autocomplete="off">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <input t-if="redirect" type="hidden" name="redirect" t-att-value="redirect"/>
+                        <label for="billo_pin" class="visually-hidden">PIN</label>
+                        <input id="billo_pin" name="pin" type="password" class="billo-pin__input" inputmode="numeric"
+                               pattern="[0-9]{6}" maxlength="6" required="required" autofocus="autofocus"
+                               autocomplete="off" t-att-disabled="'disabled' if locked_minutes else None"/>
+                        <div class="billo-pin__dots" aria-hidden="true">
+                            <span t-foreach="range(6)" t-as="i" class="billo-pin__dot"/>
+                        </div>
+                        <div class="billo-pin__keypad">
+                            <t t-foreach="['1', '2', '3', '4', '5', '6', '7', '8', '9']" t-as="digit">
+                                <button type="button" class="billo-pin__key" t-att-data-digit="digit" t-out="digit"
+                                        t-att-disabled="'disabled' if locked_minutes else None"/>
+                            </t>
+                            <button type="button" class="billo-pin__key billo-pin__key--back" data-action="back"
+                                    title="Delete" aria-label="Delete" t-att-disabled="'disabled' if locked_minutes else None">
+                                <svg width="26" height="20" viewBox="0 0 26 20" fill="none" aria-hidden="true">
+                                    <path d="M8 1h15a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8l-7-9 7-9z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M12 6l8 8M20 6l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="billo-pin__key" data-digit="0"
+                                    t-att-disabled="'disabled' if locked_minutes else None">0</button>
+                            <button type="submit" class="billo-pin__key billo-pin__key--submit"
+                                    t-att-disabled="'disabled' if locked_minutes else None">Log in</button>
+                        </div>
+                    </form>
+                    <p class="billo-pin__hint">Forgot your PIN? Contact your administrator.</p>
+                </t>
+                <t t-else="">
+                    <div class="billo-auth__head billo-pin__head">
+                        <h2 class="billo-auth__title">PIN sign-in</h2>
+                        <p class="billo-auth__subtitle">This computer is not registered as a cash desk.</p>
+                    </div>
+                    <p class="billo-pin__hint billo-pin__hint--left billo-pin__unregistered">
+                        The head of the company signs in on this computer with email and password, opens
+                        “Cash desks” and presses “Connect this computer” on the row of the cash desk.
+                        After that, employees sign in here with their PIN.
+                    </p>
+                </t>
+                <div class="billo-pin__footer">
+                    <a t-att-href="billo_login_url">Sign in with email and password</a>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Link from the password sign-in to the PIN sign-in. -->
+    <template id="login_pin_link" inherit_id="web.login" name="Billo login: PIN link" priority="91">
+        <xpath expr="//form" position="after">
+            <div t-if="billo_pin_url" class="billo-pin__footer">
+                <a t-att-href="billo_pin_url">Sign in with PIN</a>
+            </div>
+        </xpath>
+    </template>
+</odoo>

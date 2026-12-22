@@ -1,0 +1,200 @@
+.billo-app .billo-loyalty {
+    .billo-loyalty__banner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        min-height: 174px;
+        margin-bottom: -2px; // Figma: 20 px to the KPI cards (page gap is 22)
+        padding: 20px 93px 20px 25px;
+        border-radius: 14px;
+        background: var(--billo-primary-ink, #164936);
+        color: #fff;
+    }
+    .billo-loyalty__banner-title {
+        margin: 0 0 12px;
+        font-size: 25px;
+        line-height: 30px;
+        font-weight: 700;
+        color: #fff;
+    }
+    .billo-loyalty__banner-text {
+        margin: 0 0 25px;
+        font-size: 15px;
+        line-height: 18px;
+    }
+    .billo-loyalty__banner-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 40px;
+        padding: 0 14px;
+        border: 1px solid var(--billo-border);
+        border-radius: var(--billo-radius-btn);
+        background: #fff;
+        color: var(--billo-text);
+        font-weight: 600;
+        font-size: 14px;
+    }
+    .billo-loyalty__rate {
+        min-width: 151px;
+        text-align: center;
+        font-size: 14px;
+    }
+    .billo-loyalty__rate-value {
+        margin-bottom: 9px;
+        font-size: 54px;
+        font-weight: 700;
+        line-height: 65px;
+    }
+    .billo-loyalty__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 371px;
+        gap: 19px;
+        align-items: start;
+    }
+    .billo-loyalty__ops {
+        min-height: 286px;
+    }
+    .billo-loyalty__table-wrap {
+        overflow-x: auto;
+    }
+    .billo-loyalty__op {
+        font-weight: 600;
+    }
+    .billo-loyalty__op--plus {
+        color: var(--billo-primary, #087F5B);
+    }
+    .billo-loyalty__op--minus {
+        color: var(--billo-primary);
+    }
+    .billo-loyalty__rules {
+        min-height: 290px;
+        padding: 18px 19px 20px 20px;
+        .billo-card__title {
+            margin: 0;
+        }
+    }
+    .billo-loyalty__facts {
+        margin: 0;
+        > div {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 31px;
+            padding: 0 2px 14px 1px;
+            border-bottom: 1px solid var(--billo-border);
+        }
+        > div + div {
+            margin-top: 32px;
+        }
+        dt {
+            font-weight: 400;
+            color: var(--billo-muted, #61747B);
+        }
+        dd {
+            margin: 0;
+            font-weight: 600;
+            text-align: right;
+        }
+    }
+    .billo-loyalty__branches,
+    .billo-loyalty__customer {
+        margin-top: 16px;
+    }
+    .billo-loyalty__branches-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 8px;
+    }
+    .billo-loyalty__period {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        input {
+            width: 170px;
+        }
+    }
+    .billo-loyalty__find,
+    .billo-loyalty__adjust {
+        display: flex;
+        gap: 8px;
+        max-width: 640px;
+    }
+    .billo-loyalty__adjust {
+        margin-top: 12px;
+        input:first-child {
+            max-width: 170px;
+        }
+    }
+    .billo-loyalty__balance {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 640px;
+        margin-top: 14px;
+        padding: 14px 16px;
+        border-radius: 10px;
+        background: var(--billo-tint, #E7F9EF);
+    }
+    .billo-loyalty__balance-value {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--billo-primary, #087F5B);
+    }
+    @media (max-width: 1100px) {
+        .billo-loyalty__grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .billo-loyalty__banner {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+}
+.billo-loyalty-rules {
+    .billo-loyalty-rules__grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 16px;
+        label {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+    }
+    .billo-loyalty-rules__categs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-height: 180px;
+        overflow-y: auto;
+    }
+    .billo-loyalty-rules__chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .billo-chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--billo-tint, #E7F9EF);
+        font-size: 13px;
+    }
+    .form-check-input:checked {
+        border-color: var(--billo-primary, #087F5B);
+        background-color: var(--billo-primary, #087F5B);
+    }
+    @media (max-width: 700px) {
+        .billo-loyalty-rules__grid,
+        .billo-loyalty-rules__categs {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}

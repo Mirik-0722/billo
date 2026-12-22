@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Runs on every install / update: branches without a POS receivable account get one. -->
+    <function model="billo.pos" name="_ensure_pos_receivable_all"/>
+    <!-- Cash desks sell existing, not expired lots only. -->
+    <function model="billo.pos" name="_set_lot_policy_all"/>
+</odoo>

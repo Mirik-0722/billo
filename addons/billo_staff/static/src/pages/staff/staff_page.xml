@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_staff.StaffPage">
+        <div class="billo-page billo-staff">
+            <BilloState t-if="state.status === 'loading'" type="'loading'"/>
+            <BilloState t-elif="state.status !== 'ready'" type="state.status" message="state.error" onRetry.bind="load"/>
+
+            <!-- ============================================== list (02) -->
+            <t t-elif="state.mode === 'list'">
+                <BilloPageHeader title.translate="Employees and rights"
+                                 subtitle.translate="Manage the roles of employees and their access to branches.">
+                    <t t-set-slot="actions">
+                        <button type="button" class="btn btn-primary billo-btn" t-on-click="openNew">
+                            <BilloIcon name="'plus'" size="17"/>Add employee
+                        </button>
+                    </t>
+                </BilloPageHeader>
+                <section class="billo-card billo-staff__team">
+                    <div class="billo-staff__team-head">
+                        <h2 class="billo-card__title mb-0">Team <span class="text-muted">·</span> <t t-esc="state.staff.length"/></h2>
+                        <div class="billo-staff__filters">
+                            <label t-if="companies.length > 1" class="billo-select-btn">
+                                <BilloIcon name="'down'" size="17" class="'billo-select-btn__icon'"/>
+                                <select class="billo-select-btn__input billo-staff__filter" aria-label="Branch"
+                                        t-on-change="(ev) => this.onFilter('companyId', ev)">
+                                    <option value="">All branches</option>
+                                    <option t-foreach="companies" t-as="c" t-key="c.id" t-att-value="c.id"
+                                            t-att-selected="isFilterCompany(c.id)" t-esc="c.name"/>
+                                </select>
+                            </label>
+                            <label class="billo-select-btn">
+                                <BilloIcon name="'down'" size="17" class="'billo-select-btn__icon'"/>
+                                <select class="billo-select-btn__input billo-staff__filter" aria-label="Role" t-on-change="(ev) => this.onFilter('role', ev)">
+                                    <option value="">All roles</option>
+                                    <option t-foreach="['admin', 'network_head', 'branch_manager', 'accountant', 'storekeeper', 'cashier']"
+                                            t-as="r" t-key="r" t-att-value="r" t-att-selected="r === state.role" t-esc="roleLabel(r)"/>
+                                </select>
+                            </label>
+                            <button type="button" class="btn btn-light billo-btn" t-att-class="{ active: state.archived }"
+                                    t-att-aria-pressed="state.archived ? 'true' : 'false'" t-on-click="toggleArchived">
+                                <i class="fa fa-archive me-1" aria-hidden="true"/>Archived
+                            </button>
+                        </div>
+                    </div>
+                    <BilloState t-if="!state.staff.length" type="'empty'" compact="true" title.translate="No employees found"/>
+                    <div t-else="" class="billo-staff__table-wrap">
+                        <table class="billo-table billo-staff__table">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th><th>Role</th><th>Branches</th><th>Cash desk</th><th>Status</th><th/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="state.staff" t-as="member" t-key="member.id"
+                                    t-att-class="{ 'billo-table__row--clickable': member.can_edit, 'billo-table__row--muted': !member.active }"
+                                    t-att-tabindex="member.can_edit ? 0 : -1" t-on-click="() => this.openEdit(member)"
+                                    t-on-keydown="(ev) => ev.key === 'Enter' and this.openEdit(member)">
+                                    <td>
+                                        <div class="fw-semibold" t-esc="member.name"/>
+                                        <div class="small text-muted" t-esc="member.email or member.phone"/>
+                                    </td>
+                                    <td t-esc="roleLabel(member.role)"/>
+                                    <td t-esc="branchesLabel(member)"/>
+                                    <td t-esc="member.pos_config or '—'"/>
+                                    <td>
+                                        <span t-attf-class="billo-status billo-status--{{ member.status === 'archived' ? 'danger' : member.status === 'active' ? 'success' : 'warning' }}"
+                                              t-esc="statusLabel(member)"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <BilloIcon t-if="member.can_edit" name="'chevron'" size="18" class="'billo-staff__go'"/>
+                                        <span t-if="member.can_edit" class="billo-staff__edit">
+                                            <BilloIcon name="'edit'" size="17"/> <span>Edit</span>
+                                        </span>
+                                        <span t-elif="member.is_me" class="small text-muted">You</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </t>
+
+            <!-- ============================================== form (03) -->
+            <t t-else="">
+                <t t-set="form" t-value="state.form"/>
+                <div class="billo-page-header">
+                    <div class="billo-page-header__text">
+                        <h1 class="billo-page-header__title">
+                            <t t-if="form.id" t-esc="form.name"/>
+                            <t t-else="">New employee</t>
+                        </h1>
+                        <nav class="billo-staff__crumbs" aria-label="Breadcrumb">
+                            <button type="button" class="btn btn-link p-0" t-on-click="backToList">Employees and rights</button>
+                            <span aria-hidden="true">/</span>
+                            <span t-if="form.id" t-esc="form.name"/>
+                            <span t-else="">New employee</span>
+                        </nav>
+                    </div>
+                </div>
+                <div t-if="state.formError" class="alert alert-danger" role="alert" t-esc="state.formError"/>
+                <form class="billo-staff__form" t-on-submit.prevent="save">
+                    <div class="billo-staff__main">
+                        <section class="billo-card">
+                            <h2 class="billo-card__title">Employee details</h2>
+                            <div class="billo-staff__grid">
+                                <label class="billo-staff__field">
+                                    <span>Full name</span>
+                                    <input class="form-control" name="name" t-model="form.name" required="1" placeholder="Madina Ergasheva"/>
+                                </label>
+                                <label class="billo-staff__field">
+                                    <span>Email<t t-if="!emailRequired"> <small class="text-muted">(optional)</small></t></span>
+                                    <input class="form-control" name="email" type="email" t-model="form.email"
+                                           t-att-required="emailRequired ? 'required' : None" placeholder="madina@example.com"/>
+                                </label>
+                                <label class="billo-staff__field">
+                                    <span>Phone</span>
+                                    <input class="form-control" name="phone" type="tel" t-model="form.phone" placeholder="+998 90 000 00 00"/>
+                                </label>
+                                <label class="billo-staff__field">
+                                    <span>Role</span>
+                                    <select class="form-select" name="role" t-model="form.role">
+                                        <option t-foreach="roles" t-as="r" t-key="r" t-att-value="r" t-esc="roleLabel(r)"/>
+                                    </select>
+                                </label>
+                            </div>
+                        </section>
+                        <section class="billo-card">
+                            <h2 class="billo-card__title billo-card__title--sub">Allowed branches</h2>
+                            <p class="billo-card__subtitle billo-staff__lead">Each branch is kept as a separate legal entity.</p>
+                            <div class="billo-staff__branches">
+                                <label t-foreach="companies" t-as="c" t-key="c.id" class="billo-staff__branch"
+                                       t-att-class="{ 'billo-staff__branch--on': isAllowed(c.id) }">
+                                    <input type="checkbox" class="form-check-input" t-att-checked="isAllowed(c.id)"
+                                           t-on-change="() => this.toggleCompany(c.id)"/>
+                                    <span class="fw-semibold" t-esc="c.name"/>
+                                    <span t-if="isMain(c.id)" class="billo-staff__main-badge">Main branch</span>
+                                </label>
+                            </div>
+                            <div class="billo-staff__grid mt-3">
+                                <label class="billo-staff__field">
+                                    <span>Main branch</span>
+                                    <select class="form-select" name="company_id" t-on-change="onMainCompany">
+                                        <option t-foreach="allowedCompanies" t-as="c" t-key="c.id" t-att-value="c.id"
+                                                t-att-selected="isMain(c.id)" t-esc="c.name"/>
+                                    </select>
+                                </label>
+                                <label class="billo-staff__field">
+                                    <span>Cash desk</span>
+                                    <select class="form-select" name="pos_config_id" t-model="form.pos_config_id"
+                                            t-att-disabled="!posConfigs.length">
+                                        <option value="">—</option>
+                                        <option t-foreach="posConfigs" t-as="p" t-key="p.id" t-att-value="p.id" t-esc="p.name"/>
+                                    </select>
+                                </label>
+                            </div>
+                        </section>
+                    </div>
+                    <aside class="billo-staff__side">
+                        <section class="billo-card">
+                            <h2 class="billo-card__title">Access rights</h2>
+                            <dl class="billo-staff__access">
+                                <t t-foreach="access" t-as="row" t-key="row.label">
+                                    <dt t-esc="row.label"/>
+                                    <dd t-esc="row.value"/>
+                                </t>
+                            </dl>
+                        </section>
+                        <section t-if="usesPin" class="billo-card">
+                            <h2 class="billo-card__title">PIN sign-in</h2>
+                            <div class="billo-staff__grid">
+                                <label class="billo-staff__field">
+                                    <span>6-digit PIN</span>
+                                    <input class="form-control billo-num" name="pin" type="password" inputmode="numeric"
+                                           maxlength="6" pattern="[0-9]{6}" autocomplete="new-password" t-model="form.pin"
+                                           t-att-placeholder="form.has_pin ? '••••••' : ''"/>
+                                </label>
+                                <label class="billo-staff__field">
+                                    <span>Repeat the PIN</span>
+                                    <input class="form-control billo-num" name="pin_confirm" type="password" inputmode="numeric"
+                                           maxlength="6" pattern="[0-9]{6}" autocomplete="new-password" t-model="form.pin_confirm"/>
+                                </label>
+                            </div>
+                            <p class="small text-muted mb-0 mt-3">
+                                <t t-if="form.has_pin">A PIN is set. Fill in the fields only to replace it. </t>
+                                <t t-else="">This employee signs in only with a PIN: it is required. </t>
+                                Every employee has a different PIN. Works only on a registered cash desk; after 5 wrong attempts sign-in is blocked for a while.
+                            </p>
+                        </section>
+                        <section t-if="!usesPin" class="billo-card">
+                            <h2 class="billo-card__title">
+                                <t t-if="form.id">Set a new password</t>
+                                <t t-else="">Initial password</t>
+                            </h2>
+                            <div class="billo-staff__grid">
+                                <label class="billo-staff__field">
+                                    <span>Password</span>
+                                    <input class="form-control" name="password" type="password" minlength="8"
+                                           autocomplete="new-password" t-model="form.password"/>
+                                </label>
+                                <label class="billo-staff__field">
+                                    <span>Repeat the password</span>
+                                    <input class="form-control" name="password_confirm" type="password" minlength="8"
+                                           autocomplete="new-password" t-model="form.password_confirm"/>
+                                </label>
+                            </div>
+                            <p class="small text-muted mb-0 mt-3">
+                                <t t-if="form.id">Fill in only to replace the password (for example, a forgotten one). </t>
+                                <t t-else="">Leave empty to send an invitation to the email instead. </t>
+                                At least 8 characters. The employee signs in with the email and this password, then chooses a new one.
+                            </p>
+                        </section>
+                        <div class="billo-staff__actions">
+                            <button type="submit" class="btn btn-primary billo-btn" t-att-disabled="state.saving">
+                                <i t-if="state.saving" class="fa fa-circle-o-notch fa-spin" aria-hidden="true"/>
+                                <BilloIcon t-else="" name="'check'" size="17"/> Save
+                            </button>
+                            <button type="button" class="btn btn-light billo-btn billo-staff__cancel" t-on-click="backToList">
+                                <BilloIcon name="'chevron'" size="17"/> Cancel
+                            </button>
+                        </div>
+                        <button t-if="form.id" type="button" class="btn btn-link billo-staff__archive" t-on-click="toggleActive">
+                            <t t-if="form.active">Archive employee</t>
+                            <t t-else="">Restore employee</t>
+                        </button>
+                    </aside>
+                </form>
+            </t>
+        </div>
+    </t>
+</templates>

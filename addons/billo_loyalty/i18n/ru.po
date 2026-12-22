@@ -1,0 +1,983 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_loyalty
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 09:21+0000\n"
+"PO-Revision-Date: 2026-12-22 09:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "1 point"
+msgstr "1 балл"
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/loyalty_ledger.py:0
+msgid "A bonus account cannot be deleted."
+msgstr "Бонусный счёт нельзя удалить."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/loyalty_ledger.py:0
+msgid "A bonus account changes only through bonus operations."
+msgstr "Бонусный счёт меняется только через бонусные операции."
+
+#. module: billo_loyalty
+#: model:ir.model.constraint,message:billo_loyalty.constraint_billo_loyalty_account_partner_unique
+msgid "A customer has one bonus account."
+msgstr "У клиента один бонусный счёт."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "A reservation at the cash desk is kept, minutes"
+msgstr "Резерв на кассе хранится, минут"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__reserve_minutes
+msgid "A reservation is kept (minutes)"
+msgstr "Резерв хранится (минут)"
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/loyalty_rule.py:0
+msgid "A reservation is kept from 1 minute to 24 hours."
+msgstr "Резерв хранится от 1 минуты до 24 часов."
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__account_id
+msgid "Account"
+msgstr "Счёт"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Accrual rate"
+msgstr "Ставка начисления"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__accrual_percent
+msgid "Accrual, % of the purchase"
+msgstr "Начисление, % от покупки"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+#: model:ir.model.fields.selection,name:billo_loyalty.selection__billo_loyalty_move__kind__accrual
+msgid "Accrued"
+msgstr "Начислено"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid ""
+"Accrued in a branch is a liability of that branch, spent is paid by the "
+"branch where it is used. The settlement between companies (STIR) is "
+"confirmed by the accountant."
+msgstr "Начисленное в филиале — обязательство этого филиала, списанное оплачивает филиал, где оно использовано. Расчёт между компаниями (ИНН) подтверждает бухгалтер."
+
+#. module: billo_loyalty
+#: model:ir.model.fields.selection,name:billo_loyalty.selection__billo_loyalty_move__reserve_state__active
+msgid "Active"
+msgstr "Активно"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+msgid "Active bonus"
+msgstr "Активные бонусы"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+#: model:ir.model.fields.selection,name:billo_loyalty.selection__billo_loyalty_move__kind__adjustment
+msgid "Adjustment"
+msgstr "Корректировка"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__amount
+msgid "Amount (so‘m)"
+msgstr "Сумма (сум)"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/epos/bonus.xml:0
+msgid "Back to the bonus account:"
+msgstr "Вернётся на бонусный счёт:"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/epos/bonus.xml:0
+msgid "Balance:"
+msgstr "Баланс:"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/epos/bonus.xml:0
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Billo Bonus"
+msgstr "Billo Bonus"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_pos_order__billo_bonus_earned
+msgid "Billo Bonus Earned"
+msgstr "Начислено бонусов"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_pos_order__billo_bonus_spent
+msgid "Billo Bonus Spent"
+msgstr "Списано бонусов"
+
+#. module: billo_loyalty
+#: model:ir.actions.server,name:billo_loyalty.ir_cron_expire_points_ir_actions_server
+msgid "Billo Bonus: expire old points"
+msgstr "Billo Bonus: сгорание старых баллов"
+
+#. module: billo_loyalty
+#: model:ir.actions.server,name:billo_loyalty.ir_cron_release_reserves_ir_actions_server
+msgid "Billo Bonus: release expired reservations, book pending sales"
+msgstr "Billo Bonus: снятие просроченных резервов, проводка ожидающих продаж"
+
+#. module: billo_loyalty
+#: model:ir.model,name:billo_loyalty.model_billo_loyalty
+msgid "Billo bonus API"
+msgstr "API бонусов Billo"
+
+#. module: billo_loyalty
+#: model:ir.model,name:billo_loyalty.model_billo_loyalty_account
+msgid "Billo bonus account"
+msgstr "Бонусный счёт Billo"
+
+#. module: billo_loyalty
+#: model:ir.model,name:billo_loyalty.model_billo_loyalty_move
+msgid "Billo bonus operation"
+msgstr "Бонусная операция Billo"
+
+#. module: billo_loyalty
+#: model:ir.model,name:billo_loyalty.model_billo_loyalty_rule
+msgid "Billo bonus rules"
+msgstr "Правила бонусов Billo"
+
+#. module: billo_loyalty
+#: model:ir.model,name:billo_loyalty.model_billo_pos
+msgid "Billo cash desks API"
+msgstr ""
+
+#. module: billo_loyalty
+#: model:ir.model,name:billo_loyalty.model_billo_crm
+msgid "Billo customers API"
+msgstr ""
+
+#. module: billo_loyalty
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Bonus"
+msgstr "Бонус"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_pos_order__billo_loyalty_done
+msgid "Bonus booked"
+msgstr "Бонус проведён"
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Bonus can pay at most %s%% of the check."
+msgstr "Бонусами можно оплатить не более %s%% чека."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Bonus from every purchase"
+msgstr "Бонус с каждой покупки"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Bonus operations"
+msgstr "Бонусные операции"
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/loyalty_ledger.py:0
+msgid "Bonus operations cannot be changed."
+msgstr "Бонусные операции нельзя изменить."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/loyalty_ledger.py:0
+msgid "Bonus operations cannot be deleted."
+msgstr "Бонусные операции нельзя удалить."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Bonus pays at most, % of the check"
+msgstr "Бонусами не более, % чека"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Bonus rules"
+msgstr "Правила бонусов"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+msgid "Bonus rules saved."
+msgstr "Правила бонусов сохранены."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/epos/bonus.js:0
+msgid "Bonus: %s"
+msgstr "Бонус: %s"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid ""
+"Bonuses are accrued when a customer with a phone number buys at the cash "
+"desk."
+msgstr "Бонусы начисляются, когда клиент с номером телефона покупает на кассе."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Bonuses by branch"
+msgstr "Бонусы по филиалам"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Bonuses of all branches are collected on one customer account."
+msgstr "Бонусы всех филиалов собираются на одном счёте клиента."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__company_id
+msgid "Branch"
+msgstr "Филиал"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/epos/bonus.xml:0
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Cancel"
+msgstr "Отмена"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__pos_config_id
+msgid "Cash desk"
+msgstr "Касса"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__excluded_categ_ids
+msgid "Categories without bonus"
+msgstr "Категории без бонуса"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,help:billo_loyalty.field_billo_loyalty_move__points
+msgid "Change of the balance."
+msgstr "Изменение баланса."
+
+#. module: billo_loyalty
+#: model:ir.model.fields,help:billo_loyalty.field_billo_loyalty_move__hold
+msgid "Change of the reserved points."
+msgstr "Изменение зарезервированных баллов."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Check the numbers."
+msgstr "Проверьте числа."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Choose the customer."
+msgstr "Выберите клиента."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Correct the balance"
+msgstr "Скорректировать баланс"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Correction, so‘m"
+msgstr "Корректировка, сум"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_account__create_uid
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__create_uid
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__create_uid
+msgid "Created by"
+msgstr "Создал"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_account__create_date
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__create_date
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__create_date
+msgid "Created on"
+msgstr "Дата создания"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Cross-branch bonuses"
+msgstr "Межфилиальные бонусы"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Customer"
+msgstr "Клиент"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Customer bonus"
+msgstr "Бонус клиента"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+msgid "Customers with bonus"
+msgstr "Клиенты с бонусами"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Date"
+msgstr "Дата"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Difference"
+msgstr "Разница"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_crm__display_name
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty__display_name
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_account__display_name
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__display_name
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__display_name
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_pos__display_name
+#: model:ir.model.fields,field_description:billo_loyalty.field_pos_order__display_name
+#: model:ir.model.fields,field_description:billo_loyalty.field_pos_payment_method__display_name
+#: model:ir.model.fields,field_description:billo_loyalty.field_pos_session__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Enter a valid phone number."
+msgstr "Введите правильный номер телефона."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Enter the amount to pay with bonus."
+msgstr "Введите сумму оплаты бонусами."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Enter the number of points."
+msgstr "Введите количество баллов."
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__expire_date
+msgid "Expire Date"
+msgstr "Срок действия"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+#: model:ir.model.fields.selection,name:billo_loyalty.selection__billo_loyalty_move__kind__expire
+msgid "Expired"
+msgstr "Сгорело"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Expiry"
+msgstr "Срок действия"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Find"
+msgstr "Найти"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Find the customer by phone number. Bonuses can be used in any branch."
+msgstr "Найдите клиента по номеру телефона. Бонусы можно использовать в любом филиале."
+
+#. module: billo_loyalty
+#: model:ir.model.fields,help:billo_loyalty.field_billo_loyalty_move__origin_order_id
+msgid "For a return: the sale that is returned."
+msgstr "Для возврата: возвращаемая продажа."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "From"
+msgstr "С"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_crm__id
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty__id
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_account__id
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__id
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__id
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_pos__id
+#: model:ir.model.fields,field_description:billo_loyalty.field_pos_order__id
+#: model:ir.model.fields,field_description:billo_loyalty.field_pos_payment_method__id
+#: model:ir.model.fields,field_description:billo_loyalty.field_pos_session__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Invalid amount."
+msgstr "Неверная сумма."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Invalid request."
+msgstr "Неверный запрос."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Invalid sale."
+msgstr "Неверная продажа."
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__kind
+msgid "Kind"
+msgstr "Тип"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_account__write_uid
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__write_uid
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__write_uid
+msgid "Last Updated by"
+msgstr "Последнее изменение"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_account__write_date
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__write_date
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__write_date
+msgid "Last Updated on"
+msgstr "Дата последнего изменения"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Limit of payment with bonus"
+msgstr "Лимит оплаты бонусами"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+#: model:ir.actions.client,name:billo_loyalty.action_billo_loyalty
+#: model:ir.ui.menu,name:billo_loyalty.menu_billo_loyalty
+msgid "Loyalty program"
+msgstr "Программа лояльности"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__max_redeem_percent
+msgid "Maximal share of a check paid with points, %"
+msgstr "Максимальная доля чека, оплачиваемая баллами, %"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Minimal check"
+msgstr "Минимальный чек"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__min_order
+msgid "Minimal check for accrual (so‘m)"
+msgstr "Минимальный чек для начисления (сум)"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Minimal check, so‘m"
+msgstr "Минимальный чек, сум"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_account__move_ids
+msgid "Move"
+msgstr "Операция"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__name
+msgid "Name"
+msgstr "Название"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "No bonus operations in this period"
+msgstr "Нет бонусных операций за период"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "No categories yet."
+msgstr "Категорий пока нет."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+msgid "No customer with this phone number."
+msgstr "Клиента с таким номером нет."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/epos/bonus.xml:0
+msgid "No internet: bonus cannot be used."
+msgstr "Нет интернета: бонусы использовать нельзя."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "No operations yet"
+msgstr "Операций пока нет"
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Not enough bonus: %(available)s available."
+msgstr "Недостаточно бонусов: доступно %(available)s."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Off"
+msgstr "Выключено"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "On"
+msgstr "Включено"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "One bonus account"
+msgstr "Единый бонусный счёт"
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Only the head of the network changes bonus rules and balances."
+msgstr "Правила и балансы бонусов меняет только руководитель сети."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Operation"
+msgstr "Операция"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__op_key
+msgid "Operation key"
+msgstr "Ключ операции"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__pos_order_id
+msgid "Order"
+msgstr "Заказ"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__order_uuid
+msgid "Order Uuid"
+msgstr "UUID заказа"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__origin_order_id
+msgid "Original sale"
+msgstr "Исходная продажа"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_pos_payment_method__billo_is_bonus
+msgid "Paid with bonus points"
+msgstr "Оплата бонусными баллами"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/epos/bonus.xml:0
+msgid "Paid with bonus:"
+msgstr "Оплачено бонусами:"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_account__partner_id
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__partner_id
+msgid "Partner"
+msgstr "Контрагент"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/epos/bonus.xml:0
+msgid "Pay with bonus"
+msgstr "Оплатить бонусами"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Phone number"
+msgstr "Номер телефона"
+
+#. module: billo_loyalty
+#: model:ir.model,name:billo_loyalty.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "Заказы кассы"
+
+#. module: billo_loyalty
+#: model:ir.model,name:billo_loyalty.model_pos_payment_method
+msgid "Point of Sale Payment Methods"
+msgstr "Способы оплаты кассы"
+
+#. module: billo_loyalty
+#: model:ir.model,name:billo_loyalty.model_pos_session
+msgid "Point of Sale Session"
+msgstr "Смена кассы"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_account__balance
+msgid "Points"
+msgstr "Баллы"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__points
+msgid "Points (balance)"
+msgstr "Баллы (баланс)"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__hold
+msgid "Points (reserved)"
+msgstr "Баллы (резерв)"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__expiry_days
+msgid "Points expire after (days, 0 = never)"
+msgstr "Баллы сгорают через (дней, 0 = никогда)"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Points expire after, days (0 = never)"
+msgstr "Баллы сгорают через, дней (0 = никогда)"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,help:billo_loyalty.field_billo_loyalty_move__amount
+msgid "Points × value of a point at the time."
+msgstr "Баллы × стоимость балла на тот момент."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__excluded_product_ids
+msgid "Products without bonus"
+msgstr "Товары без бонуса"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__enabled
+msgid "Program enabled"
+msgstr "Программа включена"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Program rules"
+msgstr "Правила программы"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__reason
+msgid "Reason"
+msgstr "Причина"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+#: model:ir.model.fields.selection,name:billo_loyalty.selection__billo_loyalty_move__kind__release
+#: model:ir.model.fields.selection,name:billo_loyalty.selection__billo_loyalty_move__reserve_state__released
+msgid "Released"
+msgstr "Снят резерв"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Remove"
+msgstr "Удалить"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__reserve_id
+msgid "Reservation"
+msgstr "Резерв"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__reserve_state
+msgid "Reserve State"
+msgstr "Состояние резерва"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+#: model:ir.model.fields.selection,name:billo_loyalty.selection__billo_loyalty_move__kind__reserve
+msgid "Reserved"
+msgstr "Зарезервировано"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_account__hold
+msgid "Reserved points"
+msgstr "Зарезервированные баллы"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Reserved:"
+msgstr "В резерве:"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+msgid "Return"
+msgstr "Возврат"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Returned"
+msgstr "Возвращено"
+
+#. module: billo_loyalty
+#: model:ir.model.fields.selection,name:billo_loyalty.selection__billo_loyalty_move__kind__reversal
+msgid "Reversed (return)"
+msgstr "Возврат"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__rounding
+msgid "Round accrued points down to"
+msgstr "Округлять начисленные баллы вниз до"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Save"
+msgstr "Сохранить"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Search a product"
+msgstr "Поиск товара"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Search a product by name or barcode..."
+msgstr "Найдите товар по названию или штрихкоду..."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Set up the rules"
+msgstr "Настроить правила"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+#: model:ir.model.fields.selection,name:billo_loyalty.selection__billo_loyalty_move__kind__redeem
+#: model:ir.model.fields.selection,name:billo_loyalty.selection__billo_loyalty_move__reserve_state__redeemed
+msgid "Spent"
+msgstr "Списано"
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/loyalty_rule.py:0
+msgid "The accrual must be from 0 to 100%."
+msgstr "Начисление должно быть от 0 до 100%."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+msgid "The balance is corrected."
+msgstr "Баланс скорректирован."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/epos/bonus.js:0
+msgid "The bonus could not be reserved."
+msgstr "Не удалось зарезервировать бонусы."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "The bonus program is switched off."
+msgstr "Бонусная программа выключена."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/loyalty_rule.py:0
+msgid "The expiry cannot be negative."
+msgstr "Срок не может быть отрицательным."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/loyalty_rule.py:0
+msgid "The maximal share must be from 0 to 100%."
+msgstr "Максимальная доля должна быть от 0 до 100%."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/loyalty_rule.py:0
+msgid "The minimal check cannot be negative."
+msgstr "Минимальный чек не может быть отрицательным."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "The program is switched off"
+msgstr "Программа выключена"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/epos/bonus.xml:0
+msgid "The sale was paid without bonus."
+msgstr "Продажа оплачена без бонусов."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "The start date is after the end date."
+msgstr "Дата начала позже даты окончания."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/loyalty_rule.py:0
+msgid "The value of a point must be positive."
+msgstr "Стоимость балла должна быть положительной."
+
+#. module: billo_loyalty
+#: model:ir.model.constraint,message:billo_loyalty.constraint_billo_loyalty_move_op_key_unique
+msgid "This bonus operation was already booked."
+msgstr "Эта бонусная операция уже проведена."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "This cash desk is not available."
+msgstr "Эта касса недоступна."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "To"
+msgstr "По"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__user_id
+msgid "User"
+msgstr "Пользователь"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__point_value
+msgid "Value of 1 point (so‘m)"
+msgstr "Стоимость 1 балла (сум)"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Value of 1 point, so‘m"
+msgstr "Стоимость 1 балла, сум"
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Write the reason of the correction."
+msgstr "Укажите причину корректировки."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "You are not allowed to see the loyalty program."
+msgstr "У вас нет доступа к программе лояльности."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "You are not allowed to use bonuses."
+msgstr "У вас нет прав использовать бонусы."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "days"
+msgstr "дней"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+msgid "in the period"
+msgstr "за период"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "never"
+msgstr "бессрочно"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+msgid "one network"
+msgstr "единая база"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+msgid "so‘m"
+msgstr "сум"

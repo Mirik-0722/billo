@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_pos.BilloCustomerDialog">
+        <Dialog title.translate="Add customer" size="'md'" contentClass="'billo-epos-dialog'">
+            <form class="billo-epos-form" t-on-submit.prevent="submit">
+                <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+                <label class="billo-epos-form__label" for="billo_epos_phone">Phone number</label>
+                <div class="billo-epos-form__row">
+                    <input id="billo_epos_phone" type="tel" inputmode="tel" class="billo-epos-form__input" autofocus="1"
+                           placeholder="+998 90 123 45 67" t-att-value="state.phone" t-on-input="onPhone" autocomplete="off"/>
+                    <button type="button" class="billo-epos-btn billo-epos-btn--light" t-att-disabled="state.busy ? 'disabled' : None"
+                            t-on-click="find">Find</button>
+                </div>
+                <div t-if="state.found" class="billo-epos-found">
+                    <div>
+                        <div class="billo-epos-found__name" t-esc="state.found.name"/>
+                        <div class="billo-epos-found__phone" t-esc="state.found.phone"/>
+                    </div>
+                    <span t-if="state.found.bonus !== null and state.found.bonus !== undefined" class="billo-epos-found__bonus">
+                        Bonus: <t t-esc="state.found.bonus"/>
+                    </span>
+                </div>
+                <t t-if="state.notFound">
+                    <p class="billo-epos-form__hint">No customer with this number yet. Enter the name to register.</p>
+                    <label class="billo-epos-form__label" for="billo_epos_name">Full name</label>
+                    <input id="billo_epos_name" class="billo-epos-form__input" t-model="state.name" autocomplete="off"
+                           placeholder="Madina Aliyeva"/>
+                </t>
+                <button type="submit" class="d-none" aria-hidden="true" tabindex="-1"/>
+            </form>
+            <t t-set-slot="footer">
+                <button type="button" class="billo-epos-btn billo-epos-btn--light" t-on-click="props.close">Cancel</button>
+                <button t-if="state.found" type="button" class="billo-epos-btn billo-epos-btn--primary ms-auto"
+                        t-att-disabled="state.busy ? 'disabled' : None" t-on-click="() => this.choose(state.found)">Choose</button>
+                <button t-elif="state.notFound" type="button" class="billo-epos-btn billo-epos-btn--primary ms-auto"
+                        t-att-disabled="state.busy or !state.name.trim() ? 'disabled' : None" t-on-click="register">Register</button>
+                <button t-else="" type="button" class="billo-epos-btn billo-epos-btn--primary ms-auto"
+                        t-att-disabled="state.busy or !state.phone.trim() ? 'disabled' : None" t-on-click="find">Find</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_web.BilloState">
+        <div class="billo-state" t-att-class="{
+                'billo-state--compact': props.compact,
+                ['billo-state--' + props.type]: true,
+             }"
+             t-att-role="props.type === 'loading' ? 'status' : (props.type === 'empty' ? null : 'alert')"
+             aria-live="polite">
+            <i t-attf-class="fa {{ icon }} billo-state__icon" aria-hidden="true"/>
+            <div class="billo-state__title" t-esc="title"/>
+            <div t-if="props.message" class="billo-state__message" t-esc="props.message"/>
+            <div class="billo-state__actions" t-if="canRetry or (props.slots and props.slots.actions)">
+                <button t-if="canRetry" type="button" class="btn btn-primary billo-btn"
+                        t-on-click="() => props.onRetry()">
+                    <i class="fa fa-refresh me-1" aria-hidden="true"/>Try again
+                </button>
+                <t t-slot="actions"/>
+            </div>
+        </div>
+    </t>
+</templates>

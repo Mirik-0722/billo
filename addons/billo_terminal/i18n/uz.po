@@ -1,0 +1,835 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_terminal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 09:21+0000\n"
+"PO-Revision-Date: 2026-12-22 09:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uz_UZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "%s unfinished payment(s)"
+msgstr "%s ta tugallanmagan to‘lov"
+
+#. module: billo_terminal
+#: model:ir.model.constraint,message:billo_terminal.constraint_billo_terminal_desk_unique
+msgid "A cash desk has one bank terminal."
+msgstr "Bitta kassada bitta bank terminali bo‘ladi."
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__active
+msgid "Active"
+msgstr "Faol"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__endpoint
+msgid "Agent / API address"
+msgstr "Agent / API manzili"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__amount
+msgid "Amount"
+msgstr "Summa"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__amount_unit
+msgid "Amount Unit"
+msgstr "Summa birligi"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__amount_minor
+msgid "Amount sent"
+msgstr "Yuborilgan summa"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Amount unit"
+msgstr "Summa birligi"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.js:0
+msgid ""
+"An earlier terminal payment of this sale is not finished: check its status "
+"first."
+msgstr "Bu savdoning avvalgi terminal to‘lovi tugallanmagan: avval uning holatini tekshiring."
+
+#. module: billo_terminal
+#: model:ir.model.constraint,message:billo_terminal.constraint_billo_terminal_payment_one_open
+msgid "An unfinished terminal payment of this sale already exists."
+msgstr "Bu savdoda tugallanmagan terminal to‘lovi allaqachon bor."
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__timeout
+msgid "Answer timeout (s)"
+msgstr "Javob kutish vaqti (s)"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Answer timeout, seconds"
+msgstr "Javob kutish vaqti, soniya"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal__demo_scenario__approve
+msgid "Approve"
+msgstr "Tasdiqlash"
+
+#. module: billo_terminal
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_payment__state__approved
+msgid "Approved"
+msgstr "Tasdiqlandi"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.xml:0
+msgid "Approved:"
+msgstr "Tasdiqlandi:"
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "At most %(amount)s can be refunded to the card."
+msgstr "Kartaga ko‘pi bilan %(amount)s qaytarish mumkin."
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__auth_code
+msgid "Auth Code"
+msgstr "Avtorizatsiya kodi"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Back"
+msgstr "Orqaga"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__bank
+msgid "Bank"
+msgstr "Bank"
+
+#. module: billo_terminal
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Bank terminal"
+msgstr "Bank terminali"
+
+#. module: billo_terminal
+#: model:ir.model,name:billo_terminal.model_billo_terminal
+msgid "Billo bank terminal"
+msgstr "Billo bank terminali"
+
+#. module: billo_terminal
+#: model:ir.model,name:billo_terminal.model_billo_pos
+msgid "Billo cash desks API"
+msgstr ""
+
+#. module: billo_terminal
+#: model:ir.model,name:billo_terminal.model_billo_integrations
+msgid "Billo integrations"
+msgstr "Billo integratsiyalari"
+
+#. module: billo_terminal
+#: model:ir.model,name:billo_terminal.model_billo_terminal_payment
+msgid "Billo terminal payment attempt"
+msgstr "Billo terminal to‘lov urinishi"
+
+#. module: billo_terminal
+#: model:ir.model,name:billo_terminal.model_billo_terminal_event
+msgid "Billo terminal payment history"
+msgstr "Billo terminal to‘lovi tarixi"
+
+#. module: billo_terminal
+#: model:ir.model,name:billo_terminal.model_billo_terminal_settings
+msgid "Billo terminal settings API"
+msgstr "Billo terminal sozlamalari API"
+
+#. module: billo_terminal
+#: model:ir.actions.server,name:billo_terminal.ir_cron_terminal_status_ir_actions_server
+msgid "Billo terminal: ask the status of unfinished card payments"
+msgstr "Billo terminal: tugallanmagan karta to‘lovlari holatini so‘rash"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Branch"
+msgstr "Filial"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__card_mask
+msgid "Card Mask"
+msgstr "Karta niqobi"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__pos_config_id
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__pos_config_id
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_event__source__pos
+msgid "Cash desk"
+msgstr "Kassa"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.xml:0
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Check the status"
+msgstr "Holatini tekshirish"
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Choose approved or declined."
+msgstr "“Tasdiqlandi” yoki “Rad etildi”ni tanlang."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Close"
+msgstr "Yopish"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__company_id
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__company_id
+msgid "Company"
+msgstr "Kompaniya"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.js:0
+msgid "Complete the payment"
+msgstr "To‘lovni yakunlash"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Conflicting answers"
+msgstr "Qarama-qarshi javoblar"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Connect"
+msgstr "Ulash"
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Connected: %s"
+msgstr "Ulangan: %s"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__connection
+msgid "Connection"
+msgstr "Ulanish"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Create a cash desk first."
+msgstr "Avval kassa yarating."
+
+#. module: billo_terminal
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_payment__state__created
+msgid "Created"
+msgstr "Yaratildi"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__create_uid
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__create_uid
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__create_uid
+msgid "Created by"
+msgstr "Yaratgan"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__create_date
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__create_date
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__create_date
+msgid "Created on"
+msgstr "Yaratilgan sana"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__currency_id
+msgid "Currency"
+msgstr "Valyuta"
+
+#. module: billo_terminal
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal__provider__demo
+msgid "DEMO (test environment only)"
+msgstr "DEMO (faqat sinov muhiti)"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid ""
+"DEMO does not charge real cards. The real bank protocol is connected after "
+"the contract and a test with the device."
+msgstr "DEMO haqiqiy kartadan pul yechmaydi. Haqiqiy bank protokoli shartnoma va qurilma bilan sinovdan keyin ulanadi."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal__demo_scenario__decline
+msgid "Decline"
+msgstr "Rad etish"
+
+#. module: billo_terminal
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_payment__state__declined
+msgid "Declined"
+msgstr "Rad etildi"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__demo_scenario
+msgid "Demo Scenario"
+msgstr "DEMO javobi"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Disconnect"
+msgstr "Uzish"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_integrations__display_name
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_pos__display_name
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__display_name
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__display_name
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__display_name
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_settings__display_name
+msgid "Display Name"
+msgstr "Ko‘rsatiladigan nom"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Edit"
+msgstr "Tahrirlash"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__event_ids
+msgid "Event"
+msgstr "Hodisa"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__from_state
+msgid "From State"
+msgstr "Oldingi holat"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "How was it checked?"
+msgstr "Qanday tekshirildi?"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_integrations__id
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_pos__id
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__id
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__id
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__id
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Invalid amount."
+msgstr "Noto‘g‘ri summa."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Kept on the server only; leave empty to keep the current one."
+msgstr "Faqat serverda saqlanadi; joriy kalitni qoldirish uchun bo‘sh qoldiring."
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__kind
+msgid "Kind"
+msgstr "Turi"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__write_uid
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__write_uid
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__write_uid
+msgid "Last Updated by"
+msgstr "Oxirgi o‘zgartirgan"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__write_date
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__write_date
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__write_date
+msgid "Last Updated on"
+msgstr "Oxirgi o‘zgarish sanasi"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Loading…"
+msgstr "Yuklanmoqda…"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal__connection__agent
+msgid "Local agent at the cash desk"
+msgstr "Kassadagi lokal agent"
+
+#. module: billo_terminal
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_event__source__manual
+msgid "Manager"
+msgstr "Boshqaruvchi"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__message
+msgid "Message"
+msgstr "Xabar"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Money received"
+msgstr "Pul tushgan"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__name
+msgid "Name"
+msgstr "Nomi"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__needs_review
+msgid "Needs Review"
+msgstr "Tekshirish kerak"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal__demo_scenario__timeout_approve
+msgid "No answer, then approved"
+msgstr "Javob yo‘q, keyin tasdiqlandi"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal__demo_scenario__timeout_decline
+msgid "No answer, then declined"
+msgstr "Javob yo‘q, keyin rad etildi"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.js:0
+msgid "No connection to the server. Try again."
+msgstr "Server bilan aloqa yo‘q. Qayta urinib ko‘ring."
+
+#. module: billo_terminal
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Not connected"
+msgstr "Ulanmagan"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Not received"
+msgstr "Pul tushmagan"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__note
+msgid "Note"
+msgstr "Izoh"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid ""
+"One terminal per cash desk. The card part of a sale is sent to it and "
+"completed only after the bank approves."
+msgstr "Har bir kassaga bitta terminal. Savdoning karta qismi terminalga yuboriladi va faqat bank tasdiqlagandan keyin yakunlanadi."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Only a manager closes an unknown payment."
+msgstr "Noma’lum to‘lovni faqat boshqaruvchi yopadi."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Only an unfinished payment can be closed."
+msgstr "Faqat tugallanmagan to‘lovni yopish mumkin."
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__op_id
+msgid "Operation ID"
+msgstr "Operatsiya ID"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__order_uuid
+msgid "Order Uuid"
+msgstr "Buyurtma UUID"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__payment_id
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_payment__kind__sale
+msgid "Payment"
+msgstr "To‘lov"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Payments that need attention"
+msgstr "E’tibor talab qiladigan to‘lovlar"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__provider
+msgid "Provider"
+msgstr "Provayder"
+
+#. module: billo_terminal
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_event__source__callback
+msgid "Provider callback"
+msgstr "Provayder xabarnomasi"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal__connection__cloud
+msgid "Provider cloud API"
+msgstr "Provayderning bulutli API’si"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__provider_tx_id
+msgid "Provider transaction ID"
+msgstr "Provayder tranzaksiya ID"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__rrn
+msgid "RRN"
+msgstr "RRN"
+
+#. module: billo_terminal
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_payment__kind__refund
+msgid "Refund"
+msgstr "Qaytarish"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__refund_of_id
+msgid "Refund of"
+msgstr "Qaytarilgan chek"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.js:0
+msgid "Refund to the card"
+msgstr "Kartaga qaytarish"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__supports_refund
+msgid "Refunds"
+msgstr "Qaytarishlar"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Save"
+msgstr "Saqlash"
+
+#. module: billo_terminal
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_event__source__cron
+msgid "Scheduled check"
+msgstr "Rejali tekshiruv"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__secret
+msgid "Secret key"
+msgstr "Maxfiy kalit"
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Send the payment amount to the terminal and receive the result."
+msgstr "Terminalga to‘lov summasini yuborish va natijani qabul qilish."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.js:0
+msgid "Send to the terminal"
+msgstr "Terminalga yuborish"
+
+#. module: billo_terminal
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_payment__state__pending
+msgid "Sent to the terminal"
+msgstr "Terminalga yuborildi"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__source
+msgid "Source"
+msgstr "Manba"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal__amount_unit__som
+msgid "So‘m"
+msgstr "So‘m"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__state
+msgid "State"
+msgstr "Holat"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__supports_status
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_event__source__status
+msgid "Status query"
+msgstr "Holat so‘rovi"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__terminal_id
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_event__source__terminal
+msgid "Terminal"
+msgstr "Terminal"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__model
+msgid "Terminal model"
+msgstr "Terminal modeli"
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Terminal operation not found."
+msgstr "Terminal operatsiyasi topilmadi."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Terminal payments cannot be changed."
+msgstr "Terminal to‘lovlarini o‘zgartirib bo‘lmaydi."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Terminal payments cannot be deleted."
+msgstr "Terminal to‘lovlarini o‘chirib bo‘lmaydi."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Test"
+msgstr "Sinov"
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Test (DEMO)"
+msgstr "Sinov (DEMO)"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+msgid "Test answer of the DEMO terminal"
+msgstr "DEMO terminalning sinov javobi"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal__test_mode
+msgid "Test environment"
+msgstr "Sinov muhiti"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.xml:0
+msgid "Test terminal"
+msgstr "Sinov terminali"
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "The DEMO provider works in the test environment only."
+msgstr "DEMO provayder faqat sinov muhitida ishlaydi."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.xml:0
+msgid ""
+"The amount is sent to the terminal. The sale is completed when the bank "
+"approves it."
+msgstr "Summa terminalga yuboriladi. Bank tasdiqlagach savdo yakunlanadi."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "The amount must be positive."
+msgstr "Summa musbat bo‘lishi kerak."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.js:0
+msgid "The bank declined the payment: %s. Choose another way to pay."
+msgstr "Bank to‘lovni rad etdi: %s. Boshqa to‘lov usulini tanlang."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "The bank protocol is not confirmed: only the DEMO test terminal works."
+msgstr "Bank protokoli tasdiqlanmagan: faqat DEMO sinov terminali ishlaydi."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "The history cannot be changed."
+msgstr "Tarixni o‘zgartirib bo‘lmaydi."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.js:0
+msgid "The payment did not reach the terminal. Send it again."
+msgstr "To‘lov terminalga yetib bormadi. Qayta yuboring."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.xml:0
+msgid "The result is unknown. Check the status before charging again."
+msgstr "Natija noma’lum. Qayta yechishdan oldin holatini tekshiring."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "The sale was not paid at a terminal: return the money in cash."
+msgstr "Savdo terminal orqali to‘lanmagan: pulni naqd qaytaring."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "The terminal and the cash desk must belong to one branch."
+msgstr "Terminal va kassa bitta filialga tegishli bo‘lishi kerak."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.js:0
+msgid ""
+"The terminal has already approved %s for this sale. Set the terminal part to"
+" this amount."
+msgstr "Terminal bu savdo uchun %s ni allaqachon tasdiqlagan. Terminal qismini shu summaga qo‘ying."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid ""
+"The terminal has no status query: check the bank slip with the manager."
+msgstr "Terminalda holat so‘rovi yo‘q: bank chekini boshqaruvchi bilan tekshiring."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "The terminal provider is not available."
+msgstr "Terminal provayderi mavjud emas."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "This cash desk has no bank terminal."
+msgstr "Bu kassada bank terminali yo‘q."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "This cash desk is not available."
+msgstr "Bu kassa mavjud emas yoki unga ruxsat yo‘q."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "This terminal cannot refund: return the money in cash."
+msgstr "Bu terminal pul qaytara olmaydi: naqd qaytaring."
+
+#. module: billo_terminal
+#: model:ir.model.constraint,message:billo_terminal.constraint_billo_terminal_payment_op_unique
+msgid "This terminal operation already exists."
+msgstr "Bu terminal operatsiyasi allaqachon mavjud."
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/integrations/terminal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal__amount_unit__tiyin
+msgid "Tiyin (×100)"
+msgstr "Tiyin (×100)"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_event__to_state
+msgid "To State"
+msgstr "Yangi holat"
+
+#. module: billo_terminal
+#: model:ir.model.fields.selection,name:billo_terminal.selection__billo_terminal_payment__state__unknown
+msgid "Unknown"
+msgstr "Noma’lum"
+
+#. module: billo_terminal
+#: model:ir.model.fields,field_description:billo_terminal.field_billo_terminal_payment__user_id
+msgid "User"
+msgstr "Foydalanuvchi"
+
+#. module: billo_terminal
+#. odoo-javascript
+#: code:addons/billo_terminal/static/src/epos/terminal.xml:0
+msgid "Waiting for the terminal… Do not close the page."
+msgstr "Terminal kutilmoqda… Sahifani yopmang."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "Write how it was checked."
+msgstr "Qanday tekshirilganini yozing."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "You are not allowed to take card payments."
+msgstr "Sizga karta orqali to‘lov qabul qilishga ruxsat yo‘q."
+
+#. module: billo_terminal
+#. odoo-python
+#: code:addons/billo_terminal/models/terminal.py:0
+msgid "unknown: %(u)s, to review: %(r)s"
+msgstr "noma’lum: %(u)s, tekshirish kerak: %(r)s"

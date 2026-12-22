@@ -1,0 +1,1196 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_pos
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 12:08+0000\n"
+"PO-Revision-Date: 2026-12-22 12:08+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/pos_lots.py:0
+msgid "%(product)s: you cannot return more than was sold (%(qty)s)."
+msgstr "%(product)s: нельзя вернуть больше проданного (%(qty)s)."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.js:0
+msgid "%s pcs"
+msgstr "%s шт."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "+ Add customer"
+msgstr "+ Добавить клиента"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
+msgid "+%(count)s more"
+msgstr "ещё +%(count)s"
+
+#. module: billo_pos
+#: model:ir.model.fields.selection,name:billo_pos.selection__res_company__billo_receipt_width__58
+msgid "58 mm"
+msgstr "58 мм"
+
+#. module: billo_pos
+#: model:ir.model.fields.selection,name:billo_pos.selection__res_company__billo_receipt_width__80
+msgid "80 mm"
+msgstr "80 мм"
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_pos.py:0
+msgid "A cash desk cannot move to another branch."
+msgstr "Кассу нельзя перенести в другой филиал."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "A new warehouse will be created"
+msgstr "Будет создан новый склад"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/receipt.xml:0
+msgid "Accrued bonus"
+msgstr "Начислено бонусов"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "Add cash desk"
+msgstr "Добавить кассу"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/customer_dialog.xml:0
+msgid "Add customer"
+msgstr "Добавить клиента"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid ""
+"Add the first cash desk of a branch at the computer where it will be: this "
+"computer is connected to it, and cashiers sign in there with their PIN."
+msgstr "Добавьте первую кассу филиала на компьютере, где она будет стоять: этот компьютер подключится к ней, и кассиры будут входить здесь по PIN-коду."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "All"
+msgstr "Все"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
+msgid "Amount to return to the customer"
+msgstr "Сумма возврата клиенту"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
+msgid "Amount to send to the terminal"
+msgstr "Сумма для терминала"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "Apply to all branches (except the branch line)"
+msgstr "Применить ко всем филиалам (кроме строки филиала)"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "Archive"
+msgstr "Архивировать"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
+msgid "Archive cash desk"
+msgstr "Архивировать кассу"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "Archived"
+msgstr "В архиве"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "BL-00285"
+msgstr "BL-00285"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
+msgid "Back to the cart"
+msgstr "Вернуться в корзину"
+
+#. module: billo_pos
+#: model:ir.model.fields,field_description:billo_pos.field_res_users__billo_discount_unlimited
+msgid "Billo Discount Unlimited"
+msgstr "Скидка без ограничений"
+
+#. module: billo_pos
+#: model:ir.model,name:billo_pos.model_billo_device
+msgid "Billo cash desk device"
+msgstr "Кассовое устройство Billo"
+
+#. module: billo_pos
+#: model:ir.model,name:billo_pos.model_billo_pos
+msgid "Billo cash desks API"
+msgstr ""
+
+#. module: billo_pos
+#: model:ir.model,name:billo_pos.model_billo_catalog
+msgid "Billo product catalog API"
+msgstr "API каталога товаров Billo"
+
+#. module: billo_pos
+#: model:ir.model,name:billo_pos.model_billo_receipt
+msgid "Billo receipt design API"
+msgstr "API дизайна чека Billo"
+
+#. module: billo_pos
+#: model:ir.model,name:billo_pos.model_billo_workspace
+msgid "Billo workspace"
+msgstr "Рабочее пространство Billo"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "Bonus"
+msgstr "Бонус"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/customer_dialog.xml:0
+msgid "Bonus:"
+msgstr "Бонус:"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "Branch"
+msgstr "Филиал"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "Branch and address"
+msgstr "Филиал и адрес"
+
+#. module: billo_pos
+#: model:ir.model.fields,field_description:billo_pos.field_res_company__billo_receipt_branch_line
+msgid "Branch and address on the receipt"
+msgstr "Филиал и адрес на чеке"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/customer_dialog.xml:0
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "Cancel"
+msgstr "Отмена"
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_pos.py:0
+msgid "Card"
+msgstr "Карта"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "Cart"
+msgstr "Корзина"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
+msgid "Cash"
+msgstr "Наличные"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "Cash and card payment methods are added automatically."
+msgstr "Способы оплаты наличными и картой добавляются автоматически."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "Cash desk"
+msgstr "Касса"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
+msgid ""
+"Cash desk added and this computer connected: cashiers can sign in here with "
+"their PIN."
+msgstr "Касса добавлена, этот компьютер подключён: кассиры могут входить здесь по PIN-коду."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
+msgid "Cash desk added."
+msgstr "Касса добавлена."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
+msgid "Cash desk saved."
+msgstr "Касса сохранена."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+#: model:ir.actions.client,name:billo_pos.action_billo_cash_desks
+#: model:ir.ui.menu,name:billo_pos.menu_billo_cash_desks
+msgid "Cash desks"
+msgstr "Кассы"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "Cash desks of the branches: cashiers sell here with cash or card."
+msgstr "Кассы филиалов: здесь кассиры продают за наличные или по карте."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/navbar.xml:0
+msgid "Cash in / out"
+msgstr "Внесение / изъятие"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/shift_popups.xml:0
+msgid "Cash in the drawer at the start"
+msgstr "Наличные в кассе на начало"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
+msgid "Cash part"
+msgstr "Наличная часть"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
+msgid "Cash received"
+msgstr "Получено наличными"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/receipt.xml:0
+msgid "Cashier:"
+msgstr "Кассир:"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "Cashiers"
+msgstr "Кассиры"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid ""
+"Cashiers sign in here with their PIN (sign-in page → “Sign in with PIN”)."
+msgstr "Кассиры входят здесь по PIN-коду (страница входа → «Вход по PIN-коду»)."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/receipt.xml:0
+#: code:addons/billo_pos/static/src/epos/receipt_screen.xml:0
+msgid "Change"
+msgstr "Сдача"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
+msgid "Change:"
+msgstr "Сдача:"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/customer_dialog.xml:0
+msgid "Choose"
+msgstr "Выбрать"
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_receipt.py:0
+msgid "Choose 58 mm or 80 mm."
+msgstr "Выберите 58 мм или 80 мм."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "Clear"
+msgstr "Очистить"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/navbar.xml:0
+#: code:addons/billo_pos/static/src/epos/shift_popups.xml:0
+msgid "Close the shift"
+msgstr "Закрыть смену"
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_pos.py:0
+msgid "Close the shift before archiving the cash desk."
+msgstr "Закройте смену перед архивированием кассы."
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_pos.py:0
+msgid "Close the shift before changing the branch or the warehouse."
+msgstr "Закройте смену перед сменой филиала или склада."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "Closed"
+msgstr "Закрыто"
+
+#. module: billo_pos
+#: model:ir.model,name:billo_pos.model_res_company
+msgid "Companies"
+msgstr "Компании"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.js:0
+msgid "Complete the payment"
+msgstr "Завершить оплату"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
+msgid "Connect"
+msgstr "Подключить"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "Connect this computer"
+msgstr "Подключить этот компьютер"
+
+#. module: billo_pos
+#: model_terms:ir.ui.view,arch_db:billo_pos.pin_connect_button
+msgid "Connect this computer to a cash desk"
+msgstr "Подключить этот компьютер к кассе"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid ""
+"Connect this computer to this cash desk (cashiers sign in here with their "
+"PIN)"
+msgstr "Подключить этот компьютер к этой кассе (кассиры входят здесь по PIN-коду)"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/receipt_screen.xml:0
+msgid "Customer"
+msgstr "Клиент"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/receipt.xml:0
+msgid "Customer:"
+msgstr "Клиент:"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "Discount"
+msgstr "Скидка"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.js:0
+msgid "Discount, %"
+msgstr "Скидка, %"
+
+#. module: billo_pos
+#: model:ir.model.fields,field_description:billo_pos.field_billo_catalog__display_name
+#: model:ir.model.fields,field_description:billo_pos.field_billo_device__display_name
+#: model:ir.model.fields,field_description:billo_pos.field_billo_pos__display_name
+#: model:ir.model.fields,field_description:billo_pos.field_billo_receipt__display_name
+#: model:ir.model.fields,field_description:billo_pos.field_billo_workspace__display_name
+#: model:ir.model.fields,field_description:billo_pos.field_pos_config__display_name
+#: model:ir.model.fields,field_description:billo_pos.field_pos_order__display_name
+#: model:ir.model.fields,field_description:billo_pos.field_pos_order_line__display_name
+#: model:ir.model.fields,field_description:billo_pos.field_res_company__display_name
+#: model:ir.model.fields,field_description:billo_pos.field_res_users__display_name
+#: model:ir.model.fields,field_description:billo_pos.field_stock_warehouse__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "Edit"
+msgstr "Изменить"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
+msgid "Edit cash desk"
+msgstr "Изменить кассу"
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_pos.py:0
+msgid "Enter the name of the cash desk."
+msgstr "Введите название кассы."
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_receipt.py:0
+msgid "Enter the shop name."
+msgstr "Введите название магазина."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
+msgid ""
+"Enter this amount on the bank terminal. Press the button only after the "
+"terminal shows “Approved”."
+msgstr "Введите эту сумму на банковском терминале. Нажмите кнопку только после того, как терминал покажет «Одобрено»."
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/pos_lots.py:0
+msgid "Expired lot sold (the cash desk could not check it): %s"
+msgstr "Продана просроченная партия (касса не смогла проверить): %s"
+
+#. module: billo_pos
+#: model:ir.model.fields,field_description:billo_pos.field_pos_order__billo_expired_lots
+msgid "Expired lots sold"
+msgstr "Проданные просроченные партии"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/customer_dialog.xml:0
+msgid "Find"
+msgstr "Найти"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/receipt.xml:0
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "Fiscal QR"
+msgstr "Фискальный QR"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "Footer text"
+msgstr "Текст внизу"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/customer_dialog.xml:0
+msgid "Full name"
+msgstr "ФИО"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "Go to payment"
+msgstr "Перейти к оплате"
+
+#. module: billo_pos
+#: model:ir.model.fields,field_description:billo_pos.field_billo_catalog__id
+#: model:ir.model.fields,field_description:billo_pos.field_billo_device__id
+#: model:ir.model.fields,field_description:billo_pos.field_billo_pos__id
+#: model:ir.model.fields,field_description:billo_pos.field_billo_receipt__id
+#: model:ir.model.fields,field_description:billo_pos.field_billo_workspace__id
+#: model:ir.model.fields,field_description:billo_pos.field_pos_config__id
+#: model:ir.model.fields,field_description:billo_pos.field_pos_order__id
+#: model:ir.model.fields,field_description:billo_pos.field_pos_order_line__id
+#: model:ir.model.fields,field_description:billo_pos.field_res_company__id
+#: model:ir.model.fields,field_description:billo_pos.field_res_users__id
+#: model:ir.model.fields,field_description:billo_pos.field_stock_warehouse__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_pos.py:0
+msgid "Invalid branch."
+msgstr "Неверный филиал."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "Kassa 01"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "Less"
+msgstr "Меньше"
+
+#. module: billo_pos
+#: model:ir.model.fields,help:billo_pos.field_pos_config__billo_cashier_max_discount
+msgid ""
+"Line discount a cashier may give on this cash desk; branch managers are not "
+"limited."
+msgstr "Скидка на строку, которую кассир может дать на этой кассе; управляющие филиалом не ограничены."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/navbar.xml:0
+#: code:addons/billo_pos/static/src/epos/shift_popups.xml:0
+msgid "Lock"
+msgstr "Заблокировать"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/navbar.js:0
+msgid "Lock the cash desk: the next cashier signs in with the PIN"
+msgstr "Заблокировать кассу: следующий кассир входит по PIN-коду"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/customer_dialog.xml:0
+msgid "Madina Aliyeva"
+msgstr "Мадина Алиева"
+
+#. module: billo_pos
+#: model:ir.model.fields,field_description:billo_pos.field_pos_config__billo_cashier_max_discount
+msgid "Maximum discount of a cashier (%)"
+msgstr "Максимальная скидка кассира (%)"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "Maximum discount of a cashier, %"
+msgstr "Максимальная скидка кассира, %"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/navbar.xml:0
+msgid "Menu"
+msgstr "Меню"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
+msgid "Mixed"
+msgstr "Смешанная"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "More"
+msgstr "Больше"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/receipt.xml:0
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "NOT A FISCAL RECEIPT"
+msgstr "ДЕМО — НЕ ФИСКАЛЬНЫЙ ЧЕК"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "Name"
+msgstr "Название"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
+msgid "New cash desk"
+msgstr "Новая касса"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/receipt_screen.xml:0
+msgid "New sale"
+msgstr "Новая продажа"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "No cash desks yet"
+msgstr "Касс пока нет"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/customer_dialog.xml:0
+msgid "No customer with this number yet. Enter the name to register."
+msgstr "Клиента с этим номером ещё нет. Введите имя, чтобы зарегистрировать."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
+msgid ""
+"No internet. The sale is saved on this computer and sent when the internet "
+"is back. Card: confirm only after the terminal has approved the payment. "
+"Bonus points cannot be used."
+msgstr "Нет интернета. Продажа сохраняется на этом компьютере и отправится, когда интернет вернётся. Карта: подтверждайте только после одобрения терминалом. Бонусы использовать нельзя."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
+msgid "Not enough:"
+msgstr "Не хватает:"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/receipt_screen.xml:0
+msgid ""
+"Not sent to the server yet: it is sent automatically when the internet is "
+"back."
+msgstr "Ещё не отправлено на сервер: отправится автоматически, когда интернет вернётся."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/shift_popups.xml:0
+msgid "Note (optional)"
+msgstr "Примечание (необязательно)"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.js:0
+msgid "Nothing found for “%s”."
+msgstr "По запросу «%s» ничего не найдено."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/navbar.xml:0
+msgid "Offline"
+msgstr "Офлайн"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "Open"
+msgstr "Открыто"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/shift_popups.xml:0
+msgid "Open the shift"
+msgstr "Открыть смену"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/shift_popups.xml:0
+msgid "POS:"
+msgstr "Касса:"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+#: model:ir.model.fields,field_description:billo_pos.field_res_company__billo_receipt_width
+msgid "Paper width"
+msgstr "Ширина бумаги"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "Payment"
+msgstr "Оплата"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
+msgid "Payment method"
+msgstr "Способ оплаты"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/receipt_screen.xml:0
+msgid "Payment received"
+msgstr "Оплата получена"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/customer_dialog.xml:0
+msgid "Phone number"
+msgstr "Номер телефона"
+
+#. module: billo_pos
+#: model:ir.model,name:billo_pos.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Настройка кассы"
+
+#. module: billo_pos
+#: model:ir.model,name:billo_pos.model_pos_order_line
+msgid "Point of Sale Order Lines"
+msgstr "Строки заказа кассы"
+
+#. module: billo_pos
+#: model:ir.model,name:billo_pos.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "Заказы кассы"
+
+#. module: billo_pos
+#: model:ir.model.fields,field_description:billo_pos.field_billo_device__pos_config_id
+msgid "Pos Config"
+msgstr "Касса"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid ""
+"Press “Connect this computer” on the row of a cash desk: then cashiers sign "
+"in here with their PIN."
+msgstr "Нажмите «Подключить этот компьютер» в строке кассы: после этого кассиры будут входить здесь по PIN-коду."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/receipt_screen.xml:0
+msgid "Print the receipt"
+msgstr "Печать чека"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+#: model:ir.actions.client,name:billo_pos.action_billo_receipt
+#: model:ir.ui.menu,name:billo_pos.menu_billo_receipt
+msgid "Receipt design"
+msgstr "Дизайн чека"
+
+#. module: billo_pos
+#: model:ir.model.fields,field_description:billo_pos.field_res_company__billo_receipt_footer
+msgid "Receipt footer"
+msgstr "Текст внизу чека"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "Receipt sample"
+msgstr "Образец чека"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.js:0
+msgid "Receipt saved for all branches."
+msgstr "Чек сохранён для всех филиалов."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.js:0
+msgid "Receipt saved."
+msgstr "Чек сохранён."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "Receipt settings"
+msgstr "Настройки чека"
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_pos.py:0
+msgid "Receivables of the cash desks (POS)"
+msgstr "Дебиторская задолженность касс (POS)"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/customer_dialog.xml:0
+msgid "Register"
+msgstr "Зарегистрировать"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/navbar.xml:0
+msgid "Reload products"
+msgstr "Обновить товары"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "Remove"
+msgstr "Удалить"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "Remove the customer"
+msgstr "Убрать клиента"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "Restore"
+msgstr "Восстановить"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
+msgid "Restore cash desk"
+msgstr "Восстановить кассу"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
+msgid "Return"
+msgstr "Возврат"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.js:0
+msgid "Return the money"
+msgstr "Вернуть деньги"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/navbar.xml:0
+msgid "Sale"
+msgstr "Продажа"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/navbar.xml:0
+msgid "Sales and returns"
+msgstr "Продажи и возвраты"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "Save"
+msgstr "Сохранить"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "Scan a product or tap its card."
+msgstr "Отсканируйте товар или нажмите на его карточку."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "Scan the barcode or type the name"
+msgstr "Отсканируйте штрихкод или введите название"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "Search"
+msgstr "Поиск"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "Search in the whole catalogue"
+msgstr "Искать во всём каталоге"
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_pos.py:0
+msgid "Select a warehouse of this branch."
+msgstr "Выберите склад этого филиала."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "Set up how the receipt looks on the thermal printer (58 or 80 mm)."
+msgstr "Настройте вид чека для термопринтера (58 или 80 мм)."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "Shift"
+msgstr "Смена"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "Shop name"
+msgstr "Название магазина"
+
+#. module: billo_pos
+#: model:ir.model.fields,field_description:billo_pos.field_res_company__billo_receipt_shop
+msgid "Shop name on the receipt"
+msgstr "Название магазина на чеке"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "Show the bonus"
+msgstr "Показывать бонус"
+
+#. module: billo_pos
+#: model:ir.model.fields,field_description:billo_pos.field_res_company__billo_receipt_show_bonus
+msgid "Show the bonus on the receipt"
+msgstr "Показывать бонус на чеке"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/customer_dialog.js:0
+msgid "Something went wrong, try again."
+msgstr "Что-то пошло не так, попробуйте ещё раз."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/receipt.xml:0
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "TOTAL"
+msgstr "ИТОГО"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
+msgid ""
+"Take the cash, then pay the terminal part. Complete after the terminal shows"
+" “Approved”."
+msgstr "Примите наличные, затем оплатите остаток через терминал. Завершите после «Одобрено» на терминале."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "Terminal"
+msgstr "Терминал"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.js:0
+msgid "Terminal approved — complete"
+msgstr "Терминал одобрил — завершить"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
+msgid "Terminal part"
+msgstr "Часть через терминал"
+
+#. module: billo_pos
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_pos/models/billo_receipt.py:0
+#: code:addons/billo_pos/static/src/epos/receipt.js:0
+msgid "Thank you for your purchase!"
+msgstr "Спасибо за покупку!"
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_pos.py:0
+msgid "The branch already has a cash desk “%s”."
+msgstr "В филиале уже есть касса «%s»."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.js:0
+msgid "The discount must be from 0 to %s%."
+msgstr "Скидка должна быть от 0 до %s%."
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_pos.py:0
+msgid "The maximum discount must be from 0 to 100%."
+msgstr "Максимальная скидка должна быть от 0 до 100%."
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_pos.py:0
+msgid "The name is too long."
+msgstr "Название слишком длинное."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.js:0
+msgid "The payment could not be completed."
+msgstr "Не удалось завершить оплату."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/receipt_screen.xml:0
+msgid "The return is done"
+msgstr "Возврат выполнен"
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_receipt.py:0
+msgid "The text is too long for a receipt."
+msgstr "Текст слишком длинный для чека."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "There are no products for sale here yet."
+msgstr "Здесь пока нет товаров для продажи."
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_receipt.py:0
+msgid "This branch is not available."
+msgstr "Этот филиал недоступен."
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_pos.py:0
+msgid "This cash desk is not available."
+msgstr "Эта касса недоступна."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "This computer"
+msgstr "Этот компьютер"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "This computer is not a cash desk yet"
+msgstr "Этот компьютер ещё не подключён к кассе"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
+msgid "This computer is now the cash desk “%s”."
+msgstr "Этот компьютер теперь касса «%s»."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
+msgid ""
+"This computer is now “%(old)s”. It will become “%(name)s” (%(branch)s): "
+"cashiers sign in here with their PIN and this cash desk opens."
+msgstr "Этот компьютер сейчас «%(old)s». Он станет «%(name)s» (%(branch)s): кассиры входят здесь по PIN-коду, и открывается эта касса."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
+msgid ""
+"This computer will become “%(name)s” (%(branch)s): cashiers sign in here "
+"with their PIN and this cash desk opens."
+msgstr "Этот компьютер станет кассой «%(name)s» (%(branch)s): кассиры входят здесь по PIN-коду, и открывается эта касса."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "This computer:"
+msgstr "Этот компьютер:"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "Toshkent, Chilonzor filiali"
+msgstr "Ташкент, филиал Чиланзар"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "Total"
+msgstr "Итого"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/receipt.xml:0
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "UZS"
+msgstr "UZS"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.js:0
+msgid "Up to %s%"
+msgstr "До %s%"
+
+#. module: billo_pos
+#: model:ir.model,name:billo_pos.model_res_users
+msgid "User"
+msgstr "Пользователь"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+#: model:ir.model,name:billo_pos.model_stock_warehouse
+msgid "Warehouse"
+msgstr "Склад"
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_receipt.py:0
+msgid "You are not allowed to change the receipt."
+msgstr "У вас нет прав изменять чек."
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_pos.py:0
+msgid "You are not allowed to close shifts."
+msgstr "Вам не разрешено закрывать смены."
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_pos.py:0
+msgid "You are not allowed to manage cash desks."
+msgstr "У вас нет прав на управление кассами."
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_pos.py:0
+msgid "You are not allowed to sell."
+msgstr "Вам не разрешено продавать."
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_pos.py:0
+msgid "You cannot add a cash desk to a branch you do not have."
+msgstr "Нельзя добавить кассу в филиал, которого нет у вас."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/navbar.xml:0
+msgid "billo."
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "pcs"
+msgstr "шт."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/utils.js:0
+msgid "so‘m"
+msgstr "сум"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
+msgid "“%(name)s” will be available again."
+msgstr "«%(name)s» снова будет доступна."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
+msgid "“%(name)s” will be hidden and its cashiers unassigned."
+msgstr "«%(name)s» будет скрыта, кассиры откреплены от неё."

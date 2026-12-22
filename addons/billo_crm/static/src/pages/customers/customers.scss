@@ -1,0 +1,36 @@
+.billo-app .billo-customers {
+    .billo-customers__toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 17px 19px 17px 19px;
+    }
+    .billo-customers__search {
+        flex: 0 1 334px;
+    }
+    .billo-customers__card {
+        margin-top: -10px; // Figma: 12 px between the search panel and the table
+        padding: 0;
+        overflow: hidden;
+    }
+    .billo-customers__wrap {
+        overflow-x: auto;
+    }
+    .billo-customers__pager {
+        display: flex;
+        justify-content: flex-end;
+        padding: 12px 20px;
+    }
+}
+.billo-dialog.billo-customer-dialog {
+    .billo-customer-dialog__orders {
+        max-height: 40vh;
+        overflow: auto;
+    }
+    .billo-customer-dialog__merge {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid var(--billo-border);
+    }
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_web.BilloTable">
+        <div class="billo-table-wrap">
+            <table class="billo-table" t-att-class="{ 'billo-table--stack': props.stack, 'billo-table--lg': props.size === 'lg' }">
+                <caption t-if="props.caption" class="visually-hidden" t-esc="props.caption"/>
+                <thead>
+                    <tr>
+                        <th t-foreach="props.columns" t-as="column" t-key="column.name" scope="col"
+                            t-att-class="[alignClass(column), column.class or ''].join(' ')"
+                            t-esc="column.label"/>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="props.rows" t-as="row" t-key="row[props.rowKey]"
+                        t-att-class="rowClasses(row)"
+                        t-att-tabindex="props.onRowClick ? 0 : null"
+                        t-on-click="(ev) => this.onRowClick(row, ev)"
+                        t-on-keydown="(ev) => this.onRowKeydown(row, ev)">
+                        <!-- The key includes the row: components rendered in the cell slot
+                             are keyed by the innermost loop only. -->
+                        <td t-foreach="props.columns" t-as="column" t-key="row[props.rowKey] + '/' + column.name"
+                            t-att-data-label="column.label"
+                            t-att-class="[alignClass(column), column.class or ''].join(' ')">
+                            <t t-if="column.slot">
+                                <t t-slot="cell" row="row" column="column"/>
+                            </t>
+                            <t t-else="" t-esc="cellValue(row, column)"/>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </t>
+</templates>

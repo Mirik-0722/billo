@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_web.BilloKpiCard">
+        <button t-if="props.onClick" type="button" t-att-class="classes" t-on-click="() => props.onClick()">
+            <t t-call="billo_web.BilloKpiCard.body"/>
+        </button>
+        <div t-else="" t-att-class="classes">
+            <t t-call="billo_web.BilloKpiCard.body"/>
+        </div>
+    </t>
+    <t t-name="billo_web.BilloKpiCard.body">
+        <div class="billo-kpi__head">
+            <span class="billo-kpi__label" t-esc="props.label"/>
+            <span t-if="props.icon" class="billo-kpi__icon"><BilloIcon name="props.icon" size="20"/></span>
+        </div>
+        <div class="billo-kpi__value" t-esc="props.value"/>
+        <div t-if="props.hint" class="billo-kpi__hint" t-esc="props.hint"/>
+    </t>
+</templates>

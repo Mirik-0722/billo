@@ -1,0 +1,844 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_accounting
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 09:21+0000\n"
+"PO-Revision-Date: 2026-12-22 09:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Account"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: model:ir.actions.client,name:billo_accounting.action_billo_accounting
+#: model:ir.ui.menu,name:billo_accounting.menu_billo_accounting
+msgid "Accounting"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Accounting entries"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Accounts, documents and reports of each legal entity."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "All branches"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Amount"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "April"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "August"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Balance and profit"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Balance sheet"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Bank"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Bank balance"
+msgstr ""
+
+#. module: billo_accounting
+#: model:ir.model,name:billo_accounting.model_billo_accounting
+msgid "Billo accounting page"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Branch"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "CSV export"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Cancelled"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Cash"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Cash and bank"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Cash and bank operations"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Cash balance"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Check"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Choose a branch."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Cost"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Cost of goods sold"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Credit"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Credit account"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Credit turnover"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.xml:0
+msgid "Date"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Debit"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Debit account"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Debit turnover"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "December"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Difference"
+msgstr ""
+
+#. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_billo_accounting__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Document"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Documents"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Draft"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "EHF"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Entries"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Equity"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Expense"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Expense in the period"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Expenses"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "February"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.xml:0
+msgid "From"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.xml:0
+msgid ""
+"Goods go to another STIR only after your approval. Make the sale and "
+"purchase documents between the companies in the accounting."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Gross profit"
+msgstr ""
+
+#. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_billo_accounting__id
+msgid "ID"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Income"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Income and expenses"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Income in the period"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Invalid period."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Invoices"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "January"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Journal"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "July"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "June"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Last entries"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Liabilities"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Line"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "March"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "May"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Month end"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "No entries in this period."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "No invoices in this period."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "No operations in this period."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.xml:0
+msgid "No transfer waits for approval."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Non-current assets"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Not sent (EHF is a separate process)"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "November"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "October"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Only for a company on the turnover tax."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Only the accountant and the head of the network see the accounting."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Operating expenses"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Operation"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Other income"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Overview"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Partner"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Payroll and social tax data"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Period"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Posted"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Profit"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Profit and loss"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Profit before tax"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Profit tax data"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Purchase"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Purchase return"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.xml:0
+msgid "Quantity"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Ready"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Receivables"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Revenue"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "STIR"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "STIR is missing"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "STIR is not set"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Salaries are not kept in Billo yet."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Sale"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Sale return"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Sales operations"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Sales revenue"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid ""
+"Sending electronic invoices (EHF) to the operator is a separate process and "
+"needs the signature of the company."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "September"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "State"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Stock and other current assets"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Tax reports"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Tax reports centre"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "The balance does not match: check the entries."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "The rate and adjustments are confirmed by the accountant."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid ""
+"These are drafts from the entries. The official declaration is sent with the"
+" authority, the approved format, the signature and the receipt of the tax "
+"office."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "This branch is not available."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "This entry is not available."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.xml:0
+msgid "To"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Together, for the head of the network"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Total assets"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Total liabilities and equity"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.xml:0
+msgid "Transfer"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.js:0
+msgid "Transfers"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Transfers between branches"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.xml:0
+msgid "Transfers between legal entities"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "Turnover tax data"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Type"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "VAT data"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "VAT on purchases"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "VAT on sales"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "VAT to pay"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.xml:0
+msgid "View"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "debit = credit"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "draft invoices: %s"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "drafts: check with the accountant"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "in the period"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "open shifts: %(s)s, sales not posted yet: %(o)s"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "posted entries"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "so‘m"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "unreconciled bank lines: %s"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/billo_accounting.py:0
+msgid "waiting for approval: %(a)s, in transit: %(t)s, shortages: %(s)s"
+msgstr ""

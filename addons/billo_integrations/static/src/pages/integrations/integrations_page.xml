@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_integrations.Page">
+        <div class="billo-page billo-integrations">
+            <BilloState t-if="state.status === 'loading'" type="'loading'"/>
+            <BilloState t-elif="state.status !== 'ready'" type="state.status" message="state.error" onRetry.bind="load"/>
+            <t t-else="">
+                <BilloPageHeader title.translate="Integrations" subtitle.translate="Set up external services and devices."/>
+                <p class="billo-integrations__lead">Connection settings for providers and devices</p>
+                <div class="billo-integrations__grid">
+                    <section t-foreach="state.cards" t-as="card" t-key="card.key" class="billo-card billo-integrations__card"
+                             t-att-data-key="card.key">
+                        <div class="billo-integrations__top">
+                            <span class="billo-integrations__icon"><BilloIcon name="card.icon" size="20"/></span>
+                            <span class="billo-integrations__status" t-attf-class="billo-integrations__status--{{ card.status }}" t-esc="card.status_label"/>
+                        </div>
+                        <h2 class="billo-integrations__title" t-esc="card.title"/>
+                        <p class="billo-integrations__text" t-esc="card.description"/>
+                        <p t-if="card.note" class="billo-integrations__note" t-esc="card.note"/>
+                        <button t-if="canOpen(card)" type="button" class="btn btn-link billo-integrations__open" t-on-click="() => this.open(card)">Set up</button>
+                        <span t-else="" class="billo-integrations__soon">Planned</span>
+                    </section>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,426 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_crm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 09:21+0000\n"
+"PO-Revision-Date: 2026-12-22 09:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uz_UZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.js:0
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "%(count)s purchases"
+msgstr "%(count)s ta"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "(your branches)"
+msgstr "(sizning filiallaringiz)"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "Active customers"
+msgstr "Faol mijozlar"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "All customers"
+msgstr "Jami mijozlar"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Amount"
+msgstr "Summa"
+
+#. module: billo_crm
+#: model:ir.model.fields,field_description:billo_crm.field_res_partner__billo_customer
+#: model:ir.model.fields,field_description:billo_crm.field_res_users__billo_customer
+msgid "Billo customer"
+msgstr "Billo mijozi"
+
+#. module: billo_crm
+#: model:ir.model.fields,field_description:billo_crm.field_res_partner__billo_phone
+#: model:ir.model.fields,field_description:billo_crm.field_res_users__billo_phone
+msgid "Billo customer phone"
+msgstr "Billo mijozi telefoni"
+
+#. module: billo_crm
+#: model:ir.model,name:billo_crm.model_billo_crm
+msgid "Billo customers API"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "Bonus"
+msgstr "Bonus"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "Bonus balance"
+msgstr "Bonus balansi"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Branch"
+msgstr "Filial"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Cancel"
+msgstr "Bekor qilish"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "Check the number or add a new customer."
+msgstr "Raqamni tekshiring yoki yangi mijoz qo‘shing."
+
+#. module: billo_crm
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+msgid "Choose two different customers."
+msgstr "Ikki xil mijozni tanlang."
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Close"
+msgstr "Yopish"
+
+#. module: billo_crm
+#: model:ir.model,name:billo_crm.model_res_partner
+msgid "Contact"
+msgstr "Kontakt"
+
+#. module: billo_crm
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "Customer"
+msgstr "Mijoz"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "Customer added."
+msgstr "Mijoz qo‘shildi."
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Customer since"
+msgstr "Mijoz bo‘lgan sana"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+#: model:ir.actions.client,name:billo_crm.action_billo_customers
+#: model:ir.ui.menu,name:billo_crm.menu_billo_customers
+msgid "Customers"
+msgstr "Mijozlar"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid ""
+"Customers are registered at the cash desk by phone, or here with “New "
+"customer”."
+msgstr "Mijozlar kassada telefon orqali yoki shu yerda “Yangi mijoz” tugmasi bilan ro‘yxatdan o‘tkaziladi."
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.js:0
+msgid "Customers merged."
+msgstr "Mijozlar birlashtirildi."
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Date"
+msgstr "Sana"
+
+#. module: billo_crm
+#: model:ir.model.fields,field_description:billo_crm.field_billo_crm__display_name
+#: model:ir.model.fields,field_description:billo_crm.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Ko‘rsatiladigan nom"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Duplicate profile? Phone of the other profile"
+msgstr "Takroriy profilmi? Ikkinchi profil telefoni"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Edit"
+msgstr "Tahrirlash"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.js:0
+msgid "Edit customer"
+msgstr "Mijozni tahrirlash"
+
+#. module: billo_crm
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+msgid ""
+"Enter a valid phone number, for example 93 123 45 67 or +998 93 123 45 67. "
+"Numbers of other countries need their code, for example +7."
+msgstr "To‘g‘ri telefon raqamini kiriting, masalan 93 123 45 67 yoki +998 93 123 45 67. Boshqa davlat raqamlari kodi bilan yoziladi, masalan +7."
+
+#. module: billo_crm
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+msgid "Enter the customer's full name."
+msgstr "Mijozning ism-familiyasini kiriting."
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "Export"
+msgstr "Eksport"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Full name"
+msgstr "F.I.Sh."
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "Full name or phone number..."
+msgstr "FIO yoki telefon raqami..."
+
+#. module: billo_crm
+#: model:ir.model.fields,field_description:billo_crm.field_billo_crm__id
+#: model:ir.model.fields,field_description:billo_crm.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Madina Ergasheva"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.js:0
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Merge"
+msgstr "Birlashtirish"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.js:0
+msgid "Merge customers"
+msgstr "Mijozlarni birlashtirish"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.js:0
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "New customer"
+msgstr "Yangi mijoz"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "New customers"
+msgstr "Yangi mijozlar"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "No customers found"
+msgstr "Mijoz topilmadi"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "No customers yet"
+msgstr "Hozircha mijoz yo‘q"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.js:0
+msgid "No other customer with this number."
+msgstr "Bu raqamda boshqa mijoz yo‘q."
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "No purchases in your branches yet."
+msgstr "Sizning filiallaringizda hali xarid yo‘q."
+
+#. module: billo_crm
+#: model:ir.model.fields,help:billo_crm.field_res_partner__billo_phone
+#: model:ir.model.fields,help:billo_crm.field_res_users__billo_phone
+msgid "Normalised phone (E.164) of a Billo customer: one profile per number."
+msgstr "Billo mijozining yagona formatdagi telefoni (E.164): bitta raqam — bitta profil."
+
+#. module: billo_crm
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+msgid "Only managers can open the customer list."
+msgstr "Mijozlar ro‘yxatini faqat menejerlar ocha oladi."
+
+#. module: billo_crm
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+msgid "Only the network head can merge customers."
+msgstr "Mijozlarni faqat tarmoq rahbari birlashtira oladi."
+
+#. module: billo_crm
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "Phone"
+msgstr "Telefon"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Phone number"
+msgstr "Telefon raqami"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Purchase history"
+msgstr "Xaridlar tarixi"
+
+#. module: billo_crm
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "Purchases"
+msgstr "Xaridlar"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "Purchases, phone numbers and bonus balance of the customers."
+msgstr "Mijozlarning xaridlari, telefon raqamlari va bonus balansi."
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Receipt"
+msgstr "Chek"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Save"
+msgstr "Saqlash"
+
+#. module: billo_crm
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+msgid "The name is too long."
+msgstr "Nom juda uzun."
+
+#. module: billo_crm
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+msgid ""
+"The number %(phone)s already belongs to %(name)s. Open that customer or "
+"merge the two profiles."
+msgstr "%(phone)s raqami allaqachon %(name)s ga tegishli. O‘sha mijozni oching yoki ikki profilni birlashtiring."
+
+#. module: billo_crm
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+msgid "This customer does not exist."
+msgstr "Bunday mijoz yo‘q."
+
+#. module: billo_crm
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "Total purchases"
+msgstr "Jami xarid"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid ""
+"Uzbek numbers can be typed without +998. One number is one customer for all "
+"branches."
+msgstr "O‘zbekiston raqamlarini +998 siz yozish mumkin. Bitta raqam — barcha filiallar uchun bitta mijoz."
+
+#. module: billo_crm
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+msgid "You are not allowed to work with customers."
+msgstr "Sizda mijozlar bilan ishlash huquqi yo‘q."
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "last 30 days"
+msgstr "oxirgi 30 kun"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "loyalty programme is not connected yet"
+msgstr "sodiqlik dasturi hali ulanmagan"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "registered"
+msgstr "ro‘yxatdan o‘tgan"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "so‘m"
+msgstr "so‘m"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "today"
+msgstr "bugun"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.js:0
+msgid ""
+"“%(other)s” (%(phone)s) will be merged into “%(name)s”: purchases and bonus "
+"move here, the duplicate is deleted. This cannot be undone."
+msgstr "“%(other)s” (%(phone)s) “%(name)s” bilan birlashtiriladi: xaridlar va bonus shu yerga o‘tadi, takroriy profil o‘chiriladi. Buni ortga qaytarib bo‘lmaydi."

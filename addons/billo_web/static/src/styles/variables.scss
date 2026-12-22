@@ -1,0 +1,112 @@
+// Billo design tokens, taken from the approved Figma file (docs/design.md).
+// Components only use these custom properties: change a value here, not in
+// the component styles.
+
+// Inter (SIL Open Font License, see static/fonts/OFL.txt), bundled locally:
+// Billo never loads fonts from a CDN.
+// Literal absolute URLs on purpose: Odoo rewrites url() paths in the SCSS
+// source before compiling, so they cannot be built from a variable.
+@font-face {
+    font-family: "Billo Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/billo_web/static/fonts/inter-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Billo Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/billo_web/static/fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Billo Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/billo_web/static/fonts/inter-cyrillic-wght-normal.woff2") format("woff2");
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+    font-family: "Billo Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/billo_web/static/fonts/inter-cyrillic-ext-wght-normal.woff2") format("woff2");
+    unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+.billo-app,
+.billo-dialog,
+.billo-dropdown {
+    // Surfaces
+    --billo-bg: #f7fafc;
+    --billo-bg-auth: #f3f8f6;
+    --billo-surface: #ffffff;
+    --billo-surface-muted: #f9faf8;
+    --billo-surface-2: #f5f8fa; // table head, hover
+    --billo-border: #e2eaf0;
+    --billo-track: #edf2f6;
+
+    // Text
+    --billo-text: #182b2a;
+    --billo-text-muted: #61747b;
+
+    // Brand
+    --billo-brand: #123c2d;
+    --billo-brand-deep: #103f36;
+    --billo-brand-mint: #91efc3;
+    --billo-primary: #087f5b;
+    --billo-primary-hover: #066b4c;
+    --billo-primary-soft: #e2eee5;
+    --billo-primary-ink: #164936;
+    --billo-primary-tint: #e7f9ef;
+    --billo-row-selected: #e4f8ef;
+
+    // Status
+    --billo-success: #087a4e;
+    --billo-success-soft: #def8e9;
+    --billo-warning: #8d590b;
+    --billo-warning-soft: #fff1d0;
+    --billo-attention: #936016;
+    --billo-danger: #ae423d;
+    --billo-danger-soft: #fbe7e5;
+    --billo-accent: #f3b453;
+
+    // KPI cards: green, blue, amber, purple (always in this order)
+    --billo-kpi-green-bg: #ecfcf4;
+    --billo-kpi-green-border: #d4f3e4;
+    --billo-kpi-green-value: #087e54;
+    --billo-kpi-green-icon: #c9f4dd;
+    --billo-kpi-blue-bg: #eff7ff;
+    --billo-kpi-blue-border: #dbebfc;
+    --billo-kpi-blue-value: #1662b7;
+    --billo-kpi-blue-icon: #d9ebff;
+    --billo-kpi-amber-bg: #fff7e8;
+    --billo-kpi-amber-border: #fbe9c9;
+    --billo-kpi-amber-value: #936016;
+    --billo-kpi-amber-icon: #ffebbd;
+    --billo-kpi-purple-bg: #f6f1fe;
+    --billo-kpi-purple-border: #e9ddfb;
+    --billo-kpi-purple-value: #7751bd;
+    --billo-kpi-purple-icon: #e9ddfc;
+
+    // Shape: the design uses borders only, no shadows.
+    --billo-radius: 13px; // cards, panels, tables
+    --billo-radius-btn: 9px;
+    --billo-radius-sm: 8px; // inputs, menu items
+    --billo-shadow: none;
+    --billo-shadow-lg: 0 12px 32px rgba(24, 43, 42, 0.12); // overlays only (drawer, menus)
+
+    // Layout
+    --billo-header-h: 70px;
+    --billo-footer-h: 60px;
+    --billo-sidebar-w: 248px;
+    --billo-content-pad: 30px;
+    --billo-gap: 16px;
+    --billo-control-h: 40px;
+    --billo-font: "Billo Inter", Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}

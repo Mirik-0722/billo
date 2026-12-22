@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_accounting.Page">
+        <div class="billo-page billo-accounting">
+            <BilloState t-if="state.status === 'loading'" type="'loading'"/>
+            <BilloState t-elif="state.status !== 'ready'" type="state.status" message="state.error" onRetry.bind="init"/>
+            <t t-else="">
+                <t t-set="d" t-value="state.data"/>
+                <BilloPageHeader title.translate="Accounting" subtitle.translate="Accounts, documents and reports of each legal entity.">
+                    <t t-set-slot="actions">
+                        <label class="billo-select-btn">
+                            <BilloIcon name="'down'" size="17" class="'billo-select-btn__icon'"/>
+                            <select class="billo-select-btn__input billo-accounting__select" aria-label="Branch" t-on-change="onCompany">
+                                <option t-if="state.filters.all_allowed" value="" t-att-selected="!state.companyId">All branches</option>
+                                <option t-foreach="state.filters.companies" t-as="c" t-key="c.id" t-att-value="c.id"
+                                        t-att-selected="c.id === state.companyId" t-esc="c.name"/>
+                            </select>
+                        </label>
+                        <label class="billo-select-btn">
+                            <BilloIcon name="'down'" size="17" class="'billo-select-btn__icon'"/>
+                            <select class="billo-select-btn__input billo-accounting__select" aria-label="Period" t-on-change="onPeriod">
+                                <option t-foreach="state.filters.periods" t-as="p" t-key="p" t-att-value="p"
+                                        t-att-selected="p === state.period" t-esc="periodLabel(p)"/>
+                            </select>
+                        </label>
+                    </t>
+                </BilloPageHeader>
+                <section class="billo-card billo-accounting__head">
+                    <div class="billo-accounting__entity">
+                        <strong t-esc="d.company"/>
+                        <span><t t-if="d.tin">STIR <t t-esc="d.tin"/></t><t t-elif="state.companyId">STIR is not set</t><t t-else="">Together, for the head of the network</t> · <t t-esc="periodLabel(state.period)"/></span>
+                    </div>
+                    <nav class="billo-accounting__tabs" role="tablist">
+                        <button t-foreach="tabs" t-as="tab" t-key="tab.key" type="button" role="tab" class="billo-accounting__tab"
+                                t-att-class="{ 'billo-accounting__tab--active': state.tab === tab.key }" t-att-data-tab="tab.key"
+                                t-on-click="() => this.setTab(tab.key)" t-esc="tab.label"/>
+                    </nav>
+                </section>
+
+                <!-- Overview -->
+                <t t-if="state.tab === 'overview'">
+                    <div class="billo-grid billo-grid--4">
+                        <BilloKpiCard t-foreach="kpisOverview" t-as="k" t-key="k.key" label="k.label" value="k.value" hint="k.hint" icon="k.icon"/>
+                    </div>
+                    <div class="billo-accounting__two">
+                        <section class="billo-card">
+                            <h2 class="billo-card__title billo-card__title--sub">Income and expenses</h2>
+                            <p class="billo-card__subtitle"><t t-esc="d.company"/> · <t t-esc="periodLabel(state.period)"/></p>
+                            <div class="billo-accounting__bars">
+                                <div t-foreach="bars" t-as="b" t-key="b.key" class="billo-accounting__bar" t-attf-class="billo-accounting__bar--{{ b.key }}">
+                                    <span class="billo-accounting__bar-fill" t-attf-style="height: {{ (b.height * 1.5).toFixed(1) }}px" t-att-title="money(b.value)"/>
+                                    <span class="billo-accounting__bar-label" t-esc="b.label"/>
+                                </div>
+                            </div>
+                        </section>
+                        <section class="billo-card">
+                            <h2 class="billo-card__title">Month end</h2>
+                            <div t-foreach="d.checks" t-as="c" t-key="c.key" class="billo-accounting__check" t-att-title="c.note">
+                                <span class="billo-accounting__check-label" t-esc="c.label"/>
+                                <strong t-if="c.ok" class="billo-accounting__ok">Ready</strong>
+                                <strong t-else="" class="billo-accounting__todo">Check</strong>
+                            </div>
+                        </section>
+                    </div>
+                    <section class="billo-table-wrap">
+                        <h2 class="billo-card__title billo-accounting__table-title">Last entries</h2>
+                        <table class="billo-table">
+                            <thead><tr><th>Date</th><th>Document</th><th>Debit</th><th>Credit</th><th>Amount</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="d.entries.rows.slice(0, 5)" t-as="r" t-key="r.id">
+                                    <td><b t-esc="date(r.date)"/></td><td><t t-esc="r.ref"/> · <t t-esc="r.name"/></td>
+                                    <td t-esc="r.debit_account"/><td t-esc="r.credit_account"/><td t-esc="money(r.amount)"/>
+                                </tr>
+                                <tr t-if="!d.entries.rows.length"><td colspan="5" class="billo-accounting__empty">No entries in this period.</td></tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </t>
+
+                <!-- Entries -->
+                <t t-elif="state.tab === 'entries'">
+                    <div class="billo-grid billo-grid--4">
+                        <BilloKpiCard t-foreach="kpisEntries" t-as="k" t-key="k.key" label="k.label" value="k.value" hint="k.hint" icon="k.icon"/>
+                    </div>
+                    <section class="billo-table-wrap">
+                        <h2 class="billo-card__title billo-accounting__table-title">Accounting entries</h2>
+                        <table class="billo-table">
+                            <thead><tr><th>Date</th><th>Document</th><th>Debit account</th><th>Credit account</th><th>Amount</th><th/></tr></thead>
+                            <tbody>
+                                <t t-foreach="d.entries.rows" t-as="r" t-key="r.id">
+                                    <tr>
+                                        <td><b t-esc="date(r.date)"/></td><td><t t-esc="r.ref"/> · <t t-esc="r.name"/></td>
+                                        <td t-esc="r.debit_account"/><td t-esc="r.credit_account"/><td t-esc="money(r.amount)"/>
+                                        <td class="text-end"><button type="button" class="btn btn-link p-0 billo-accounting__view" t-on-click="() => this.openMove(r)">View</button></td>
+                                    </tr>
+                                    <tr t-if="state.moveId === r.id and state.move" class="billo-accounting__move">
+                                        <td colspan="6">
+                                            <table class="billo-accounting__lines">
+                                                <tr t-foreach="state.move.lines" t-as="l" t-key="l_index">
+                                                    <td t-esc="l.account"/><td t-esc="l.label"/><td t-esc="l.partner"/>
+                                                    <td class="text-end" t-esc="l.debit ? money(l.debit) : ''"/>
+                                                    <td class="text-end" t-esc="l.credit ? money(l.credit) : ''"/>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <tr t-if="!d.entries.rows.length"><td colspan="6" class="billo-accounting__empty">No entries in this period.</td></tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </t>
+
+                <!-- Invoices -->
+                <t t-elif="state.tab === 'invoices'">
+                    <section class="billo-table-wrap">
+                        <h2 class="billo-card__title billo-accounting__table-title">Invoices</h2>
+                        <p class="billo-accounting__muted billo-accounting__table-note">Sending electronic invoices (EHF) to the operator is a separate process and needs the signature of the company.</p>
+                        <table class="billo-table">
+                            <thead><tr><th>Document</th><th>Date</th><th>Partner</th><th>Type</th><th>Amount</th><th>State</th><th>EHF</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="d.invoices.rows" t-as="r" t-key="r.id">
+                                    <td><b t-esc="r.name"/></td><td t-esc="date(r.date)"/><td t-esc="r.partner"/><td t-esc="r.kind"/>
+                                    <td t-esc="money(r.amount)"/>
+                                    <td><span t-att-class="r.state === 'posted' ? 'billo-accounting__ok' : 'billo-accounting__todo'" t-esc="r.state_label"/></td>
+                                    <td class="billo-accounting__muted" t-esc="r.ehf"/>
+                                </tr>
+                                <tr t-if="!d.invoices.rows.length"><td colspan="7" class="billo-accounting__empty">No invoices in this period.</td></tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </t>
+
+                <!-- Cash and bank -->
+                <t t-elif="state.tab === 'cash_bank'">
+                    <div class="billo-grid billo-grid--4">
+                        <BilloKpiCard t-foreach="kpisCash" t-as="k" t-key="k.key" label="k.label" value="k.value" hint="k.hint" icon="k.icon"/>
+                    </div>
+                    <section class="billo-table-wrap">
+                        <h2 class="billo-card__title billo-accounting__table-title">Cash and bank operations</h2>
+                        <table class="billo-table">
+                            <thead><tr><th>Date</th><th>Operation</th><th>Account</th><th>Journal</th><th>Type</th><th>Amount</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="d.cash_bank.rows" t-as="r" t-key="r.id">
+                                    <td><b t-esc="date(r.date)"/></td><td t-esc="r.name"/><td t-esc="r.account"/><td t-esc="r.journal"/>
+                                    <td t-esc="r.kind"/><td t-esc="money(r.amount)"/>
+                                </tr>
+                                <tr t-if="!d.cash_bank.rows.length"><td colspan="6" class="billo-accounting__empty">No operations in this period.</td></tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </t>
+
+                <!-- Balance and profit -->
+                <t t-elif="state.tab === 'statements'">
+                    <div class="billo-accounting__two billo-accounting__two--even">
+                        <section class="billo-card billo-accounting__statement" data-statement="pl">
+                            <h2 class="billo-card__title">Profit and loss</h2>
+                            <p class="billo-accounting__muted"><t t-esc="d.company"/> · <t t-esc="periodLabel(state.period)"/></p>
+                            <div t-foreach="plRows" t-as="r" t-key="r_index" class="billo-accounting__row" t-att-class="{ 'billo-accounting__row--strong': r.strong }">
+                                <span t-esc="r.label"/><strong t-esc="money(r.value)"/>
+                            </div>
+                            <button type="button" class="btn btn-light billo-accounting__csv" t-on-click="() => this.exportCsv('pl')"><BilloIcon name="'download'" size="17"/>CSV export</button>
+                        </section>
+                        <section class="billo-card billo-accounting__statement" data-statement="balance">
+                            <h2 class="billo-card__title">Balance sheet</h2>
+                            <p class="billo-accounting__muted"><t t-esc="d.company"/> · <t t-esc="date(d.date_to)"/></p>
+                            <div t-foreach="balanceRows" t-as="r" t-key="r_index" class="billo-accounting__row" t-att-class="{ 'billo-accounting__row--strong': r.strong }">
+                                <span t-esc="r.label"/><strong t-esc="money(r.value)"/>
+                            </div>
+                            <p t-if="Math.abs(d.balance.assets - d.balance.liabilities_equity) gt 0.01" class="text-danger small mt-2">The balance does not match: check the entries.</p>
+                            <button type="button" class="btn btn-light billo-accounting__csv" t-on-click="() => this.exportCsv('balance')"><BilloIcon name="'download'" size="17"/>CSV export</button>
+                        </section>
+                    </div>
+                </t>
+
+                <!-- Taxes -->
+                <t t-elif="state.tab === 'taxes'">
+                    <section class="billo-card">
+                        <h2 class="billo-card__title">Tax reports centre</h2>
+                        <p class="billo-accounting__crumbs">
+                            <span t-esc="d.company"/> <span>/</span> <span t-esc="periodLabel(state.period)"/> <span>/</span>
+                            <span t-if="d.taxes.tin_missing" class="billo-accounting__todo">STIR is not set</span>
+                            <span t-else="">STIR <t t-esc="d.taxes.tin"/></span>
+                        </p>
+                        <p class="billo-accounting__muted">These are drafts from the entries. The official declaration is sent with the authority, the approved format, the signature and the receipt of the tax office.</p>
+                    </section>
+                    <div class="billo-accounting__two billo-accounting__two--even">
+                        <section t-foreach="d.taxes.cards" t-as="c" t-key="c.key" class="billo-card billo-accounting__tax" t-att-data-key="c.key">
+                            <h2 class="billo-card__title" t-esc="c.title"/>
+                            <span class="billo-accounting__draft">Draft</span>
+                            <div t-foreach="c.rows" t-as="r" t-key="r_index" class="billo-accounting__row">
+                                <span t-esc="r.label"/><strong t-esc="money(r.value)"/>
+                            </div>
+                            <p t-if="c.note" class="billo-accounting__muted small mt-2" t-esc="c.note"/>
+                        </section>
+                    </div>
+                </t>
+
+                <!-- Tabs of other modules (1C exchange) -->
+                <t t-elif="extraTab">
+                    <t t-component="extraTab.component" companyId="state.companyId" period="state.period" data="state.data"
+                       filters="state.filters"/>
+                </t>
+            </t>
+        </div>
+    </t>
+</templates>

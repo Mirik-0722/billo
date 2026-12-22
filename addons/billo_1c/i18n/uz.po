@@ -1,0 +1,412 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_1c
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:30+0000\n"
+"PO-Revision-Date: 2026-12-21 13:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uz_UZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+#: model:ir.model.fields.selection,name:billo_1c.selection__res_company__billo_1c_master__1c
+msgid "1C"
+msgstr "1C"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+#: model:ir.model.fields,field_description:billo_1c.field_res_company__billo_1c_config
+msgid "1C configuration"
+msgstr "1C konfiguratsiyasi"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.js:0
+msgid "1C exchange"
+msgstr "1C almashuv"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+#: model:ir.model.fields,field_description:billo_1c.field_res_company__billo_1c_version
+msgid "1C version"
+msgstr "1C versiyasi"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+msgid "1C: exchange with Accounting"
+msgstr "1C: Buxgalteriya bilan almashuv"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+msgid "3.0.xx"
+msgstr "3.0.xx"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+#: model:ir.model.fields.selection,name:billo_1c.selection__res_company__billo_1c_master__billo
+msgid "Billo"
+msgstr ""
+
+#. module: billo_1c
+#: model:ir.model,name:billo_1c.model_billo_onec_package
+msgid "Billo 1C exchange package"
+msgstr "Billo 1C almashuv paketi"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+msgid "Billo ERP"
+msgstr "Billo ERP"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+#: model:ir.model.fields.selection,name:billo_1c.selection__billo_onec_package__fmt__csv
+msgid "CSV"
+msgstr ""
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.js:0
+msgid "Cash and bank"
+msgstr "Kassa va bank"
+
+#. module: billo_1c
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__cash_bank
+msgid "Cash and bank lines"
+msgstr "Kassa va bank satrlari"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+msgid "Checked in 1C by…"
+msgstr "1C’da kim tekshirdi…"
+
+#. module: billo_1c
+#. odoo-python
+#: code:addons/billo_1c/models/onec.py:0
+msgid "Choose one branch (STIR) for the 1C exchange."
+msgstr "1C almashuvi uchun bitta filialni (STIR) tanlang."
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+msgid "Choose one branch (STIR): a 1C package belongs to one legal entity."
+msgstr "Bitta filialni (STIR) tanlang: 1C paketi bitta yuridik shaxsga tegishli."
+
+#. module: billo_1c
+#: model:ir.model,name:billo_1c.model_res_company
+msgid "Companies"
+msgstr "Kompaniyalar"
+
+#. module: billo_1c
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__company_id
+msgid "Company"
+msgstr "Kompaniya"
+
+#. module: billo_1c
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__content_hash
+msgid "Content Hash"
+msgstr "Mazmun xeshi"
+
+#. module: billo_1c
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__create_uid
+msgid "Created by"
+msgstr "Yaratgan"
+
+#. module: billo_1c
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__create_date
+msgid "Created on"
+msgstr "Yaratilgan sana"
+
+#. module: billo_1c
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__credit
+msgid "Credit"
+msgstr "Kredit"
+
+#. module: billo_1c
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__data
+msgid "Data"
+msgstr "Ma’lumot"
+
+#. module: billo_1c
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__debit
+msgid "Debit"
+msgstr "Debet"
+
+#. module: billo_1c
+#. odoo-python
+#: code:addons/billo_1c/models/onec.py:0
+msgid "Debit and credit of the period differ: the package is not prepared."
+msgstr "Davrning debeti va krediti teng emas: paket tayyorlanmadi."
+
+#. module: billo_1c
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__display_name
+#: model:ir.model.fields,field_description:billo_1c.field_res_company__display_name
+msgid "Display Name"
+msgstr "Ko‘rsatiladigan nom"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+msgid "Download"
+msgstr "Yuklab olish"
+
+#. module: billo_1c
+#: model:ir.model.fields.selection,name:billo_1c.selection__billo_onec_package__state__downloaded
+msgid "Downloaded"
+msgstr "Yuklab olingan"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.js:0
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__moves
+msgid "Entries"
+msgstr "Provodkalar"
+
+#. module: billo_1c
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__move_lines
+msgid "Entry lines"
+msgstr "Provodka satrlari"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+msgid "Exchange format"
+msgstr "Almashuv formati"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+msgid "Exchange history"
+msgstr "Almashuv tarixi"
+
+#. module: billo_1c
+#. odoo-python
+#: code:addons/billo_1c/models/onec.py:0
+msgid "Exchange packages cannot be changed."
+msgstr "Almashuv paketlarini o‘zgartirib bo‘lmaydi."
+
+#. module: billo_1c
+#. odoo-python
+#: code:addons/billo_1c/models/onec.py:0
+msgid "Exchange packages cannot be deleted."
+msgstr "Almashuv paketlarini o‘chirib bo‘lmaydi."
+
+#. module: billo_1c
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__external_id
+msgid "External"
+msgstr "Tashqi ID"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__fmt
+msgid "Format"
+msgstr "Format"
+
+#. module: billo_1c
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__id
+#: model:ir.model.fields,field_description:billo_1c.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+msgid "Imported"
+msgstr "Import qilindi"
+
+#. module: billo_1c
+#: model:ir.model.fields.selection,name:billo_1c.selection__billo_onec_package__state__imported
+msgid "Imported into 1C"
+msgstr "1C’ga import qilingan"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.js:0
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__invoices
+msgid "Invoices"
+msgstr "Hisob-fakturalar"
+
+#. module: billo_1c
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__write_uid
+msgid "Last Updated by"
+msgstr "Oxirgi o‘zgartirgan"
+
+#. module: billo_1c
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__write_date
+msgid "Last Updated on"
+msgstr "Oxirgi o‘zgarish sanasi"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+msgid "Legal entity"
+msgstr "Yuridik shaxs"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+#: model:ir.model.fields,field_description:billo_1c.field_res_company__billo_1c_master
+msgid "Main system for accounting"
+msgstr "Hisob uchun asosiy tizim"
+
+#. module: billo_1c
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__name
+msgid "Name"
+msgstr "Nomi"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+msgid "No results found"
+msgstr "Natija topilmadi"
+
+#. module: billo_1c
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__note
+msgid "Note"
+msgstr "Izoh"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.js:0
+msgid "Nothing changed since %s: the same package is used."
+msgstr "Hech narsa o‘zgarmagan: %s paketi qayta ishlatiladi."
+
+#. module: billo_1c
+#. odoo-python
+#: code:addons/billo_1c/models/onec.py:0
+msgid "Only a current package can be marked as imported."
+msgstr "Faqat amaldagi paketni import qilingan deb belgilash mumkin."
+
+#. module: billo_1c
+#. odoo-python
+#: code:addons/billo_1c/models/onec.py:0
+msgid "Only the accountant confirms the import into 1C."
+msgstr "1C’ga importni faqat buxgalter tasdiqlaydi."
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+msgid "Package"
+msgstr "Paket"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.js:0
+msgid "Package %s is prepared."
+msgstr "%s paketi tayyorlandi."
+
+#. module: billo_1c
+#. odoo-python
+#: code:addons/billo_1c/models/onec.py:0
+msgid "Package not found."
+msgstr "Paket topilmadi."
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.js:0
+msgid "Packages"
+msgstr "Paketlar"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__period
+msgid "Period"
+msgstr "Davr"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+msgid "Prepare a package"
+msgstr "Paket tayyorlash"
+
+#. module: billo_1c
+#: model:ir.model.fields.selection,name:billo_1c.selection__billo_onec_package__state__prepared
+msgid "Prepared"
+msgstr "Tayyorlangan"
+
+#. module: billo_1c
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__user_id
+msgid "Prepared by"
+msgstr "Tayyorlagan"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+msgid "REST: after the 1C configuration is agreed"
+msgstr "REST: 1C konfiguratsiyasi kelishilgandan keyin"
+
+#. module: billo_1c
+#: model:ir.model.fields.selection,name:billo_1c.selection__billo_onec_package__state__superseded
+msgid "Replaced by a newer version"
+msgstr "Yangi versiya bilan almashtirilgan"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+msgid "Rows"
+msgstr "Satrlar"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+msgid "Save"
+msgstr "Saqlash"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+msgid "Set up"
+msgstr "Sozlash"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.xml:0
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__state
+msgid "State"
+msgstr "Holat"
+
+#. module: billo_1c
+#: model:ir.model.constraint,message:billo_1c.constraint_billo_onec_package_external_unique
+msgid "This package already exists."
+msgstr "Bu paket allaqachon mavjud."
+
+#. module: billo_1c
+#: model:ir.model.constraint,message:billo_1c.constraint_billo_onec_package_version_unique
+msgid "This package version already exists."
+msgstr "Paketning bu versiyasi allaqachon mavjud."
+
+#. module: billo_1c
+#: model:ir.model.fields,field_description:billo_1c.field_billo_onec_package__version
+msgid "Version"
+msgstr "Versiya"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.js:0
+msgid "prepared"
+msgstr "tayyorlangan"
+
+#. module: billo_1c
+#. odoo-javascript
+#: code:addons/billo_1c/static/src/accounting/onec_tab.js:0
+msgid "to export"
+msgstr "eksport uchun"

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_product.ProductImportDialog">
+        <Dialog title.translate="Import products" size="'lg'" contentClass="'billo-dialog billo-import-dialog'">
+            <input type="file" class="d-none" t-ref="file" accept=".xlsx,.csv,.txt" t-on-change="onFileChange"/>
+            <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+
+            <t t-if="state.step === 'file'">
+                <button type="button" class="billo-import__drop" t-att-disabled="state.busy" t-on-click="pickFile">
+                    <i t-attf-class="fa {{ state.busy ? 'fa-circle-o-notch fa-spin' : 'fa-file-excel-o' }}" aria-hidden="true"/>
+                    <span class="billo-import__drop-title">Choose an Excel (.xlsx) or CSV file</span>
+                    <span class="text-muted small">Up to 5 000 products, 5 MB</span>
+                </button>
+                <ul class="billo-import__help">
+                    <li>The first row contains column titles: Name, Barcode, Sale price, Category, Unit, MXIK…</li>
+                    <li>If the barcode already exists, that product is updated; empty cells are not changed.</li>
+                    <li>Otherwise a new product is created. Nothing is saved until you confirm.</li>
+                </ul>
+                <button type="button" class="btn btn-link p-0 billo-import__template" t-on-click="downloadTemplate">
+                    <i class="fa fa-download me-1" aria-hidden="true"/>Download the template
+                </button>
+            </t>
+
+            <t t-else="">
+                <t t-set="p" t-value="state.preview"/>
+                <div class="billo-import__file">
+                    <i class="fa fa-file-text-o" aria-hidden="true"/>
+                    <span class="fw-semibold" t-esc="state.fileName"/>
+                    <button type="button" class="btn btn-link p-0 ms-auto" t-att-disabled="state.busy" t-on-click="reset">Choose another file</button>
+                </div>
+                <div class="billo-import__summary">
+                    <span class="billo-badge billo-badge--success">New: <t t-esc="p.summary.create"/></span>
+                    <span class="billo-badge billo-badge--primary">Update: <t t-esc="p.summary.update"/></span>
+                    <span t-attf-class="billo-badge {{ p.summary.error ? 'billo-badge--danger' : '' }}">Errors: <t t-esc="p.summary.error"/></span>
+                </div>
+                <p class="small text-muted mb-1">
+                    Columns found: <t t-esc="p.columns.map((c) => columnLabel(c)).join(', ')"/>
+                </p>
+                <p t-if="p.ignored_columns.length" class="small text-muted mb-2">
+                    Ignored columns: <t t-esc="p.ignored_columns.join(', ')"/>
+                </p>
+                <div class="billo-table-wrap billo-dialog__table billo-import__table">
+                    <BilloTable columns="columns" rows="p.rows" rowKey="'line'">
+                        <t t-set-slot="cell" t-slot-scope="scope">
+                            <span t-attf-class="billo-badge billo-badge--{{ actionTone(scope.row.action) }}"
+                                  t-esc="actionLabel(scope.row.action)"/>
+                        </t>
+                    </BilloTable>
+                </div>
+                <p t-if="p.total > p.rows.length" class="small text-muted mt-2 mb-0">
+                    Showing <t t-esc="p.rows.length"/> of <t t-esc="p.total"/> rows (errors first).
+                </p>
+                <label t-if="p.summary.error and toImport" class="form-check mt-3">
+                    <input type="checkbox" class="form-check-input" t-model="state.skipErrors"/>
+                    <span class="form-check-label">Skip the rows with errors and import the others</span>
+                </label>
+            </t>
+
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-light billo-btn" t-on-click="props.close">Cancel</button>
+                <button t-if="state.step === 'preview'" type="button" class="btn btn-primary billo-btn ms-auto"
+                        t-att-disabled="!canImport" t-on-click="runImport">
+                    <i t-if="state.busy" class="fa fa-circle-o-notch fa-spin" aria-hidden="true"/>
+                    Import <t t-esc="toImport"/>
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

@@ -1,0 +1,140 @@
+.billo-app .billo-receipt-page {
+    .billo-receipt-page__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
+        gap: 19px;
+        align-items: start;
+    }
+    // Figma 5:465: labels 13 px muted, 28 px above / 9 px below, 43 px fields.
+    .billo-receipt-page__form {
+        min-height: 631px;
+        padding: 18px 21px 24px;
+        .billo-card__title {
+            margin-bottom: 0;
+        }
+        .form-label {
+            display: block;
+            margin: 28px 0 9px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--billo-text-muted);
+        }
+        .form-control,
+        .form-select {
+            height: 43px;
+            padding-left: 14px;
+        }
+        .form-check-label {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--billo-primary);
+        }
+        .form-check-input:checked {
+            border-color: var(--billo-primary, #087F5B);
+            background-color: var(--billo-primary, #087F5B);
+        }
+        .form-check {
+            margin-top: 12px;
+        }
+        .form-check:first-of-type {
+            margin-top: 40px;
+        }
+    }
+    .billo-receipt-page__preview {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 800px;
+        padding: 18px 20px 45px;
+        .billo-card__title {
+            align-self: stretch;
+            margin-bottom: 0;
+        }
+    }
+    .billo-receipt-sample {
+        margin-top: 27px;
+        padding: 27px 19px 51px;
+        border: 1px solid var(--billo-border);
+        background: #fff;
+        color: var(--billo-text);
+        font-size: 14px;
+        transition: width 0.15s;
+    }
+    .billo-receipt-sample--80 {
+        width: 377px;
+    }
+    .billo-receipt-sample--58 {
+        width: 272px;
+        font-size: 12px;
+    }
+    .billo-receipt-sample__shop {
+        text-align: center;
+        font-size: 1.5em;
+        line-height: 1.2;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+    .billo-receipt-sample__branch,
+    .billo-receipt-sample__meta,
+    .billo-receipt-sample__fiscal,
+    .billo-receipt-sample__footer {
+        text-align: center;
+    }
+    .billo-receipt-sample__branch {
+        margin-top: 13px;
+    }
+    .billo-receipt-sample__meta {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 20px 0 19px;
+        color: var(--billo-text-muted);
+        font-size: 0.93em;
+    }
+    .billo-receipt-sample__row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 0 -1px;
+        padding: 18px 2px 14px 1px;
+        border-bottom: 1px solid var(--billo-border);
+        > span {
+            color: var(--billo-text-muted);
+        }
+        strong {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        small {
+            display: block;
+            color: var(--billo-text-muted);
+        }
+    }
+    .billo-receipt-sample__qr {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 88px;
+        height: 88px;
+        margin: 33px auto 0;
+        border-radius: 5px;
+        background: #edf3f5;
+        font-size: 13px;
+        color: var(--billo-text);
+    }
+    .billo-receipt-sample__fiscal {
+        margin-top: 22px;
+        color: var(--billo-text-muted);
+    }
+    .billo-receipt-sample__footer {
+        margin-top: 25px;
+        font-size: 15px;
+        font-weight: 600;
+    }
+    @media (max-width: 1100px) {
+        .billo-receipt-page__grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}

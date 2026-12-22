@@ -1,0 +1,522 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_web
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 12:08+0000\n"
+"PO-Revision-Date: 2026-12-22 12:08+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.js:0
+msgid "%(count)s branches · ERP"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+msgid "About"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/state/billo_state.js:0
+msgid "Access denied"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/core/roles.js:0
+msgid "Accountant"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+#: code:addons/billo_web/static/src/layout/billo_sidebar.xml:0
+#: code:addons/billo_web/static/src/pages/home/home_page.xml:0
+msgid "Active branch"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/core/roles.js:0
+msgid "Administrator"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+msgid "All Odoo apps"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.js:0
+#: code:addons/billo_web/static/src/layout/billo_sidebar.xml:0
+msgid "All branches"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "At least 8 characters."
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+#: model:ir.actions.client,name:billo_web.action_billo_home
+#: model:ir.ui.menu,name:billo_web.menu_billo_root
+msgid "Billo"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+msgid "Billo ERP"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+msgid "Billo ERP: sales, products and stock for a network of stores."
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.xml:0
+msgid "Billo sections"
+msgstr ""
+
+#. module: billo_web
+#: model:ir.model,name:billo_web.model_billo_workspace
+msgid "Billo workspace"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.xml:0
+msgid "Branch (company)"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/core/roles.js:0
+msgid "Branch manager"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+msgid "Breadcrumb"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "Cancel"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.js:0
+msgid "Cash desk"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/core/roles.js:0
+msgid "Cashier"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "Change password"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/state/billo_state.js:0
+msgid "Check the data"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/search/billo_search.xml:0
+msgid "Clear"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+msgid "Close"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.xml:0
+msgid "Close menu"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "Current password"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.js:0
+msgid "Customers and finance"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+msgid "Database"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "Details"
+msgstr ""
+
+#. module: billo_web
+#: model:ir.model.fields,field_description:billo_web.field_billo_workspace__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "Email"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "Full name"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/pages/home/home_page.js:0
+msgid "Hello, %(name)s"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+msgid "Help"
+msgstr ""
+
+#. module: billo_web
+#: model:ir.model.fields,field_description:billo_web.field_billo_workspace__id
+msgid "ID"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+#: code:addons/billo_web/static/src/pages/home/home_page.xml:0
+msgid "Language"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/state/billo_state.js:0
+msgid "Loading…"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+msgid "Log out"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.js:0
+msgid "Main"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+msgid "Menu"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "My profile"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/core/roles.js:0
+msgid "Network head"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "New password"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/pager/billo_pager.xml:0
+msgid "Next page"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/state/billo_state.js:0
+msgid "No connection"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/core/utils.js:0
+msgid "No connection to the server. Check the network and try again."
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+msgid "No new notifications"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/pages/home/home_page.xml:0
+msgid "No other sections are installed or allowed for your role yet."
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+msgid "No section found"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/pages/home/home_page.xml:0
+msgid "No warehouse is available for the active branch."
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/state/billo_state.js:0
+msgid "Nothing here yet"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+msgid "Notifications"
+msgstr ""
+
+#. module: billo_web
+#: model:ir.ui.menu,name:billo_web.menu_billo_home
+msgid "Overview"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/pager/billo_pager.xml:0
+msgid "Pagination"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "Password"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.js:0
+msgid "Password changed."
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "Phone"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/pager/billo_pager.xml:0
+msgid "Previous page"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+msgid "Profile"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.js:0
+msgid "Profile saved."
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "Repeat the new password"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "Save"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.js:0
+msgid "Search"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/pages/home/home_page.xml:0
+msgid "Sections"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.js:0
+msgid "Settings"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/state/billo_state.js:0
+msgid "Something went wrong"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/core/roles.js:0
+msgid "Storekeeper"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.js:0
+msgid "System"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/pages/home/home_page.xml:0
+msgid "TIN"
+msgstr ""
+
+#. module: billo_web
+#. odoo-python
+#: code:addons/billo_web/models/billo_workspace.py:0
+msgid "The current password is wrong."
+msgstr ""
+
+#. module: billo_web
+#. odoo-python
+#: code:addons/billo_web/models/billo_workspace.py:0
+msgid "The email address is not valid."
+msgstr ""
+
+#. module: billo_web
+#. odoo-python
+#: code:addons/billo_web/models/billo_workspace.py:0
+msgid "The name is required."
+msgstr ""
+
+#. module: billo_web
+#. odoo-python
+#: code:addons/billo_web/models/billo_workspace.py:0
+msgid "The new password and its confirmation do not match."
+msgstr ""
+
+#. module: billo_web
+#. odoo-python
+#: code:addons/billo_web/models/billo_workspace.py:0
+msgid "The new password must be at least 8 characters long."
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_app.js:0
+msgid "This section is not installed."
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/state/billo_state.xml:0
+msgid "Try again"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/core/utils.js:0
+msgid "Unexpected error."
+msgstr ""
+
+#. module: billo_web
+#. odoo-python
+#: code:addons/billo_web/models/billo_workspace.py:0
+msgid "Unknown fields: %s"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.xml:0
+#: code:addons/billo_web/static/src/pages/home/home_page.xml:0
+msgid "Warehouse"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_app.js:0
+msgid "You do not have access to this section."
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+#: code:addons/billo_web/static/src/layout/billo_sidebar.xml:0
+msgid "b"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+#: code:addons/billo_web/static/src/layout/billo_sidebar.xml:0
+msgid "billo."
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/core/utils.js:0
+msgid "mln"
+msgstr ""

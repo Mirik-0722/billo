@@ -1,0 +1,983 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_loyalty
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 09:21+0000\n"
+"PO-Revision-Date: 2026-12-22 09:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uz_UZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "1 point"
+msgstr "1 ball"
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/loyalty_ledger.py:0
+msgid "A bonus account cannot be deleted."
+msgstr "Bonus hisobini o‘chirib bo‘lmaydi."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/loyalty_ledger.py:0
+msgid "A bonus account changes only through bonus operations."
+msgstr "Bonus hisobi faqat bonus operatsiyalari orqali o‘zgaradi."
+
+#. module: billo_loyalty
+#: model:ir.model.constraint,message:billo_loyalty.constraint_billo_loyalty_account_partner_unique
+msgid "A customer has one bonus account."
+msgstr "Mijozning bitta bonus hisobi bo‘ladi."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "A reservation at the cash desk is kept, minutes"
+msgstr "Kassadagi rezerv saqlanadi, daqiqa"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__reserve_minutes
+msgid "A reservation is kept (minutes)"
+msgstr "Rezerv saqlanadi (daqiqa)"
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/loyalty_rule.py:0
+msgid "A reservation is kept from 1 minute to 24 hours."
+msgstr "Rezerv 1 daqiqadan 24 soatgacha saqlanadi."
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__account_id
+msgid "Account"
+msgstr "Hisob"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Accrual rate"
+msgstr "Hisoblash stavkasi"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__accrual_percent
+msgid "Accrual, % of the purchase"
+msgstr "Hisoblash, xariddan %"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+#: model:ir.model.fields.selection,name:billo_loyalty.selection__billo_loyalty_move__kind__accrual
+msgid "Accrued"
+msgstr "Hisoblangan"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid ""
+"Accrued in a branch is a liability of that branch, spent is paid by the "
+"branch where it is used. The settlement between companies (STIR) is "
+"confirmed by the accountant."
+msgstr "Filialda hisoblangan bonus shu filialning majburiyati, ishlatilgani esa ishlatilgan filial hisobidan. Kompaniyalar (STIR) o‘rtasidagi hisob-kitobni buxgalter tasdiqlaydi."
+
+#. module: billo_loyalty
+#: model:ir.model.fields.selection,name:billo_loyalty.selection__billo_loyalty_move__reserve_state__active
+msgid "Active"
+msgstr "Faol"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+msgid "Active bonus"
+msgstr "Faol bonus"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+#: model:ir.model.fields.selection,name:billo_loyalty.selection__billo_loyalty_move__kind__adjustment
+msgid "Adjustment"
+msgstr "Tuzatish"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__amount
+msgid "Amount (so‘m)"
+msgstr "Summa (so‘m)"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/epos/bonus.xml:0
+msgid "Back to the bonus account:"
+msgstr "Bonus hisobiga qaytadi:"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/epos/bonus.xml:0
+msgid "Balance:"
+msgstr "Balans:"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/epos/bonus.xml:0
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Billo Bonus"
+msgstr "Billo Bonus"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_pos_order__billo_bonus_earned
+msgid "Billo Bonus Earned"
+msgstr "Hisoblangan bonus"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_pos_order__billo_bonus_spent
+msgid "Billo Bonus Spent"
+msgstr "Ishlatilgan bonus"
+
+#. module: billo_loyalty
+#: model:ir.actions.server,name:billo_loyalty.ir_cron_expire_points_ir_actions_server
+msgid "Billo Bonus: expire old points"
+msgstr "Billo Bonus: eski ballar muddatini tugatish"
+
+#. module: billo_loyalty
+#: model:ir.actions.server,name:billo_loyalty.ir_cron_release_reserves_ir_actions_server
+msgid "Billo Bonus: release expired reservations, book pending sales"
+msgstr "Billo Bonus: muddati o‘tgan rezervlarni bo‘shatish, kutilayotgan savdolarni yozish"
+
+#. module: billo_loyalty
+#: model:ir.model,name:billo_loyalty.model_billo_loyalty
+msgid "Billo bonus API"
+msgstr "Billo bonus API"
+
+#. module: billo_loyalty
+#: model:ir.model,name:billo_loyalty.model_billo_loyalty_account
+msgid "Billo bonus account"
+msgstr "Billo bonus hisobi"
+
+#. module: billo_loyalty
+#: model:ir.model,name:billo_loyalty.model_billo_loyalty_move
+msgid "Billo bonus operation"
+msgstr "Billo bonus operatsiyasi"
+
+#. module: billo_loyalty
+#: model:ir.model,name:billo_loyalty.model_billo_loyalty_rule
+msgid "Billo bonus rules"
+msgstr "Billo bonus qoidalari"
+
+#. module: billo_loyalty
+#: model:ir.model,name:billo_loyalty.model_billo_pos
+msgid "Billo cash desks API"
+msgstr ""
+
+#. module: billo_loyalty
+#: model:ir.model,name:billo_loyalty.model_billo_crm
+msgid "Billo customers API"
+msgstr ""
+
+#. module: billo_loyalty
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Bonus"
+msgstr "Bonus"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_pos_order__billo_loyalty_done
+msgid "Bonus booked"
+msgstr "Bonus yozildi"
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Bonus can pay at most %s%% of the check."
+msgstr "Bonus bilan chekning ko‘pi bilan %s%% qismini to‘lash mumkin."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Bonus from every purchase"
+msgstr "Har bir xariddan bonus"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Bonus operations"
+msgstr "Bonus operatsiyalari"
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/loyalty_ledger.py:0
+msgid "Bonus operations cannot be changed."
+msgstr "Bonus operatsiyalarini o‘zgartirib bo‘lmaydi."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/loyalty_ledger.py:0
+msgid "Bonus operations cannot be deleted."
+msgstr "Bonus operatsiyalarini o‘chirib bo‘lmaydi."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Bonus pays at most, % of the check"
+msgstr "Bonus bilan ko‘pi bilan, chekning %"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Bonus rules"
+msgstr "Bonus qoidalari"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+msgid "Bonus rules saved."
+msgstr "Bonus qoidalari saqlandi."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/epos/bonus.js:0
+msgid "Bonus: %s"
+msgstr "Bonus: %s"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid ""
+"Bonuses are accrued when a customer with a phone number buys at the cash "
+"desk."
+msgstr "Telefon raqami bor mijoz kassada xarid qilganda bonus hisoblanadi."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Bonuses by branch"
+msgstr "Filiallar bo‘yicha bonuslar"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Bonuses of all branches are collected on one customer account."
+msgstr "Bonuslar barcha filiallarda yagona mijoz hisobiga yig‘iladi."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__company_id
+msgid "Branch"
+msgstr "Filial"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/epos/bonus.xml:0
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Cancel"
+msgstr "Bekor qilish"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__pos_config_id
+msgid "Cash desk"
+msgstr "Kassa"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__excluded_categ_ids
+msgid "Categories without bonus"
+msgstr "Bonus berilmaydigan kategoriyalar"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,help:billo_loyalty.field_billo_loyalty_move__points
+msgid "Change of the balance."
+msgstr "Balans o‘zgarishi."
+
+#. module: billo_loyalty
+#: model:ir.model.fields,help:billo_loyalty.field_billo_loyalty_move__hold
+msgid "Change of the reserved points."
+msgstr "Rezervdagi ballar o‘zgarishi."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Check the numbers."
+msgstr "Raqamlarni tekshiring."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Choose the customer."
+msgstr "Mijozni tanlang."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Correct the balance"
+msgstr "Balansni tuzatish"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Correction, so‘m"
+msgstr "Tuzatish, so‘m"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_account__create_uid
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__create_uid
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__create_uid
+msgid "Created by"
+msgstr "Yaratgan"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_account__create_date
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__create_date
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__create_date
+msgid "Created on"
+msgstr "Yaratilgan sana"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Cross-branch bonuses"
+msgstr "Filiallararo bonuslar"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Customer"
+msgstr "Mijoz"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Customer bonus"
+msgstr "Mijoz bonusi"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+msgid "Customers with bonus"
+msgstr "Bonusli mijozlar"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Date"
+msgstr "Sana"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Difference"
+msgstr "Farq"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_crm__display_name
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty__display_name
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_account__display_name
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__display_name
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__display_name
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_pos__display_name
+#: model:ir.model.fields,field_description:billo_loyalty.field_pos_order__display_name
+#: model:ir.model.fields,field_description:billo_loyalty.field_pos_payment_method__display_name
+#: model:ir.model.fields,field_description:billo_loyalty.field_pos_session__display_name
+msgid "Display Name"
+msgstr "Ko‘rsatiladigan nom"
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Enter a valid phone number."
+msgstr "To‘g‘ri telefon raqamini kiriting."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Enter the amount to pay with bonus."
+msgstr "Bonus bilan to‘lanadigan summani kiriting."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Enter the number of points."
+msgstr "Ballar sonini kiriting."
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__expire_date
+msgid "Expire Date"
+msgstr "Amal qilish muddati"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+#: model:ir.model.fields.selection,name:billo_loyalty.selection__billo_loyalty_move__kind__expire
+msgid "Expired"
+msgstr "Muddati tugadi"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Expiry"
+msgstr "Amal muddati"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Find"
+msgstr "Qidirish"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Find the customer by phone number. Bonuses can be used in any branch."
+msgstr "Telefon raqami orqali mijozni toping. Bonuslarni istalgan filialda ishlating."
+
+#. module: billo_loyalty
+#: model:ir.model.fields,help:billo_loyalty.field_billo_loyalty_move__origin_order_id
+msgid "For a return: the sale that is returned."
+msgstr "Qaytarish uchun: qaytarilayotgan savdo."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "From"
+msgstr "Dan"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_crm__id
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty__id
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_account__id
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__id
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__id
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_pos__id
+#: model:ir.model.fields,field_description:billo_loyalty.field_pos_order__id
+#: model:ir.model.fields,field_description:billo_loyalty.field_pos_payment_method__id
+#: model:ir.model.fields,field_description:billo_loyalty.field_pos_session__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Invalid amount."
+msgstr "Noto‘g‘ri summa."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Invalid request."
+msgstr "Noto‘g‘ri so‘rov."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Invalid sale."
+msgstr "Noto‘g‘ri savdo."
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__kind
+msgid "Kind"
+msgstr "Turi"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_account__write_uid
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__write_uid
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__write_uid
+msgid "Last Updated by"
+msgstr "Oxirgi o‘zgartirgan"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_account__write_date
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__write_date
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__write_date
+msgid "Last Updated on"
+msgstr "Oxirgi o‘zgarish sanasi"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Limit of payment with bonus"
+msgstr "Bonus bilan to‘lov chegarasi"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+#: model:ir.actions.client,name:billo_loyalty.action_billo_loyalty
+#: model:ir.ui.menu,name:billo_loyalty.menu_billo_loyalty
+msgid "Loyalty program"
+msgstr "Sodiqlik dasturi"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__max_redeem_percent
+msgid "Maximal share of a check paid with points, %"
+msgstr "Chekning ballar bilan to‘lanadigan maksimal ulushi, %"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Minimal check"
+msgstr "Minimal chek"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__min_order
+msgid "Minimal check for accrual (so‘m)"
+msgstr "Hisoblash uchun minimal chek (so‘m)"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Minimal check, so‘m"
+msgstr "Minimal chek, so‘m"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_account__move_ids
+msgid "Move"
+msgstr "Operatsiya"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__name
+msgid "Name"
+msgstr "Nomi"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "No bonus operations in this period"
+msgstr "Bu davrda bonus operatsiyalari yo‘q"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "No categories yet."
+msgstr "Hozircha kategoriya yo‘q."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+msgid "No customer with this phone number."
+msgstr "Bu raqamli mijoz yo‘q."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/epos/bonus.xml:0
+msgid "No internet: bonus cannot be used."
+msgstr "Internet yo‘q: bonusni ishlatib bo‘lmaydi."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "No operations yet"
+msgstr "Hali operatsiyalar yo‘q"
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Not enough bonus: %(available)s available."
+msgstr "Bonus yetarli emas: mavjud %(available)s."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Off"
+msgstr "O‘chirilgan"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "On"
+msgstr "Yoqilgan"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "One bonus account"
+msgstr "Yagona bonus hisobi"
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Only the head of the network changes bonus rules and balances."
+msgstr "Bonus qoidalari va balanslarini faqat tarmoq rahbari o‘zgartiradi."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Operation"
+msgstr "Amal"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__op_key
+msgid "Operation key"
+msgstr "Operatsiya kaliti"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__pos_order_id
+msgid "Order"
+msgstr "Buyurtma"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__order_uuid
+msgid "Order Uuid"
+msgstr "Buyurtma UUID"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__origin_order_id
+msgid "Original sale"
+msgstr "Asl savdo"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_pos_payment_method__billo_is_bonus
+msgid "Paid with bonus points"
+msgstr "Bonus ballar bilan to‘lov"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/epos/bonus.xml:0
+msgid "Paid with bonus:"
+msgstr "Bonus bilan to‘landi:"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_account__partner_id
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__partner_id
+msgid "Partner"
+msgstr "Kontragent"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/epos/bonus.xml:0
+msgid "Pay with bonus"
+msgstr "Bonus bilan to‘lash"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Phone number"
+msgstr "Telefon raqami"
+
+#. module: billo_loyalty
+#: model:ir.model,name:billo_loyalty.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "Kassa buyurtmalari"
+
+#. module: billo_loyalty
+#: model:ir.model,name:billo_loyalty.model_pos_payment_method
+msgid "Point of Sale Payment Methods"
+msgstr "Kassa to‘lov usullari"
+
+#. module: billo_loyalty
+#: model:ir.model,name:billo_loyalty.model_pos_session
+msgid "Point of Sale Session"
+msgstr "Kassa smenasi"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_account__balance
+msgid "Points"
+msgstr "Ballar"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__points
+msgid "Points (balance)"
+msgstr "Ballar (balans)"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__hold
+msgid "Points (reserved)"
+msgstr "Ballar (rezerv)"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__expiry_days
+msgid "Points expire after (days, 0 = never)"
+msgstr "Ballar muddati (kun, 0 = cheksiz)"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Points expire after, days (0 = never)"
+msgstr "Ballar muddati, kun (0 = cheksiz)"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,help:billo_loyalty.field_billo_loyalty_move__amount
+msgid "Points × value of a point at the time."
+msgstr "Ballar × o‘sha paytdagi 1 ball qiymati."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__excluded_product_ids
+msgid "Products without bonus"
+msgstr "Bonus berilmaydigan mahsulotlar"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__enabled
+msgid "Program enabled"
+msgstr "Dastur yoqilgan"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Program rules"
+msgstr "Dastur qoidalari"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__reason
+msgid "Reason"
+msgstr "Sabab"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+#: model:ir.model.fields.selection,name:billo_loyalty.selection__billo_loyalty_move__kind__release
+#: model:ir.model.fields.selection,name:billo_loyalty.selection__billo_loyalty_move__reserve_state__released
+msgid "Released"
+msgstr "Bo‘shatildi"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Remove"
+msgstr "O‘chirish"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__reserve_id
+msgid "Reservation"
+msgstr "Rezerv"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__reserve_state
+msgid "Reserve State"
+msgstr "Rezerv holati"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+#: model:ir.model.fields.selection,name:billo_loyalty.selection__billo_loyalty_move__kind__reserve
+msgid "Reserved"
+msgstr "Band qilingan"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_account__hold
+msgid "Reserved points"
+msgstr "Rezervdagi ballar"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Reserved:"
+msgstr "Rezervda:"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+msgid "Return"
+msgstr "Qaytarish"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Returned"
+msgstr "Qaytarilgan"
+
+#. module: billo_loyalty
+#: model:ir.model.fields.selection,name:billo_loyalty.selection__billo_loyalty_move__kind__reversal
+msgid "Reversed (return)"
+msgstr "Qaytarish"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__rounding
+msgid "Round accrued points down to"
+msgstr "Hisoblangan ballarni pastga yaxlitlash"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Save"
+msgstr "Saqlash"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Search a product"
+msgstr "Mahsulot qidirish"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Search a product by name or barcode..."
+msgstr "Mahsulotni nomi yoki shtrix-kodi bo‘yicha qidiring..."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Set up the rules"
+msgstr "Qoidalarni sozlash"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+#: model:ir.model.fields.selection,name:billo_loyalty.selection__billo_loyalty_move__kind__redeem
+#: model:ir.model.fields.selection,name:billo_loyalty.selection__billo_loyalty_move__reserve_state__redeemed
+msgid "Spent"
+msgstr "Ishlatilgan"
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/loyalty_rule.py:0
+msgid "The accrual must be from 0 to 100%."
+msgstr "Hisoblash 0 dan 100% gacha bo‘lishi kerak."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+msgid "The balance is corrected."
+msgstr "Balans tuzatildi."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/epos/bonus.js:0
+msgid "The bonus could not be reserved."
+msgstr "Bonusni rezerv qilib bo‘lmadi."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "The bonus program is switched off."
+msgstr "Bonus dasturi o‘chirilgan."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/loyalty_rule.py:0
+msgid "The expiry cannot be negative."
+msgstr "Muddat manfiy bo‘lishi mumkin emas."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/loyalty_rule.py:0
+msgid "The maximal share must be from 0 to 100%."
+msgstr "Maksimal ulush 0 dan 100% gacha bo‘lishi kerak."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/loyalty_rule.py:0
+msgid "The minimal check cannot be negative."
+msgstr "Minimal chek manfiy bo‘lishi mumkin emas."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "The program is switched off"
+msgstr "Dastur o‘chirilgan"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/epos/bonus.xml:0
+msgid "The sale was paid without bonus."
+msgstr "Savdo bonussiz to‘langan."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "The start date is after the end date."
+msgstr "Boshlanish sanasi tugash sanasidan keyin."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/loyalty_rule.py:0
+msgid "The value of a point must be positive."
+msgstr "Ball qiymati musbat bo‘lishi kerak."
+
+#. module: billo_loyalty
+#: model:ir.model.constraint,message:billo_loyalty.constraint_billo_loyalty_move_op_key_unique
+msgid "This bonus operation was already booked."
+msgstr "Bu bonus operatsiyasi allaqachon yozilgan."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "This cash desk is not available."
+msgstr "Bu kassa mavjud emas yoki unga ruxsat yo‘q."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "To"
+msgstr "Gacha"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_move__user_id
+msgid "User"
+msgstr "Foydalanuvchi"
+
+#. module: billo_loyalty
+#: model:ir.model.fields,field_description:billo_loyalty.field_billo_loyalty_rule__point_value
+msgid "Value of 1 point (so‘m)"
+msgstr "1 ball qiymati (so‘m)"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "Value of 1 point, so‘m"
+msgstr "1 ball qiymati, so‘m"
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "Write the reason of the correction."
+msgstr "Tuzatish sababini yozing."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "You are not allowed to see the loyalty program."
+msgstr "Sodiqlik dasturini ko‘rishga ruxsatingiz yo‘q."
+
+#. module: billo_loyalty
+#. odoo-python
+#: code:addons/billo_loyalty/models/billo_loyalty.py:0
+msgid "You are not allowed to use bonuses."
+msgstr "Bonuslardan foydalanishga ruxsatingiz yo‘q."
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "days"
+msgstr "kun"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+msgid "in the period"
+msgstr "davrda"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.xml:0
+msgid "never"
+msgstr "cheksiz"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+msgid "one network"
+msgstr "yagona baza"
+
+#. module: billo_loyalty
+#. odoo-javascript
+#: code:addons/billo_loyalty/static/src/pages/loyalty/loyalty_page.js:0
+msgid "so‘m"
+msgstr "so‘m"

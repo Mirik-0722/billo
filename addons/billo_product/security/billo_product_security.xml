@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Variants (diaper size, pack count, porridge weight / kind) are part of the Billo catalog. -->
+    <record id="billo_core.group_billo_user" model="res.groups">
+        <field name="implied_ids" eval="[Command.link(ref('product.group_product_variant'))]"/>
+    </record>
+    <!-- Creating products and changing prices: branch manager and above. -->
+    <record id="billo_core.group_billo_branch_manager" model="res.groups">
+        <field name="implied_ids" eval="[Command.link(ref('product.group_product_manager'))]"/>
+    </record>
+</odoo>

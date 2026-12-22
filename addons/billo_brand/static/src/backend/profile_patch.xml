@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="billo_web.BilloProfileDialog" t-inherit-mode="extension">
+        <!-- PIN employees have no password -->
+        <xpath expr="//div[hasclass('billo-profile__tabs')]/button[2]" position="attributes">
+            <attribute name="t-if">!canHavePin</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('billo-profile__tabs')]" position="inside">
+            <button t-if="canHavePin" type="button" role="tab" class="billo-profile__tab" t-att-aria-selected="state.tab === 'pin' ? 'true' : 'false'"
+                    t-att-class="{ 'billo-profile__tab--active': state.tab === 'pin' }" t-on-click="() => this.setTab('pin')">PIN</button>
+        </xpath>
+        <xpath expr="//form[hasclass('billo-profile__form')]/t[@t-else='']" position="attributes">
+            <attribute name="t-elif">state.tab === 'password'</attribute>
+            <attribute name="t-else"/>
+        </xpath>
+        <xpath expr="//form[hasclass('billo-profile__form')]" position="inside">
+            <t t-if="state.tab === 'pin'">
+                <p class="text-muted">You sign in with your PIN on the cash desk computers of your branch.</p>
+                <label class="form-label" for="billo_pin_current">Current PIN</label>
+                <input id="billo_pin_current" type="password" inputmode="numeric" maxlength="6" class="form-control billo-num"
+                       t-model="state.pin.current" required="1" autocomplete="current-password"/>
+                <label class="form-label" for="billo_pin_new">New PIN</label>
+                <input id="billo_pin_new" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" class="form-control billo-num"
+                       t-model="state.pin.next" required="1" autocomplete="new-password"/>
+                <label class="form-label" for="billo_pin_confirm">Repeat the new PIN</label>
+                <input id="billo_pin_confirm" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" class="form-control billo-num"
+                       t-model="state.pin.confirm" required="1" autocomplete="new-password"/>
+                <div class="form-text">6 digits; every employee has a different PIN.</div>
+            </t>
+        </xpath>
+        <xpath expr="//t[@t-set-slot='footer']//t[@t-else='']" position="replace">
+            <t t-elif="state.tab === 'password'">Change password</t>
+            <t t-else="">Change PIN</t>
+        </xpath>
+    </t>
+</templates>

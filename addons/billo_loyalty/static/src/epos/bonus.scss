@@ -1,0 +1,44 @@
+.billo-epos-bonus {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #164936;
+    color: #fff;
+    .billo-epos-bonus__text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        font-size: 14px;
+        strong {
+            font-size: 16px;
+        }
+        b {
+            color: #91EFC3;
+        }
+    }
+    .billo-epos-bonus__btn {
+        min-height: 48px;
+        padding: 0 16px;
+        white-space: nowrap;
+    }
+    .billo-epos-bonus__use {
+        border: 0;
+        background: #91EFC3;
+        color: #103F36;
+        font-weight: 700;
+    }
+}
+.billo-epos-cart__bonus {
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #D6F8E8;
+    color: #087F5B;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}

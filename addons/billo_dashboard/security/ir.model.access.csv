@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pos_order_billo_dashboard,pos.order billo dashboard,point_of_sale.model_pos_order,group_billo_dashboard,1,0,0,0
+access_pos_order_line_billo_dashboard,pos.order.line billo dashboard,point_of_sale.model_pos_order_line,group_billo_dashboard,1,0,0,0
+access_pos_payment_billo_dashboard,pos.payment billo dashboard,point_of_sale.model_pos_payment,group_billo_dashboard,1,0,0,0
+access_pos_payment_method_billo_dashboard,pos.payment.method billo dashboard,point_of_sale.model_pos_payment_method,group_billo_dashboard,1,0,0,0
+access_pos_session_billo_dashboard,pos.session billo dashboard,point_of_sale.model_pos_session,group_billo_dashboard,1,0,0,0
+access_pos_config_billo_dashboard,pos.config billo dashboard,point_of_sale.model_pos_config,group_billo_dashboard,1,0,0,0

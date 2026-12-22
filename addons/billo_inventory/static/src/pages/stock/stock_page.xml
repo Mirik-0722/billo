@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_inventory.StockPage">
+        <div class="billo-page billo-stock">
+            <BilloPageHeader title.translate="Warehouse" subtitle.translate="Product stock and transfers between branches.">
+                <t t-set-slot="actions">
+                    <button t-if="options.can_adjust" type="button" class="btn btn-light billo-btn"
+                            t-on-click="() => this.openDocument('initial')">
+                        <BilloIcon name="'file'" size="17"/>Opening balance
+                    </button>
+                    <button t-if="options.can_transfer" type="button" class="btn btn-light billo-btn billo-stock__transfer"
+                            t-on-click="newTransfer">
+                        <BilloIcon name="'truck'" size="17"/>Transfer
+                    </button>
+                    <button t-if="options.can_receive" type="button" class="btn btn-primary billo-btn"
+                            t-on-click="() => this.openDocument('receipt')">
+                        <BilloIcon name="'plus'" size="17"/>Receive goods
+                    </button>
+                </t>
+            </BilloPageHeader>
+
+            <BilloState t-if="state.status === 'no_warehouse'" type="'empty'"
+                        title.translate="No warehouse"
+                        message.translate="The active branch has no warehouse you can access. Select another branch or ask an administrator."/>
+            <t t-else="">
+                <div class="billo-grid billo-grid--4" t-if="state.summary">
+                    <BilloKpiCard t-foreach="kpis" t-as="kpi" t-key="kpi.key" label="kpi.label" value="kpi.value"
+                                  hint="kpi.hint" icon="kpi.icon" onClick="kpi.onClick"/>
+                </div>
+                <section class="billo-panel billo-stock__panel" aria-label="Stock">
+                <div class="billo-tabs billo-panel__tabs" role="tablist">
+                    <button t-foreach="tabs" t-as="tab" t-key="tab.key" type="button" role="tab"
+                            class="billo-tabs__tab" t-att-class="{ 'billo-tabs__tab--active': state.tab === tab.key }"
+                            t-att-aria-selected="state.tab === tab.key ? 'true' : 'false'"
+                            t-on-click="() => this.selectTab(tab.key)">
+                        <t t-esc="tab.label"/>
+                    </button>
+                </div>
+
+                <div class="billo-toolbar billo-panel__toolbar">
+                    <t t-if="state.tab === 'lots'">
+                        <BilloSearch t-key="'lots-search'" placeholder.translate="Search the warehouse..."
+                                     icon="''" value="state.query" onSearch.bind="onSearch"/>
+                        <select class="form-select billo-select billo-stock__lot-filter" aria-label="Lots" t-on-change="onLotFilter">
+                            <option t-foreach="lotFilters" t-as="f" t-key="f.key" t-att-value="f.key"
+                                    t-att-selected="f.key === state.lotFilter" t-esc="f.label"/>
+                        </select>
+                    </t>
+                    <t t-if="state.tab === 'stock'">
+                        <BilloSearch t-key="'stock-search'" placeholder.translate="Search the warehouse..."
+                                     icon="''" value="state.query" autofocus="true" onSearch.bind="onSearch"/>
+                        <div class="billo-filter-links" role="group" aria-label="Filter">
+                            <button type="button" class="billo-filter-link" t-att-class="{ 'billo-filter-link--active': !state.onlyLow }"
+                                    t-att-aria-pressed="!state.onlyLow ? 'true' : 'false'" t-on-click="() => this.setLow(false)">All</button>
+                            <button type="button" class="billo-filter-link billo-stock__low" t-att-class="{ 'billo-filter-link--active': state.onlyLow }"
+                                    t-att-aria-pressed="state.onlyLow ? 'true' : 'false'" t-on-click="() => this.setLow(true)">Low stock</button>
+                        </div>
+                    </t>
+                    <select t-if="state.tab === 'documents'" class="form-select billo-select" aria-label="Document type"
+                            t-on-change="onKindChange">
+                        <option t-foreach="kinds" t-as="kind" t-key="kind.key" t-att-value="kind.key"
+                                t-att-selected="kind.key === state.kind" t-esc="kind.label"/>
+                    </select>
+                </div>
+
+                <BilloState t-if="state.status === 'loading'" type="'loading'"/>
+                <BilloState t-elif="state.status !== 'ready'" type="state.status" message="state.error" onRetry.bind="load"/>
+                <BilloState t-elif="!state.records.length" type="'empty'" message="emptyMessage"/>
+                <div t-else="" t-att-class="{ 'billo-busy': state.busy }">
+                    <BilloTable columns="columns" rows="state.records" rowKey="rowKey()" stack="true"
+                                onRowClick="rowClickHandler">
+                        <t t-set-slot="cell" t-slot-scope="scope">
+                            <t t-if="scope.column.name === 'name'">
+                                <div class="billo-item billo-item--sm">
+                                    <BilloIcon name="'box'" size="19" class="'billo-item__glyph'"/>
+                                    <span class="billo-item__text">
+                                        <span class="billo-item__title" t-esc="scope.row.name"/>
+                                        <span t-if="scope.row.barcode" class="billo-item__sub" t-esc="scope.row.barcode"/>
+                                    </span>
+                                </div>
+                            </t>
+                            <t t-elif="scope.column.name === 'status'">
+                                <span t-if="scope.row.free &lt; 0" class="billo-status billo-status--danger">Negative</span>
+                                <span t-elif="scope.row.low" class="billo-status billo-status--warning">Running low</span>
+                                <span t-else="" class="billo-status billo-status--success">Enough</span>
+                            </t>
+                            <t t-elif="scope.column.name === 'free'">
+                                <span t-att-class="{ 'text-danger fw-semibold': scope.row.free &lt; 0 }"
+                                      t-esc="formatQty(scope.row.free) + ' ' + scope.row.uom"/>
+                            </t>
+                            <t t-elif="scope.column.name === 'expiration_date'">
+                                <span class="billo-num" t-esc="scope.row.expiration_date or '—'"/>
+                                <span t-if="lotLabel(scope.row)" t-attf-class="ms-2 billo-lot-status billo-lot-status--{{ scope.row.status }}"
+                                      t-esc="lotLabel(scope.row)"/>
+                            </t>
+                            <t t-elif="scope.column.name === 'route'">
+                                <i t-attf-class="fa {{ scope.row.direction === 'out' ? 'fa-arrow-up text-danger' : 'fa-arrow-down text-success' }} me-1" aria-hidden="true"/>
+                                <t t-esc="scope.row.source"/> → <t t-esc="scope.row.dest"/>
+                                <span t-if="scope.row.kind === 'intercompany'" class="billo-badge ms-1">STIR</span>
+                            </t>
+                            <t t-elif="scope.column.name === 'state'">
+                                <span t-attf-class="billo-badge billo-badge--{{ stateTone(scope.row) }}" t-esc="scope.row.state_label"/>
+                            </t>
+                        </t>
+                    </BilloTable>
+                </div>
+                <div class="billo-panel__footer" t-if="state.status === 'ready' and state.total">
+                    <span t-esc="countLabel"/>
+                    <BilloPager offset="state.offset" limit="50" total="state.total"
+                                disabled="state.busy" onChange.bind="onPage"/>
+                </div>
+                </section>
+            </t>
+        </div>
+    </t>
+</templates>

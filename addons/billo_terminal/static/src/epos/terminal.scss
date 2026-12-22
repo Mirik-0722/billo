@@ -1,0 +1,35 @@
+.billo-epos-terminal {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid #D7E2E5;
+    border-radius: 10px;
+    background: #F7FAFB;
+    > .fa {
+        font-size: 20px;
+        color: #087F5B;
+    }
+    .billo-epos-terminal__text {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        gap: 2px;
+        font-size: 14px;
+    }
+    .billo-epos-terminal__test {
+        font-size: 12px;
+        color: #B45309;
+    }
+    &.billo-epos-terminal--warn {
+        border-color: #F2C94C;
+        background: #FFF8E1;
+        > .fa {
+            color: #B45309;
+        }
+    }
+    &.billo-epos-terminal--ok {
+        border-color: #9AD9B8;
+        background: #E7F9EF;
+    }
+}

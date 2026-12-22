@@ -1,0 +1,161 @@
+#!/usr/bin/env bash
+# Billo SaaS: one database (and filestore) per customer.
+#
+#   scripts/saas/tenant.sh create  <code> <admin-email>   new empty database from the Billo modules
+#   scripts/saas/tenant.sh block   <code> [reason]        nobody of the tenant can sign in
+#   scripts/saas/tenant.sh unblock <code>
+#   scripts/saas/tenant.sh archive <code>                 backup, then block for good (never deletes)
+#   scripts/saas/tenant.sh backup  <code>                 pg_dump + filestore into backups/tenants/<code>/<time>/
+#   scripts/saas/tenant.sh restore <code> <backup-dir> --yes
+#                                                          the current database is kept as tenant_<code>_pre_<time>
+#   scripts/saas/tenant.sh update  <code>|--all [modules]  update the Billo modules database by database
+#   scripts/saas/tenant.sh list
+#
+# The database of tenant <code> is "tenant_<code>"; with dbfilter = ^tenant_%d$ the host
+# <code>.billo.uz opens only that database. A new tenant never starts from another
+# customer's database: it is installed from the modules (no demo data).
+# Nothing here drops a database. Secrets are written to secrets/tenants/<code>.env (mode 600).
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+
+ODOO_SERVICE="${ODOO_SERVICE:-odoo}"
+PG_SERVICE="${PG_SERVICE:-postgres}"
+MODULES="${BILLO_MODULES:-billo_saas,billo_core,billo_brand,billo_web,billo_branch,billo_staff,billo_product,billo_inventory,billo_dashboard,billo_crm,billo_pos,billo_loyalty,billo_integrations,billo_terminal,billo_fiscal,billo_telegram,billo_accounting,billo_1c}"
+DOMAIN="${BILLO_DOMAIN:-billo.uz}"
+
+die() { echo "error: $*" >&2; exit 1; }
+code_ok() { [[ "$1" =~ ^[a-z][a-z0-9]{1,30}$ ]] || die "tenant code: lowercase letters and digits, 2–31 characters"; }
+db_of() { echo "tenant_$1"; }
+
+psql_db() {  # psql_db <db> <sql>
+    docker compose exec -T "$PG_SERVICE" sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$1" -At -c "$2"' _ "$1" "$2"
+}
+db_exists() {
+    [[ "$(psql_db postgres "SELECT 1 FROM pg_database WHERE datname = '$1'")" == "1" ]]
+}
+odoo_run() {  # odoo_run <db> <args...>  (db password from the container environment, never printed)
+    local db="$1"; shift
+    docker compose run --rm --no-deps --entrypoint sh "$ODOO_SERVICE" -c '
+        umask 077; cp /etc/odoo/odoo.conf /tmp/o.conf; printf "db_password = %s\n" "$PASSWORD" >> /tmp/o.conf
+        db="$1"; shift; exec odoo -c /tmp/o.conf -d "$db" --db-filter="^$db\$" "$@"' _ "$db" "$@"
+}
+odoo_files() {  # odoo_files <script> [args]: a short-lived container on the Odoo data volume
+    local script="$1"; shift
+    docker compose run --rm --no-deps -T --entrypoint sh "$ODOO_SERVICE" -c "$script" _ "$@"
+}
+set_state() {  # set_state <code> <state> [reason]
+    local db; db="$(db_of "$1")"
+    db_exists "$db" || die "no tenant $1"
+    local reason="${3:-}"; reason="${reason//\'/}"
+    psql_db "$db" "INSERT INTO ir_config_parameter (key, value, create_date, write_date)
+                   VALUES ('billo_saas.state', '$2', now(), now())
+                   ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, write_date = now();
+                   INSERT INTO ir_config_parameter (key, value, create_date, write_date)
+                   VALUES ('billo_saas.reason', '$reason', now(), now())
+                   ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, write_date = now();
+                   INSERT INTO orm_signaling_stable DEFAULT VALUES;
+                   INSERT INTO orm_signaling_default DEFAULT VALUES;" >/dev/null
+    # the signaling rows make the running Odoo drop its cached parameters; the next request
+    # of a signed-in user of a blocked tenant ends the session (billo_saas)
+    echo "tenant $1: $2"
+}
+
+cmd_create() {
+    local code="$1" email="$2"; code_ok "$code"
+    [[ "$email" =~ ^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$ ]] || die "admin e-mail"
+    local db; db="$(db_of "$code")"
+    db_exists "$db" && die "$db already exists"
+    echo "installing $db (several minutes)…"
+    odoo_run "$db" -i "$MODULES" --without-demo=all --load-language=uz_UZ,ru_RU --stop-after-init --no-http >/dev/null
+    local password; password="$(openssl rand -base64 18 | tr -d '/+=' | cut -c1-20)"
+    mkdir -p secrets/tenants && chmod 700 secrets secrets/tenants
+    (umask 077; printf 'TENANT=%s\nDATABASE=%s\nURL=https://%s.%s\nADMIN_LOGIN=%s\nADMIN_PASSWORD=%s\n' \
+        "$code" "$db" "$code" "$DOMAIN" "$email" "$password" > "secrets/tenants/$code.env")
+    docker compose run --rm --no-deps -T -e BILLO_TENANT="$code" -e BILLO_EMAIL="$email" -e BILLO_PW="$password" \
+        -e BILLO_URL="https://$code.$DOMAIN" --entrypoint sh "$ODOO_SERVICE" -c '
+        umask 077; cp /etc/odoo/odoo.conf /tmp/o.conf; printf "db_password = %s\n" "$PASSWORD" >> /tmp/o.conf
+        odoo shell -c /tmp/o.conf -d "$0" --no-http' "$db" >/dev/null <<'PY'
+import os
+admin = env.ref("base.user_admin")
+admin.write({"login": os.environ["BILLO_EMAIL"], "email": os.environ["BILLO_EMAIL"], "password": os.environ["BILLO_PW"]})
+ICP = env["ir.config_parameter"].sudo()
+ICP.set_param("billo_saas.tenant", os.environ["BILLO_TENANT"])
+ICP.set_param("billo_saas.state", "active")
+ICP.set_param("web.base.url", os.environ["BILLO_URL"])
+ICP.set_param("web.base.url.freeze", "True")
+env.cr.commit()
+PY
+    echo "tenant $code created: https://$code.$DOMAIN — admin credentials in secrets/tenants/$code.env"
+    echo "add $db to db_name of the SaaS odoo.conf so its scheduled jobs run (see docs/saas.md)"
+}
+
+cmd_backup() {
+    local code="$1"; code_ok "$code"
+    local db; db="$(db_of "$code")"; db_exists "$db" || die "no tenant $code"
+    local dir; dir="backups/tenants/$code/$(date +%Y%m%d-%H%M%S)"
+    mkdir -p "$dir" && chmod 700 "$dir"
+    docker compose exec -T "$PG_SERVICE" sh -c 'pg_dump -U "$POSTGRES_USER" -Fc "$1"' _ "$db" > "$dir/$db.dump"
+    odoo_files 'cd /var/lib/odoo/filestore 2>/dev/null && [ -d "$1" ] && tar -czf - "$1" || true' "$db" > "$dir/filestore.tgz"
+    (cd "$dir" && shasum -a 256 ./* > SHA256SUMS)
+    echo "$dir"
+}
+
+cmd_restore() {
+    local code="$1" dir="$2" confirm="${3:-}"; code_ok "$code"
+    [[ "$confirm" == "--yes" ]] || die "restore replaces the database of $code only; repeat with --yes"
+    local db; db="$(db_of "$code")"
+    [[ -f "$dir/$db.dump" ]] || die "no $db.dump in $dir"
+    (cd "$dir" && shasum -a 256 -c SHA256SUMS >/dev/null) || die "checksum mismatch in $dir"
+    local keep; keep="${db}_pre_$(date +%Y%m%d%H%M%S)"
+    if db_exists "$db"; then
+        psql_db postgres "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = '$db' AND pid <> pg_backend_pid();" >/dev/null
+        psql_db postgres "ALTER DATABASE \"$db\" RENAME TO \"$keep\";" >/dev/null
+        odoo_files 'cd /var/lib/odoo/filestore 2>/dev/null && [ -d "$1" ] && mv "$1" "$2" || true' "$db" "$keep"
+        echo "previous database kept as $keep"
+    fi
+    psql_db postgres "CREATE DATABASE \"$db\" OWNER odoo;" >/dev/null
+    docker compose exec -T "$PG_SERVICE" sh -c 'pg_restore -U "$POSTGRES_USER" --no-owner --role=odoo -d "$1"' _ "$db" < "$dir/$db.dump"
+    if [[ -s "$dir/filestore.tgz" ]]; then
+        odoo_files 'mkdir -p /var/lib/odoo/filestore && cd /var/lib/odoo/filestore && tar -xzf -' < "$dir/filestore.tgz"
+    fi
+    echo "tenant $code restored from $dir"
+}
+
+cmd_update() {
+    local target="$1" mods="${2:-$MODULES}"
+    local dbs
+    if [[ "$target" == "--all" ]]; then
+        dbs="$(psql_db postgres "SELECT datname FROM pg_database WHERE datname ~ '^tenant_[a-z0-9]+\$' ORDER BY 1")"
+    else
+        code_ok "$target"; dbs="$(db_of "$target")"
+    fi
+    for db in $dbs; do
+        local code="${db#tenant_}"
+        echo "== $db: backup"; cmd_backup "$code" >/dev/null
+        echo "== $db: update"
+        if odoo_run "$db" -u "$mods" --stop-after-init --no-http > "backups/tenants/$code/update-$(date +%Y%m%d-%H%M%S).log" 2>&1; then
+            echo "   ok"
+        else
+            echo "   FAILED: see backups/tenants/$code/ (other tenants continue)"
+        fi
+    done
+}
+
+cmd_list() {
+    for db in $(psql_db postgres "SELECT datname FROM pg_database WHERE datname ~ '^tenant_[a-z0-9]+\$' ORDER BY 1"); do
+        printf '%-24s %s\n' "$db" "$(psql_db "$db" "SELECT value FROM ir_config_parameter WHERE key = 'billo_saas.state'" 2>/dev/null || echo '?')"
+    done
+}
+
+case "${1:-}" in
+    create) [[ $# -eq 3 ]] || die "create <code> <admin-email>"; cmd_create "$2" "$3" ;;
+    block) [[ $# -ge 2 ]] || die "block <code> [reason]"; code_ok "$2"; set_state "$2" blocked "${3:-}" ;;
+    unblock) [[ $# -eq 2 ]] || die "unblock <code>"; code_ok "$2"; set_state "$2" active ;;
+    archive) [[ $# -eq 2 ]] || die "archive <code>"; code_ok "$2"; dir="$(cmd_backup "$2")"; set_state "$2" archived "archived, backup $dir"
+             echo "backup: $dir — remove the DNS name / proxy route of $2; the database is NOT deleted" ;;
+    backup) [[ $# -eq 2 ]] || die "backup <code>"; cmd_backup "$2" ;;
+    restore) [[ $# -ge 3 ]] || die "restore <code> <backup-dir> --yes"; cmd_restore "$2" "$3" "${4:-}" ;;
+    update) [[ $# -ge 2 ]] || die "update <code>|--all [modules]"; cmd_update "$2" "${3:-}" ;;
+    list) cmd_list ;;
+    *) sed -n '2,20p' "$0"; exit 1 ;;
+esac

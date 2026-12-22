@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Billo roles. Each functional area is a separate privilege so that the
+        user form shows one selection per area (Odoo 19 behaviour). The matrix
+        is the initial proposal from docs/roles.md: the client still has to
+        confirm rights for cost, refunds, discount limits and manual bonus
+        corrections.
+    -->
+    <record id="module_category_billo" model="ir.module.category">
+        <field name="name">Billo</field>
+        <field name="sequence">5</field>
+    </record>
+
+    <record id="privilege_billo_management" model="res.groups.privilege">
+        <field name="name">Billo: Management</field>
+        <field name="sequence">10</field>
+        <field name="category_id" ref="module_category_billo"/>
+    </record>
+    <record id="privilege_billo_pos" model="res.groups.privilege">
+        <field name="name">Billo: Cash desk</field>
+        <field name="sequence">20</field>
+        <field name="category_id" ref="module_category_billo"/>
+    </record>
+    <record id="privilege_billo_stock" model="res.groups.privilege">
+        <field name="name">Billo: Warehouse</field>
+        <field name="sequence">30</field>
+        <field name="category_id" ref="module_category_billo"/>
+    </record>
+    <record id="privilege_billo_accounting" model="res.groups.privilege">
+        <field name="name">Billo: Accounting</field>
+        <field name="sequence">40</field>
+        <field name="category_id" ref="module_category_billo"/>
+    </record>
+
+    <!-- Technical groups (no privilege: not shown as a selection). -->
+    <record id="group_billo_user" model="res.groups">
+        <field name="name">Billo user</field>
+        <field name="comment">Can open the Billo interface. Implied by every Billo role.</field>
+        <field name="implied_ids" eval="[Command.link(ref('base.group_user'))]"/>
+    </record>
+    <record id="group_billo_cost_viewer" model="res.groups">
+        <field name="name">Billo: see product cost</field>
+        <field name="comment">Billo screens return product cost only to members of this group.</field>
+    </record>
+
+    <!-- Functional roles -->
+    <record id="group_billo_cashier" model="res.groups">
+        <field name="name">Cashier</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="privilege_billo_pos"/>
+        <field name="comment">Assigned branch and cash desk: sales, customer search, bonus and receipt.</field>
+        <field name="implied_ids" eval="[Command.link(ref('group_billo_user'))]"/>
+    </record>
+    <record id="group_billo_storekeeper" model="res.groups">
+        <field name="name">Storekeeper</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="privilege_billo_stock"/>
+        <field name="comment">Assigned warehouses: receipts, transfers, inventory.</field>
+        <field name="implied_ids" eval="[Command.link(ref('group_billo_user'))]"/>
+    </record>
+    <record id="group_billo_accountant" model="res.groups">
+        <field name="name">Accountant</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="privilege_billo_accounting"/>
+        <field name="comment">Assigned tax IDs (companies): journals, reconciliation, reports and export.</field>
+        <field name="implied_ids" eval="[Command.link(ref('group_billo_user')), Command.link(ref('group_billo_cost_viewer'))]"/>
+    </record>
+    <record id="group_billo_branch_manager" model="res.groups">
+        <field name="name">Branch manager</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="privilege_billo_management"/>
+        <field name="comment">Assigned branch: prices, stock, shifts and approved refunds.</field>
+        <field name="implied_ids" eval="[
+            Command.link(ref('group_billo_cashier')),
+            Command.link(ref('group_billo_storekeeper')),
+            Command.link(ref('group_billo_cost_viewer')),
+        ]"/>
+    </record>
+    <record id="group_billo_network_head" model="res.groups">
+        <field name="name">Network head</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="privilege_billo_management"/>
+        <field name="comment">All allowed companies: reports, branch comparison, control.</field>
+        <field name="implied_ids" eval="[Command.link(ref('group_billo_branch_manager'))]"/>
+    </record>
+    <record id="group_billo_admin" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="privilege_billo_management"/>
+        <field name="comment">Client database: settings, roles, integrations.</field>
+        <field name="implied_ids" eval="[
+            Command.link(ref('group_billo_network_head')),
+            Command.link(ref('group_billo_accountant')),
+            Command.link(ref('base.group_system')),
+        ]"/>
+        <field name="user_ids" eval="[Command.link(ref('base.user_root')), Command.link(ref('base.user_admin'))]"/>
+    </record>
+</odoo>

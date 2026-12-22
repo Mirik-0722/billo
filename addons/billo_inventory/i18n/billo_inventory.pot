@@ -1,0 +1,1202 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_inventory
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 09:21+0000\n"
+"PO-Revision-Date: 2026-12-22 09:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "%(count)s branches"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "%(count)s rows"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "%(days)s days left"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+msgid ""
+"%(document)s created. Lots / serial numbers are required: finish it in "
+"Inventory."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.js:0
+msgid "%(document)s created: it waits for the accountant."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.js:0
+msgid "%(document)s created: ship it when the goods leave."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+msgid "%(document)s validated: stock updated."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid ""
+"%(product)s already has stock history in %(warehouse)s. Use a receipt or a "
+"physical inventory count instead."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "%(product)s is not in transit anymore. Reload the transfer."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.js:0
+msgid "%(product)s is not tracked in stock."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid ""
+"%(product)s is not tracked in stock. Enable \"Track stock quantity\" first."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "%(product)s is tracked by serial numbers: Billo works with lots only."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "%(product)s: you can receive from 0 to %(qty)s."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+msgid "Add at least one product."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "All"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "All lots"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields.selection,name:billo_inventory.selection__billo_transfer__kind__intercompany
+msgid "Another legal entity"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+msgid ""
+"Another legal entity (STIR): the accountant approves the transfer before it "
+"is shipped, and makes the sale and purchase documents."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+msgid "Another lot"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+msgid "Apply opening balance"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Approve"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__approved_at
+msgid "Approved At"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__approved_by
+msgid "Approved By"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Approved by"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.js:0
+msgid "Barcode"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Between legal entities"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model,name:billo_inventory.model_billo_inventory
+msgid "Billo inventory API"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model,name:billo_inventory.model_billo_catalog
+msgid "Billo product catalog API"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model,name:billo_inventory.model_billo_transfer
+msgid "Billo transfer between branches"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model,name:billo_inventory.model_billo_transfer_line
+msgid "Billo transfer line"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model,name:billo_inventory.model_billo_workspace
+msgid "Billo workspace"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+msgid "Cancel"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Cancel the transfer"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields.selection,name:billo_inventory.selection__billo_transfer__state__cancel
+msgid "Cancelled"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+msgid "Choose a branch…"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "Choose another warehouse as the destination."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Close"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+msgid "Create transfer"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Created"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__create_uid
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__create_date
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Date"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Deliveries"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__dest_warehouse_id
+msgid "Dest Warehouse"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__dest_company_id
+msgid "Destination company"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_catalog__display_name
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_inventory__display_name
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__display_name
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__display_name
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_workspace__display_name
+#: model:ir.model.fields,field_description:billo_inventory.field_stock_warehouse__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Document"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Document type"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Documents"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.js:0
+msgid "Done"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Enough"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.js:0
+msgid "Enter a quantity greater than zero for %(product)s."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+msgid "Enter the expiry date of %(product)s, lot %(lot)s."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+msgid "Enter the lot number of %(product)s."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "Enter the received quantity."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Expired"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "Expired lots are not transferred: %s. Write them off first."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Expiring soon"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Expiry date"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Filter"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Free"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "From"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__has_shortage
+msgid "Has Shortage"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_catalog__id
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_inventory__id
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__id
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__id
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_workspace__id
+#: model:ir.model.fields,field_description:billo_inventory.field_stock_warehouse__id
+msgid "ID"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__in_picking_ids
+msgid "In Picking"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+#: model:ir.model.fields.selection,name:billo_inventory.selection__billo_transfer__state__shipped
+msgid "In transit"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Inside the legal entity"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Internal transfers"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "Invalid document line."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "Invalid document."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "Invalid expiry date."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "Invalid pagination."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "Invalid product or quantity."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Inventory adjustments"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__kind
+msgid "Kind"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__write_uid
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__write_date
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__line_ids
+msgid "Line"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Lot"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid ""
+"Lot %(lot)s of %(product)s already exists with the expiry date %(date)s."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+msgid "Lot number"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Lots"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Lots and expiry"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Lots:"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Low stock"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__name
+msgid "Name"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Negative"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+msgid "New receipt"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+msgid "New transfer"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "No documents yet."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "No inventory adjustments yet."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "No lot in this list."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+msgid "No product found. Create it in the Products section first."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "No product is running low."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "No product with lots in this warehouse."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "No stock for \"%(query)s\" in this warehouse."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "No transfers yet."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "No warehouse"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid ""
+"Not enough %(product)s in %(warehouse)s: %(available)s of %(qty)s available."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__note
+msgid "Note"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Nothing more will arrive: record the rest as a shortage"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "On hand"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+msgid ""
+"Only for products that have no stock history in this warehouse yet. Goods "
+"that arrive later are registered with a receipt."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "Only inventory managers can enter opening balances."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "Only the accountant approves transfers between legal entities."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Opening balance"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+msgid "Opening balance applied."
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__out_picking_id
+msgid "Out Picking"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Partner"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.js:0
+msgid "Planned"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__product_id
+msgid "Product"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Product stock and transfers between branches."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+msgid "Quantity"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields.selection,name:billo_inventory.selection__billo_transfer__state__approved
+msgid "Ready to ship"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Reason"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+msgid "Reason / comment"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Receipts"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Receive"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Receive goods"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Receive now"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__qty_received
+#: model:ir.model.fields.selection,name:billo_inventory.selection__billo_transfer__state__done
+msgid "Received"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__received_at
+msgid "Received At"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__received_by
+msgid "Received By"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Received by"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.js:0
+msgid "Received: the stock is updated."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+msgid "Remove"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__qty
+msgid "Requested"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Reserved"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Responsible"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Route"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Running low"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "STIR"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields.selection,name:billo_inventory.selection__billo_transfer__kind__internal
+msgid "Same legal entity"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+msgid "Same legal entity: an internal transfer through the transit location."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+msgid "Scan a barcode or search a product"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Search the warehouse..."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Ship"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__qty_shipped
+msgid "Shipped"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__shipped_at
+msgid "Shipped At"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__shipped_by
+msgid "Shipped By"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Shipped by"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.js:0
+msgid "Shipped: the goods are in transit."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__qty_shortage
+msgid "Shortage"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "Some products do not exist anymore."
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__source_warehouse_id
+msgid "Source Warehouse"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__source_company_id
+msgid "Source company"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.xml:0
+msgid "Source document"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__state
+msgid "State"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Status"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid "Stock"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "Stock documents"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.xml:0
+msgid "Supplier (optional)"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+msgid ""
+"The active branch has no warehouse you can access. Select another branch or "
+"ask an administrator."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "The company %s has no transit location."
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,help:billo_inventory.field_billo_transfer__dest_company_id
+#: model:ir.model.fields,help:billo_inventory.field_billo_transfer__source_company_id
+msgid "The company is automatically set from your user preferences."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "The lot number is too long (max. 64 characters)."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "The partner does not exist."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "The quantity of %(product)s must be greater than zero."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "The receipt needs extra confirmation."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid ""
+"The receipt needs extra confirmation. Open it in Inventory to finish it."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "The shipment needs extra confirmation."
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.constraint,message:billo_inventory.constraint_billo_transfer_different_warehouses
+msgid "The source and the destination must be different warehouses."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "The transfer %s is not in transit."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "The transfer %s is not ready to ship."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "The warehouse %s has no receipt operation type."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "This document is not available."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "This transfer cannot be cancelled anymore."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_transfer.py:0
+msgid "This transfer is not available."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "This warehouse is empty. Register a receipt or an opening balance."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_dialog.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid "To"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "Too many lines in one document (max. %s)."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Total stock"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__transfer_id
+msgid "Transfer"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.js:0
+msgid "Transfer approved."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.js:0
+msgid "Transfer cancelled."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Transfers"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__transit_location_id
+msgid "Transit Location"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Type"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "Unknown document type."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "Unknown filter."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_dialog.js:0
+msgid "Validate receipt"
+msgstr ""
+
+#. module: billo_inventory
+#: model:ir.model.fields.selection,name:billo_inventory.selection__billo_transfer__state__to_approve
+msgid "Waiting for the accountant"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/transfer_view.xml:0
+msgid ""
+"Waiting for the accountant: the goods can be shipped after the approval."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_document_view.xml:0
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
+#: model:ir.actions.client,name:billo_inventory.action_billo_stock
+#: model:ir.model,name:billo_inventory.model_stock_warehouse
+#: model:ir.ui.menu,name:billo_inventory.menu_billo_stock
+msgid "Warehouse"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "Warehouses"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-python
+#: code:addons/billo_inventory/models/billo_inventory.py:0
+msgid "You are not allowed to manage the warehouse."
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "expired"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "in this warehouse, pcs"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "needs restocking"
+msgstr ""
+
+#. module: billo_inventory
+#. odoo-javascript
+#: code:addons/billo_inventory/static/src/pages/stock/stock_page.js:0
+msgid "this month"
+msgstr ""

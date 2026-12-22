@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_crm.CustomersPage">
+        <div class="billo-page billo-customers">
+            <BilloState t-if="state.status === 'loading'" type="'loading'"/>
+            <BilloState t-elif="state.status !== 'ready'" type="state.status" message="state.error" onRetry.bind="load"/>
+            <t t-else="">
+                <t t-set="data" t-value="state.data"/>
+                <BilloPageHeader title.translate="Customers"
+                                 subtitle.translate="Purchases, phone numbers and bonus balance of the customers.">
+                    <t t-set-slot="actions">
+                        <button type="button" class="btn btn-primary billo-btn" t-on-click="add">
+                            <BilloIcon name="'plus'" size="17"/>New customer
+                        </button>
+                    </t>
+                </BilloPageHeader>
+                <div class="billo-grid billo-grid--4">
+                    <BilloKpiCard t-foreach="kpis" t-as="kpi" t-key="kpi.key" label="kpi.label" value="kpi.value"
+                                  icon="kpi.icon" hint="kpi.hint"/>
+                </div>
+                <section class="billo-card billo-customers__toolbar">
+                    <div class="billo-customers__search">
+                        <BilloSearch value="state.query" icon="''" placeholder.translate="Full name or phone number..." onSearch.bind="onSearch"/>
+                    </div>
+                    <button type="button" class="btn btn-light billo-btn" t-att-disabled="state.exporting" t-on-click="exportCsv">
+                        <BilloIcon name="'download'" size="17"/>Export
+                    </button>
+                </section>
+                <section class="billo-card billo-customers__card" t-att-class="{ 'billo-busy': state.busy }">
+                    <BilloState t-if="!data.customers.length and state.query" type="'empty'" compact="true"
+                                title.translate="No customers found"
+                                message.translate="Check the number or add a new customer."/>
+                    <BilloState t-elif="!data.customers.length" type="'empty'" compact="true"
+                                title.translate="No customers yet"
+                                message.translate="Customers are registered at the cash desk by phone, or here with “New customer”."/>
+                    <div t-else="" class="billo-customers__wrap">
+                        <table class="billo-table">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th><th>Phone</th><th>Purchases</th>
+                                    <th>Total purchases</th><th>Bonus</th><th/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="data.customers" t-as="c" t-key="c.id" class="billo-table__row--clickable"
+                                    tabindex="0" t-on-click="() => this.open(c)" t-on-keydown="(ev) => ev.key === 'Enter' and this.open(c)">
+                                    <td class="fw-semibold" t-esc="c.name"/>
+                                    <td class="billo-num" t-esc="c.phone"/>
+                                    <td class="billo-num" t-esc="count(c.purchases)"/>
+                                    <td class="billo-num" t-esc="money(c.total)"/>
+                                    <td class="billo-num" t-esc="c.bonus === null or c.bonus === undefined ? '—' : money(c.bonus)"/>
+                                    <td class="text-end text-muted billo-customers__go"><BilloIcon name="'chevron'" size="16"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div t-if="data.total > data.limit" class="billo-customers__pager">
+                        <BilloPager offset="data.offset" limit="data.limit" total="data.total" onChange.bind="onPage"/>
+                    </div>
+                </section>
+            </t>
+        </div>
+    </t>
+</templates>

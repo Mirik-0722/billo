@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_product.ProductsPage">
+        <div class="billo-page billo-products">
+            <BilloPageHeader title.translate="Products"
+                             subtitle.translate="Products, prices, barcodes and MXIK data.">
+                <t t-set-slot="actions">
+                    <button t-if="options.can_edit_categories" type="button" class="btn btn-light billo-btn billo-products__categories"
+                            t-on-click="openCategories">
+                        <BilloIcon name="'tag'" size="17"/>Categories
+                    </button>
+                    <button t-if="options.can_create" type="button" class="btn btn-light billo-btn billo-products__import"
+                            t-on-click="openImport">
+                        <BilloIcon name="'download'" size="17"/>Import
+                    </button>
+                    <button t-if="options.can_create" type="button" class="btn btn-primary billo-btn"
+                            t-on-click="() => this.openForm()">
+                        <BilloIcon name="'plus'" size="17"/>New product
+                    </button>
+                </t>
+            </BilloPageHeader>
+
+            <div class="billo-grid billo-grid--4" t-if="summary">
+                <BilloKpiCard t-foreach="kpis" t-as="kpi" t-key="kpi.key" label="kpi.label" value="kpi.value"
+                              hint="kpi.hint" icon="kpi.icon" onClick="kpi.onClick"/>
+            </div>
+
+            <section class="billo-panel billo-products__catalog" aria-label="Catalog">
+                <div class="billo-tabs billo-panel__tabs" role="tablist">
+                    <button t-foreach="tabs" t-as="tab" t-key="tab.key" type="button" role="tab"
+                            class="billo-tabs__tab" t-att-class="{ 'billo-tabs__tab--active': state.tab === tab.key }"
+                            t-att-aria-selected="state.tab === tab.key ? 'true' : 'false'"
+                            t-on-click="() => this.selectTab(tab.key)" t-esc="tab.label"/>
+                </div>
+                <div class="billo-toolbar billo-panel__toolbar">
+                    <BilloSearch placeholder.translate="Product or barcode..."
+                                 icon="'search'" autofocus="true" onSearch.bind="onSearch"/>
+                    <select class="form-select billo-select billo-products__category" aria-label="Category"
+                            t-on-change="onCategoryChange" t-if="options.categories">
+                        <option value="">All</option>
+                        <option t-foreach="options.categories" t-as="categ" t-key="categ.id"
+                                t-att-value="categ.id" t-att-selected="isSelected(categ.id)"
+                                t-esc="categ.name"/>
+                    </select>
+                    <button type="button" class="btn btn-light billo-btn ms-auto" t-att-disabled="state.exporting"
+                            t-on-click="exportCsv">
+                        <BilloIcon name="'download'" size="17"/>Export
+                    </button>
+                </div>
+
+                <BilloState t-if="state.status === 'loading'" type="'loading'"/>
+                <BilloState t-elif="state.status !== 'ready'" type="state.status" message="state.error"
+                            onRetry.bind="load"/>
+                <BilloState t-elif="!state.records.length" type="'empty'" message="emptyMessage">
+                    <t t-set-slot="actions">
+                        <button t-if="canCreateFromQuery" type="button" class="btn btn-primary billo-btn"
+                                t-on-click="createFromQuery">
+                            <BilloIcon name="'plus'" size="17"/>Create this product
+                        </button>
+                    </t>
+                </BilloState>
+                <div t-else="" t-att-class="{ 'billo-busy': state.busy }">
+                    <BilloTable columns="columns" rows="state.records" stack="true" size="'lg'" rowClass.bind="rowClass"
+                                caption.translate="Products"
+                                onRowClick="rowClickHandler">
+                        <t t-set-slot="cell" t-slot-scope="scope">
+                            <t t-if="scope.column.name === 'name'">
+                                <div class="billo-item">
+                                    <span class="billo-item__icon" aria-hidden="true"><BilloIcon name="'box'" size="18"/></span>
+                                    <span class="billo-item__text">
+                                        <span class="billo-item__title" t-esc="scope.row.name"/>
+                                        <span class="billo-item__sub">
+                                            <t t-esc="subline(scope.row)"/>
+                                            <span t-if="!scope.row.active" class="billo-badge ms-1">Archived</span>
+                                        </span>
+                                    </span>
+                                </div>
+                            </t>
+                            <t t-elif="scope.column.name === 'list_price'">
+                                <span class="fw-semibold billo-num" t-esc="formatPrice(scope.row.list_price)"/>
+                            </t>
+                            <t t-elif="scope.column.name === 'qty_available'">
+                                <span t-if="scope.row.is_storable"
+                                      t-attf-class="billo-badge billo-badge--pill billo-badge--{{ qtyTone(scope.row) }}"
+                                      t-esc="formatQty(scope.row)"/>
+                                <span t-else="" class="billo-badge billo-badge--warning" title="Not tracked in stock">—</span>
+                            </t>
+                            <t t-elif="scope.column.name === 'mxik'">
+                                <span t-if="scope.row.mxik" class="billo-num" t-esc="scope.row.mxik"/>
+                                <span t-else="" class="billo-badge billo-badge--pill-lg billo-badge--warning">Not entered</span>
+                            </t>
+                            <t t-elif="scope.column.name === 'actions'">
+                                <div class="d-inline-flex gap-1">
+                                    <button t-if="options.can_write" type="button" class="btn billo-btn-ghost"
+                                            title="Edit" aria-label="Edit" t-on-click="() => this.openForm(scope.row.id)">
+                                        <BilloIcon name="'edit'" size="18"/>
+                                    </button>
+                                    <button t-if="options.can_write" type="button" class="btn billo-btn-ghost"
+                                            t-att-title="archiveLabel(scope.row)"
+                                            t-att-aria-label="archiveLabel(scope.row)"
+                                            t-on-click="() => this.confirmArchive(scope.row)">
+                                        <i t-attf-class="fa {{ scope.row.active ? 'fa-archive' : 'fa-undo' }}" aria-hidden="true"/>
+                                    </button>
+                                </div>
+                            </t>
+                        </t>
+                    </BilloTable>
+                </div>
+                <div class="billo-panel__footer" t-if="state.status === 'ready' and state.total">
+                    <span t-esc="countLabel"/>
+                    <BilloPager offset="state.offset" limit="50" total="state.total"
+                                disabled="state.busy" onChange.bind="onPage"/>
+                </div>
+            </section>
+        </div>
+    </t>
+</templates>

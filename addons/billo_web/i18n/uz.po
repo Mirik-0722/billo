@@ -1,0 +1,523 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_web
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 12:08+0000\n"
+"PO-Revision-Date: 2026-12-22 12:08+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uz_UZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.js:0
+msgid "%(count)s branches · ERP"
+msgstr "%(count)s ta filial · ERP"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+msgid "About"
+msgstr "Tizim haqida"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/state/billo_state.js:0
+msgid "Access denied"
+msgstr "Ruxsat yo‘q"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/core/roles.js:0
+msgid "Accountant"
+msgstr "Buxgalter"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+#: code:addons/billo_web/static/src/layout/billo_sidebar.xml:0
+#: code:addons/billo_web/static/src/pages/home/home_page.xml:0
+msgid "Active branch"
+msgstr "Faol filial"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/core/roles.js:0
+msgid "Administrator"
+msgstr "Administrator"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+msgid "All Odoo apps"
+msgstr "Barcha Odoo ilovalari"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.js:0
+#: code:addons/billo_web/static/src/layout/billo_sidebar.xml:0
+msgid "All branches"
+msgstr "Barcha filiallar"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "At least 8 characters."
+msgstr "Kamida 8 ta belgi."
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+#: model:ir.actions.client,name:billo_web.action_billo_home
+#: model:ir.ui.menu,name:billo_web.menu_billo_root
+msgid "Billo"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+msgid "Billo ERP"
+msgstr "Billo ERP"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+msgid "Billo ERP: sales, products and stock for a network of stores."
+msgstr "Billo ERP: do‘konlar tarmog‘i uchun savdo, mahsulotlar va ombor."
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.xml:0
+msgid "Billo sections"
+msgstr "Billo bo‘limlari"
+
+#. module: billo_web
+#: model:ir.model,name:billo_web.model_billo_workspace
+msgid "Billo workspace"
+msgstr "Billo ish muhiti"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.xml:0
+msgid "Branch (company)"
+msgstr "Filial (kompaniya)"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/core/roles.js:0
+msgid "Branch manager"
+msgstr "Filial menejeri"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+msgid "Breadcrumb"
+msgstr "Joylashuv"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "Cancel"
+msgstr "Bekor qilish"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.js:0
+msgid "Cash desk"
+msgstr "Kassa"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/core/roles.js:0
+msgid "Cashier"
+msgstr "Kassir"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "Change password"
+msgstr "Parolni o‘zgartirish"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/state/billo_state.js:0
+msgid "Check the data"
+msgstr "Ma’lumotlarni tekshiring"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/search/billo_search.xml:0
+msgid "Clear"
+msgstr "Tozalash"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+msgid "Close"
+msgstr "Yopish"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.xml:0
+msgid "Close menu"
+msgstr "Menyuni yopish"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "Current password"
+msgstr "Joriy parol"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.js:0
+msgid "Customers and finance"
+msgstr "Mijozlar va moliya"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+msgid "Database"
+msgstr "Ma’lumotlar bazasi"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "Details"
+msgstr "Ma’lumotlar"
+
+#. module: billo_web
+#: model:ir.model.fields,field_description:billo_web.field_billo_workspace__display_name
+msgid "Display Name"
+msgstr "Ko‘rsatiladigan nom"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "Email"
+msgstr "Elektron pochta"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "Full name"
+msgstr "F.I.Sh."
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/pages/home/home_page.js:0
+msgid "Hello, %(name)s"
+msgstr "Salom, %(name)s"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+msgid "Help"
+msgstr "Yordam"
+
+#. module: billo_web
+#: model:ir.model.fields,field_description:billo_web.field_billo_workspace__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+#: code:addons/billo_web/static/src/pages/home/home_page.xml:0
+msgid "Language"
+msgstr "Til"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/state/billo_state.js:0
+msgid "Loading…"
+msgstr "Yuklanmoqda…"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+msgid "Log out"
+msgstr "Chiqish"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.js:0
+msgid "Main"
+msgstr "Asosiy"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+msgid "Menu"
+msgstr "Menyu"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "My profile"
+msgstr "Mening profilim"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/core/roles.js:0
+msgid "Network head"
+msgstr "Tarmoq rahbari"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "New password"
+msgstr "Yangi parol"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/pager/billo_pager.xml:0
+msgid "Next page"
+msgstr "Keyingi sahifa"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/state/billo_state.js:0
+msgid "No connection"
+msgstr "Aloqa yo‘q"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/core/utils.js:0
+msgid "No connection to the server. Check the network and try again."
+msgstr "Server bilan aloqa yo‘q. Tarmoqni tekshirib, qayta urinib ko‘ring."
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+msgid "No new notifications"
+msgstr "Yangi bildirishnoma yo‘q"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/pages/home/home_page.xml:0
+msgid "No other sections are installed or allowed for your role yet."
+msgstr "Rolingiz uchun boshqa bo‘limlar hali o‘rnatilmagan yoki ruxsat berilmagan."
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+msgid "No section found"
+msgstr "Bo‘lim topilmadi"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/pages/home/home_page.xml:0
+msgid "No warehouse is available for the active branch."
+msgstr "Faol filial uchun ombor mavjud emas."
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/state/billo_state.js:0
+msgid "Nothing here yet"
+msgstr "Hozircha bo‘sh"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+msgid "Notifications"
+msgstr "Bildirishnomalar"
+
+#. module: billo_web
+#: model:ir.ui.menu,name:billo_web.menu_billo_home
+msgid "Overview"
+msgstr "Umumiy"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/pager/billo_pager.xml:0
+msgid "Pagination"
+msgstr "Sahifalash"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "Password"
+msgstr "Parol"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.js:0
+msgid "Password changed."
+msgstr "Parol o‘zgartirildi."
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "Phone"
+msgstr "Telefon"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/pager/billo_pager.xml:0
+msgid "Previous page"
+msgstr "Oldingi sahifa"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+msgid "Profile"
+msgstr "Profil"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.js:0
+msgid "Profile saved."
+msgstr "Profil saqlandi."
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "Repeat the new password"
+msgstr "Yangi parolni takrorlang"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_profile_dialog.xml:0
+msgid "Save"
+msgstr "Saqlash"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.js:0
+msgid "Search"
+msgstr "Qidirish"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/pages/home/home_page.xml:0
+msgid "Sections"
+msgstr "Bo‘limlar"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.js:0
+msgid "Settings"
+msgstr "Sozlamalar"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/state/billo_state.js:0
+msgid "Something went wrong"
+msgstr "Xatolik yuz berdi"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/core/roles.js:0
+msgid "Storekeeper"
+msgstr "Omborchi"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.js:0
+msgid "System"
+msgstr "Tizim"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/pages/home/home_page.xml:0
+msgid "TIN"
+msgstr "STIR"
+
+#. module: billo_web
+#. odoo-python
+#: code:addons/billo_web/models/billo_workspace.py:0
+msgid "The current password is wrong."
+msgstr "Joriy parol noto‘g‘ri."
+
+#. module: billo_web
+#. odoo-python
+#: code:addons/billo_web/models/billo_workspace.py:0
+msgid "The email address is not valid."
+msgstr "Elektron pochta manzili noto‘g‘ri."
+
+#. module: billo_web
+#. odoo-python
+#: code:addons/billo_web/models/billo_workspace.py:0
+msgid "The name is required."
+msgstr "Ism kiritilishi shart."
+
+#. module: billo_web
+#. odoo-python
+#: code:addons/billo_web/models/billo_workspace.py:0
+msgid "The new password and its confirmation do not match."
+msgstr "Yangi parol va uning takrori mos emas."
+
+#. module: billo_web
+#. odoo-python
+#: code:addons/billo_web/models/billo_workspace.py:0
+msgid "The new password must be at least 8 characters long."
+msgstr "Yangi parol kamida 8 ta belgidan iborat bo‘lishi kerak."
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_app.js:0
+msgid "This section is not installed."
+msgstr "Bu bo‘lim o‘rnatilmagan."
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/components/state/billo_state.xml:0
+msgid "Try again"
+msgstr "Qayta urinish"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/core/utils.js:0
+msgid "Unexpected error."
+msgstr "Kutilmagan xatolik."
+
+#. module: billo_web
+#. odoo-python
+#: code:addons/billo_web/models/billo_workspace.py:0
+msgid "Unknown fields: %s"
+msgstr "Noma’lum maydonlar: %s"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_sidebar.xml:0
+#: code:addons/billo_web/static/src/pages/home/home_page.xml:0
+msgid "Warehouse"
+msgstr "Ombor"
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_app.js:0
+msgid "You do not have access to this section."
+msgstr "Sizda bu bo‘limga kirish huquqi yo‘q."
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+#: code:addons/billo_web/static/src/layout/billo_sidebar.xml:0
+msgid "b"
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+#: code:addons/billo_web/static/src/layout/billo_sidebar.xml:0
+msgid "billo."
+msgstr ""
+
+#. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/core/utils.js:0
+msgid "mln"
+msgstr "mln"

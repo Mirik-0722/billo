@@ -1,0 +1,425 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_crm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 09:21+0000\n"
+"PO-Revision-Date: 2026-12-22 09:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.js:0
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "%(count)s purchases"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "(your branches)"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "Active customers"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "All customers"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Amount"
+msgstr ""
+
+#. module: billo_crm
+#: model:ir.model.fields,field_description:billo_crm.field_res_partner__billo_customer
+#: model:ir.model.fields,field_description:billo_crm.field_res_users__billo_customer
+msgid "Billo customer"
+msgstr ""
+
+#. module: billo_crm
+#: model:ir.model.fields,field_description:billo_crm.field_res_partner__billo_phone
+#: model:ir.model.fields,field_description:billo_crm.field_res_users__billo_phone
+msgid "Billo customer phone"
+msgstr ""
+
+#. module: billo_crm
+#: model:ir.model,name:billo_crm.model_billo_crm
+msgid "Billo customers API"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "Bonus"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "Bonus balance"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Branch"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Cancel"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "Check the number or add a new customer."
+msgstr ""
+
+#. module: billo_crm
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+msgid "Choose two different customers."
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Close"
+msgstr ""
+
+#. module: billo_crm
+#: model:ir.model,name:billo_crm.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "Customer"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "Customer added."
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Customer since"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+#: model:ir.actions.client,name:billo_crm.action_billo_customers
+#: model:ir.ui.menu,name:billo_crm.menu_billo_customers
+msgid "Customers"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid ""
+"Customers are registered at the cash desk by phone, or here with “New "
+"customer”."
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.js:0
+msgid "Customers merged."
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Date"
+msgstr ""
+
+#. module: billo_crm
+#: model:ir.model.fields,field_description:billo_crm.field_billo_crm__display_name
+#: model:ir.model.fields,field_description:billo_crm.field_res_partner__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Duplicate profile? Phone of the other profile"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Edit"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.js:0
+msgid "Edit customer"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+msgid ""
+"Enter a valid phone number, for example 93 123 45 67 or +998 93 123 45 67. "
+"Numbers of other countries need their code, for example +7."
+msgstr ""
+
+#. module: billo_crm
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+msgid "Enter the customer's full name."
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "Export"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Full name"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "Full name or phone number..."
+msgstr ""
+
+#. module: billo_crm
+#: model:ir.model.fields,field_description:billo_crm.field_billo_crm__id
+#: model:ir.model.fields,field_description:billo_crm.field_res_partner__id
+msgid "ID"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Madina Ergasheva"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.js:0
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Merge"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.js:0
+msgid "Merge customers"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.js:0
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "New customer"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "New customers"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "No customers found"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "No customers yet"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.js:0
+msgid "No other customer with this number."
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "No purchases in your branches yet."
+msgstr ""
+
+#. module: billo_crm
+#: model:ir.model.fields,help:billo_crm.field_res_partner__billo_phone
+#: model:ir.model.fields,help:billo_crm.field_res_users__billo_phone
+msgid "Normalised phone (E.164) of a Billo customer: one profile per number."
+msgstr ""
+
+#. module: billo_crm
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+msgid "Only managers can open the customer list."
+msgstr ""
+
+#. module: billo_crm
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+msgid "Only the network head can merge customers."
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "Phone"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Phone number"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Purchase history"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "Purchases"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "Purchases, phone numbers and bonus balance of the customers."
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Receipt"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid "Save"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+msgid "The name is too long."
+msgstr ""
+
+#. module: billo_crm
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+msgid ""
+"The number %(phone)s already belongs to %(name)s. Open that customer or "
+"merge the two profiles."
+msgstr ""
+
+#. module: billo_crm
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+msgid "This customer does not exist."
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.xml:0
+msgid "Total purchases"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.xml:0
+msgid ""
+"Uzbek numbers can be typed without +998. One number is one customer for all "
+"branches."
+msgstr ""
+
+#. module: billo_crm
+#. odoo-python
+#: code:addons/billo_crm/models/billo_crm.py:0
+msgid "You are not allowed to work with customers."
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "last 30 days"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "loyalty programme is not connected yet"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "registered"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "so‘m"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customers_page.js:0
+msgid "today"
+msgstr ""
+
+#. module: billo_crm
+#. odoo-javascript
+#: code:addons/billo_crm/static/src/pages/customers/customer_dialogs.js:0
+msgid ""
+"“%(other)s” (%(phone)s) will be merged into “%(name)s”: purchases and bonus "
+"move here, the duplicate is deleted. This cannot be undone."
+msgstr ""

@@ -1,0 +1,1110 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_product
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 09:21+0000\n"
+"PO-Revision-Date: 2026-12-22 09:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uz_UZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "%(count)s products"
+msgstr "%(count)s ta mahsulot"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "%(count)s products imported."
+msgstr "%(count)s ta mahsulot import qilindi."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+msgid "%(document)s: %(qty)s %(uom)s received."
+msgstr "%(document)s: %(qty)s %(uom)s qabul qilindi."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid "%(field)s cannot be negative."
+msgstr "%(field)s manfiy bo‘lishi mumkin emas."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid "%(field)s does not exist."
+msgstr "%(field)s mavjud emas."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid "%(field)s must be a number."
+msgstr "%(field)s son bo‘lishi kerak."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+msgid "%(field)s must be a positive number."
+msgstr "%(field)s musbat son bo‘lishi kerak."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "%(field)s “%(value)s” is ambiguous."
+msgstr "%(field)s “%(value)s” bir nechta topildi, aniqroq yozing."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "%(field)s “%(value)s” was not found."
+msgstr "%(field)s “%(value)s” topilmadi."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "%(name)s will be available for sale again."
+msgstr "%(name)s yana sotuvda bo‘ladi."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid ""
+"%(name)s will be hidden from sales and search. You can restore it later."
+msgstr "%(name)s savdo va qidiruvdan yashiriladi. Keyinroq tiklash mumkin."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "(optional)"
+msgstr "(ixtiyoriy)"
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_pack_count_20
+msgid "20 pcs"
+msgstr "20 dona"
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_weight_200
+msgid "200 g"
+msgstr "200 g"
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_weight_250
+msgid "250 g"
+msgstr "250 g"
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_pack_count_40
+msgid "40 pcs"
+msgstr "40 dona"
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_weight_400
+msgid "400 g"
+msgstr "400 g"
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_pack_count_60
+msgid "60 pcs"
+msgstr "60 dona"
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_category.py:0
+msgid "A category cannot be placed inside itself."
+msgstr "Kategoriyani o‘zining ichiga joylab bo‘lmaydi."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid ""
+"A product with lots is received in the Warehouse section: the lot and expiry"
+" date are entered there."
+msgstr "Partiyali mahsulot “Ombor” bo‘limida qabul qilinadi: partiya va muddat o‘sha yerda kiritiladi."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "Action"
+msgstr "Amal"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Add the first product or import a list."
+msgstr "Birinchi mahsulotni qo‘shing yoki ro‘yxatni import qiling."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "All"
+msgstr "Barchasi"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Archive"
+msgstr "Arxivlash"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Archive product"
+msgstr "Mahsulotni arxivlash"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Archived"
+msgstr "Arxivlangan"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Barcode"
+msgstr "Shtrix-kod"
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid "Barcode %(barcode)s is already assigned to %(product)s."
+msgstr "%(barcode)s shtrix-kodi allaqachon %(product)s mahsulotiga biriktirilgan."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid ""
+"Barcode %(barcode)s is already assigned to a product of another branch."
+msgstr "%(barcode)s shtrix-kodi boshqa filialdagi mahsulotga biriktirilgan."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "Barcode repeated in the file (row %s)."
+msgstr "Shtrix-kod faylda takrorlangan (%s-qator)."
+
+#. module: billo_product
+#: model:ir.model,name:billo_product.model_billo_catalog
+msgid "Billo product catalog API"
+msgstr "Billo mahsulot katalogi API"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Cancel"
+msgstr "Bekor qilish"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Catalog"
+msgstr "Katalog"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Categories"
+msgstr "Kategoriyalar"
+
+#. module: billo_product
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+#: code:addons/billo_product/models/billo_product_category.py:0
+#: code:addons/billo_product/models/billo_product_import.py:0
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Category"
+msgstr "Kategoriya"
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_category.py:0
+msgid "Category does not exist."
+msgstr "Kategoriya mavjud emas."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Choose an Excel (.xlsx) or CSV file"
+msgstr "Excel (.xlsx) yoki CSV faylni tanlang"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Choose another file"
+msgstr "Boshqa fayl tanlash"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Close"
+msgstr "Yopish"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Columns found:"
+msgstr "Topilgan ustunlar:"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "Comment"
+msgstr "Izoh"
+
+#. module: billo_product
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+#: code:addons/billo_product/models/billo_product_import.py:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Cost"
+msgstr "Tannarx"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Create this product"
+msgstr "Shu mahsulotni yaratish"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid ""
+"Creates and validates a receipt document. For the opening balance of an "
+"existing stock use the inventory count in the Warehouse section instead."
+msgstr "Kirim hujjati yaratiladi va tasdiqlanadi. Mavjud tovarning boshlang‘ich qoldig‘i uchun Ombor bo‘limidagi inventarizatsiyadan foydalaning."
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_porridge_kind_dairy_free
+msgid "Dairy-free"
+msgstr "Sutsiz"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.js:0
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+msgid "Delete"
+msgstr "O‘chirish"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.js:0
+msgid "Delete category"
+msgstr "Kategoriyani o‘chirish"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.js:0
+msgid "Delete the category “%(name)s”?"
+msgstr "“%(name)s” kategoriyasi o‘chirilsinmi?"
+
+#. module: billo_product
+#: model:product.attribute,name:billo_product.attribute_diaper_size
+msgid "Diaper size"
+msgstr "Taglik o‘lchami"
+
+#. module: billo_product
+#: model:ir.model.fields,field_description:billo_product.field_billo_catalog__display_name
+#: model:ir.model.fields,field_description:billo_product.field_product_product__display_name
+#: model:ir.model.fields,field_description:billo_product.field_product_template__display_name
+#: model:ir.model.fields,field_description:billo_product.field_uom_uom__display_name
+msgid "Display Name"
+msgstr "Ko‘rsatiladigan nom"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Done"
+msgstr "Tayyor"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Download the template"
+msgstr "Namunani yuklab olish"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Edit"
+msgstr "Tahrirlash"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.js:0
+msgid "Edit category"
+msgstr "Kategoriyani tahrirlash"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+msgid "Edit product"
+msgstr "Mahsulotni tahrirlash"
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_category.py:0
+msgid "Enter the category name."
+msgstr "Kategoriya nomini kiriting."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "Error"
+msgstr "Xato"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Errors:"
+msgstr "Xatolar:"
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "Excel files are not supported on this server: use CSV."
+msgstr "Bu serverda Excel fayllar qo‘llab-quvvatlanmaydi: CSV ishlating."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Export"
+msgstr "Eksport"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+msgid "For example: Diapers"
+msgstr "Masalan: Tagliklar"
+
+#. module: billo_product
+#: model:ir.model.fields,field_description:billo_product.field_billo_catalog__id
+#: model:ir.model.fields,field_description:billo_product.field_product_product__id
+#: model:ir.model.fields,field_description:billo_product.field_product_template__id
+#: model:ir.model.fields,field_description:billo_product.field_uom_uom__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid ""
+"If the barcode already exists, that product is updated; empty cells are not "
+"changed."
+msgstr "Shtrix-kod bazada bo‘lsa, o‘sha mahsulot yangilanadi; bo‘sh kataklar o‘zgartirilmaydi."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Ignored columns:"
+msgstr "E’tiborga olinmagan ustunlar:"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Import"
+msgstr "Import"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Import products"
+msgstr "Mahsulotlarni import qilish"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "Internal reference"
+msgstr "Ichki artikul"
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid "Invalid pagination."
+msgstr "Sahifalash parametrlari noto‘g‘ri."
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_diaper_size_l
+msgid "L (9-14 kg)"
+msgstr "L (9-14 kg)"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Lots and expiry dates"
+msgstr "Partiya va yaroqlilik muddati"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Low stock"
+msgstr "Kam qolgan"
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_diaper_size_m
+msgid "M (6-11 kg)"
+msgstr "M (6-11 kg)"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "MXIK"
+msgstr "MXIK"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_product.field_product_product__billo_mxik_code
+#: model:ir.model.fields,field_description:billo_product.field_product_template__billo_mxik_code
+msgid "MXIK (IKPU) code"
+msgstr "MXIK kodi"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "MXIK required"
+msgstr "MXIK kerak"
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_diaper_size_nb
+msgid "NB (0-5 kg)"
+msgstr "NB (0-5 kg)"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "Name"
+msgstr "Nomi"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "New"
+msgstr "Yangi"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.js:0
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "New category"
+msgstr "Yangi kategoriya"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "New product"
+msgstr "Yangi mahsulot"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "New:"
+msgstr "Yangi:"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+msgid "No categories yet."
+msgstr "Hozircha kategoriya yo‘q."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "No product is running low."
+msgstr "Kam qolgan mahsulot yo‘q."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "No product matches \"%(query)s\"."
+msgstr "«%(query)s» bo‘yicha mahsulot topilmadi."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Not entered"
+msgstr "Kiritilmagan"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Not received into the warehouse yet."
+msgstr "Hali omborga qabul qilinmagan."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Not tracked in stock"
+msgstr "Qoldiq hisobi yuritilmaydi"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "On hand"
+msgstr "Mavjud"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid ""
+"Otherwise a new product is created. Nothing is saved until you confirm."
+msgstr "Aks holda yangi mahsulot yaratiladi. Tasdiqlamaguningizcha hech narsa saqlanmaydi."
+
+#. module: billo_product
+#: model:ir.model.fields,help:billo_product.field_product_product__billo_package_code
+#: model:ir.model.fields,help:billo_product.field_product_template__billo_package_code
+msgid "Package (unit of packaging) code required by the fiscal provider."
+msgstr "Fiskal provayder talab qiladigan qadoq (qadoqlash birligi) kodi."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+#: model:ir.model.fields,field_description:billo_product.field_product_product__billo_package_code
+#: model:ir.model.fields,field_description:billo_product.field_product_template__billo_package_code
+msgid "Package code"
+msgstr "Qadoq kodi"
+
+#. module: billo_product
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_category.py:0
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+msgid "Parent category"
+msgstr "Yuqori kategoriya"
+
+#. module: billo_product
+#: model:product.attribute,name:billo_product.attribute_pack_count
+msgid "Pieces per pack"
+msgstr "Qadoqdagi soni"
+
+#. module: billo_product
+#: model:product.attribute,name:billo_product.attribute_porridge_kind
+msgid "Porridge kind"
+msgstr "Bo‘tqa turi"
+
+#. module: billo_product
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+#: model:ir.model,name:billo_product.model_product_template
+msgid "Product"
+msgstr "Mahsulot"
+
+#. module: billo_product
+#: model:ir.model,name:billo_product.model_uom_uom
+msgid "Product Unit of Measure"
+msgstr "O‘lchov birligi"
+
+#. module: billo_product
+#: model:ir.model,name:billo_product.model_product_product
+msgid "Product Variant"
+msgstr "Mahsulot varianti"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Product archived."
+msgstr "Mahsulot arxivlandi."
+
+#. module: billo_product
+#: model:ir.model.fields,help:billo_product.field_product_product__billo_mxik_code
+#: model:ir.model.fields,help:billo_product.field_product_template__billo_mxik_code
+msgid ""
+"Product classification code for fiscal receipts. Must be checked per product"
+" against the official classifier; do not reuse one code for all diapers or "
+"porridge."
+msgstr "Fiskal cheklar uchun mahsulot tasniflash kodi. Har bir mahsulot bo‘yicha rasmiy klassifikator orqali tekshiring; barcha taglik yoki bo‘tqaga bitta kod bermang."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Product name"
+msgstr "Mahsulot nomi"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Product or barcode..."
+msgstr "Mahsulot yoki shtrix-kod..."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Product restored."
+msgstr "Mahsulot tiklandi."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Product saved."
+msgstr "Mahsulot saqlandi."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Product saved:"
+msgstr "Mahsulot saqlandi:"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+#: model:ir.actions.client,name:billo_product.action_billo_products
+#: model:ir.ui.menu,name:billo_product.menu_billo_products
+msgid "Products"
+msgstr "Mahsulotlar"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+msgid ""
+"Products are grouped by category in the list, reports and the cash desk."
+msgstr "Mahsulotlar ro‘yxatda, hisobotlarda va kassada kategoriya bo‘yicha guruhlanadi."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.xml:0
+msgid "Products, prices, barcodes and MXIK data."
+msgstr "Mahsulotlar, narxlar, shtrix-kod va MXIK ma’lumotlari."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Quantity"
+msgstr "Miqdor"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Receive into a warehouse"
+msgstr "Omborga qabul qilish"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+msgid "Received from the quick product form"
+msgstr "Mahsulotning tezkor formasidan qabul qilindi"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Received into the warehouse."
+msgstr "Omborga qabul qilindi."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Restore"
+msgstr "Tiklash"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Restore product"
+msgstr "Mahsulotni tiklash"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Retry receipt"
+msgstr "Kirimni qayta urinish"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "Row"
+msgstr "Qator"
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_diaper_size_s
+msgid "S (3-6 kg)"
+msgstr "S (3-6 kg)"
+
+#. module: billo_product
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+#: code:addons/billo_product/models/billo_product_import.py:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Sale price"
+msgstr "Sotuv narxi"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Save"
+msgstr "Saqlash"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Save and receive"
+msgstr "Saqlash va qabul qilish"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Scan or type"
+msgstr "Skanerlang yoki yozing"
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid "Select at least one product."
+msgstr "Kamida bitta mahsulotni tanlang."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+msgid "Select the warehouse that receives the goods."
+msgstr "Tovar qabul qilinadigan omborni tanlang."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Showing"
+msgstr "Ko‘rsatilmoqda:"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Skip the rows with errors and import the others"
+msgstr "Xatoli qatorlarni o‘tkazib yuborib, qolganlarini import qilish"
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "The CSV file must be saved as UTF-8."
+msgstr "CSV fayl UTF-8 kodlashda saqlangan bo‘lishi kerak."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "The Excel file could not be read."
+msgstr "Excel faylni o‘qib bo‘lmadi."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid ""
+"The barcode may contain only letters, digits and symbols, without spaces "
+"(max. 128)."
+msgstr "Shtrix-kodda faqat harf, raqam va belgilar bo‘lishi mumkin, bo‘shliqsiz (ko‘pi bilan 128)."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid "The barcode must be sent as text."
+msgstr "Shtrix-kod matn sifatida yuborilishi kerak."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+msgid "The barcode must not contain spaces."
+msgstr "Shtrix-kodda bo‘shliq bo‘lmasligi kerak."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_category.py:0
+msgid "The category has %s products. Move them to another category first."
+msgstr "Kategoriyada %s ta mahsulot bor. Avval ularni boshqa kategoriyaga o‘tkazing."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_category.py:0
+msgid "The category has sub-categories. Delete or move them first."
+msgstr "Kategoriyada ichki kategoriyalar bor. Avval ularni o‘chiring yoki ko‘chiring."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_category.py:0
+msgid "The category name is too long."
+msgstr "Kategoriya nomi juda uzun."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_category.py:0
+msgid "The category “%s” already exists here."
+msgstr "“%s” kategoriyasi bu yerda allaqachon bor."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "The file could not be read."
+msgstr "Faylni o‘qib bo‘lmadi."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "The file has %s rows with errors. Fix them or skip them."
+msgstr "Faylda %s ta xatoli qator bor. Ularni tuzating yoki o‘tkazib yuboring."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "The file is empty."
+msgstr "Fayl bo‘sh."
+
+#. module: billo_product
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "The file is too large (max. 5 MB)."
+msgstr "Fayl juda katta (ko‘pi bilan 5 MB)."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid ""
+"The first row contains column titles: Name, Barcode, Sale price, Category, "
+"Unit, MXIK…"
+msgstr "Birinchi qatorda ustun nomlari bo‘ladi: Nomi, Shtrix-kod, Sotuv narxi, Kategoriya, Birlik, MXIK…"
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid ""
+"The first row must contain column titles, at least “Name” or “Barcode”. "
+"Download the template to see the expected columns."
+msgstr "Birinchi qatorda ustun nomlari bo‘lishi kerak, kamida “Nomi” yoki “Shtrix-kod”. Kutilgan ustunlarni ko‘rish uchun namunani yuklab oling."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "The product is saved, but the receipt failed:"
+msgstr "Mahsulot saqlandi, lekin kirim amalga oshmadi:"
+
+#. module: billo_product
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+msgid "The product name is required."
+msgstr "Mahsulot nomini kiriting."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.js:0
+msgid "The quantity must be a positive number."
+msgstr "Miqdor musbat son bo‘lishi kerak."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid ""
+"The unit of measure cannot be changed: the product already has stock moves."
+msgstr "O‘lchov birligini o‘zgartirib bo‘lmaydi: mahsulot bo‘yicha ombor harakatlari mavjud."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "There are no archived products."
+msgstr "Arxivlangan mahsulotlar yo‘q."
+
+#. module: billo_product
+#: model:ir.model.constraint,message:billo_product.constraint_product_product_billo_barcode_unique
+msgid "This barcode is already assigned to another product."
+msgstr "Bu shtrix-kod boshqa mahsulotga biriktirilgan."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "Too many rows: at most %s products per file."
+msgstr "Qatorlar juda ko‘p: bitta faylda ko‘pi bilan %s ta mahsulot."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Track stock quantity"
+msgstr "Qoldiq hisobini yuritish"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "Unit"
+msgstr "Birlik"
+
+#. module: billo_product
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+#: code:addons/billo_product/models/billo_product_import.py:0
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Unit of measure"
+msgstr "O‘lchov birligi"
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid "Unknown fields: %s"
+msgstr "Noma’lum maydonlar: %s"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Up to 5 000 products, 5 MB"
+msgstr "5 000 tagacha mahsulot, 5 MB"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "Update"
+msgstr "Yangilash"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "Update:"
+msgstr "Yangilanadi:"
+
+#. module: billo_product
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.js:0
+msgid "Use an Excel (.xlsx) or CSV file."
+msgstr "Excel (.xlsx) yoki CSV fayl ishlating."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_form_dialog.xml:0
+msgid "Warehouse"
+msgstr "Ombor"
+
+#. module: billo_product
+#: model:product.attribute,name:billo_product.attribute_weight
+msgid "Weight"
+msgstr "Og‘irlik"
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_porridge_kind_milk
+msgid "With milk"
+msgstr "Sutli"
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_diaper_size_xl
+msgid "XL (12-17 kg)"
+msgstr "XL (12-17 kg)"
+
+#. module: billo_product
+#: model:product.attribute.value,name:billo_product.attribute_diaper_size_xxl
+msgid "XXL (15+ kg)"
+msgstr "XXL (15+ kg)"
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_category.py:0
+msgid "You are not allowed to change categories."
+msgstr "Sizda kategoriyalarni o‘zgartirish huquqi yo‘q."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "You are not allowed to change products."
+msgstr "Sizda mahsulotlarni o‘zgartirish huquqi yo‘q."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "You are not allowed to create products."
+msgstr "Sizga mahsulot yaratishga ruxsat berilmagan."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_product_import.py:0
+msgid "You are not allowed to import products."
+msgstr "Sizda mahsulotlarni import qilish huquqi yo‘q."
+
+#. module: billo_product
+#. odoo-python
+#: code:addons/billo_product/models/billo_catalog.py:0
+msgid "You are not allowed to set the product cost."
+msgstr "Sizga mahsulot tannarxini kiritishga ruxsat berilmagan."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "active catalog"
+msgstr "faol katalog"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "not entered yet"
+msgstr "hali kiritilmagan"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "of"
+msgstr "/"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "on hand ≤ %(qty)s pcs"
+msgstr "qoldiq ≤ %(qty)s dona"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/products_page.js:0
+msgid "product groups"
+msgstr "mahsulot guruhlari"
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/product_import_dialog.xml:0
+msgid "rows (errors first)."
+msgstr "qator (avval xatolar)."
+
+#. module: billo_product
+#. odoo-javascript
+#: code:addons/billo_product/static/src/pages/products/category_dialogs.xml:0
+msgid "— (top level)"
+msgstr "— (eng yuqori daraja)"

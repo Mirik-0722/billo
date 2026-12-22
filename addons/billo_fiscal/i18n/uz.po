@@ -1,0 +1,684 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_fiscal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 09:21+0000\n"
+"PO-Revision-Date: 2026-12-22 09:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uz_UZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "%s receipt(s) need attention"
+msgstr "%s ta chek e’tibor talab qiladi"
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "%s: MXIK must have 17 digits"
+msgstr "%s: MXIK 17 ta raqamdan iborat bo‘lishi kerak"
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "%s: package code is missing"
+msgstr "%s: qadoq kodi yo‘q"
+
+#. module: billo_fiscal
+#: model:ir.model.constraint,message:billo_fiscal.constraint_billo_fiscal_config_company_unique
+msgid "A branch has one fiscal setting."
+msgstr "Filialda bitta fiskal sozlama bo‘ladi."
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_config__active
+msgid "Active"
+msgstr "Faol"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__amount_total
+msgid "Amount Total"
+msgstr "Jami summa"
+
+#. module: billo_fiscal
+#: model:ir.model.fields.selection,name:billo_fiscal.selection__billo_fiscal_document__state__unknown
+msgid "Answer lost"
+msgstr "Javob yo‘qoldi"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__attempts
+msgid "Attempts"
+msgstr "Urinishlar"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid "Back"
+msgstr "Orqaga"
+
+#. module: billo_fiscal
+#: model:ir.model,name:billo_fiscal.model_billo_pos
+msgid "Billo cash desks API"
+msgstr ""
+
+#. module: billo_fiscal
+#: model:ir.model,name:billo_fiscal.model_billo_fiscal_document
+msgid "Billo fiscal document"
+msgstr "Billo fiskal hujjati"
+
+#. module: billo_fiscal
+#: model:ir.model,name:billo_fiscal.model_billo_fiscal_config
+msgid "Billo fiscal setting of a company"
+msgstr "Kompaniyaning Billo fiskal sozlamasi"
+
+#. module: billo_fiscal
+#: model:ir.model,name:billo_fiscal.model_billo_fiscal_settings
+msgid "Billo fiscal settings API"
+msgstr "Billo fiskal sozlamalari API"
+
+#. module: billo_fiscal
+#: model:ir.actions.server,name:billo_fiscal.ir_cron_fiscal_queue_ir_actions_server
+msgid "Billo fiscal: send queued receipts and ask unknown ones"
+msgstr "Billo fiskal: navbatdagi cheklarni yuborish va noma’lumlarini so‘rash"
+
+#. module: billo_fiscal
+#: model:ir.model,name:billo_fiscal.model_billo_integrations
+msgid "Billo integrations"
+msgstr "Billo integratsiyalari"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid "Branch"
+msgstr "Filial"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__pos_config_id
+msgid "Cash desk"
+msgstr "Kassa"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_config__pos_config_ids
+msgid "Cash desks"
+msgstr "Kassalar"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid "Close"
+msgstr "Yopish"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_config__company_id
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__company_id
+msgid "Company"
+msgstr "Kompaniya"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__config_id
+msgid "Config"
+msgstr "Sozlama"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid "Connect"
+msgstr "Ulash"
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "Connected: %s"
+msgstr "Ulangan: %s"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_config__create_uid
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__create_uid
+msgid "Created by"
+msgstr "Yaratgan"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_config__create_date
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__create_date
+msgid "Created on"
+msgstr "Yaratilgan sana"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_fiscal.selection__billo_fiscal_config__provider__demo
+msgid "DEMO (test environment only)"
+msgstr "DEMO (faqat sinov muhiti)"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_config__demo_scenario
+msgid "Demo Scenario"
+msgstr "DEMO javobi"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid "Disconnect"
+msgstr "Uzish"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_config__display_name
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__display_name
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_settings__display_name
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_integrations__display_name
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_pos__display_name
+#: model:ir.model.fields,field_description:billo_fiscal.field_pos_order__display_name
+msgid "Display Name"
+msgstr "Ko‘rsatiladigan nom"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__origin_id
+msgid "Document of the sale"
+msgstr "Savdo hujjati"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid "Edit"
+msgstr "Tahrirlash"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,help:billo_fiscal.field_billo_fiscal_config__pos_config_ids
+msgid "Empty: every cash desk of the branch."
+msgstr "Bo‘sh: filialning barcha kassalari."
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__error
+msgid "Error"
+msgstr "Xato"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__fiscal_sign
+msgid "Fiscal Sign"
+msgstr "Fiskal belgi"
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "Fiscal document not found."
+msgstr "Fiskal hujjat topilmadi."
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "Fiscal documents cannot be changed."
+msgstr "Fiskal hujjatlarni o‘zgartirib bo‘lmaydi."
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "Fiscal documents cannot be deleted."
+msgstr "Fiskal hujjatlarni o‘chirib bo‘lmaydi."
+
+#. module: billo_fiscal
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_config__device_id
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__terminal_id
+msgid "Fiscal module"
+msgstr "Fiskal modul"
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "Fiscal receipt"
+msgstr "Fiskal chek"
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/pos.py:0
+msgid "Fiscal receipts"
+msgstr "Fiskal cheklar"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid "Fiscal setting"
+msgstr "Fiskal sozlama"
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "Fiscal sign"
+msgstr "Fiskal belgi"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_config__id
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__id
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_settings__id
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_integrations__id
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_pos__id
+#: model:ir.model.fields,field_description:billo_fiscal.field_pos_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__kind
+msgid "Kind"
+msgstr "Turi"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_config__write_uid
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__write_uid
+msgid "Last Updated by"
+msgstr "Oxirgi o‘zgartirgan"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_config__write_date
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__write_date
+msgid "Last Updated on"
+msgstr "Oxirgi o‘zgarish sanasi"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid "Loading…"
+msgstr "Yuklanmoqda…"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__log
+msgid "Log"
+msgstr "Jurnal"
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "MXIK, fiscal receipt, QR code and the tax operator."
+msgstr "MXIK, fiskal chek, QR kod va soliq operatori bilan integratsiya."
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid "Need attention:"
+msgstr "E’tibor talab qiladi:"
+
+#. module: billo_fiscal
+#: model:ir.model.fields.selection,name:billo_fiscal.selection__billo_fiscal_document__state__failed
+msgid "Needs attention"
+msgstr "E’tibor talab qiladi"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__next_try
+msgid "Next Try"
+msgstr "Keyingi urinish"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_fiscal.selection__billo_fiscal_config__demo_scenario__timeout_registered
+msgid "No answer, but registered"
+msgstr "Javob yo‘q, lekin ro‘yxatdan o‘tgan"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_fiscal.selection__billo_fiscal_config__demo_scenario__timeout_lost
+msgid "No answer, not registered"
+msgstr "Javob yo‘q, ro‘yxatdan o‘tmagan"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid "None chosen: every cash desk of the branch."
+msgstr "Hech biri tanlanmasa: filialning barcha kassalari."
+
+#. module: billo_fiscal
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid "Not connected"
+msgstr "Ulanmagan"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_config__certified
+msgid "Official approval received"
+msgstr "Rasmiy tasdiq olingan"
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "Only a manager handles fiscal problems."
+msgstr "Fiskal muammolarni faqat boshqaruvchi hal qiladi."
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "Only a stopped document can be sent again."
+msgstr "Faqat to‘xtab qolgan hujjatni qayta yuborish mumkin."
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "Only the cash desks of this branch can be chosen."
+msgstr "Faqat shu filialning kassalarini tanlash mumkin."
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__op_id
+msgid "Operation ID"
+msgstr "Operatsiya ID"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__order_id
+msgid "Order"
+msgstr "Buyurtma"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__order_uuid
+msgid "Order Uuid"
+msgstr "Buyurtma UUID"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__payload
+msgid "Payload"
+msgstr "Yuborilgan ma’lumot"
+
+#. module: billo_fiscal
+#: model:ir.model,name:billo_fiscal.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "Kassa buyurtmalari"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid ""
+"Production is switched on only with the official approval and after a test "
+"with the real device. DEMO receipts are marked TEST and have no QR code."
+msgstr "Production faqat rasmiy tasdiq va real qurilmada sinovdan keyin yoqiladi. DEMO cheklari SINOV deb belgilanadi va QR kodsiz bo‘ladi."
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid ""
+"Production needs the official approval and a test with the real device."
+msgstr "Production uchun rasmiy tasdiq va real qurilmada sinov kerak."
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid "Products without a valid MXIK / package code:"
+msgstr "MXIK / qadoq kodi to‘g‘ri bo‘lmagan mahsulotlar:"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_config__provider
+msgid "Provider"
+msgstr "Provayder"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__qr_url
+msgid "QR"
+msgstr "QR"
+
+#. module: billo_fiscal
+#: model:ir.model.fields.selection,name:billo_fiscal.selection__billo_fiscal_document__state__queued
+msgid "Queued"
+msgstr "Navbatda"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__receipt_no
+msgid "Receipt No"
+msgstr "Chek raqami"
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "Receipt No."
+msgstr "Chek №"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid "Receipts that need attention"
+msgstr "E’tibor talab qiladigan cheklar"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_fiscal.selection__billo_fiscal_config__demo_scenario__reject
+msgid "Refused"
+msgstr "Rad etildi"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_fiscal.selection__billo_fiscal_config__demo_scenario__ok
+#: model:ir.model.fields.selection,name:billo_fiscal.selection__billo_fiscal_document__state__registered
+msgid "Registered"
+msgstr "Ro‘yxatdan o‘tdi"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__registered_at
+msgid "Registered At"
+msgstr "Ro‘yxatdan o‘tgan vaqt"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid "Registered:"
+msgstr "Ro‘yxatdan o‘tgan:"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_config__responsible_id
+msgid "Responsible"
+msgstr "Mas’ul"
+
+#. module: billo_fiscal
+#: model:ir.model.fields.selection,name:billo_fiscal.selection__billo_fiscal_document__kind__refund
+msgid "Return"
+msgstr "Qaytarish"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_config__tin
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__tin
+msgid "STIR"
+msgstr "STIR"
+
+#. module: billo_fiscal
+#: model:ir.model.fields.selection,name:billo_fiscal.selection__billo_fiscal_document__kind__sale
+msgid "Sale"
+msgstr "Savdo"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid "Save"
+msgstr "Saqlash"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_config__secret
+msgid "Secret key"
+msgstr "Maxfiy kalit"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid "Send again"
+msgstr "Qayta yuborish"
+
+#. module: billo_fiscal
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__state
+msgid "State"
+msgstr "Holat"
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "TEST"
+msgstr "SINOV"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid "Tax and fiscalization"
+msgstr "Soliq va fiskalizatsiya"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_document__test
+msgid "Test"
+msgstr "Sinov"
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "Test (DEMO)"
+msgstr "Sinov (DEMO)"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid "Test answer of the DEMO provider"
+msgstr "DEMO provayderning sinov javobi"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_config__test_mode
+msgid "Test environment"
+msgstr "Sinov muhiti"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_fiscal.field_billo_fiscal_config__device_tested
+msgid "Tested with the real device"
+msgstr "Real qurilmada sinalgan"
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "The DEMO provider works in the test environment only."
+msgstr "DEMO provayder faqat sinov muhitida ishlaydi."
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "The STIR has 9 digits (PINFL: 14)."
+msgstr "STIR 9 ta raqamdan iborat (JSHSHIR: 14)."
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid "The branch has no cash desk."
+msgstr "Filialda kassa yo‘q."
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "The fiscal document of the sale is not registered yet."
+msgstr "Savdoning fiskal hujjati hali ro‘yxatdan o‘tmagan."
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "The fiscal provider is not available."
+msgstr "Fiskal provayder mavjud emas."
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "The fiscal provider is not contracted: receipts are TEST, not fiscal."
+msgstr "Fiskal provayder bilan shartnoma yo‘q: cheklar SINOV, fiskal emas."
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "The lines do not add up to the total of the sale."
+msgstr "Satrlar yig‘indisi savdo summasiga teng emas."
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "The payments do not add up to the total of the sale."
+msgstr "To‘lovlar yig‘indisi savdo summasiga teng emas."
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "The receipt has no lines."
+msgstr "Chekda satr yo‘q."
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "This branch is not available."
+msgstr "Bu filial mavjud emas."
+
+#. module: billo_fiscal
+#: model:ir.model.constraint,message:billo_fiscal.constraint_billo_fiscal_document_op_unique
+msgid "This sale already has a fiscal document."
+msgstr "Bu savdoning fiskal hujjati allaqachon bor."
+
+#. module: billo_fiscal
+#: model:ir.model.fields.selection,name:billo_fiscal.selection__billo_fiscal_document__state__error
+msgid "Waiting for a retry"
+msgstr "Qayta urinish kutilmoqda"
+
+#. module: billo_fiscal
+#. odoo-javascript
+#: code:addons/billo_fiscal/static/src/integrations/fiscal_dialog.xml:0
+msgid "Waiting:"
+msgstr "Kutilmoqda:"
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "You are not allowed to see fiscal receipts."
+msgstr "Sizga fiskal cheklarni ko‘rishga ruxsat yo‘q."
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "being registered"
+msgstr "ro‘yxatdan o‘tkazilmoqda"
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "delayed"
+msgstr "kechikmoqda"
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/fiscal.py:0
+msgid "not a valid fiscal receipt"
+msgstr "haqiqiy fiskal chek emas"
+
+#. module: billo_fiscal
+#. odoo-python
+#: code:addons/billo_fiscal/models/pos.py:0
+msgid "waiting: %(w)s, need attention: %(f)s"
+msgstr "kutilmoqda: %(w)s, e’tibor talab qiladi: %(f)s"

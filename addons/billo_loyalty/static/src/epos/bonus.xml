@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="point_of_sale.ProductScreen" t-inherit-mode="extension">
+        <xpath expr="//span[hasclass('billo-epos-cart__customer-name')]" position="after">
+            <span t-if="billoBonusLabel" class="billo-epos-cart__bonus" t-esc="billoBonusLabel"/>
+        </xpath>
+    </t>
+    <t t-inherit="point_of_sale.PaymentScreen" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('billo-epos-pay__extra')]" position="inside">
+            <div t-if="billoBonusVisible" class="billo-epos-bonus" t-att-class="{ 'billo-epos-bonus--on': billoBonus.applied }">
+                <div class="billo-epos-bonus__text">
+                    <strong>Billo Bonus</strong>
+                    <t t-if="billoBonusOffline and !billoIsRefund">
+                        <span>No internet: bonus cannot be used.</span>
+                    </t>
+                    <t t-elif="billoIsRefund">
+                        <span t-if="billoBonus.refund">Back to the bonus account: <b t-esc="formatBonus(billoBonus.refund)"/></span>
+                        <span t-else="">The sale was paid without bonus.</span>
+                    </t>
+                    <t t-elif="billoBonus.applied">
+                        <span>Paid with bonus: <b t-esc="formatBonus(billoBonus.applied)"/></span>
+                    </t>
+                    <t t-elif="billoBonus.info">
+                        <span>Balance: <b t-esc="billoBonusBalance"/></span>
+                    </t>
+                </div>
+                <t t-if="!billoIsRefund and !billoBonusOffline">
+                    <button t-if="billoBonus.applied" type="button" class="billo-epos-btn billo-epos-btn--light billo-epos-bonus__btn"
+                            t-att-disabled="billoBonus.busy" t-on-click="billoCancelBonus">Cancel</button>
+                    <button t-elif="billoBonusMax > 0" type="button" class="billo-epos-btn billo-epos-bonus__btn billo-epos-bonus__use"
+                            t-att-disabled="billoBonus.busy" t-on-click="billoUseBonus">
+                        <span>Pay with bonus</span>
+                        <b class="ms-2" t-esc="formatBonus(billoBonusMax)"/>
+                    </button>
+                </t>
+            </div>
+            <div t-if="billoBonus.error" class="alert alert-danger mt-2 mb-0" role="alert" t-esc="billoBonus.error"/>
+        </xpath>
+    </t>
+</templates>

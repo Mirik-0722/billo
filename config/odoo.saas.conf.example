@@ -1,0 +1,27 @@
+[options]
+; Billo SaaS server: one database per customer, chosen by the host name only.
+; <code>.billo.uz -> database tenant_<code>. Copy to the SaaS host as odoo.conf.
+addons_path = /mnt/extra-addons
+data_dir = /var/lib/odoo
+
+db_host = postgres
+db_port = 5432
+db_user = odoo
+; db_password is passed from the environment, never written here
+
+; host -> database: only tenant_<first part of the host>; unknown hosts get no database
+dbfilter = ^tenant_%d$
+; no database list, no database manager for anybody
+list_db = False
+admin_passwd = __MASTER_PASSWORD__
+; scheduled jobs of each tenant: keep this list equal to the tenant databases
+; (scripts/saas/tenant.sh create prints a reminder)
+db_name = tenant_babyshop
+
+proxy_mode = True
+workers = 4
+max_cron_threads = 2
+limit_time_real = 300
+log_level = info
+; every log line has the database name: grep tenant_<code> to follow one customer
+logfile = /var/log/odoo/odoo.log

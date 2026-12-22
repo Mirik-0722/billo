@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_billo_fiscal_config_system,billo.fiscal.config system,model_billo_fiscal_config,base.group_system,1,1,1,0
+access_billo_fiscal_document_system,billo.fiscal.document system,model_billo_fiscal_document,base.group_system,1,0,0,0

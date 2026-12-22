@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Billo is B2B: users are invited by the firm, there is no public sign-up.
+         Set once at installation; an administrator may change it later. -->
+    <function model="ir.config_parameter" name="set_param"
+              eval="['auth_signup.invitation_scope', 'b2b']"/>
+</odoo>

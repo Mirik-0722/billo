@@ -1,0 +1,75 @@
+.billo-app .billo-cash-desks {
+    .billo-cash-desks__card {
+        padding: 0;
+        overflow: hidden;
+    }
+    .billo-cash-desks__wrap {
+        overflow-x: auto;
+    }
+    .billo-table td {
+        height: 64px;
+    }
+    // Long lists must not push the row actions out of the card.
+    .billo-table td.billo-cash-desks__cashiers {
+        max-width: 220px;
+        white-space: nowrap;
+    }
+    .billo-cash-desks__names {
+        display: flex;
+        align-items: baseline;
+        min-width: 0;
+    }
+    .billo-cash-desks__first {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .billo-cash-desks__more {
+        flex: none;
+    }
+    .billo-table td:first-child,
+    .billo-table td:last-child {
+        white-space: nowrap;
+    }
+    .billo-cash-desks__more {
+        margin-left: 6px;
+        color: var(--billo-text-muted);
+        font-size: 13px;
+    }
+    .billo-cash-desks__device {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 20px;
+        padding: 15px 19px;
+        border: 1px solid var(--billo-primary-tint);
+        border-radius: var(--billo-radius);
+        background: var(--billo-primary-soft);
+        color: var(--billo-text);
+    }
+    .billo-cash-desks__device-icon {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        background: var(--billo-primary-tint);
+        color: var(--billo-primary);
+    }
+    .billo-cash-desks__device--off {
+        border-color: var(--billo-border);
+        background: var(--billo-surface);
+        .billo-cash-desks__device-icon {
+            background: var(--billo-surface-2);
+            color: var(--billo-text-muted);
+        }
+    }
+    .billo-cash-desks__here {
+        white-space: nowrap;
+    }
+    .billo-cash-desks__connect {
+        white-space: nowrap;
+    }
+}

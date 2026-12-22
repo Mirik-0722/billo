@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_inventory.StockDocumentView">
+        <Dialog title="title" size="'lg'" contentClass="'billo-dialog billo-document-view'">
+            <BilloState t-if="state.status === 'loading'" type="'loading'" compact="true"/>
+            <BilloState t-elif="state.status !== 'ready'" type="state.status" message="state.error" compact="true"
+                        onRetry.bind="load"/>
+            <t t-else="">
+                <t t-set="doc" t-value="state.doc"/>
+                <div class="billo-dialog__head">
+                    <span class="fw-semibold" t-esc="doc.kind_label"/>
+                    <span t-attf-class="billo-badge {{ tone ? 'billo-badge--' + tone : '' }}" t-esc="doc.state_label"/>
+                </div>
+                <dl class="billo-facts">
+                    <dt>Warehouse</dt><dd t-esc="doc.warehouse or doc.company"/>
+                    <dt>From</dt><dd t-esc="doc.location_from"/>
+                    <dt>To</dt><dd t-esc="doc.location_to"/>
+                    <t t-if="doc.partner"><dt>Partner</dt><dd t-esc="doc.partner"/></t>
+                    <dt>Date</dt><dd class="billo-num" t-esc="date(doc.date_done or doc.scheduled_date)"/>
+                    <t t-if="doc.user"><dt>Responsible</dt><dd t-esc="doc.user"/></t>
+                    <t t-if="doc.origin"><dt>Source document</dt><dd t-esc="doc.origin"/></t>
+                    <t t-if="doc.note"><dt>Note</dt><dd t-esc="doc.note"/></t>
+                </dl>
+                <div class="billo-table-wrap billo-dialog__table">
+                    <BilloTable t-if="doc.lines.length" columns="columns" rows="doc.lines" stack="true"/>
+                    <BilloState t-else="" type="'empty'" compact="true"/>
+                </div>
+            </t>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary billo-btn ms-auto" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

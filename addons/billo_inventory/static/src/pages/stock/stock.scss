@@ -1,0 +1,102 @@
+.billo-app {
+    .billo-stock .billo-page-header__actions {
+        gap: 10px;
+    }
+    .billo-ellipsis {
+        max-width: 260px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+.billo-dialog {
+    .billo-picker {
+        position: relative;
+    }
+    .billo-picker__results {
+        position: absolute;
+        z-index: 10;
+        left: 0;
+        right: 0;
+        top: calc(100% + 4px);
+        max-height: 280px;
+        overflow-y: auto;
+        background: #fff;
+        border: 1px solid var(--billo-border);
+        border-radius: var(--billo-radius-sm);
+        box-shadow: var(--billo-shadow-lg);
+        list-style: none;
+        margin: 0;
+        padding: 4px;
+    }
+    .billo-picker__item {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        padding: 8px 10px;
+        border: 0;
+        background: none;
+        border-radius: 6px;
+        text-align: left;
+        &:hover,
+        &:focus-visible {
+            background: var(--billo-primary-soft);
+        }
+    }
+    .billo-lines {
+        width: 100%;
+        margin-top: 12px;
+        border-collapse: collapse;
+        th,
+        td {
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--billo-border);
+        }
+        th {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--billo-text-muted);
+        }
+        input {
+            max-width: 140px;
+            margin-left: auto;
+            text-align: right;
+        }
+    }
+}
+
+.billo-lot-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+
+    &__lot { max-width: 160px; }
+    &__date { max-width: 160px; }
+}
+
+.billo-lot-status {
+    &--expired { color: var(--billo-danger, #c92a2a); font-weight: 600; }
+    &--near { color: var(--billo-warning-text, #8a5a00); font-weight: 600; }
+}
+
+.billo-transfer {
+    &__route {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+    }
+    &__place {
+        border: 1px solid var(--billo-border, #e5e7eb);
+        border-radius: 10px;
+        padding: 8px 12px;
+        min-width: 180px;
+
+        small { display: block; color: var(--billo-muted, #6b7280); }
+    }
+    &__receive-input { max-width: 110px; margin-left: auto; }
+}

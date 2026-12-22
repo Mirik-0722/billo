@@ -1,0 +1,690 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_staff
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 09:21+0000\n"
+"PO-Revision-Date: 2026-12-22 09:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "%(count)s branches"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid ""
+"%(message)s Sign-in: %(login)s with the password you gave. A new password is"
+" asked at the first sign-in."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "%(name)s will be able to sign in again."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "%(name)s will no longer be able to sign in."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "(optional)"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "6-digit PIN"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "A PIN is set. Fill in the fields only to replace it."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Access rights"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "Access to this company is not allowed."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "Active"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Add employee"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "All branches"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "All roles"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Allowed branches"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "An account with this email already exists."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "Archive"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Archive employee"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Archived"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/force_password/force_password_dialog.xml:0
+msgid "At least 8 characters."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid ""
+"At least 8 characters. The employee signs in with the email and this "
+"password, then chooses a new one."
+msgstr ""
+
+#. module: billo_staff
+#: model:ir.model.fields,field_description:billo_staff.field_res_users__billo_pos_config_id
+msgid "Billo cash desk"
+msgstr ""
+
+#. module: billo_staff
+#: model:ir.model,name:billo_staff.model_billo_staff
+msgid "Billo staff API"
+msgstr ""
+
+#. module: billo_staff
+#: model:ir.model,name:billo_staff.model_billo_workspace
+msgid "Billo workspace"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Branch"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Branches"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Breadcrumb"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Cancel"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Cash desk"
+msgstr ""
+
+#. module: billo_staff
+#: model:ir.model.fields,help:billo_staff.field_res_users__billo_pos_config_id
+msgid "Cash desk the cashier works at (shown in the Billo staff list)."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "Cashiers and storekeepers"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "Change your own data in “My profile”."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/force_password/force_password_dialog.xml:0
+msgid "Choose your password"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "Closed"
+msgstr ""
+
+#. module: billo_staff
+#: model:ir.model.fields,field_description:billo_staff.field_billo_staff__display_name
+#: model:ir.model.fields,field_description:billo_staff.field_billo_workspace__display_name
+#: model:ir.model.fields,field_description:billo_staff.field_res_users__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Each branch is kept as a separate legal entity."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Edit"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Email"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "Email and password"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Employee"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "Employee added."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "Employee added. An invitation was sent to %(email)s."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Employee details"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "Employee management"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "Employee saved."
+msgstr ""
+
+#. module: billo_staff
+#: model:ir.actions.client,name:billo_staff.action_billo_staff
+#: model:ir.ui.menu,name:billo_staff.menu_billo_staff
+msgid "Employees"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Employees and rights"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "Enter the 6-digit PIN: this role signs in only with a PIN."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "Enter the email: this role signs in with email and password."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "Enter the employee's full name."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid ""
+"Every employee has a different PIN. Works only on a registered cash desk; "
+"after 5 wrong attempts sign-in is blocked for a while."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Fill in only to replace the password (for example, a forgotten one)."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Full name"
+msgstr ""
+
+#. module: billo_staff
+#: model:ir.model.fields,field_description:billo_staff.field_billo_staff__id
+#: model:ir.model.fields,field_description:billo_staff.field_billo_workspace__id
+#: model:ir.model.fields,field_description:billo_staff.field_res_users__id
+msgid "ID"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Initial password"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "Invalid branch."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "Invalid employee."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "Invitation sent"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Leave empty to send an invitation to the email instead."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Madina Ergasheva"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Main branch"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Manage the roles of employees and their access to branches."
+msgstr ""
+
+#. module: billo_staff
+#: model:ir.model.fields,field_description:billo_staff.field_res_users__billo_must_change_password
+msgid "Must change the password"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "New employee"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/force_password/force_password_dialog.xml:0
+msgid "New password"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "No employees found"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "Open"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "PIN on the cash desk"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "PIN sign-in"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Password"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/force_password/force_password_dialog.xml:0
+msgid "Password given by the manager"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Phone"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Repeat the PIN"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/force_password/force_password_dialog.xml:0
+msgid "Repeat the new password"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Repeat the password"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "Reports"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "Restore"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Restore employee"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Role"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "Sales"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Save"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/force_password/force_password_dialog.xml:0
+msgid "Save the password"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "Select at least one branch."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Set a new password"
+msgstr ""
+
+#. module: billo_staff
+#: model:ir.model.fields,help:billo_staff.field_res_users__billo_must_change_password
+msgid ""
+"Set when a manager gives an initial password: Billo asks for a new one at "
+"the next sign-in."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/force_password/force_password_dialog.xml:0
+msgid "Sign out"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "Sign-in"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Status"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "Team"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "The PIN and its confirmation do not match."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "The cash desk must belong to the main branch."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "The email address is not valid."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "The main branch must be one of the allowed branches."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_workspace.py:0
+msgid "The new password must be different from the current one."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "The password and its confirmation do not match."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid ""
+"The password must have at least %s characters, without spaces at the start "
+"or the end."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "This employee is not available."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "This employee signs in only with a PIN: it is required."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "This role signs in only with a PIN, not with a password."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "This role signs in with email and password, not with a PIN."
+msgstr ""
+
+#. module: billo_staff
+#: model:ir.model,name:billo_staff.model_res_users
+msgid "User"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "Waiting for the first sign-in"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.js:0
+msgid "Warehouse"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "You"
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "You are not allowed to change this employee."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "You are not allowed to give this role."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "You are not allowed to manage employees."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-python
+#: code:addons/billo_staff/models/billo_staff.py:0
+msgid "You cannot give access to a branch you do not have."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/force_password/force_password_dialog.xml:0
+msgid ""
+"You signed in with a password given by your manager. Choose your own "
+"password to continue."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/force_password/force_password_dialog.js:0
+msgid "Your password was changed."
+msgstr ""
+
+#. module: billo_staff
+#. odoo-javascript
+#: code:addons/billo_staff/static/src/pages/staff/staff_page.xml:0
+msgid "madina@example.com"
+msgstr ""

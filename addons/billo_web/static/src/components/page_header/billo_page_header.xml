@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_web.BilloPageHeader">
+        <div class="billo-page-header">
+            <div class="billo-page-header__text">
+                <h1 class="billo-page-header__title" t-esc="props.title"/>
+                <p t-if="props.subtitle" class="billo-page-header__subtitle" t-esc="props.subtitle"/>
+            </div>
+            <div class="billo-page-header__actions" t-if="props.slots and props.slots.actions">
+                <t t-slot="actions"/>
+            </div>
+        </div>
+    </t>
+</templates>

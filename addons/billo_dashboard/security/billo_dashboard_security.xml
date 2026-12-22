@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Cashiers sell through the Point of Sale. -->
+    <record id="billo_core.group_billo_cashier" model="res.groups">
+        <field name="implied_ids" eval="[Command.link(ref('point_of_sale.group_pos_user'))]"/>
+    </record>
+    <!-- Dashboard readers: management roles and accountants. -->
+    <record id="group_billo_dashboard" model="res.groups">
+        <field name="name">Billo: dashboard</field>
+        <field name="comment">Can open the Billo dashboard (sales figures of the allowed companies).</field>
+    </record>
+    <record id="billo_core.group_billo_branch_manager" model="res.groups">
+        <field name="implied_ids" eval="[Command.link(ref('group_billo_dashboard'))]"/>
+    </record>
+    <record id="billo_core.group_billo_accountant" model="res.groups">
+        <field name="implied_ids" eval="[Command.link(ref('group_billo_dashboard'))]"/>
+    </record>
+</odoo>

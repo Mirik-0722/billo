@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="point_of_sale.Navbar" t-inherit-mode="extension">
+        <!-- The Odoo header stays in the template (other POS modules extend it) but is not rendered. -->
+        <xpath expr="//div[hasclass('pos-topheader')]" position="attributes">
+            <attribute name="t-if">false</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('pos-topheader')]" position="before">
+            <header class="billo-epos-header">
+                <button type="button" class="billo-epos-header__logo" t-on-click="billoSell" title="Sale">billo.</button>
+                <div class="billo-epos-header__place">
+                    <span t-esc="billoBranch"/>
+                    <span class="billo-epos-header__slash" aria-hidden="true">/</span>
+                    <span t-esc="pos.config.name"/>
+                </div>
+                <div class="billo-epos-header__right">
+                    <span t-if="this.pos.data.network.offline" class="billo-epos-header__net billo-epos-header__net--off" role="status">
+                        <i class="fa fa-chain-broken me-1" aria-hidden="true"/>Offline<t t-if="billoUnsynced"> · <t t-esc="billoUnsynced"/></t>
+                    </span>
+                    <span t-elif="this.pos.data.network.loading" class="billo-epos-header__net" role="status">
+                        <i class="fa fa-circle-o-notch fa-spin" aria-hidden="true"/>
+                    </span>
+                    <span class="billo-epos-header__cashier" t-esc="billoCashier"/>
+                    <Dropdown>
+                        <button type="button" class="billo-epos-header__menu" aria-label="Menu" title="Menu">
+                            <i class="fa fa-bars" aria-hidden="true"/>
+                        </button>
+                        <t t-set-slot="content">
+                            <DropdownItem onSelected="() => this.billoSell()">
+                                <i class="fa fa-fw fa-shopping-basket me-2" aria-hidden="true"/>Sale
+                            </DropdownItem>
+                            <DropdownItem onSelected="() => this.billoOrders()">
+                                <i class="fa fa-fw fa-undo me-2" aria-hidden="true"/>Sales and returns
+                            </DropdownItem>
+                            <DropdownItem t-if="showCashMoveButton" onSelected="() => this.pos.cashMove()">
+                                <i class="fa fa-fw fa-exchange me-2" aria-hidden="true"/>Cash in / out
+                            </DropdownItem>
+                            <DropdownItem t-if="!this.pos.data.network.offline" onSelected="() => this.reloadProducts()">
+                                <i class="fa fa-fw fa-refresh me-2" aria-hidden="true"/>Reload products
+                            </DropdownItem>
+                            <DropdownItem onSelected="() => this.pos.closeSession()">
+                                <i class="fa fa-fw fa-power-off me-2" aria-hidden="true"/>Close the shift
+                            </DropdownItem>
+                        </t>
+                    </Dropdown>
+                    <button type="button" class="billo-epos-header__lock" t-on-click="billoLock" t-att-title="billoLockTitle">Lock</button>
+                </div>
+            </header>
+        </xpath>
+    </t>
+</templates>

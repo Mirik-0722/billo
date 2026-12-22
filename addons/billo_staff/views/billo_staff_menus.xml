@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_billo_staff" model="ir.actions.client">
+        <field name="name">Employees</field>
+        <field name="tag">billo.app</field>
+        <field name="path">billo-staff</field>
+        <field name="params" eval="{'page': 'staff'}"/>
+    </record>
+    <menuitem id="menu_billo_staff"
+              name="Employees"
+              parent="billo_web.menu_billo_root"
+              sequence="80"
+              groups="billo_core.group_billo_branch_manager"
+              action="action_billo_staff"/>
+</odoo>

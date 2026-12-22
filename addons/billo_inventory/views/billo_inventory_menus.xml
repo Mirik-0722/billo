@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_billo_stock" model="ir.actions.client">
+        <field name="name">Warehouse</field>
+        <field name="tag">billo.app</field>
+        <field name="path">billo-stock</field>
+        <field name="params" eval="{'page': 'stock'}"/>
+    </record>
+    <menuitem id="menu_billo_stock"
+              name="Warehouse"
+              parent="billo_web.menu_billo_root"
+              sequence="30"
+              groups="stock.group_stock_user"
+              action="action_billo_stock"/>
+</odoo>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Layout shared by the login, password reset and 2FA pages. -->
+    <template id="login_layout" inherit_id="web.login_layout" name="Billo login layout" priority="90">
+        <xpath expr="//t[@t-set='body_classname']" position="attributes">
+            <attribute name="t-value">'billo-auth-body'</attribute>
+        </xpath>
+        <xpath expr="//t[@t-set='body_classname']" position="after">
+            <t t-set="title">Billo</t>
+            <t t-set="x_icon" t-value="'/billo_brand/static/img/favicon.png'"/>
+        </xpath>
+        <xpath expr="//div[hasclass('container')]" position="replace">
+            <div class="billo-auth">
+                <aside class="billo-auth__brand">
+                    <div class="billo-auth__wordmark">billo.</div>
+                    <h1 class="billo-auth__headline">Welcome to your store!</h1>
+                    <t t-call="billo_brand.shop_illustration"/>
+                </aside>
+                <main class="billo-auth__main">
+                    <nav class="billo-auth__langs" t-if="billo_langs" aria-label="Language">
+                        <t t-foreach="billo_langs" t-as="lang">
+                            <span t-if="not lang_first" class="billo-auth__langs-sep" aria-hidden="true">/</span>
+                            <a t-att-href="lang['url']" t-att-lang="lang['code'].split('_')[0]"
+                               t-att-class="'billo-auth__lang' + (' billo-auth__lang--active' if lang['active'] else '')"
+                               t-att-aria-current="'true' if lang['active'] else None"
+                               t-out="lang['label']"/>
+                        </t>
+                    </nav>
+                    <div class="billo-auth__mobile-brand">
+                        <span class="billo-auth__logo" aria-hidden="true">b</span>
+                        <span class="billo-auth__wordmark">billo.</span>
+                    </div>
+                    <div class="billo-auth__card o_database_list">
+                        <t t-out="0"/>
+                    </div>
+                </main>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Sign-in form: same fields and names as Odoo (other modules extend it),
+         Billo texts and structure from the design. -->
+    <template id="login" inherit_id="web.login" name="Billo login form" priority="90">
+        <xpath expr="//div[@id='oe_structure_login_top']" position="before">
+            <div class="billo-auth__head">
+                <h2 class="billo-auth__title">Sign in</h2>
+                <p class="billo-auth__subtitle">Enter your Billo account details.</p>
+            </div>
+        </xpath>
+        <!-- No "Choose a user" list: shop computers are shared, so the names and
+             photos of earlier users are not shown; the form is always visible. -->
+        <xpath expr="//owl-component[@name='web.user_switch']" position="replace"/>
+        <xpath expr="//form[@data-captcha='login']" position="attributes">
+            <attribute name="t-attf-class">oe_login_form</attribute>
+        </xpath>
+        <!-- The database is chosen by the address (one database per firm). -->
+        <xpath expr="//div[@t-if='databases and len(databases) &gt; 1']" position="replace"/>
+        <xpath expr="//label[@for='login']" position="replace">
+            <label for="login" class="form-label">Email</label>
+        </xpath>
+        <xpath expr="//input[@name='login']" position="attributes">
+            <attribute name="placeholder">name@example.com</attribute>
+        </xpath>
+        <xpath expr="//label[@for='password']" position="replace">
+            <label for="password" class="form-label">Password</label>
+        </xpath>
+        <xpath expr="//a[@t-attf-href='/web/reset_password?{{ keep_query() }}']" position="replace">
+            <a t-if="reset_password_enabled" class="billo-auth__forgot" tabindex="1"
+               t-attf-href="/web/reset_password?{{ keep_query() }}">Forgot your password?</a>
+        </xpath>
+        <xpath expr="//input[@name='password']" position="attributes">
+            <attribute name="placeholder">••••••••••</attribute>
+        </xpath>
+        <!-- Firms are created by Billo; nobody signs up from the login page.
+             Passkeys and external providers are not part of the Billo sign-in. -->
+        <xpath expr="//a[@t-attf-href='/web/signup?{{ keep_query() }}']" position="replace"/>
+        <xpath expr="//t[@t-call='web.login_oauth']" position="replace"/>
+        <xpath expr="//div[hasclass('oe_login_buttons')]/button[@type='submit'][hasclass('btn-primary')]" position="replace">
+            <button type="submit" class="btn btn-primary billo-auth__submit">Log in</button>
+        </xpath>
+    </template>
+</odoo>

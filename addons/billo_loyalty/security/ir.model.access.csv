@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_billo_loyalty_rule_system,billo.loyalty.rule system,model_billo_loyalty_rule,base.group_system,1,1,0,0
+access_billo_loyalty_account_system,billo.loyalty.account system,model_billo_loyalty_account,base.group_system,1,0,0,0
+access_billo_loyalty_move_system,billo.loyalty.move system,model_billo_loyalty_move,base.group_system,1,0,0,0

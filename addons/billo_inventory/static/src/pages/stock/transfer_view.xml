@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_inventory.TransferView">
+        <Dialog title="state.doc ? state.doc.name : ''" size="'lg'" contentClass="'billo-dialog billo-transfer-view'">
+            <BilloState t-if="state.status === 'loading'" type="'loading'" compact="true"/>
+            <BilloState t-elif="state.status !== 'ready'" type="state.status" message="state.error" compact="true" onRetry.bind="load"/>
+            <t t-else="">
+                <t t-set="doc" t-value="state.doc"/>
+                <div class="billo-dialog__head">
+                    <span class="fw-semibold">
+                        <t t-if="doc.kind === 'intercompany'">Between legal entities</t>
+                        <t t-else="">Inside the legal entity</t>
+                    </span>
+                    <span t-attf-class="billo-badge billo-transfer-view__state {{ tone ? 'billo-badge--' + tone : '' }}" t-esc="doc.state_label"/>
+                    <span t-if="doc.has_shortage" class="billo-badge billo-badge--danger">Shortage</span>
+                </div>
+                <div t-if="state.actionError" class="alert alert-danger" role="alert" t-esc="state.actionError"/>
+                <dl class="billo-facts">
+                    <dt>From</dt><dd><t t-esc="doc.source"/> · <t t-esc="doc.source_company"/></dd>
+                    <dt>To</dt><dd><t t-esc="doc.dest"/> · <t t-esc="doc.dest_company"/></dd>
+                    <dt>Created</dt><dd class="billo-num"><t t-esc="date(doc.date)"/> · <t t-esc="doc.user"/></dd>
+                    <t t-if="doc.approved_by"><dt>Approved by</dt><dd t-esc="doc.approved_by"/></t>
+                    <t t-if="doc.shipped_by"><dt>Shipped by</dt><dd t-esc="doc.shipped_by"/></t>
+                    <t t-if="doc.received_by"><dt>Received by</dt><dd t-esc="doc.received_by"/></t>
+                    <t t-if="doc.documents.length"><dt>Stock documents</dt><dd t-esc="doc.documents.join(', ')"/></t>
+                    <t t-if="doc.note"><dt>Note</dt><dd t-esc="doc.note"/></t>
+                </dl>
+                <div class="billo-table-wrap billo-dialog__table">
+                    <table class="table billo-table billo-transfer-view__lines">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th class="text-end">Requested</th>
+                                <th class="text-end">Shipped</th>
+                                <th class="text-end">Received</th>
+                                <th class="text-end">In transit</th>
+                                <th class="text-end">Shortage</th>
+                                <th t-if="doc.can_receive" class="text-end">Receive now</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="doc.lines" t-as="line" t-key="line.id">
+                                <td>
+                                    <div class="fw-semibold" t-esc="line.product"/>
+                                    <small t-if="line.lots" class="text-muted">Lots: <t t-esc="line.lots"/></small>
+                                </td>
+                                <td class="text-end billo-num"><t t-esc="qty(line.qty)"/> <t t-esc="line.uom"/></td>
+                                <td class="text-end billo-num" t-esc="qty(line.shipped)"/>
+                                <td class="text-end billo-num" t-esc="qty(line.received)"/>
+                                <td class="text-end billo-num" t-esc="qty(line.in_transit)"/>
+                                <td t-attf-class="text-end billo-num {{ line.shortage ? 'text-danger fw-semibold' : '' }}" t-esc="qty(line.shortage)"/>
+                                <td t-if="doc.can_receive" class="text-end">
+                                    <input type="number" min="0" step="any" t-att-max="line.in_transit"
+                                           class="form-control form-control-sm billo-num billo-transfer__receive-input"
+                                           t-att-aria-label="line.product" t-model="state.receive[line.id]"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <label t-if="doc.can_receive" class="form-check mt-2">
+                    <input type="checkbox" class="form-check-input billo-transfer-view__close" t-att-checked="state.close" t-on-change="toggleClose"/>
+                    <span class="form-check-label">Nothing more will arrive: record the rest as a shortage</span>
+                </label>
+                <p t-if="doc.state === 'to_approve' and !doc.can_approve" class="small text-muted mt-2">Waiting for the accountant: the goods can be shipped after the approval.</p>
+            </t>
+            <t t-set-slot="footer">
+                <t t-if="state.doc">
+                    <button t-if="state.doc.can_approve" type="button" class="btn btn-primary billo-btn billo-transfer-view__approve"
+                            t-att-disabled="state.busy" t-on-click="approve"><i class="fa fa-check me-1" aria-hidden="true"/>Approve</button>
+                    <button t-if="state.doc.can_ship" type="button" class="btn btn-primary billo-btn billo-transfer-view__ship"
+                            t-att-disabled="state.busy" t-on-click="ship"><i class="fa fa-truck me-1" aria-hidden="true"/>Ship</button>
+                    <button t-if="state.doc.can_receive" type="button" class="btn btn-primary billo-btn billo-transfer-view__receive"
+                            t-att-disabled="state.busy" t-on-click="receive"><i class="fa fa-download me-1" aria-hidden="true"/>Receive</button>
+                    <button t-if="state.doc.can_cancel" type="button" class="btn btn-light billo-btn"
+                            t-att-disabled="state.busy" t-on-click="cancel">Cancel the transfer</button>
+                </t>
+                <button type="button" class="btn btn-secondary billo-btn ms-auto" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

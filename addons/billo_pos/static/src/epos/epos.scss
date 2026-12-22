@@ -1,0 +1,1050 @@
+// Billo ePOS (design "Windows ePOS", 1024×768 and 1366×768, touch).
+// Inter bundled locally (billo_web/static/fonts, SIL OFL): no CDN.
+@font-face {
+    font-family: "Billo Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/billo_web/static/fonts/inter-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Billo Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/billo_web/static/fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Billo Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/billo_web/static/fonts/inter-cyrillic-wght-normal.woff2") format("woff2");
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+    font-family: "Billo Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/billo_web/static/fonts/inter-cyrillic-ext-wght-normal.woff2") format("woff2");
+    unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+$billo-deep: #103F36;
+$billo-deep-2: #286052;
+$billo-mint: #91EFC3;
+$billo-bg: #F3F8F6;
+$billo-surface: #FFFFFF;
+$billo-border: #E2EAF0;
+$billo-text: #182B2A;
+$billo-muted: #61747B;
+$billo-primary: #087F5B;
+$billo-primary-hover: #066B4C;
+$billo-tint: #E7F9EF;
+$billo-selected: #D6F8E8;
+$billo-danger: #AE423D;
+$billo-radius: 14px;
+$billo-radius-sm: 11px;
+
+.pos {
+    font-family: "Billo Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: $billo-text;
+    background: $billo-bg;
+    .pos-content {
+        background: $billo-bg;
+    }
+}
+
+// ------------------------------------------------------------------ header
+.billo-epos-header {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    height: 72px;
+    padding: 0 16px 0 22px;
+    background: $billo-deep;
+    color: #fff;
+    flex-shrink: 0;
+}
+.billo-epos-header__logo {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: $billo-mint;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1;
+}
+.billo-epos-header__place {
+    display: flex;
+    gap: 12px;
+    min-width: 0;
+    font-size: 17px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.billo-epos-header__slash {
+    opacity: 0.9;
+}
+.billo-epos-header__right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+.billo-epos-header__cashier {
+    font-size: 15px;
+    font-weight: 500;
+    margin-right: 12px;
+    white-space: nowrap;
+}
+.billo-epos-header__net {
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 14px;
+    white-space: nowrap;
+}
+.billo-epos-header__net--off {
+    background: #FDECEA;
+    color: $billo-danger;
+}
+.billo-epos-header__menu,
+.billo-epos-header__lock {
+    height: 52px;
+    border: 0;
+    border-radius: $billo-radius-sm;
+    background: $billo-deep-2;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    &:hover,
+    &:focus-visible {
+        background: lighten($billo-deep-2, 6%);
+    }
+}
+.billo-epos-header__menu {
+    width: 52px;
+    font-size: 18px;
+}
+.billo-epos-header__lock {
+    min-width: 144px;
+    padding: 0 20px;
+}
+
+// --------------------------------------------------------------- buttons
+.billo-epos-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 20px;
+    border-radius: $billo-radius-sm;
+    border: 1px solid $billo-border;
+    background: $billo-surface;
+    color: $billo-text;
+    font-size: 16px;
+    font-weight: 600;
+    &:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+}
+.billo-epos-btn--primary {
+    border-color: $billo-primary;
+    background: $billo-primary;
+    color: #fff;
+    &:not(:disabled):hover {
+        background: $billo-primary-hover;
+    }
+}
+.billo-epos-btn--light:not(:disabled):hover {
+    background: $billo-bg;
+}
+
+// ------------------------------------------------------------- sale screen
+.billo-epos-sale {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 392px;
+    gap: 16px;
+    height: 100%;
+    padding: 16px;
+    background: $billo-bg;
+}
+.billo-epos-sale__catalog {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+    min-width: 0;
+}
+.billo-epos-search {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 60px;
+    margin: 0;
+    padding: 0 18px;
+    border: 1px solid $billo-primary;
+    border-radius: $billo-radius-sm;
+    background: $billo-surface;
+    color: $billo-primary;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+.billo-epos-search__input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: $billo-text;
+    font-size: 17px;
+    &::placeholder {
+        color: $billo-muted;
+    }
+    &::-webkit-search-cancel-button {
+        display: none;
+    }
+}
+.billo-epos-search__clear {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 8px;
+    background: $billo-bg;
+    color: $billo-muted;
+}
+.billo-epos-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    flex-shrink: 0;
+    scrollbar-width: none;
+}
+.billo-epos-tab {
+    flex: 1 1 0;
+    min-width: 140px;
+    max-width: 240px;
+    height: 52px;
+    padding: 0 18px;
+    border: 1px solid $billo-border;
+    border-radius: $billo-radius-sm;
+    background: $billo-surface;
+    color: $billo-text;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.billo-epos-tab--active {
+    border-color: $billo-primary;
+    background: $billo-primary;
+    color: #fff;
+}
+// Figma 13:203 / 13:3: 301 px cards in 3 columns at 1366, 286 px in 2 at 1024.
+.billo-epos-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-auto-rows: max-content;
+    align-content: start;
+    gap: 12px;
+    overflow-y: auto;
+    padding-bottom: 4px;
+    min-height: 0;
+}
+.billo-epos-product {
+    min-height: 255px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 20px 15px 15px;
+    border: 1px solid $billo-border;
+    border-radius: 14px;
+    background: $billo-surface;
+    color: $billo-text;
+    text-align: left;
+    &:active {
+        transform: scale(0.99);
+        border-color: $billo-primary;
+    }
+}
+.billo-epos-product__top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.billo-epos-product__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    color: $billo-deep;
+    font-size: 20px;
+}
+.billo-epos-product__glyph {
+    display: block;
+}
+.billo-epos-product__stock {
+    color: $billo-muted;
+    font-size: 15px;
+}
+.billo-epos-product__stock--low {
+    color: $billo-danger;
+    font-weight: 600;
+}
+.billo-epos-product__name {
+    margin-top: auto;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 21px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.billo-epos-product__bottom {
+    margin-top: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.billo-epos-product__price {
+    color: $billo-primary;
+    font-size: 19px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.billo-epos-product__add {
+    color: $billo-primary;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1;
+}
+.billo-epos-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 60px 20px;
+    color: $billo-muted;
+    font-size: 16px;
+    > .fa {
+        font-size: 32px;
+    }
+}
+
+// --------------------------------------------------------------------- cart
+.billo-epos-cart {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 18px 16px 16px;
+    border: 1px solid $billo-border;
+    border-radius: $billo-radius;
+    background: $billo-surface;
+}
+.billo-epos-cart__head {
+    display: flex;
+    gap: 8px;
+    margin: 0 4px 20px;
+    font-size: 17px;
+    font-weight: 600;
+}
+.billo-epos-cart__add-customer,
+.billo-epos-cart__customer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    border: 0;
+    border-radius: $billo-radius-sm;
+    background: $billo-tint;
+    color: $billo-primary;
+    font-size: 16px;
+    font-weight: 600;
+}
+.billo-epos-cart__customer {
+    justify-content: flex-start;
+    padding: 0 6px 0 16px;
+    color: $billo-text;
+}
+.billo-epos-cart__customer-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.billo-epos-cart__customer-x {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: $billo-muted;
+}
+.billo-epos-cart__lines {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    margin: 3px -4px 0;
+    padding: 0 4px;
+}
+.billo-epos-cart__empty {
+    padding: 40px 8px;
+    color: $billo-muted;
+    text-align: center;
+    font-size: 15px;
+}
+// Figma 13:203: 17 px name, 16 px to the 54 px buttons, 20/23 px around the rule.
+.billo-epos-line {
+    padding: 23px 2px 20px;
+    border-bottom: 1px solid $billo-border;
+}
+.billo-epos-line__name {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 17px;
+    line-height: 21px;
+    font-weight: 600;
+}
+.billo-epos-line__remove {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    margin: -6px -4px 0 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: $billo-muted;
+}
+.billo-epos-line__row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+.billo-epos-qty {
+    width: 54px;
+    height: 54px;
+    border: 1px solid $billo-border;
+    border-radius: $billo-radius-sm;
+    background: $billo-surface;
+    color: $billo-text;
+    font-size: 16px;
+    font-weight: 600;
+    &:active {
+        background: $billo-tint;
+    }
+}
+.billo-epos-line__qty {
+    min-width: 28px;
+    text-align: center;
+    font-size: 19px;
+    font-weight: 600;
+}
+.billo-epos-line__total {
+    margin-left: auto;
+    padding-right: 24px;
+    font-size: 18px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.billo-epos-cart__foot {
+    padding-top: 16px;
+}
+.billo-epos-cart__total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 0 22px 33px 2px;
+    font-size: 20px;
+    font-weight: 600;
+    strong {
+        font-size: 26px;
+        font-weight: 700;
+    }
+}
+.billo-epos-cart__pay {
+    width: 100%;
+    min-height: 68px;
+    font-size: 20px;
+}
+
+// ------------------------------------------------------------------ payment
+.billo-epos-pay {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100%;
+    padding: 54px 16px 16px;
+    overflow-y: auto;
+    background: $billo-bg;
+}
+.billo-epos-pay__card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 740px;
+    min-height: 580px; // Figma 13:204
+    padding: 18px 26px 29px 25px;
+    border: 1px solid $billo-border;
+    border-radius: $billo-radius;
+    background: $billo-surface;
+}
+.billo-epos-pay__label {
+    margin-left: -5px;
+    font-size: 17px;
+    line-height: 21px;
+    font-weight: 600;
+}
+.billo-epos-pay__total {
+    margin-top: 14px;
+    font-size: 43px;
+    font-weight: 700;
+    line-height: 52px;
+}
+.billo-epos-pay__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: -2px;
+    color: $billo-muted;
+    font-size: 17px;
+    line-height: 21px;
+}
+.billo-epos-pay__modes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+.billo-epos-pay__meta + .billo-epos-pay__modes {
+    margin-top: 23px; // Figma 13:204: 43 px under the meta line when no bonus block
+}
+.billo-epos-mode {
+    height: 78px;
+    border: 1px solid $billo-border;
+    border-radius: $billo-radius-sm;
+    background: $billo-surface;
+    color: $billo-text;
+    font-size: 19px;
+    font-weight: 600;
+    &:disabled {
+        opacity: 0.4;
+    }
+}
+.billo-epos-mode--active {
+    border-color: $billo-selected;
+    background: $billo-selected;
+    color: $billo-primary;
+}
+.billo-epos-pay__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 150px;
+    margin-top: 26px;
+}
+.billo-epos-pay__sub {
+    margin: 0;
+    color: $billo-muted;
+    font-size: 17px;
+    line-height: 21px;
+}
+.billo-epos-pay__amount {
+    margin-top: 5px;
+    font-size: 26px;
+    font-weight: 600;
+}
+.billo-epos-pay__input {
+    height: 60px;
+    padding: 0 18px;
+    border: 1px solid $billo-primary;
+    border-radius: $billo-radius-sm;
+    outline: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+.billo-epos-pay__quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.billo-epos-chip {
+    min-height: 52px;
+    padding: 0 16px;
+    border: 1px solid $billo-border;
+    border-radius: $billo-radius-sm;
+    background: $billo-surface;
+    font-size: 16px;
+    font-weight: 600;
+    &:active {
+        background: $billo-tint;
+    }
+}
+.billo-epos-pay__change {
+    font-size: 18px;
+    strong {
+        color: $billo-primary;
+    }
+}
+.billo-epos-pay__change--short {
+    color: $billo-danger;
+    font-weight: 600;
+}
+.billo-epos-pay__split {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+}
+.billo-epos-pay__note {
+    margin: 0;
+    color: $billo-muted;
+    font-size: 15px;
+}
+.billo-epos-pay__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 220fr) minmax(0, 452fr);
+    gap: 14px;
+    margin-top: auto;
+    .billo-epos-btn {
+        min-height: 70px;
+        border-radius: $billo-radius-sm;
+        font-size: 16px;
+    }
+    .billo-epos-btn--primary {
+        font-size: 19px;
+    }
+}
+
+// 768 px cash desks: with the bonus block the card is taller than the screen,
+// and the Pay button must stay visible without scrolling.
+@media (max-height: 800px) {
+    .billo-epos-pay:has(.billo-epos-bonus) {
+        padding-top: 10px;
+        padding-bottom: 10px;
+        .billo-epos-pay__card {
+            gap: 12px;
+            min-height: 0;
+            padding-top: 12px;
+            padding-bottom: 14px;
+        }
+        .billo-epos-pay__actions .billo-epos-btn {
+            min-height: 60px;
+        }
+    }
+}
+
+// ------------------------------------------------------------------ dialogs
+.billo-epos-dialog {
+    border-radius: $billo-radius;
+    .modal-header {
+        border-bottom-color: $billo-border;
+    }
+    .modal-footer {
+        display: flex;
+        gap: 10px;
+        border-top-color: $billo-border;
+    }
+}
+.billo-epos-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.billo-epos-form__label {
+    margin: 6px 0 0;
+    color: $billo-muted;
+    font-size: 15px;
+    font-weight: 600;
+}
+.billo-epos-form__row {
+    display: flex;
+    gap: 10px;
+}
+.billo-epos-form__input {
+    flex: 1;
+    min-width: 0;
+    height: 56px;
+    padding: 0 16px;
+    border: 1px solid $billo-border;
+    border-radius: $billo-radius-sm;
+    font-size: 18px;
+    &:focus {
+        border-color: $billo-primary;
+        outline: 0;
+    }
+}
+.billo-epos-form__hint {
+    margin: 4px 0 0;
+    color: $billo-muted;
+}
+.billo-epos-found {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: $billo-radius-sm;
+    background: $billo-tint;
+}
+.billo-epos-found__name {
+    font-size: 17px;
+    font-weight: 600;
+}
+.billo-epos-found__phone {
+    color: $billo-muted;
+}
+.billo-epos-found__bonus {
+    color: $billo-primary;
+    font-weight: 600;
+}
+
+// ------------------------------------------------------- smaller screens
+@media (max-width: 1100px) {
+    .billo-epos-product {
+        min-height: 166px;
+    }
+    .billo-epos-tab {
+        min-width: 120px;
+    }
+}
+@media (max-width: 820px) {
+    .billo-epos-header {
+        gap: 14px;
+        padding: 0 10px;
+    }
+    .billo-epos-header__cashier {
+        display: none;
+    }
+    .billo-epos-header__lock {
+        min-width: 0;
+    }
+    .billo-epos-sale {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: 100%;
+    }
+    .billo-epos-products {
+        overflow: visible;
+    }
+    .billo-epos-cart__lines {
+        overflow: visible;
+    }
+    .billo-epos-pay {
+        padding-top: 16px;
+    }
+    .billo-epos-pay__modes {
+        gap: 8px;
+    }
+}
+
+.billo-epos-login {
+    background: $billo-bg !important;
+    .open-register-btn {
+        border: 1px solid $billo-border;
+        background: $billo-surface;
+        color: $billo-primary;
+    }
+}
+
+// Odoo POS dialogs (opening / closing the shift, cash in / out) in Billo colours.
+// ``body`` raises the specificity above the POS bundle's own .btn-primary.
+body .btn-primary {
+    background-color: var(--btn-bg);
+    border-color: var(--btn-border-color);
+    color: #fff;
+    --btn-bg: #{$billo-primary};
+    --btn-border-color: #{$billo-primary};
+    --btn-hover-bg: #{$billo-primary-hover};
+    --btn-hover-border-color: #{$billo-primary-hover};
+    --btn-active-bg: #{$billo-primary-hover};
+    --btn-active-border-color: #{$billo-primary-hover};
+    --btn-disabled-bg: #{$billo-primary};
+    --btn-disabled-border-color: #{$billo-primary};
+}
+body .modal-content {
+    overflow: hidden;
+    border: 1px solid $billo-border;
+    border-radius: $billo-radius;
+    .btn {
+        min-height: 48px;
+        border-radius: $billo-radius-sm;
+        font-weight: 600;
+    }
+}
+.modal .form-control:focus {
+    border-color: $billo-primary;
+    box-shadow: 0 0 0 0.2rem rgba($billo-primary, 0.15);
+}
+
+// ---------------------------------------------------------- after payment
+.receipt-screen {
+    background: $billo-bg !important;
+    .pos-receipt-container {
+        background: $billo-bg !important;
+    }
+}
+.billo-epos-done {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1 1 0;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    overflow-y: auto;
+}
+.billo-epos-done__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 26px 24px 20px;
+    border: 1px solid $billo-border;
+    border-radius: $billo-radius;
+    background: $billo-surface;
+}
+.billo-epos-done__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: $billo-selected;
+    color: $billo-primary;
+    font-size: 26px;
+}
+.billo-epos-done__title {
+    font-size: 18px;
+    font-weight: 600;
+}
+.billo-epos-done__amount {
+    font-size: 36px;
+    font-weight: 700;
+}
+.billo-epos-done__rows {
+    align-self: stretch;
+    margin-top: 8px;
+    border-top: 1px solid $billo-border;
+}
+.billo-epos-done__row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid $billo-border;
+    font-size: 16px;
+    span {
+        color: $billo-muted;
+    }
+}
+.billo-epos-done__row--change strong {
+    color: $billo-primary;
+    font-size: 18px;
+}
+.billo-epos-done__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 14px;
+    margin-top: auto;
+    .billo-epos-btn {
+        min-height: 70px;
+        border-radius: $billo-radius;
+        font-size: 18px;
+    }
+}
+
+// ------------------------------------------------------------------ receipt
+.pos-receipt.billo-receipt {
+    padding: 14px 10px 18px;
+    background: #fff;
+    color: #000;
+    font-family: "Billo Inter", system-ui, sans-serif;
+    font-size: 13px;
+    line-height: 1.35;
+    text-align: left;
+}
+.billo-receipt--80 {
+    width: 100%;
+    max-width: 302px;
+}
+.billo-receipt--58 {
+    width: 100%;
+    max-width: 210px;
+    font-size: 11px;
+}
+.billo-receipt__shop {
+    text-align: center;
+    font-size: 1.5em;
+    font-weight: 700;
+    text-transform: uppercase;
+    word-break: break-word;
+}
+.billo-receipt__center {
+    margin-top: 4px;
+    text-align: center;
+}
+.billo-receipt__small {
+    font-size: 0.88em;
+}
+.billo-receipt__meta {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 6px 0 2px;
+    font-size: 0.9em;
+}
+.billo-receipt__lines {
+    margin-top: 10px;
+    border-top: 1px dashed #000;
+}
+.billo-receipt__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px dashed #bbb;
+}
+.billo-receipt__name {
+    flex: 1;
+    min-width: 0;
+    word-break: break-word;
+}
+.billo-receipt__amount {
+    flex-shrink: 0;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.billo-receipt__row--total {
+    border-bottom: 1px dashed #000;
+    font-size: 1.15em;
+    font-weight: 700;
+}
+.billo-receipt__fiscal {
+    margin-top: 12px;
+    text-align: center;
+}
+.billo-receipt__qr {
+    width: 110px;
+    height: 110px;
+}
+.billo-receipt__footer {
+    margin-top: 12px;
+    text-align: center;
+    font-weight: 700;
+}
+@media print {
+    .render-container .pos-receipt.billo-receipt--80 {
+        width: 266px !important;
+        font-size: 13px !important;
+    }
+    .render-container .pos-receipt.billo-receipt--58 {
+        width: 180px !important;
+        font-size: 11px !important;
+    }
+}
+
+// Odoo POS screens kept as they are (sales list / returns): Billo colours.
+:root {
+    --bs-primary: #{$billo-primary};
+    --bs-primary-rgb: 8, 127, 91;
+    --bs-link-color: #{$billo-primary};
+    --bs-link-color-rgb: 8, 127, 91;
+    --bs-link-hover-color: #{$billo-primary-hover};
+    --bs-link-hover-color-rgb: 6, 107, 76;
+}
+.ticket-screen {
+    background: $billo-bg;
+    .order-row.highlight,
+    .order-row.highlight td,
+    .order-row.active td {
+        background: $billo-tint !important;
+        color: $billo-text !important;
+    }
+    .order-row td,
+    .order-row {
+        color: $billo-text;
+    }
+    .orderline.selected {
+        background: $billo-tint !important;
+    }
+    .btn {
+        border-radius: $billo-radius-sm;
+    }
+}
+
+// line discount
+.billo-epos-line__discount {
+    min-width: 54px;
+    height: 54px;
+    padding: 0 8px;
+    border: 1px dashed $billo-border;
+    border-radius: $billo-radius-sm;
+    background: $billo-surface;
+    color: $billo-muted;
+    font-weight: 600;
+}
+.billo-epos-line__discount--on {
+    border-style: solid;
+    border-color: $billo-primary;
+    background: $billo-tint;
+    color: $billo-primary;
+}
+
+// offline rules
+.billo-epos-offline {
+    display: flex;
+    align-items: flex-start;
+    margin: 12px 0 4px;
+    padding: 10px 14px;
+    border: 1px solid #F2C94C;
+    border-radius: $billo-radius-sm;
+    background: #FFF8E1;
+    color: #6B4E00;
+    font-size: 14px;
+    text-align: left;
+}
+
+.billo-shift-checks {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 8px 0 4px;
+    .billo-shift-checks__row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: #E7F9EF;
+        .fa {
+            color: #087F5B;
+        }
+        small {
+            flex-basis: 100%;
+            color: #61747B;
+        }
+    }
+    .billo-shift-checks__row--bad {
+        background: #FFF8E1;
+        .fa {
+            color: #B45309;
+        }
+    }
+}

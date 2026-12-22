@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_web.BilloIcon">
+        <i t-if="isFontAwesome" t-attf-class="fa fa-fw {{ props.name }} billo-icon {{ props.class }}"
+           t-attf-style="font-size: {{ props.size }}px;" aria-hidden="true"/>
+        <svg t-else="" t-attf-class="billo-icon {{ props.class }}" t-att-width="props.size" t-att-height="props.size"
+             aria-hidden="true" focusable="false">
+            <use t-att-href="href"/>
+        </svg>
+    </t>
+</templates>

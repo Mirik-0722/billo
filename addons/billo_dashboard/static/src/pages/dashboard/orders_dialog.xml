@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_dashboard.OrdersDialog">
+        <Dialog title="title" size="'lg'" contentClass="'billo-dialog billo-orders-dialog'">
+            <BilloState t-if="state.status === 'loading'" type="'loading'" compact="true"/>
+            <BilloState t-elif="state.status !== 'ready'" type="state.status" message="state.error" compact="true"
+                        onRetry.bind="retry"/>
+            <t t-elif="state.order">
+                <t t-set="order" t-value="state.order"/>
+                <div class="billo-receipt" t-att-class="{ 'billo-busy': state.busy }">
+                    <div class="billo-receipt__head">
+                        <span t-if="order.is_refund" class="billo-badge billo-badge--danger">Refund</span>
+                        <span t-else="" class="billo-badge billo-badge--success" t-esc="stateLabel(order.state)"/>
+                        <span class="billo-receipt__total billo-num" t-att-class="{ 'text-danger': order.is_refund }"
+                              t-esc="money(order.amount)"/>
+                    </div>
+                    <dl class="billo-receipt__facts">
+                        <dt>Date</dt><dd class="billo-num" t-esc="date(order.date)"/>
+                        <t t-if="order.reference"><dt>Receipt number</dt><dd t-esc="order.reference"/></t>
+                        <dt>Branch</dt><dd t-esc="order.company"/>
+                        <dt>Cash desk</dt><dd t-esc="order.config or '—'"/>
+                        <dt>Cashier</dt><dd t-esc="order.cashier or '—'"/>
+                        <dt>Customer</dt><dd t-esc="order.partner or '—'"/>
+                        <t t-if="order.refunded_order">
+                            <dt>Refund of</dt>
+                            <dd><button type="button" class="btn btn-link p-0 billo-receipt__link"
+                                        t-on-click="() => this.openOrder(order.refunded_order.id)"
+                                        t-esc="order.refunded_order.name"/></dd>
+                        </t>
+                        <t t-if="order.refund_orders.length">
+                            <dt>Refunds</dt>
+                            <dd>
+                                <t t-foreach="order.refund_orders" t-as="refund" t-key="refund.id">
+                                    <button type="button" class="btn btn-link p-0 me-2 billo-receipt__link"
+                                            t-on-click="() => this.openOrder(refund.id)" t-esc="refund.name"/>
+                                </t>
+                            </dd>
+                        </t>
+                    </dl>
+                    <div class="billo-table-wrap">
+                        <BilloTable columns="lineColumns" rows="order.lines" stack="true"/>
+                    </div>
+                    <div class="billo-receipt__summary">
+                        <div class="billo-receipt__payments">
+                            <h3 class="billo-receipt__subtitle">Payments</h3>
+                            <div t-foreach="order.payments" t-as="payment" t-key="payment.id" class="billo-receipt__row">
+                                <span t-esc="payment.method"/>
+                                <span class="billo-num" t-esc="money(payment.amount)"/>
+                            </div>
+                            <div t-if="!order.payments.length" class="text-muted">—</div>
+                        </div>
+                        <div class="billo-receipt__totals">
+                            <div class="billo-receipt__row">
+                                <span>VAT</span><span class="billo-num" t-esc="money(order.amount_tax)"/>
+                            </div>
+                            <div class="billo-receipt__row billo-receipt__row--total">
+                                <span>Total</span><span class="billo-num" t-esc="money(order.amount)"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+            <t t-elif="state.list">
+                <BilloState t-if="!state.list.total" type="'empty'" compact="true" title.translate="No orders in this period"/>
+                <t t-else="">
+                    <div class="billo-table-wrap" t-att-class="{ 'billo-busy': state.busy }">
+                        <BilloTable columns="listColumns" rows="state.list.orders" stack="true"
+                                    onRowClick="(row) => this.openOrder(row.id)">
+                            <t t-set-slot="cell" t-slot-scope="scope">
+                                <span t-attf-class="billo-num {{ scope.row.is_refund ? 'text-danger' : 'fw-semibold' }}"
+                                      t-esc="money(scope.row.amount)"/>
+                            </t>
+                        </BilloTable>
+                    </div>
+                    <div class="d-flex mt-3">
+                        <BilloPager offset="state.list.offset" limit="state.list.limit" total="state.list.total"
+                                    disabled="state.busy" onChange.bind="loadList"/>
+                    </div>
+                </t>
+            </t>
+            <t t-set-slot="footer">
+                <button t-if="canGoBack" type="button" class="btn btn-light billo-btn me-auto" t-on-click="back">
+                    <i class="fa fa-arrow-left" aria-hidden="true"/> Back
+                </button>
+                <button type="button" class="btn btn-primary billo-btn ms-auto" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

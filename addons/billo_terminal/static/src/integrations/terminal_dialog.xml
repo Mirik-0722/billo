@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_terminal.Dialog">
+        <Dialog title.translate="Bank terminal" size="'lg'" contentClass="'billo-dialog billo-terminal-dialog'">
+            <div t-if="!state.data" class="text-muted">Loading…</div>
+            <t t-elif="state.deskId">
+                <form class="billo-terminal-dialog__form" t-on-submit.prevent="() => this.save()">
+                    <div class="billo-terminal-dialog__grid">
+                        <label>Name<input class="form-control" maxlength="60" t-model="state.form.name"/></label>
+                        <label>Provider
+                            <select class="form-select" t-model="state.form.provider">
+                                <option t-foreach="state.data.providers" t-as="p" t-key="p.value" t-att-value="p.value" t-esc="p.label"/>
+                            </select></label>
+                        <label>Bank<input class="form-control" maxlength="60" t-model="state.form.bank"/></label>
+                        <label>Terminal model<input class="form-control" maxlength="60" t-model="state.form.model"/></label>
+                        <label>Connection
+                            <select class="form-select" t-model="state.form.connection">
+                                <option value="cloud">Provider cloud API</option>
+                                <option value="agent">Local agent at the cash desk</option>
+                            </select></label>
+                        <label>Agent / API address<input class="form-control" maxlength="200" t-model="state.form.endpoint"/></label>
+                        <label>Amount unit
+                            <select class="form-select" t-model="state.form.amount_unit">
+                                <option value="tiyin">Tiyin (×100)</option>
+                                <option value="som">So‘m</option>
+                            </select></label>
+                        <label>Answer timeout, seconds<input class="form-control" type="number" min="5" max="300" t-model.number="state.form.timeout"/></label>
+                        <label>Secret key
+                            <input class="form-control" type="password" autocomplete="new-password" maxlength="200" t-model="state.form.secret"
+                                   t-att-placeholder="state.hasSecret ? '••••••••' : ''"/>
+                            <small class="text-muted">Kept on the server only; leave empty to keep the current one.</small></label>
+                        <label t-if="state.form.provider === 'demo'">Test answer of the DEMO terminal
+                            <select class="form-select" t-model="state.form.demo_scenario">
+                                <option value="approve">Approve</option>
+                                <option value="decline">Decline</option>
+                                <option value="timeout_approve">No answer, then approved</option>
+                                <option value="timeout_decline">No answer, then declined</option>
+                            </select></label>
+                    </div>
+                    <div class="billo-terminal-dialog__checks">
+                        <label class="form-check"><input type="checkbox" class="form-check-input" t-model="state.form.test_mode"/> <span>Test environment</span></label>
+                        <label class="form-check"><input type="checkbox" class="form-check-input" t-model="state.form.supports_refund"/> <span>Refunds</span></label>
+                        <label class="form-check"><input type="checkbox" class="form-check-input" t-model="state.form.supports_status"/> <span>Status query</span></label>
+                    </div>
+                    <p t-if="state.form.provider === 'demo'" class="billo-terminal-dialog__warn">
+                        DEMO does not charge real cards. The real bank protocol is connected after the contract and a test with the device.
+                    </p>
+                    <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+                </form>
+            </t>
+            <t t-else="">
+                <p class="text-muted">One terminal per cash desk. The card part of a sale is sent to it and completed only after the bank approves.</p>
+                <table class="table billo-terminal-dialog__desks">
+                    <thead><tr><th>Cash desk</th><th>Branch</th><th>Terminal</th><th/></tr></thead>
+                    <tbody>
+                        <tr t-foreach="state.data.desks" t-as="desk" t-key="desk.id">
+                            <td t-esc="desk.name"/>
+                            <td t-esc="desk.company"/>
+                            <td>
+                                <t t-if="desk.terminal"><t t-esc="desk.terminal.name"/>
+                                    <span t-if="desk.terminal.test_mode" class="badge text-bg-warning ms-1">Test</span></t>
+                                <span t-else="" class="text-muted">Not connected</span>
+                            </td>
+                            <td class="text-end"><button type="button" class="btn btn-link p-0" t-on-click="() => this.edit(desk)">
+                                <t t-if="desk.terminal">Edit</t><t t-else="">Connect</t></button></td>
+                        </tr>
+                        <tr t-if="!state.data.desks.length"><td colspan="4" class="text-muted">Create a cash desk first.</td></tr>
+                    </tbody>
+                </table>
+                <t t-if="state.data.problems.length">
+                    <h3 class="h6 mt-3">Payments that need attention</h3>
+                    <div t-foreach="state.data.problems" t-as="p" t-key="p.op_id" class="billo-terminal-dialog__problem">
+                        <div>
+                            <strong t-esc="p.desk"/> · <span t-esc="p.amount"/> · <span t-esc="p.state"/>
+                            <span t-if="p.needs_review" class="badge text-bg-danger ms-1">Conflicting answers</span>
+                            <div class="small text-muted"><t t-esc="p.date"/> · <t t-esc="p.op_id"/></div>
+                        </div>
+                        <t t-if="!p.needs_review">
+                            <button type="button" class="btn btn-sm btn-light" t-on-click="() => this.check(p)">Check the status</button>
+                            <input class="form-control form-control-sm" placeholder="How was it checked?" maxlength="150"
+                                   t-on-input="(ev) => this.onNote(p, ev)"/>
+                            <button type="button" class="btn btn-sm btn-outline-success" t-on-click="() => this.resolve(p, 'approved')">Money received</button>
+                            <button type="button" class="btn btn-sm btn-outline-danger" t-on-click="() => this.resolve(p, 'declined')">Not received</button>
+                        </t>
+                    </div>
+                </t>
+                <div t-if="state.error" class="alert alert-danger mt-2" role="alert" t-esc="state.error"/>
+            </t>
+            <t t-set-slot="footer">
+                <t t-if="state.deskId">
+                    <button type="button" class="btn btn-primary" t-att-disabled="state.busy" t-on-click="() => this.save()">Save</button>
+                    <button t-if="state.data and state.data.desks.find((d) => d.id === state.deskId)?.terminal" type="button"
+                            class="btn btn-outline-danger" t-att-disabled="state.busy" t-on-click="() => this.save(true)">Disconnect</button>
+                    <button type="button" class="btn btn-light" t-on-click="cancel">Back</button>
+                </t>
+                <button t-else="" type="button" class="btn btn-light" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

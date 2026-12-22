@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_web.BilloProfileDialog">
+        <Dialog title.translate="My profile" size="'md'" contentClass="'billo-dialog billo-profile-dialog'">
+            <div t-if="state.loading" class="text-center text-muted py-4">
+                <i class="fa fa-circle-o-notch fa-spin" aria-hidden="true"/>
+            </div>
+            <t t-elif="state.profile">
+                <div class="billo-profile__head">
+                    <span class="billo-profile__avatar" aria-hidden="true" t-esc="initials"/>
+                    <div>
+                        <div class="fw-semibold" t-esc="state.profile.name"/>
+                        <div class="small text-muted"><t t-esc="state.profile.login"/> · <t t-esc="state.profile.company"/></div>
+                    </div>
+                </div>
+                <div class="billo-profile__tabs" role="tablist">
+                    <button type="button" role="tab" class="billo-profile__tab" t-att-aria-selected="state.tab === 'profile' ? 'true' : 'false'"
+                            t-att-class="{ 'billo-profile__tab--active': state.tab === 'profile' }" t-on-click="() => this.setTab('profile')">Details</button>
+                    <button type="button" role="tab" class="billo-profile__tab" t-att-aria-selected="state.tab === 'password' ? 'true' : 'false'"
+                            t-att-class="{ 'billo-profile__tab--active': state.tab === 'password' }" t-on-click="() => this.setTab('password')">Password</button>
+                </div>
+                <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+                <form t-on-submit.prevent="save" class="billo-profile__form">
+                    <t t-if="state.tab === 'profile'">
+                        <label class="form-label" for="billo_profile_name">Full name</label>
+                        <input id="billo_profile_name" class="form-control" t-model="state.form.name" required="1" autocomplete="name"/>
+                        <label class="form-label" for="billo_profile_email">Email</label>
+                        <input id="billo_profile_email" type="email" class="form-control" t-model="state.form.email" autocomplete="email"/>
+                        <label class="form-label" for="billo_profile_phone">Phone</label>
+                        <input id="billo_profile_phone" type="tel" class="form-control" t-model="state.form.phone"
+                               placeholder="+998 90 123 45 67" autocomplete="tel"/>
+                    </t>
+                    <t t-else="">
+                        <label class="form-label" for="billo_pwd_old">Current password</label>
+                        <input id="billo_pwd_old" type="password" class="form-control" t-model="state.pwd.old" required="1" autocomplete="current-password"/>
+                        <label class="form-label" for="billo_pwd_new">New password</label>
+                        <input id="billo_pwd_new" type="password" class="form-control" t-model="state.pwd.new" required="1"
+                               minlength="8" autocomplete="new-password"/>
+                        <div class="form-text">At least 8 characters.</div>
+                        <label class="form-label" for="billo_pwd_confirm">Repeat the new password</label>
+                        <input id="billo_pwd_confirm" type="password" class="form-control" t-model="state.pwd.confirm" required="1"
+                               minlength="8" autocomplete="new-password"/>
+                    </t>
+                    <button type="submit" class="d-none" aria-hidden="true" tabindex="-1"/>
+                </form>
+            </t>
+            <div t-elif="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-light billo-btn" t-on-click="props.close">Cancel</button>
+                <button t-if="state.profile" type="button" class="btn btn-primary billo-btn ms-auto"
+                        t-att-disabled="state.busy" t-on-click="save">
+                    <i t-if="state.busy" class="fa fa-circle-o-notch fa-spin" aria-hidden="true"/>
+                    <t t-if="state.tab === 'profile'">Save</t>
+                    <t t-else="">Change password</t>
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

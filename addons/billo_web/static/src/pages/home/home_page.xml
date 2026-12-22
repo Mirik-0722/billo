@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_web.HomePage">
+        <div class="billo-page">
+            <BilloPageHeader title="greeting" subtitle="roles.join(' · ')"/>
+            <div class="billo-grid billo-grid--3">
+                <section class="billo-card">
+                    <h2 class="billo-card__title"><i class="fa fa-building-o me-2" aria-hidden="true"/>Active branch</h2>
+                    <ul class="billo-list">
+                        <li t-foreach="billo.companies" t-as="company" t-key="company.id">
+                            <span class="fw-semibold" t-esc="company.name"/>
+                            <small t-if="company.vat" class="text-muted ms-2">TIN <t t-esc="company.vat"/></small>
+                        </li>
+                    </ul>
+                </section>
+                <section class="billo-card">
+                    <h2 class="billo-card__title"><i class="fa fa-cubes me-2" aria-hidden="true"/>Warehouse</h2>
+                    <p t-if="billo.warehouse" class="mb-0">
+                        <span class="fw-semibold" t-esc="billo.warehouse.name"/>
+                        <small class="text-muted ms-2" t-esc="billo.warehouse.company_name"/>
+                    </p>
+                    <p t-else="" class="text-muted mb-0">No warehouse is available for the active branch.</p>
+                </section>
+                <section class="billo-card">
+                    <h2 class="billo-card__title"><i class="fa fa-language me-2" aria-hidden="true"/>Language</h2>
+                    <p class="mb-0" t-esc="languageName"/>
+                </section>
+            </div>
+
+            <h2 class="billo-section-title">Sections</h2>
+            <div t-if="sections.length" class="billo-grid billo-grid--4">
+                <button t-foreach="sections" t-as="section" t-key="section.id" type="button"
+                        class="billo-tile" t-on-click="() => this.open(section)">
+                    <span class="billo-tile__icon"><BilloIcon name="section.icon" size="20"/></span>
+                    <span class="billo-tile__label" t-esc="section.name"/>
+                </button>
+            </div>
+            <p t-else="" class="text-muted">No other sections are installed or allowed for your role yet.</p>
+        </div>
+    </t>
+</templates>

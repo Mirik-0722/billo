@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_web.BilloFooter">
+        <footer class="billo-footer">
+            <span class="billo-wordmark billo-wordmark--sm">billo.</span>
+            <span class="billo-footer__copy">© <t t-esc="year"/> Billo ERP</span>
+            <a class="billo-footer__link ms-auto" href="https://billo.uz" target="_blank" rel="noopener noreferrer">
+                <BilloIcon name="'info'" size="15"/>Help
+            </a>
+            <button type="button" class="btn btn-link billo-footer__link" t-on-click="openAbout">About</button>
+        </footer>
+    </t>
+
+    <t t-name="billo_web.BilloAboutDialog">
+        <Dialog title.translate="About" size="'md'" contentClass="'billo-dialog'">
+            <div class="billo-about">
+                <div class="billo-about__brand">
+                    <span class="billo-logo" aria-hidden="true">b</span>
+                    <span class="billo-wordmark">billo.</span>
+                </div>
+                <p class="billo-about__lead">Billo ERP: sales, products and stock for a network of stores.</p>
+                <dl class="billo-about__facts">
+                    <dt>Database</dt>
+                    <dd t-esc="database"/>
+                    <dt>Active branch</dt>
+                    <dd t-esc="companies"/>
+                </dl>
+                <p class="text-muted small mb-0">© <t t-esc="year"/> Billo</p>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary billo-btn" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

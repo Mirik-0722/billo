@@ -1,0 +1,50 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_branch
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 20:17+0000\n"
+"PO-Revision-Date: 2026-12-20 20:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uz_UZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_branch
+#. odoo-python
+#: code:addons/billo_branch/models/billo_workspace.py:0
+msgid "Access to this warehouse is not allowed."
+msgstr "Bu omborga kirish taqiqlangan."
+
+#. module: billo_branch
+#: model:ir.model,name:billo_branch.model_billo_workspace
+msgid "Billo workspace"
+msgstr "Billo ish muhiti"
+
+#. module: billo_branch
+#: model:ir.model.fields,field_description:billo_branch.field_billo_workspace__display_name
+msgid "Display Name"
+msgstr "Ko‘rsatiladigan nom"
+
+#. module: billo_branch
+#: model:ir.model.fields,field_description:billo_branch.field_billo_workspace__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_branch
+#. odoo-python
+#: code:addons/billo_branch/models/billo_workspace.py:0
+msgid "Invalid warehouse identifier."
+msgstr "Ombor identifikatori noto‘g‘ri."
+
+#. module: billo_branch
+#. odoo-python
+#: code:addons/billo_branch/models/billo_workspace.py:0
+msgid "Select a warehouse first."
+msgstr "Avval omborni tanlang."

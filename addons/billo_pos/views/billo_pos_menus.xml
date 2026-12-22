@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_billo_cash_desks" model="ir.actions.client">
+        <field name="name">Cash desks</field>
+        <field name="tag">billo.app</field>
+        <field name="path">billo-cash-desks</field>
+        <field name="params" eval="{'page': 'cash_desks'}"/>
+    </record>
+    <menuitem id="menu_billo_cash_desks"
+              name="Cash desks"
+              parent="billo_web.menu_billo_root"
+              sequence="85"
+              groups="billo_core.group_billo_branch_manager"
+              action="action_billo_cash_desks"/>
+
+    <record id="action_billo_receipt" model="ir.actions.client">
+        <field name="name">Receipt design</field>
+        <field name="tag">billo.app</field>
+        <field name="path">billo-receipt</field>
+        <field name="params" eval="{'page': 'receipt'}"/>
+    </record>
+    <menuitem id="menu_billo_receipt"
+              name="Receipt design"
+              parent="billo_web.menu_billo_root"
+              sequence="88"
+              groups="billo_core.group_billo_branch_manager"
+              action="action_billo_receipt"/>
+</odoo>

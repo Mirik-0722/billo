@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Billo roles -> Inventory rights. -->
+    <record id="billo_core.group_billo_storekeeper" model="res.groups">
+        <field name="implied_ids" eval="[Command.link(ref('stock.group_stock_user'))]"/>
+    </record>
+    <!-- Initial stock is entered through inventory adjustments, which Odoo
+         restricts to Inventory administrators. -->
+    <record id="billo_core.group_billo_branch_manager" model="res.groups">
+        <field name="implied_ids" eval="[Command.link(ref('stock.group_stock_manager'))]"/>
+    </record>
+</odoo>

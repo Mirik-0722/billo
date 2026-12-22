@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Lots and expiry dates are used by the Billo warehouse and cash desk. -->
+    <record id="base.group_user" model="res.groups">
+        <field name="implied_ids" eval="[Command.link(ref('stock.group_production_lot'))]"/>
+    </record>
+    <!-- First expired, first out for every warehouse (falls back to FIFO without dates). -->
+    <function model="stock.warehouse" name="_billo_set_fefo_all"/>
+    <record id="seq_billo_transfer" model="ir.sequence">
+        <field name="name">Billo transfer</field>
+        <field name="code">billo.transfer</field>
+        <field name="prefix">KO‘/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

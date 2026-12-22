@@ -1,0 +1,437 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_brand
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 12:08+0000\n"
+"PO-Revision-Date: 2026-12-22 12:08+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/profile_patch.xml:0
+msgid "6 digits; every employee has a different PIN."
+msgstr "6 цифр; у каждого сотрудника свой PIN-код."
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.pin_login
+msgid "<span aria-hidden=\"true\">·</span>"
+msgstr ""
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.login_layout
+msgid ""
+"<span class=\"billo-auth__logo\" aria-hidden=\"true\">b</span>\n"
+"                        <span class=\"billo-auth__wordmark\">billo.</span>"
+msgstr ""
+
+#. module: billo_brand
+#: model:ir.model.fields,field_description:billo_brand.field_billo_device__active
+msgid "Active"
+msgstr "Активно"
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.login_layout
+#: model_terms:ir.ui.view,arch_db:billo_brand.pin_login
+msgid "Billo"
+msgstr ""
+
+#. module: billo_brand
+#: model:ir.model.fields,field_description:billo_brand.field_res_users__billo_pin_digest
+msgid "Billo Pin Digest"
+msgstr ""
+
+#. module: billo_brand
+#: model:ir.model,name:billo_brand.model_billo_device
+msgid "Billo cash desk device"
+msgstr "Кассовое устройство Billo"
+
+#. module: billo_brand
+#: model:ir.model,name:billo_brand.model_billo_workspace
+msgid "Billo workspace"
+msgstr "Рабочее пространство Billo"
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/device_dialog.xml:0
+msgid "Branch"
+msgstr "Филиал"
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/device_dialog.xml:0
+msgid "Cancel"
+msgstr "Отмена"
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/device_dialog.js:0
+msgid "Cash desk 1"
+msgstr "Касса 01"
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/header_patch.xml:0
+msgid "Cash desk:"
+msgstr "Касса:"
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/profile_patch.xml:0
+msgid "Change PIN"
+msgstr "Сменить PIN-код"
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/profile_patch.xml:0
+msgid "Change password"
+msgstr "Сменить пароль"
+
+#. module: billo_brand
+#: model:ir.model.fields,field_description:billo_brand.field_billo_device__company_id
+msgid "Company"
+msgstr "Компания"
+
+#. module: billo_brand
+#. odoo-python
+#: code:addons/billo_brand/models/res_users.py:0
+msgid "Could not generate a PIN, try again."
+msgstr "Не удалось создать PIN, попробуйте ещё раз."
+
+#. module: billo_brand
+#: model:ir.model.fields,field_description:billo_brand.field_billo_device__create_uid
+msgid "Created by"
+msgstr "Создал"
+
+#. module: billo_brand
+#: model:ir.model.fields,field_description:billo_brand.field_billo_device__create_date
+msgid "Created on"
+msgstr "Дата создания"
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/profile_patch.xml:0
+msgid "Current PIN"
+msgstr "Текущий PIN-код"
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.pin_login
+msgid "Delete"
+msgstr "Удалить"
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/device_dialog.xml:0
+msgid "Device name"
+msgstr "Название устройства"
+
+#. module: billo_brand
+#: model:ir.model.fields,field_description:billo_brand.field_billo_device__display_name
+#: model:ir.model.fields,field_description:billo_brand.field_billo_workspace__display_name
+#: model:ir.model.fields,field_description:billo_brand.field_res_users__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.login
+msgid "Email"
+msgstr "Электронная почта"
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/device_dialog.xml:0
+msgid ""
+"Employees will sign in on this computer with their personal 6-digit PIN instead of email and password.\n"
+"                Do this only on the store's own cash desk computer."
+msgstr "Кассиры будут входить на этом компьютере по личному 6-значному PIN-коду вместо email и пароля. Делайте это только на кассовом компьютере магазина."
+
+#. module: billo_brand
+#. odoo-python
+#: code:addons/billo_brand/models/billo_device.py:0
+msgid "Enter the device name, for example “Cash desk 1”."
+msgstr "Введите название устройства, например «Касса 01»."
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.login
+msgid "Enter your Billo account details."
+msgstr "Введите данные вашей учётной записи Billo."
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.pin_login
+msgid "Enter your PIN"
+msgstr "Введите PIN-код"
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.pin_login
+msgid "Enter your personal 6-digit code"
+msgstr "Введите ваш личный 6-значный код"
+
+#. module: billo_brand
+#: model:ir.model.fields,field_description:billo_brand.field_billo_device__failed_attempts
+msgid "Failed Attempts"
+msgstr "Неудачные попытки"
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.pin_login
+msgid "Forgot your PIN? Contact your administrator."
+msgstr "Забыли PIN-код? Обратитесь к администратору."
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.login
+msgid "Forgot your password?"
+msgstr "Забыли пароль?"
+
+#. module: billo_brand
+#: model:ir.model.fields,field_description:billo_brand.field_billo_device__id
+#: model:ir.model.fields,field_description:billo_brand.field_billo_workspace__id
+#: model:ir.model.fields,field_description:billo_brand.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.login_layout
+msgid "Language"
+msgstr "Язык"
+
+#. module: billo_brand
+#: model:ir.model.fields,field_description:billo_brand.field_billo_device__last_login
+msgid "Last Login"
+msgstr "Последний вход"
+
+#. module: billo_brand
+#: model:ir.model.fields,field_description:billo_brand.field_billo_device__write_uid
+msgid "Last Updated by"
+msgstr "Последнее изменение"
+
+#. module: billo_brand
+#: model:ir.model.fields,field_description:billo_brand.field_billo_device__write_date
+msgid "Last Updated on"
+msgstr "Дата последнего изменения"
+
+#. module: billo_brand
+#: model:ir.model.fields,field_description:billo_brand.field_billo_device__locked_until
+msgid "Locked Until"
+msgstr "Заблокировано до"
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.login
+#: model_terms:ir.ui.view,arch_db:billo_brand.pin_login
+msgid "Log in"
+msgstr "Войти"
+
+#. module: billo_brand
+#: model:ir.model.fields,field_description:billo_brand.field_billo_device__name
+msgid "Name"
+msgstr "Название"
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/profile_patch.xml:0
+msgid "New PIN"
+msgstr "Новый PIN"
+
+#. module: billo_brand
+#. odoo-python
+#: code:addons/billo_brand/models/billo_device.py:0
+msgid "Only managers can register cash desk devices."
+msgstr "Регистрировать кассовые устройства могут только руководители."
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/profile_patch.xml:0
+#: model_terms:ir.ui.view,arch_db:billo_brand.pin_login
+msgid "PIN"
+msgstr "PIN-код"
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.pin_login
+msgid "PIN sign-in"
+msgstr "Вход по PIN-коду"
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/header_patch.js:0
+msgid "PIN sign-in will no longer work on this computer (“%(name)s”)."
+msgstr "Вход по PIN-коду на этом компьютере («%(name)s») больше не будет работать."
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.login
+msgid "Password"
+msgstr "Пароль"
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/device_dialog.xml:0
+msgid "Register"
+msgstr "Зарегистрировать"
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/device_dialog.xml:0
+#: code:addons/billo_brand/static/src/backend/header_patch.xml:0
+msgid "Register this device as a cash desk"
+msgstr "Зарегистрировать устройство как кассу"
+
+#. module: billo_brand
+#: model:ir.model.fields,field_description:billo_brand.field_billo_device__registered_by_id
+msgid "Registered By"
+msgstr "Кем зарегистрировано"
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/profile_patch.xml:0
+msgid "Repeat the new PIN"
+msgstr "Повторите новый PIN-код"
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.login
+msgid "Sign in"
+msgstr "Вход в систему"
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.login_pin_link
+msgid "Sign in with PIN"
+msgstr "Войти по PIN-коду"
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.pin_login
+msgid "Sign in with email and password"
+msgstr "Войти по email и паролю"
+
+#. module: billo_brand
+#. odoo-python
+#: code:addons/billo_brand/models/billo_workspace.py:0
+msgid "The PIN and its confirmation do not match."
+msgstr "PIN и подтверждение не совпадают."
+
+#. module: billo_brand
+#. odoo-python
+#: code:addons/billo_brand/models/res_users.py:0
+msgid "The PIN must have exactly 6 digits."
+msgstr "PIN должен состоять ровно из 6 цифр."
+
+#. module: billo_brand
+#. odoo-python
+#: code:addons/billo_brand/models/billo_workspace.py:0
+msgid "The current PIN is wrong."
+msgstr "Текущий PIN-код неверный."
+
+#. module: billo_brand
+#. odoo-python
+#: code:addons/billo_brand/models/billo_device.py:0
+msgid "The device name is too long."
+msgstr "Название устройства слишком длинное."
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.pin_login
+msgid ""
+"The head of the company signs in on this computer with email and password, opens\n"
+"                        “Cash desks” and presses “Connect this computer” on the row of the cash desk.\n"
+"                        After that, employees sign in here with their PIN."
+msgstr "Руководитель компании входит на этом компьютере по электронной почте и паролю, открывает «Кассы» и нажимает «Подключить этот компьютер» в строке нужной кассы. После этого сотрудники входят здесь по PIN-коду."
+
+#. module: billo_brand
+#. odoo-python
+#: code:addons/billo_brand/models/billo_workspace.py:0
+msgid "The new PIN must be different from the current one."
+msgstr "Новый PIN-код должен отличаться от текущего."
+
+#. module: billo_brand
+#. odoo-python
+#: code:addons/billo_brand/models/res_users.py:0
+msgid "This PIN is already used. Choose another one."
+msgstr "Этот PIN уже занят. Выберите другой."
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.pin_login
+msgid "This computer is not registered as a cash desk."
+msgstr "Этот компьютер не зарегистрирован как касса."
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/device_dialog.js:0
+msgid ""
+"This computer is now the cash desk “%(name)s”. Employees can sign in with "
+"their PIN."
+msgstr "Этот компьютер теперь касса «%(name)s». Кассиры могут входить по PIN-коду."
+
+#. module: billo_brand
+#. odoo-python
+#: code:addons/billo_brand/models/res_users.py:0
+msgid "This employee signs in with email and password, not with a PIN."
+msgstr "Этот сотрудник входит по электронной почте и паролю, а не по PIN-коду."
+
+#. module: billo_brand
+#: model:ir.model.fields,field_description:billo_brand.field_billo_device__token_digest
+msgid "Token Digest"
+msgstr ""
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.pin_login
+msgid "Too many wrong attempts. Try again in"
+msgstr "Слишком много неверных попыток. Повторите через"
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/header_patch.js:0
+msgid "Unregister"
+msgstr "Отменить регистрацию"
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/header_patch.js:0
+msgid "Unregister this device"
+msgstr "Отменить регистрацию устройства"
+
+#. module: billo_brand
+#: model:ir.model,name:billo_brand.model_res_users
+msgid "User"
+msgstr "Пользователь"
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.login_layout
+msgid "Welcome to your store!"
+msgstr "Добро пожаловать в ваш магазин!"
+
+#. module: billo_brand
+#. odoo-python
+#: code:addons/billo_brand/controllers/main.py:0
+msgid "Wrong PIN. Attempts left: %(count)s."
+msgstr "Неверный PIN. Осталось попыток: %(count)s."
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/profile_patch.xml:0
+msgid "You sign in with your PIN on the cash desk computers of your branch."
+msgstr "Вы входите по PIN-коду на кассовых компьютерах своего филиала."
+
+#. module: billo_brand
+#. odoo-javascript
+#: code:addons/billo_brand/static/src/backend/profile_patch.js:0
+msgid "Your PIN was changed. Use the new PIN from now on."
+msgstr "PIN-код изменён. Теперь используйте новый PIN-код."
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.login_layout
+#: model_terms:ir.ui.view,arch_db:billo_brand.shop_illustration
+msgid "billo."
+msgstr ""
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.pin_login
+msgid "min."
+msgstr "мин."
+
+#. module: billo_brand
+#: model_terms:ir.ui.view,arch_db:billo_brand.login
+msgid "name@example.com"
+msgstr ""

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_1c.Tab">
+        <section class="billo-card billo-onec">
+            <h2 class="billo-card__title">1C: exchange with Accounting</h2>
+            <p class="billo-onec__path">
+                <span>Billo ERP</span> / <span t-esc="companyName or '—'"/>
+                <span class="ms-4">CSV</span> / <span class="billo-onec__soon">REST: after the 1C configuration is agreed</span>
+                <span class="ms-4" t-esc="state.form.config or '1C'"/>
+            </p>
+            <div t-if="!props.companyId" class="alert alert-warning mb-0">Choose one branch (STIR): a 1C package belongs to one legal entity.</div>
+            <div t-else="" class="billo-onec__form">
+                <label>Exchange format<input class="form-control" value="CSV" readonly="1"/></label>
+                <label>Legal entity<input class="form-control" t-att-value="companyName" readonly="1"/></label>
+                <label>Period<input class="form-control" t-att-value="periodLabel(props.period)" readonly="1"/></label>
+                <button type="button" class="btn btn-light billo-onec__settings" t-on-click="toggleSettings">
+                    <i class="fa fa-cog me-2" aria-hidden="true"/>Set up</button>
+                <button type="button" class="btn btn-primary billo-onec__prepare" t-att-disabled="state.busy" t-on-click="prepare">
+                    <i class="fa fa-download me-2" aria-hidden="true"/>Prepare a package</button>
+            </div>
+            <div t-if="state.settings and props.companyId" class="billo-onec__settings-form">
+                <label>1C configuration<input class="form-control" maxlength="80" t-model="state.form.config"/></label>
+                <label>1C version<input class="form-control" maxlength="40" t-model="state.form.version" placeholder="3.0.xx"/></label>
+                <label>Main system for accounting
+                    <select class="form-select" t-model="state.form.master">
+                        <option value="1c">1C</option>
+                        <option value="billo">Billo</option>
+                    </select></label>
+                <button type="button" class="btn btn-primary" t-att-disabled="state.busy" t-on-click="saveSettings">Save</button>
+            </div>
+            <div t-if="state.message" class="alert alert-success mt-3 mb-0" t-esc="state.message"/>
+            <div t-if="state.error" class="alert alert-danger mt-3 mb-0" role="alert" t-esc="state.error"/>
+        </section>
+        <div class="billo-grid billo-grid--4">
+            <BilloKpiCard t-foreach="kpis" t-as="k" t-key="k.key" label="k.label" value="k.value" hint="k.hint" icon="k.icon"/>
+        </div>
+        <section class="billo-table-wrap">
+            <h2 class="billo-card__title billo-accounting__table-title">Exchange history</h2>
+            <table class="billo-table billo-onec__history">
+                <thead><tr><th>Package</th><th>Period</th><th>Legal entity</th><th>Format</th><th>Rows</th><th>State</th><th/></tr></thead>
+                <tbody>
+                    <tr t-foreach="state.info?.packages or []" t-as="p" t-key="p.id">
+                        <td><b t-esc="p.name"/><div class="small text-muted" t-esc="p.external_id"/></td>
+                        <td t-esc="periodLabel(p.period)"/><td t-esc="p.company"/><td t-esc="p.fmt"/>
+                        <td><t t-esc="p.move_lines"/> · <t t-esc="money(p.debit)"/></td>
+                        <td><span t-att-class="p.state === 'imported' ? 'billo-accounting__ok' : (p.state === 'superseded' ? 'text-muted' : 'billo-accounting__todo')" t-esc="p.state_label"/></td>
+                        <td class="text-end billo-onec__actions">
+                            <a t-if="p.state !== 'superseded'" class="btn btn-link p-0" t-att-href="p.url">Download</a>
+                            <t t-if="p.state === 'prepared' or p.state === 'downloaded'">
+                                <input class="form-control form-control-sm" placeholder="Checked in 1C by…" maxlength="200" t-on-input="(ev) => this.onNote(p, ev)"/>
+                                <button type="button" class="btn btn-sm btn-light" t-att-disabled="state.busy" t-on-click="() => this.imported(p)">Imported</button>
+                            </t>
+                        </td>
+                    </tr>
+                    <tr t-if="!(state.info?.packages or []).length"><td colspan="7" class="billo-accounting__empty">No results found</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </t>
+</templates>

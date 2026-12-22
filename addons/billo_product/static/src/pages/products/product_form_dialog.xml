@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_product.ProductFormDialog">
+        <Dialog title="title" size="'lg'" contentClass="'billo-dialog'">
+            <div t-if="state.loading" class="text-center p-4">
+                <i class="fa fa-circle-o-notch fa-spin fa-2x text-muted" aria-hidden="true"/>
+            </div>
+            <form t-else="" class="billo-form" t-on-keydown="onKeydown" t-on-submit.prevent="save" novalidate="novalidate">
+                <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+
+                <!-- Step results -->
+                <div t-if="state.productStep === 'done'" class="billo-steps" aria-live="polite">
+                    <div class="billo-step billo-step--done">
+                        <i class="fa fa-check-circle" aria-hidden="true"/>
+                        <span t-if="isEdit">Product saved.</span>
+                        <span t-else="">Product saved: <b t-esc="state.product.display_name"/></span>
+                    </div>
+                    <div t-if="state.receiptStep === 'done'" class="billo-step billo-step--done">
+                        <i class="fa fa-check-circle" aria-hidden="true"/>
+                        <span>Received into the warehouse. <t t-esc="state.receiptMessage"/></span>
+                    </div>
+                    <div t-elif="state.receiptStep === 'error'" class="billo-step billo-step--error">
+                        <i class="fa fa-exclamation-circle" aria-hidden="true"/>
+                        <span>The product is saved, but the receipt failed: <t t-esc="state.receiptMessage"/></span>
+                    </div>
+                    <div t-elif="state.receiptStep === 'todo'" class="billo-step">
+                        <i class="fa fa-clock-o" aria-hidden="true"/>
+                        <span>Not received into the warehouse yet.</span>
+                    </div>
+                </div>
+
+                <fieldset t-att-disabled="state.productStep === 'done' or state.saving">
+                    <legend class="billo-form__legend">Product</legend>
+                    <div class="billo-form__grid">
+                        <label class="billo-field billo-field--wide">
+                            <span class="billo-field__label">Name <span class="text-danger" aria-hidden="true">*</span></span>
+                            <input t-ref="name" name="name" type="text" class="form-control" required="required"
+                                   maxlength="255" t-model="state.values.name"/>
+                        </label>
+                        <label class="billo-field">
+                            <span class="billo-field__label">Barcode</span>
+                            <input name="barcode" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+                                   class="form-control billo-num" maxlength="128" t-model="state.values.barcode"
+                                   placeholder="Scan or type"/>
+                        </label>
+                        <label class="billo-field">
+                            <span class="billo-field__label">Sale price</span>
+                            <div class="input-group">
+                                <input t-ref="price" name="list_price" type="number" min="0" step="any"
+                                       class="form-control billo-num" t-model="state.values.list_price"/>
+                                <span class="input-group-text" t-esc="options.currency.symbol"/>
+                            </div>
+                        </label>
+                        <label class="billo-field">
+                            <span class="billo-field__label">Category</span>
+                            <div class="billo-field__inline-add">
+                                <select name="categ_id" class="form-select" t-model="state.values.categ_id">
+                                    <option value="">—</option>
+                                    <option t-foreach="options.categories" t-as="categ" t-key="categ.id"
+                                            t-att-value="categ.id" t-esc="categ.name"/>
+                                </select>
+                                <button t-if="options.can_edit_categories" type="button" class="btn billo-btn-icon"
+                                        title="New category" aria-label="New category" t-on-click.prevent="addCategory">
+                                    <i class="fa fa-plus" aria-hidden="true"/>
+                                </button>
+                            </div>
+                        </label>
+                        <label class="billo-field">
+                            <span class="billo-field__label">Unit of measure</span>
+                            <select name="uom_id" class="form-select" t-model="state.values.uom_id">
+                                <option t-foreach="options.uoms" t-as="uom" t-key="uom.id"
+                                        t-att-value="uom.id" t-esc="uom.name"/>
+                            </select>
+                        </label>
+                        <label t-if="options.can_see_cost" class="billo-field">
+                            <span class="billo-field__label">Cost</span>
+                            <div class="input-group">
+                                <input name="standard_price" type="number" min="0" step="any"
+                                       class="form-control billo-num" t-model="state.values.standard_price"/>
+                                <span class="input-group-text" t-esc="options.currency.symbol"/>
+                            </div>
+                        </label>
+                        <label class="billo-field">
+                            <span class="billo-field__label">MXIK (IKPU) code</span>
+                            <input name="billo_mxik_code" type="text" class="form-control billo-num" maxlength="64"
+                                   t-model="state.values.billo_mxik_code"/>
+                        </label>
+                        <label class="billo-field">
+                            <span class="billo-field__label">Package code</span>
+                            <input name="billo_package_code" type="text" class="form-control billo-num" maxlength="64"
+                                   t-model="state.values.billo_package_code"/>
+                        </label>
+                        <label class="billo-field">
+                            <span class="billo-field__label">Internal reference</span>
+                            <input name="default_code" type="text" class="form-control" maxlength="64"
+                                   t-model="state.values.default_code"/>
+                        </label>
+                        <label class="billo-field billo-field--check">
+                            <input name="is_storable" type="checkbox" class="form-check-input"
+                                   t-model="state.values.is_storable"/>
+                            <span>Track stock quantity</span>
+                        </label>
+                        <label t-if="state.values.is_storable" class="billo-field billo-field--check">
+                            <input name="track_lots" type="checkbox" class="form-check-input"
+                                   t-model="state.values.track_lots"/>
+                            <span>Lots and expiry dates</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset t-if="canReceive" class="billo-form__receipt"
+                          t-att-disabled="state.receiptStep === 'done' or state.saving or !state.values.is_storable or state.values.track_lots">
+                    <legend class="billo-form__legend">Receive into a warehouse <small class="text-muted fw-normal">(optional)</small></legend>
+                    <p t-if="state.values.track_lots" class="small text-warning mb-2">A product with lots is received in the Warehouse section: the lot and expiry date are entered there.</p>
+                    <p class="small text-muted mb-2">Creates and validates a receipt document. For the opening balance of an existing stock use the inventory count in the Warehouse section instead.</p>
+                    <div class="billo-form__grid">
+                        <label class="billo-field">
+                            <span class="billo-field__label">Warehouse</span>
+                            <select name="warehouse_id" class="form-select" t-model="state.receipt.warehouse_id">
+                                <option t-foreach="billo.warehouses" t-as="wh" t-key="wh.id"
+                                        t-att-value="wh.id" t-esc="wh.name"/>
+                            </select>
+                        </label>
+                        <label class="billo-field">
+                            <span class="billo-field__label">Quantity</span>
+                            <input name="receipt_qty" type="number" min="0" step="any" class="form-control billo-num"
+                                   t-model="state.receipt.qty"/>
+                        </label>
+                    </div>
+                </fieldset>
+            </form>
+            <t t-set-slot="footer">
+                <t t-if="finished">
+                    <button type="button" class="btn btn-primary billo-btn" t-on-click="() => props.close()">Done</button>
+                </t>
+                <t t-else="">
+                    <button type="button" class="btn btn-primary billo-btn" t-att-disabled="state.saving or state.loading"
+                            t-on-click="save">
+                        <i t-if="state.saving" class="fa fa-circle-o-notch fa-spin me-1" aria-hidden="true"/>
+                        <t t-if="state.productStep === 'done'">Retry receipt</t>
+                        <t t-elif="wantsReceipt">Save and receive</t>
+                        <t t-else="">Save</t>
+                    </button>
+                    <button type="button" class="btn btn-secondary billo-btn" t-att-disabled="state.saving"
+                            t-on-click="() => props.close()">
+                        <t t-if="state.productStep === 'done'">Close</t>
+                        <t t-else="">Cancel</t>
+                    </button>
+                </t>
+            </t>
+        </Dialog>
+    </t>
+</templates>

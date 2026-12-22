@@ -1,0 +1,586 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_telegram
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 09:21+0000\n"
+"PO-Revision-Date: 2026-12-22 09:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "%s message(s) not sent"
+msgstr "Не отправлено сообщений: %s"
+
+#. module: billo_telegram
+#: model:ir.model.constraint,message:billo_telegram.constraint_billo_telegram_bot_company_unique
+msgid "A branch has one Telegram bot."
+msgstr "У филиала один Telegram-бот."
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_bot__active
+msgid "Active"
+msgstr "Активно"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Add the bot to the group, then write the group number (or @channel)."
+msgstr "Добавьте бота в группу и укажите номер группы (или @канал)."
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "Amount"
+msgstr "Сумма"
+
+#. module: billo_telegram
+#: model:ir.model.fields,help:billo_telegram.field_billo_telegram_message__possible_duplicate
+msgid "An answer was lost: Telegram may show it twice."
+msgstr "Ответ потерян: Telegram может показать сообщение дважды."
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_message__attempts
+msgid "Attempts"
+msgstr "Попытки"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Back"
+msgstr "Назад"
+
+#. module: billo_telegram
+#: model:ir.model,name:billo_telegram.model_billo_telegram_bot
+msgid "Billo Telegram bot of a company"
+msgstr "Telegram-бот компании Billo"
+
+#. module: billo_telegram
+#: model:ir.model,name:billo_telegram.model_billo_telegram_message
+msgid "Billo Telegram message"
+msgstr "Сообщение Telegram Billo"
+
+#. module: billo_telegram
+#: model:ir.model,name:billo_telegram.model_billo_telegram_settings
+msgid "Billo Telegram settings API"
+msgstr "API настроек Telegram Billo"
+
+#. module: billo_telegram
+#: model:ir.actions.server,name:billo_telegram.ir_cron_telegram_queue_ir_actions_server
+msgid "Billo Telegram: send queued messages"
+msgstr "Telegram Billo: отправка сообщений из очереди"
+
+#. module: billo_telegram
+#: model:ir.model,name:billo_telegram.model_billo_integrations
+msgid "Billo integrations"
+msgstr "Интеграции Billo"
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "Bonus"
+msgstr "Бонус"
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_message__bot_id
+msgid "Bot"
+msgstr "Бот"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Bot token"
+msgstr "Токен бота"
+
+#. module: billo_telegram
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Branch"
+msgstr "Филиал"
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "Card"
+msgstr "Карта"
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "Cash"
+msgstr "Наличные"
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "Cash desk"
+msgstr "Касса"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_bot__chat_id
+msgid "Chat"
+msgstr "Чат"
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_bot__chat_title
+msgid "Chat Title"
+msgstr "Название чата"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Chat:"
+msgstr "Чат:"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Check the chat"
+msgstr "Проверить чат"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Close"
+msgstr "Закрыть"
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_bot__company_id
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_message__company_id
+msgid "Company"
+msgstr "Компания"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Connect"
+msgstr "Подключить"
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "Connected: %s"
+msgstr "Подключено: %s"
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_bot__create_uid
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_message__create_uid
+msgid "Created by"
+msgstr "Создал"
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_bot__create_date
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_message__create_date
+msgid "Created on"
+msgstr "Дата создания"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Disconnect"
+msgstr "Отключить"
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_integrations__display_name
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_bot__display_name
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_message__display_name
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_settings__display_name
+#: model:ir.model.fields,field_description:billo_telegram.field_pos_order__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Edit"
+msgstr "Изменить"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_message__error
+msgid "Error"
+msgstr "Ошибка"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid ""
+"From @BotFather. Kept on the server only; leave empty to keep the current "
+"one."
+msgstr "Выдаётся @BotFather. Хранится только на сервере; оставьте пустым, чтобы сохранить текущий."
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_integrations__id
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_bot__id
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_message__id
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_settings__id
+#: model:ir.model.fields,field_description:billo_telegram.field_pos_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_message__key
+msgid "Key"
+msgstr "Ключ"
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_message__kind
+msgid "Kind"
+msgstr "Тип"
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_bot__lang
+msgid "Lang"
+msgstr "Язык"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Language"
+msgstr "Язык"
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_bot__last_error
+msgid "Last Error"
+msgstr "Последняя ошибка"
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_bot__last_ok
+msgid "Last Ok"
+msgstr "Последний успех"
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_bot__write_uid
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_message__write_uid
+msgid "Last Updated by"
+msgstr "Последнее изменение"
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_bot__write_date
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_message__write_date
+msgid "Last Updated on"
+msgstr "Дата последнего изменения"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Last error:"
+msgstr "Последняя ошибка:"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Loading…"
+msgstr "Загрузка…"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "May be a duplicate"
+msgstr "Возможен дубль"
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "Message not found."
+msgstr "Сообщение не найдено."
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Messages not sent"
+msgstr "Неотправленные сообщения"
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "New sale"
+msgstr "Новая продажа"
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_message__next_try
+msgid "Next Try"
+msgstr "Следующая попытка"
+
+#. module: billo_telegram
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Not connected"
+msgstr "Не подключено"
+
+#. module: billo_telegram
+#: model:ir.model.fields.selection,name:billo_telegram.selection__billo_telegram_message__state__failed
+msgid "Not sent"
+msgstr "Не отправлено"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Not sent:"
+msgstr "Не отправлено:"
+
+#. module: billo_telegram
+#: model:ir.model.fields.selection,name:billo_telegram.selection__billo_telegram_message__state__blocked
+msgid "Not sent: test database"
+msgstr "Не отправлено: тестовая база"
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "Only an unsent message can be sent again."
+msgstr "Повторно отправить можно только неотправленное сообщение."
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_message__order_id
+msgid "Order"
+msgstr "Заказ"
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "Order and sales notifications for the company."
+msgstr "Уведомления о заказах и продажах для компании."
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_telegram.selection__billo_telegram_bot__lang__uz_uz
+msgid "O‘zbekcha"
+msgstr "O‘zbekcha"
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "Payment"
+msgstr "Оплата"
+
+#. module: billo_telegram
+#: model:ir.model,name:billo_telegram.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "Заказы кассы"
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_message__possible_duplicate
+msgid "Possible Duplicate"
+msgstr "Возможен дубль"
+
+#. module: billo_telegram
+#: model:ir.model.fields.selection,name:billo_telegram.selection__billo_telegram_message__state__queued
+msgid "Queued"
+msgstr "В очереди"
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "Queued messages cannot be changed."
+msgstr "Сообщения в очереди нельзя изменять."
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+#: model:ir.model.fields.selection,name:billo_telegram.selection__billo_telegram_message__kind__refund
+msgid "Return"
+msgstr "Возврат"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_bot__notify_refunds
+msgid "Returns"
+msgstr "Возвраты"
+
+#. module: billo_telegram
+#: model:ir.model.fields.selection,name:billo_telegram.selection__billo_telegram_message__kind__sale
+msgid "Sale"
+msgstr "Продажа"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_bot__notify_sales
+msgid "Sales"
+msgstr "Продажи"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Save"
+msgstr "Сохранить"
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "Save the bot token and the chat first."
+msgstr "Сначала сохраните токен бота и чат."
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Send a test message"
+msgstr "Отправить тестовое сообщение"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Send again"
+msgstr "Отправить снова"
+
+#. module: billo_telegram
+#: model:ir.model.fields.selection,name:billo_telegram.selection__billo_telegram_message__state__sending
+msgid "Sending"
+msgstr "Отправляется"
+
+#. module: billo_telegram
+#: model:ir.model.fields.selection,name:billo_telegram.selection__billo_telegram_message__state__sent
+msgid "Sent"
+msgstr "Отправлено"
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_message__sent_at
+msgid "Sent At"
+msgstr "Время отправки"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Sent:"
+msgstr "Отправлено:"
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_message__state
+msgid "State"
+msgstr "Статус"
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_message__telegram_message_id
+msgid "Telegram Message"
+msgstr "Сообщение Telegram"
+
+#. module: billo_telegram
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Telegram bot"
+msgstr "Telegram-бот"
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "Telegram: %s"
+msgstr "Telegram: %s"
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "Test database: messages are kept in the queue, not sent."
+msgstr "Тестовая база: сообщения остаются в очереди и не отправляются."
+
+#. module: billo_telegram
+#: model:ir.model.fields.selection,name:billo_telegram.selection__billo_telegram_message__kind__test
+msgid "Test message"
+msgstr "Тестовое сообщение"
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_message__text
+msgid "Text"
+msgstr "Текст"
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "The chat is a number (for a group: -100…) or @channel_name."
+msgstr "Чат — это номер (для группы: -100…) или @имя_канала."
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid ""
+"The message has the branch, cash desk, order, time, amount and payment "
+"types. The phone of the customer is never sent."
+msgstr "В сообщении филиал, касса, заказ, время, сумма и способы оплаты. Телефон клиента никогда не отправляется."
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "This branch is not available."
+msgstr "Этот филиал недоступен."
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid ""
+"This is a test database: messages stay in the queue and are not sent to "
+"Telegram."
+msgstr "Это тестовая база: сообщения остаются в очереди и не отправляются в Telegram."
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "This is a test database: nothing is sent to Telegram."
+msgstr "Это тестовая база: в Telegram ничего не отправляется."
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "This is not a bot token (it looks like 123456789:AA…)."
+msgstr "Это не токен бота (он выглядит как 123456789:AA…)."
+
+#. module: billo_telegram
+#: model:ir.model.constraint,message:billo_telegram.constraint_billo_telegram_message_key_unique
+msgid "This message is already queued."
+msgstr "Это сообщение уже в очереди."
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "Time"
+msgstr "Время"
+
+#. module: billo_telegram
+#: model:ir.model.fields,field_description:billo_telegram.field_billo_telegram_bot__token
+msgid "Token"
+msgstr "Токен"
+
+#. module: billo_telegram
+#: model:ir.model.fields.selection,name:billo_telegram.selection__billo_telegram_message__state__retry
+msgid "Waiting for a retry"
+msgstr "Ожидает повтора"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+msgid "Waiting:"
+msgstr "Ожидают:"
+
+#. module: billo_telegram
+#. odoo-javascript
+#: code:addons/billo_telegram/static/src/integrations/telegram_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_telegram.selection__billo_telegram_bot__lang__ru_ru
+msgid "Русский"
+msgstr "Русский"
+
+#. module: billo_telegram
+#. odoo-python
+#: code:addons/billo_telegram/models/telegram.py:0
+msgid "✅ Billo: test message of %s"
+msgstr "✅ Billo: тестовое сообщение для %s"

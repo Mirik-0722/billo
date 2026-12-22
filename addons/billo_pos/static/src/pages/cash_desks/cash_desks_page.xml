@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_pos.CashDesksPage">
+        <div class="billo-page billo-cash-desks">
+            <BilloState t-if="state.status === 'loading'" type="'loading'"/>
+            <BilloState t-elif="state.status !== 'ready'" type="state.status" message="state.error" onRetry.bind="load"/>
+            <t t-else="">
+                <BilloPageHeader title.translate="Cash desks"
+                                 subtitle.translate="Cash desks of the branches: cashiers sell here with cash or card.">
+                    <t t-set-slot="actions">
+                        <button type="button" class="btn btn-light billo-btn" t-att-class="{ active: state.archived }"
+                                t-att-aria-pressed="state.archived ? 'true' : 'false'" t-on-click="toggleArchived">
+                            <i class="fa fa-archive me-1" aria-hidden="true"/>Archived
+                        </button>
+                        <button type="button" class="btn btn-primary billo-btn" t-on-click="() => this.edit()">
+                            <BilloIcon name="'plus'" size="17"/>Add cash desk
+                        </button>
+                    </t>
+                </BilloPageHeader>
+                <div class="billo-cash-desks__device" t-att-class="{ 'billo-cash-desks__device--off': !state.data.this_computer }">
+                    <span class="billo-cash-desks__device-icon"><BilloIcon name="'pos'" size="20"/></span>
+                    <div t-if="state.data.this_computer">
+                        <div class="fw-semibold">This computer: <t t-esc="state.data.this_computer.name"/> · <t t-esc="state.data.this_computer.company"/></div>
+                        <div class="small text-muted">Cashiers sign in here with their PIN (sign-in page → “Sign in with PIN”).</div>
+                    </div>
+                    <div t-else="">
+                        <div class="fw-semibold">This computer is not a cash desk yet</div>
+                        <div class="small text-muted">Press “Connect this computer” on the row of a cash desk: then cashiers sign in here with their PIN.</div>
+                    </div>
+                </div>
+                <section class="billo-card billo-cash-desks__card">
+                    <BilloState t-if="!state.data.desks.length" type="'empty'" title.translate="No cash desks yet"
+                                message.translate="Add the first cash desk of a branch at the computer where it will be: this computer is connected to it, and cashiers sign in there with their PIN."/>
+                    <div t-else="" class="billo-cash-desks__wrap">
+                        <table class="billo-table">
+                            <thead>
+                                <tr>
+                                    <th>Cash desk</th><th>Branch</th><th>Warehouse</th><th>Payment</th>
+                                    <th>Cashiers</th><th>Shift</th><th/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="state.data.desks" t-as="desk" t-key="desk.id"
+                                    t-att-class="{ 'billo-table__row--muted': !desk.active }">
+                                    <td class="fw-semibold">
+                                        <t t-esc="desk.name"/>
+                                        <div t-if="desk.this_computer" class="mt-1">
+                                            <span class="billo-status billo-status--success billo-cash-desks__here">
+                                                <i class="fa fa-desktop me-1" aria-hidden="true"/>This computer
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td t-esc="desk.company"/>
+                                    <td t-esc="desk.warehouse or '—'"/>
+                                    <td t-esc="desk.payment_methods.join(', ') or '—'"/>
+                                    <td class="billo-cash-desks__cashiers" t-att-title="desk.cashiers.join(', ')">
+                                        <div t-if="desk.cashiers.length" class="billo-cash-desks__names">
+                                            <span class="billo-cash-desks__first" t-esc="desk.cashiers[0]"/>
+                                            <span t-if="desk.cashiers.length > 1" class="billo-cash-desks__more" t-esc="moreLabel(desk.cashiers.length - 1)"/>
+                                        </div>
+                                        <t t-else="">—</t>
+                                    </td>
+                                    <td>
+                                        <span t-if="desk.open" class="billo-status billo-status--success">
+                                            Open<t t-if="desk.session_user"> · <t t-esc="desk.session_user"/></t>
+                                        </span>
+                                        <span t-elif="!desk.active" class="billo-status billo-status--danger">Archived</span>
+                                        <span t-else="" class="text-muted">Closed</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <div class="d-inline-flex gap-1">
+                                            <button t-if="desk.active and !desk.this_computer" type="button"
+                                                    class="btn btn-light billo-btn billo-cash-desks__connect" t-on-click="() => this.connect(desk)">
+                                                <BilloIcon name="'pos'" size="17"/>Connect this computer
+                                            </button>
+                                            <button t-if="desk.active" type="button" class="btn billo-btn-icon" title="Edit" aria-label="Edit"
+                                                    t-on-click="() => this.edit(desk)">
+                                                <BilloIcon name="'edit'" size="17"/>
+                                            </button>
+                                            <button t-if="desk.active" type="button" class="btn billo-btn-icon" title="Archive"
+                                                    aria-label="Archive" t-on-click="() => this.toggleActive(desk)">
+                                                <i class="fa fa-archive" aria-hidden="true"/>
+                                            </button>
+                                            <button t-else="" type="button" class="btn billo-btn-icon" title="Restore"
+                                                    aria-label="Restore" t-on-click="() => this.toggleActive(desk)">
+                                                <i class="fa fa-undo" aria-hidden="true"/>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="billo_pos.CashDeskDialog">
+        <Dialog title="title" size="'md'" contentClass="'billo-dialog billo-cash-desk-dialog'">
+            <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+            <form class="billo-profile__form" t-on-submit.prevent="save">
+                <label class="form-label" for="billo_desk_name">Name</label>
+                <input id="billo_desk_name" class="form-control" t-model="state.name" maxlength="60" required="1"
+                       placeholder="Kassa 01" autofocus="1"/>
+                <label class="form-label" for="billo_desk_company">Branch</label>
+                <select id="billo_desk_company" class="form-select" t-on-change="onCompany" t-att-disabled="props.desk ? 'disabled' : None">
+                    <option t-foreach="props.data.companies" t-as="c" t-key="c.id" t-att-value="c.id"
+                            t-att-selected="isCompany(c.id)" t-esc="c.name"/>
+                </select>
+                <label class="form-label" for="billo_desk_warehouse">Warehouse</label>
+                <select id="billo_desk_warehouse" class="form-select" t-on-change="onWarehouse">
+                    <option t-if="!warehouses.length" value="">A new warehouse will be created</option>
+                    <option t-foreach="warehouses" t-as="w" t-key="w.id" t-att-value="w.id"
+                            t-att-selected="isWarehouse(w.id)" t-esc="w.name"/>
+                </select>
+                <label class="form-label" for="billo_desk_discount">Maximum discount of a cashier, %</label>
+                <input id="billo_desk_discount" type="number" min="0" max="100" step="1" class="form-control"
+                       t-model.number="state.maxDiscount"/>
+                <div t-if="!props.desk" class="form-check mt-3">
+                    <input id="billo_desk_connect" type="checkbox" class="form-check-input" t-model="state.connect"/>
+                    <label class="form-check-label" for="billo_desk_connect">Connect this computer to this cash desk (cashiers sign in here with their PIN)</label>
+                </div>
+                <p t-if="!props.desk" class="small text-muted mb-0">Cash and card payment methods are added automatically.</p>
+                <button type="submit" class="d-none" aria-hidden="true" tabindex="-1"/>
+            </form>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-light billo-btn" t-on-click="props.close">Cancel</button>
+                <button type="button" class="btn btn-primary billo-btn ms-auto" t-att-disabled="state.busy" t-on-click="save">
+                    <i t-if="state.busy" class="fa fa-circle-o-notch fa-spin" aria-hidden="true"/> Save
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

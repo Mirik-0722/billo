@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_billo_home" model="ir.actions.client">
+        <field name="name">Billo</field>
+        <field name="tag">billo.app</field>
+        <field name="path">billo</field>
+        <field name="params" eval="{'page': 'home'}"/>
+    </record>
+
+    <menuitem id="menu_billo_root"
+              name="Billo"
+              sequence="1"
+              web_icon="billo_web,static/description/icon.png"
+              groups="billo_core.group_billo_user"
+              action="action_billo_home"/>
+
+    <menuitem id="menu_billo_home"
+              name="Overview"
+              parent="menu_billo_root"
+              sequence="1"
+              action="action_billo_home"/>
+</odoo>
