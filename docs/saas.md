@@ -54,6 +54,7 @@ Firmalarni terminal o‘rniga brauzerdan boshqarish: `admin.<domen>` → **Firma
 | Zaxira, Yangilash, Hammasini yangilash | `tenant.sh backup` / `update` (yangilashdan oldin zaxira) |
 | Arxivlash | Zaxira + doimiy blok. Baza **o‘chirilmaydi**; panelda o‘chirish amali yo‘q |
 | Sinxronlash | Serverda skript bilan yaratilgan firmalarni ro‘yxatga qo‘shadi |
+| Mavjud bazani qo‘shish | Panelda yo‘q, serverda: `scripts/saas/tenant.sh import <kod> <manba-baza>`, keyin **Sinxronlash**. Manba baza faqat o‘qiladi, firma uning **nusxasini** oladi (foydalanuvchilar, parollar va PIN’lar manbadagidek). `--live` bo‘lmasa nusxa tashqariga hech narsa yubormaydi (pochta, Telegram, fiskal, terminal o‘chiq) |
 | Tarix | Firma bo‘yicha barcha amallar: kim, qachon, natija |
 
 To‘lov muddati o‘tgan firma ro‘yxatda belgilanadi, lekin **o‘zi bloklanmaydi**: bloklash operator qarori.

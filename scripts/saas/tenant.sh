@@ -8,6 +8,10 @@
 #   scripts/saas/tenant.sh backup  <code>                 pg_dump + filestore into backups/tenants/<code>/<time>/
 #   scripts/saas/tenant.sh restore <code> <backup-dir> --yes
 #                                                          the current database is kept as tenant_<code>_pre_<time>
+#   scripts/saas/tenant.sh import  <code> <source-db> [--live]
+#                                                          an existing Billo database becomes tenant <code>: a COPY,
+#                                                          the source is only read. Without --live the copy cannot
+#                                                          send anything outside (mail, Telegram, fiscal, terminals off)
 #   scripts/saas/tenant.sh update  <code>|--all [modules]  update the Billo modules database by database
 #   scripts/saas/tenant.sh list
 #
@@ -134,6 +138,50 @@ cmd_restore() {
     echo "tenant $code restored from $dir"
 }
 
+cmd_import() {
+    local code="$1" src="$2" mode="${3:-}"; code_ok "$code"
+    [[ "$src" =~ ^[a-z][a-z0-9_]{1,62}$ ]] || die "source database name"
+    [[ -z "$mode" || "$mode" == "--live" ]] || die "import <code> <source-db> [--live]"
+    db_exists "$src" || die "no database $src"
+    local db; db="$(db_of "$code")"
+    db_exists "$db" && die "$db already exists"
+    local dir; dir="backups/tenants/$code/import-$(date +%Y%m%d-%H%M%S)"
+    mkdir -p "$dir" && chmod 700 "$dir"
+    echo "copying $src to $db (the source is only read)…"
+    # a dump file first: a broken dump never becomes a half-filled tenant
+    (umask 077; docker compose exec -T "$PG_SERVICE" sh -c 'pg_dump -U "$POSTGRES_USER" -Fc "$1"' _ "$src" > "$dir/$src.dump")
+    [[ -s "$dir/$src.dump" ]] || die "empty dump of $src"
+    psql_db postgres "CREATE DATABASE \"$db\" OWNER odoo;" >/dev/null
+    docker compose exec -T "$PG_SERVICE" sh -c 'pg_restore -U "$POSTGRES_USER" --no-owner --role=odoo -d "$1"' _ "$db" < "$dir/$src.dump"
+    odoo_files 'cd /var/lib/odoo/filestore 2>/dev/null && [ -d "$1" ] && [ ! -e "$2" ] && cp -a "$1" "$2" || true' "$src" "$db"
+    local url; url="$(url_of "$code")"
+    # the copy is a database of its own: new identity, its own address
+    psql_db "$db" "UPDATE ir_config_parameter SET value = gen_random_uuid()::text, write_date = now()
+                    WHERE key IN ('database.uuid', 'database.secret');
+                   INSERT INTO ir_config_parameter (key, value, create_date, write_date)
+                   VALUES ('web.base.url', '$url', now(), now()), ('web.base.url.freeze', 'True', now(), now())
+                   ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, write_date = now();" >/dev/null
+    if [[ "$mode" != "--live" ]]; then
+        local off
+        off="$(cat <<'SQL'
+DO $do$ DECLARE t text; BEGIN
+  FOREACH t IN ARRAY ARRAY['ir_mail_server','fetchmail_server','billo_telegram_bot','billo_fiscal_config','billo_terminal'] LOOP
+    IF to_regclass(t) IS NOT NULL THEN EXECUTE format('UPDATE %I SET active = false WHERE active', t); END IF;
+  END LOOP;
+END $do$;
+SQL
+)"
+        psql_db "$db" "$off" >/dev/null
+    fi
+    echo "adding the SaaS module…"
+    odoo_run "$db" -i billo_saas --stop-after-init --no-http > "$dir/install.log" 2>&1 || die "billo_saas did not install: $dir/install.log"
+    psql_db "$db" "INSERT INTO ir_config_parameter (key, value, create_date, write_date)
+                   VALUES ('billo_saas.tenant', '$code', now(), now())
+                   ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, write_date = now();" >/dev/null
+    set_state "$code" active >/dev/null
+    echo "tenant $code imported from $src: $url — users, passwords and PINs are those of $src"
+}
+
 cmd_update() {
     local target="$1" mods="${2:-$MODULES}"
     local dbs
@@ -168,6 +216,7 @@ case "${1:-}" in
              echo "backup: $dir — remove the DNS name / proxy route of $2; the database is NOT deleted" ;;
     backup) [[ $# -eq 2 ]] || die "backup <code>"; cmd_backup "$2" ;;
     restore) [[ $# -ge 3 ]] || die "restore <code> <backup-dir> --yes"; cmd_restore "$2" "$3" "${4:-}" ;;
+    import) [[ $# -ge 3 ]] || die "import <code> <source-db> [--live]"; cmd_import "$2" "$3" "${4:-}" ;;
     update) [[ $# -ge 2 ]] || die "update <code>|--all [modules]"; cmd_update "$2" "${3:-}" ;;
     list) cmd_list ;;
     *) sed -n '2,20p' "$0"; exit 1 ;;
