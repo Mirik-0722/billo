@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_platform.TenantsPage">
+        <div class="billo-page billo-firms">
+            <BilloState t-if="state.status === 'loading'" type="'loading'"/>
+            <BilloState t-elif="state.status !== 'ready'" type="state.status" message="state.error" onRetry.bind="load"/>
+            <t t-else="">
+                <BilloPageHeader title.translate="Firms"
+                                 subtitle.translate="Billo customers: every firm works at its own subdomain with its own data.">
+                    <t t-set-slot="actions">
+                        <button type="button" class="btn btn-light billo-btn" t-on-click="sync"
+                                title="Find the firms that exist on the server">
+                            <BilloIcon name="'refresh'" size="17"/>Synchronise
+                        </button>
+                        <button type="button" class="btn btn-light billo-btn" t-on-click="updateAll">
+                            <BilloIcon name="'download'" size="17"/>Update all
+                        </button>
+                        <button type="button" class="btn btn-primary billo-btn billo-firms__new" t-on-click="() => this.edit()">
+                            <BilloIcon name="'plus'" size="17"/>New firm
+                        </button>
+                    </t>
+                </BilloPageHeader>
+
+                <div t-if="!state.data.worker_online" class="billo-firms__worker" role="status">
+                    <i class="fa fa-exclamation-triangle" aria-hidden="true"/>
+                    <div>
+                        <div class="fw-semibold">The server worker is not running</div>
+                        <div class="small"><span>Actions wait in the queue until it starts. Start it on the server:</span> <code t-esc="'scripts/saas/worker.py'"/></div>
+                    </div>
+                </div>
+
+                <div class="billo-grid billo-grid--4">
+                    <BilloKpiCard t-foreach="kpis" t-as="kpi" t-key="kpi.key" label="kpi.label" value="kpi.value"
+                                  hint="kpi.hint" icon="kpi.icon" onClick="() => this.setFilter(kpi.key)"/>
+                </div>
+
+                <section class="billo-panel billo-firms__panel" aria-label="Firms">
+                    <div class="billo-tabs billo-panel__tabs" role="tablist">
+                        <button t-foreach="filters" t-as="f" t-key="f.key" type="button" role="tab"
+                                class="billo-tabs__tab" t-att-class="{ 'billo-tabs__tab--active': state.filter === f.key }"
+                                t-att-aria-selected="state.filter === f.key ? 'true' : 'false'"
+                                t-on-click="() => this.setFilter(f.key)" t-esc="f.label"/>
+                    </div>
+                    <div class="billo-toolbar billo-panel__toolbar">
+                        <BilloSearch placeholder.translate="Firm, subdomain or contact..." onSearch.bind="onSearch" delay="150"/>
+                    </div>
+                    <t t-set="rows" t-value="tenants"/>
+                    <BilloState t-if="!state.data.tenants.length" type="'empty'" title.translate="No firms yet"
+                                message.translate="Press “New firm”: choose its subdomain and the administrator's email. The firm gets its own empty database."/>
+                    <BilloState t-elif="!rows.length" type="'empty'" compact="true" title.translate="Nothing found"/>
+                    <div t-else="" class="billo-firms__wrap">
+                        <table class="billo-table">
+                            <thead>
+                                <tr>
+                                    <th>Firm</th><th>Address</th><th>Plan</th><th>Paid until</th><th>State</th><th>Backup</th><th/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="rows" t-as="t" t-key="t.id" t-att-data-code="t.code"
+                                    t-att-class="{ 'billo-table__row--muted': t.state === 'archived' }">
+                                    <td>
+                                        <div class="fw-semibold" t-esc="t.name"/>
+                                        <div class="billo-firms__sub">
+                                            <t t-esc="t.contact or t.admin_email"/><t t-if="t.phone"> · <t t-esc="t.phone"/></t>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <a t-if="t.state === 'active'" t-att-href="t.url" target="_blank" rel="noopener"
+                                           class="billo-firms__url" t-esc="host(t)"/>
+                                        <span t-else="" class="billo-firms__url billo-firms__url--off" t-esc="host(t)"/>
+                                    </td>
+                                    <td>
+                                        <div t-esc="planLabel(t)"/>
+                                        <div t-if="t.price" class="billo-firms__sub billo-num"><t t-esc="money(t.price)"/> / month</div>
+                                    </td>
+                                    <td>
+                                        <span t-if="t.paid_until" t-att-class="{ 'billo-status billo-status--danger': t.overdue }">
+                                            <t t-esc="formatDate(t.paid_until)"/>
+                                        </span>
+                                        <span t-else="" class="text-muted">—</span>
+                                        <div t-if="t.overdue" class="billo-firms__sub billo-firms__sub--danger">overdue</div>
+                                    </td>
+                                    <td>
+                                        <span class="billo-status" t-att-class="stateClass(t)" t-esc="stateLabel(t)"/>
+                                        <div t-if="t.busy" class="billo-firms__job">
+                                            <i class="fa fa-circle-o-notch fa-spin" aria-hidden="true"/> <t t-esc="jobText(t)"/>
+                                        </div>
+                                        <div t-elif="t.job and t.job.state === 'failed'" class="billo-firms__job billo-firms__job--failed" t-esc="jobText(t)"/>
+                                        <div t-elif="t.state === 'blocked' and t.block_reason" class="billo-firms__sub" t-esc="t.block_reason"/>
+                                    </td>
+                                    <td>
+                                        <span t-if="t.last_backup" t-esc="formatDate(t.last_backup)"/>
+                                        <span t-else="" class="text-muted">—</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <div class="d-inline-flex gap-1 billo-firms__actions">
+                                            <button t-if="t.has_password" type="button" class="btn btn-light billo-btn billo-firms__access"
+                                                    t-on-click="() => this.credentials(t)">
+                                                <i class="fa fa-key me-1" aria-hidden="true"/>Access
+                                            </button>
+                                            <button t-if="t.state === 'failed' and !t.busy" type="button" class="btn btn-light billo-btn"
+                                                    t-on-click="() => this.retry(t)">
+                                                <BilloIcon name="'refresh'" size="17"/>Try again
+                                            </button>
+                                            <button t-if="t.state === 'active'" type="button" class="btn billo-btn-icon" t-att-disabled="t.busy"
+                                                    title="Block" aria-label="Block" t-on-click="() => this.block(t)">
+                                                <i class="fa fa-lock" aria-hidden="true"/>
+                                            </button>
+                                            <button t-if="t.state === 'blocked' or t.state === 'archived'" type="button" class="btn billo-btn-icon"
+                                                    t-att-disabled="t.busy" title="Unblock" aria-label="Unblock" t-on-click="() => this.unblock(t)">
+                                                <i class="fa fa-unlock" aria-hidden="true"/>
+                                            </button>
+                                            <button t-if="t.state === 'active' or t.state === 'blocked' or t.state === 'archived'" type="button"
+                                                    class="btn billo-btn-icon" t-att-disabled="t.busy" title="Back up now" aria-label="Back up now"
+                                                    t-on-click="() => this.backup(t)">
+                                                <i class="fa fa-database" aria-hidden="true"/>
+                                            </button>
+                                            <button t-if="t.state === 'active' or t.state === 'blocked'" type="button" class="btn billo-btn-icon"
+                                                    t-att-disabled="t.busy" title="Update" aria-label="Update" t-on-click="() => this.update(t)">
+                                                <BilloIcon name="'download'" size="17"/>
+                                            </button>
+                                            <button type="button" class="btn billo-btn-icon" title="Edit" aria-label="Edit"
+                                                    t-on-click="() => this.edit(t)">
+                                                <BilloIcon name="'edit'" size="17"/>
+                                            </button>
+                                            <button type="button" class="btn billo-btn-icon" title="History" aria-label="History"
+                                                    t-on-click="() => this.history(t)">
+                                                <i class="fa fa-history" aria-hidden="true"/>
+                                            </button>
+                                            <button t-if="t.state === 'active' or t.state === 'blocked'" type="button" class="btn billo-btn-icon"
+                                                    t-att-disabled="t.busy" title="Archive" aria-label="Archive" t-on-click="() => this.archive(t)">
+                                                <i class="fa fa-archive" aria-hidden="true"/>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="billo_platform.TenantDialog">
+        <Dialog title="title" size="'md'" contentClass="'billo-dialog billo-firm-dialog'">
+            <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+            <form class="billo-profile__form" t-on-submit.prevent="save">
+                <label class="form-label" for="billo_firm_name">Firm name</label>
+                <input id="billo_firm_name" class="form-control" t-att-value="state.name" t-on-input="onName" maxlength="80"
+                       required="1" t-att-placeholder="'Baby Shop'" autofocus="1"/>
+
+                <label class="form-label" for="billo_firm_code">Subdomain</label>
+                <input id="billo_firm_code" class="form-control" t-att-value="state.code" t-on-input="onCode" maxlength="31"
+                       required="1" t-att-placeholder="'babyshop'" autocomplete="off" spellcheck="false"
+                       t-att-disabled="isNew ? None : 'disabled'"/>
+                <div class="form-text">
+                    <span>Address of the firm:</span> <strong t-esc="address"/>
+                    <span t-if="isNew" class="ms-1">The subdomain cannot be changed later.</span>
+                </div>
+
+                <label class="form-label" for="billo_firm_email">Administrator's email</label>
+                <input id="billo_firm_email" type="email" class="form-control" t-model="state.admin_email" required="1"
+                       t-att-placeholder="'admin@firma.uz'" t-att-disabled="emailLocked ? 'disabled' : None"/>
+                <div t-if="isNew" class="form-text">The head of the firm signs in with this email. The first password is shown here after the firm is created.</div>
+
+                <div class="billo-firm-dialog__row">
+                    <div>
+                        <label class="form-label" for="billo_firm_contact">Contact person</label>
+                        <input id="billo_firm_contact" class="form-control" t-model="state.contact" maxlength="80"/>
+                    </div>
+                    <div>
+                        <label class="form-label" for="billo_firm_phone">Phone</label>
+                        <input id="billo_firm_phone" class="form-control" t-model="state.phone" maxlength="30" t-att-placeholder="'+998 90 123 45 67'"/>
+                    </div>
+                </div>
+                <div class="billo-firm-dialog__row billo-firm-dialog__row--3">
+                    <div>
+                        <label class="form-label" for="billo_firm_plan">Plan</label>
+                        <select id="billo_firm_plan" class="form-select" t-model="state.plan">
+                            <option t-foreach="props.data.plans" t-as="p" t-key="p.value" t-att-value="p.value" t-esc="p.label"/>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label" for="billo_firm_price">Monthly fee, so‘m</label>
+                        <input id="billo_firm_price" type="number" min="0" step="1000" class="form-control" t-model.number="state.price"/>
+                    </div>
+                    <div>
+                        <label class="form-label" for="billo_firm_paid">Paid until</label>
+                        <input id="billo_firm_paid" type="date" class="form-control" t-model="state.paid_until"/>
+                    </div>
+                </div>
+                <label class="form-label" for="billo_firm_note">Note</label>
+                <textarea id="billo_firm_note" class="form-control" rows="2" t-model="state.note"/>
+                <button type="submit" class="d-none" aria-hidden="true" tabindex="-1"/>
+            </form>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-light billo-btn" t-on-click="props.close">Cancel</button>
+                <button type="button" class="btn btn-primary billo-btn ms-auto billo-firm-dialog__save" t-att-disabled="state.busy" t-on-click="save">
+                    <i t-if="state.busy" class="fa fa-circle-o-notch fa-spin" aria-hidden="true"/>
+                    <t t-if="isNew"> Create firm</t><t t-else=""> Save</t>
+                </button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="billo_platform.TenantBlockDialog">
+        <Dialog title.translate="Block the firm" size="'md'" contentClass="'billo-dialog billo-firm-dialog'">
+            <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+            <p t-esc="intro"/>
+            <form class="billo-profile__form" t-on-submit.prevent="confirm">
+                <label class="form-label" for="billo_firm_reason">Reason</label>
+                <input id="billo_firm_reason" class="form-control" t-model="state.reason" maxlength="200" required="1" autofocus="1"/>
+                <button type="submit" class="d-none" aria-hidden="true" tabindex="-1"/>
+            </form>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-light billo-btn" t-on-click="props.close">Cancel</button>
+                <button type="button" class="btn btn-danger billo-btn ms-auto" t-att-disabled="state.busy" t-on-click="confirm">Block</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="billo_platform.TenantCredentialsDialog">
+        <Dialog title.translate="Access of the firm" size="'md'" contentClass="'billo-dialog billo-firm-dialog'">
+            <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+            <t t-if="state.data">
+                <p t-esc="intro"/>
+                <dl class="billo-firm-dialog__access">
+                    <dt>Address</dt>
+                    <dd><a t-att-href="state.data.url" target="_blank" rel="noopener" t-esc="state.data.url"/></dd>
+                    <dt>Login</dt>
+                    <dd t-esc="state.data.login"/>
+                    <dt>First password</dt>
+                    <dd>
+                        <code t-if="state.shown" class="billo-firm-dialog__password" t-esc="state.data.password"/>
+                        <code t-else="">••••••••••••</code>
+                        <button type="button" class="btn btn-light billo-btn btn-sm ms-2" t-on-click="() => this.state.shown = !this.state.shown">
+                            <t t-if="state.shown">Hide</t><t t-else="">Show</t>
+                        </button>
+                        <button type="button" class="btn btn-light billo-btn btn-sm ms-1" t-on-click="() => this.copy(state.data.password)">Copy</button>
+                    </dd>
+                </dl>
+            </t>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-light billo-btn" t-on-click="props.close">Close</button>
+                <button t-if="state.data and state.data.password" type="button" class="btn btn-primary billo-btn ms-auto" t-on-click="forget">
+                    Handed over: erase the password here
+                </button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="billo_platform.TenantJobsDialog">
+        <Dialog title.translate="History of the firm" size="'lg'" contentClass="'billo-dialog billo-firm-dialog'">
+            <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+            <p t-if="state.jobs and !state.jobs.length" class="text-muted mb-0">Nothing was done with this firm from the panel yet.</p>
+            <table t-if="state.jobs and state.jobs.length" class="billo-table billo-dialog__table">
+                <thead><tr><th>When</th><th>Action</th><th>By</th><th>Result</th></tr></thead>
+                <tbody>
+                    <tr t-foreach="state.jobs" t-as="job" t-key="job.id">
+                        <td class="text-nowrap" t-esc="formatDate(job.created)"/>
+                        <td>
+                            <span t-att-class="{ 'billo-status billo-status--danger': job.state === 'failed' }" t-esc="jobLabel(job)"/>
+                            <div t-if="job.reason" class="billo-firms__sub" t-esc="job.reason"/>
+                        </td>
+                        <td t-esc="job.user"/>
+                        <td>
+                            <span t-if="job.state === 'pending'">In the queue</span>
+                            <span t-elif="job.state === 'running'">Running</span>
+                            <span t-elif="job.state === 'done'" class="billo-status billo-status--success">Done</span>
+                            <span t-else="" class="billo-status billo-status--danger">Failed</span>
+                            <pre t-if="job.state === 'failed' and job.message" class="billo-firm-dialog__log" t-esc="job.message"/>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-light billo-btn" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

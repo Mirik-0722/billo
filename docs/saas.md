@@ -14,7 +14,9 @@
 Mijozning bazasi **boshqa mijozning bazasidan nusxa olinmaydi**: har bir yangi baza Billo modullaridan noldan
 o‘rnatiladi, demo ma’lumotlarsiz.
 
-Domen sxemasi `<kod>.billo.uz` — **taklif**. DNS sozlashdan oldin tasdiqlang (task-2.md, B13).
+Domen sxemasi **tasdiqlangan** (egasi, 2026-12-23): `<kod>.billo.uz` — har bir firma, `admin.billo.uz` — boshqaruv
+paneli, `billo.uz` — landing. DNS: `billo.uz` va `*.billo.uz` uchun server IP manziliga A yozuvi.
+Wildcard TLS sertifikat (`*.billo.uz`) Let’s Encrypt’da faqat DNS-01 tekshiruvi bilan olinadi.
 
 Fayllar:
 - `config/odoo.saas.conf.example` — SaaS serverining `odoo.conf` namunasi.
@@ -38,6 +40,53 @@ scripts/saas/tenant.sh list
   2. qonuniy saqlash muddati o‘tgani tasdiqlanadi;
   3. ikki kishi tasdiqlaydi.
 - Yangi mijoz yaratilgach, `tenant_<kod>` nomini SaaS `odoo.conf` faylidagi `db_name` ro‘yxatiga qo‘shing. Shunda uning rejalashtirilgan ishlari ishlaydi: fiskal navbat, Telegram, terminal holati.
+
+## 2a. Boshqaruv paneli (veb)
+
+Firmalarni terminal o‘rniga brauzerdan boshqarish: `admin.<domen>` → **Firmalar** sahifasi
+(`billo_platform` moduli, alohida `platform_admin` bazasi; mijoz bazalariga o‘rnatilmaydi).
+
+| Amal | Nima bo‘ladi |
+|---|---|
+| Yangi firma | Nom, **subdomen** (kod), administrator emaili, tarif, oylik to‘lov, to‘langan muddat. Firma `tenant_<kod>` bazasini va `<kod>.<domen>` manzilini oladi |
+| Parol | Rahbarning boshlang‘ich paroli. Topshirilgach "o‘chirish" bosiladi; rahbar birinchi kirishda o‘z parolini o‘rnatadi |
+| Bloklash / blokdan chiqarish | Sabab bilan. Xodimlar kira olmaydi, ochiq sessiyalar tugaydi |
+| Zaxira, Yangilash, Hammasini yangilash | `tenant.sh backup` / `update` (yangilashdan oldin zaxira) |
+| Arxivlash | Zaxira + doimiy blok. Baza **o‘chirilmaydi**; panelda o‘chirish amali yo‘q |
+| Sinxronlash | Serverda skript bilan yaratilgan firmalarni ro‘yxatga qo‘shadi |
+| Tarix | Firma bo‘yicha barcha amallar: kim, qachon, natija |
+
+To‘lov muddati o‘tgan firma ro‘yxatda belgilanadi, lekin **o‘zi bloklanmaydi**: bloklash operator qarori.
+
+**Qanday ishlaydi.** Panel faqat buyruqni navbatga qo‘yadi. Serverdagi ishchi jarayon
+(`scripts/saas/worker.py`) navbatni o‘qib, `scripts/saas/tenant.sh` ni ishga tushiradi va natijani qaytaradi.
+Shu sabab veb-server baza yaratish yoki nusxalash huquqiga ega bo‘lmaydi. Ishchi jarayon token bilan
+tanitiladi (bazada faqat xeshi saqlanadi); token va operator paroli `secrets/` papkasida (600, Git’ga kirmaydi).
+
+```bash
+scripts/saas/platform.sh init operator@billo.uz   # panel bazasi, operator hisobi (secrets/platform.env), worker tokeni
+scripts/saas/worker.py                            # ishchi jarayon (doimiy ishlashi kerak: systemd / launchd)
+scripts/saas/platform.sh update                   # panel modulini yangilash
+scripts/saas/platform.sh token                    # yangi worker tokeni
+```
+
+SaaS serverining `dbfilter` qiymati: `^(tenant|platform)_%d$` (`config/odoo.saas.conf.example`).
+`admin`, `www`, `app`, `api`, `mail` va shunga o‘xshash nomlar firma subdomeni bo‘la olmaydi.
+Production’da `admin.<domen>` ga kirishni IP bo‘yicha cheklash tavsiya etiladi (nginx `allow` / `deny`).
+
+**Lokal sinov (domensiz).** Brauzerlar `*.localhost` ni shu kompyuterga yo‘naltiradi:
+
+```bash
+export BILLO_URL_TEMPLATE='http://%s.localhost:8072'
+scripts/saas/platform.sh init operator@billo.uz
+scripts/saas/platform.sh serve 8072               # http://admin.localhost:8072, firmalar: http://<kod>.localhost:8072
+scripts/saas/worker.py
+```
+
+Sinov serveri rejalashtirilgan ishlarsiz (`--max-cron-threads=0`) ishlaydi: tashqariga hech narsa yubormaydi.
+Haqiqiy subdomenlar uchun domen, `*.domen` DNS yozuvi, TLS sertifikat va nginx kerak (`docs/saas/nginx.conf.example`).
+
+Hali yo‘q: to‘lovlar tarixi va avtomatik hisob-faktura, firma subdomenini o‘zgartirish, firmaning o‘z domeni.
 
 ## 3. Zaxira va tiklash (bitta mijoz)
 

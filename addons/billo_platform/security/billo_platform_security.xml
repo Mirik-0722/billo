@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_billo_platform_admin" model="res.groups">
+        <field name="name">Billo platform operator</field>
+        <field name="implied_ids" eval="[Command.link(ref('billo_core.group_billo_user'))]"/>
+        <field name="user_ids" eval="[Command.link(ref('base.user_root')), Command.link(ref('base.user_admin'))]"/>
+    </record>
+</odoo>

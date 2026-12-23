@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_billo_platform_tenant_operator,billo.platform.tenant operator,model_billo_platform_tenant,group_billo_platform_admin,1,0,0,0
+access_billo_platform_job_operator,billo.platform.job operator,model_billo_platform_job,group_billo_platform_admin,1,0,0,0
+access_billo_platform_worker_system,billo.platform.worker system,model_billo_platform_worker,base.group_system,1,0,0,0

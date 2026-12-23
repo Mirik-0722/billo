@@ -1,0 +1,1085 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_platform
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 09:06+0000\n"
+"PO-Revision-Date: 2026-12-23 09:06+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "%s so‘m"
+msgstr "%s сум"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "%s: failed"
+msgstr "%s: не выполнено"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "%s: in the queue"
+msgstr "%s: в очереди"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "%s…"
+msgstr "%s…"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "/ month"
+msgstr "/ мес."
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Access"
+msgstr "Пароль"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Access of the firm"
+msgstr "Данные для входа фирмы"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Action"
+msgstr "Действие"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Actions wait in the queue until it starts. Start it on the server:"
+msgstr "Действия ждут в очереди, пока он не запущен. Запустите на сервере:"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+#: model:ir.model.fields.selection,name:billo_platform.selection__billo_platform_tenant__state__active
+msgid "Active"
+msgstr "Активно"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Address"
+msgstr "Адрес"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Address of the firm:"
+msgstr "Адрес фирмы:"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__admin_email
+msgid "Admin Email"
+msgstr "Email администратора"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Administrator's email"
+msgstr "Email администратора"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "All"
+msgstr "Все"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+#: model:ir.model.fields.selection,name:billo_platform.selection__billo_platform_job__kind__archive
+msgid "Archive"
+msgstr "Архивировать"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Archive the firm"
+msgstr "Архивировать фирму"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+#: model:ir.model.fields.selection,name:billo_platform.selection__billo_platform_tenant__state__archived
+msgid "Archived"
+msgstr "В архиве"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Archiving"
+msgstr "Архивация"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Archiving is in the queue."
+msgstr "Архивация поставлена в очередь."
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Asking the server for its firms…"
+msgstr "Запрашиваем фирмы у сервера…"
+
+#. module: billo_platform
+#: model:ir.model.fields.selection,name:billo_platform.selection__billo_platform_job__kind__backup
+msgid "Back up"
+msgstr "Резервная копия"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Back up now"
+msgstr "Сделать копию сейчас"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Backed up"
+msgstr "Копия сделана"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Backing up"
+msgstr "Создание копии"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Backup"
+msgstr "Копия"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+#: model:ir.model.fields.selection,name:billo_platform.selection__billo_platform_tenant__state__creating
+msgid "Being created"
+msgstr "Создаётся"
+
+#. module: billo_platform
+#: model:ir.model,name:billo_platform.model_billo_platform_tenant
+msgid "Billo customer (firm)"
+msgstr "Клиент Billo (фирма)"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid ""
+"Billo customers: every firm works at its own subdomain with its own data."
+msgstr "Клиенты Billo: каждая фирма работает на своём поддомене со своими данными."
+
+#. module: billo_platform
+#: model:ir.model,name:billo_platform.model_billo_platform_job
+msgid "Billo platform job"
+msgstr "Задание платформы Billo"
+
+#. module: billo_platform
+#: model:res.groups,name:billo_platform.group_billo_platform_admin
+msgid "Billo platform operator"
+msgstr "Оператор платформы Billo"
+
+#. module: billo_platform
+#: model:ir.model,name:billo_platform.model_billo_platform
+msgid "Billo platform panel"
+msgstr "Панель платформы Billo"
+
+#. module: billo_platform
+#: model:ir.model,name:billo_platform.model_billo_platform_worker
+msgid "Billo platform worker"
+msgstr "Рабочий процесс платформы Billo"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+#: model:ir.model.fields.selection,name:billo_platform.selection__billo_platform_job__kind__block
+msgid "Block"
+msgstr "Заблокировать"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__block_reason
+msgid "Block Reason"
+msgstr "Причина блокировки"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Block the firm"
+msgstr "Заблокировать фирму"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+#: model:ir.model.fields.selection,name:billo_platform.selection__billo_platform_tenant__state__blocked
+msgid "Blocked"
+msgstr "Заблокирована"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Blocked and archived"
+msgstr "Заблокированные и архивные"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Blocking"
+msgstr "Блокировка"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Blocking is in the queue."
+msgstr "Блокировка поставлена в очередь."
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "By"
+msgstr "Кто"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Cancel"
+msgstr "Отмена"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Close"
+msgstr "Закрыть"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__code
+msgid "Code"
+msgstr "Код"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__contact
+msgid "Contact"
+msgstr "Контакт"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Contact person"
+msgstr "Контактное лицо"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Copied."
+msgstr "Скопировано."
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Copy"
+msgstr "Копировать"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Copy it by hand: the browser did not allow copying."
+msgstr "Скопируйте вручную: браузер не разрешил копирование."
+
+#. module: billo_platform
+#: model:ir.model.fields.selection,name:billo_platform.selection__billo_platform_job__kind__create
+msgid "Create"
+msgstr "Создать"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Create firm"
+msgstr "Создать фирму"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Created"
+msgstr "Создано"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_job__create_uid
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__create_uid
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_worker__create_uid
+msgid "Created by"
+msgstr "Создал"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_job__create_date
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__create_date
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_worker__create_date
+msgid "Created on"
+msgstr "Дата создания"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Creating"
+msgstr "Создание"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Creating again: it takes several minutes."
+msgstr "Создаём заново: это займёт несколько минут."
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform__display_name
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_job__display_name
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__display_name
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_worker__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+#: model:ir.model.fields.selection,name:billo_platform.selection__billo_platform_job__state__done
+msgid "Done"
+msgstr "Готово"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Edit"
+msgstr "Изменить"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Edit firm"
+msgstr "Изменить фирму"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Employees of “%s” will be able to sign in again."
+msgstr "Сотрудники «%s» снова смогут войти."
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid "Enter the email of the firm's administrator: he signs in with it."
+msgstr "Укажите email администратора фирмы: с ним он входит в систему."
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid "Enter the name of the firm."
+msgstr "Введите название фирмы."
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid ""
+"Every working firm is backed up and updated, one after another. Try a new "
+"version on a test firm first."
+msgstr "Каждая работающая фирма по очереди копируется и обновляется. Сначала проверьте новую версию на тестовой фирме."
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+#: model:ir.model.fields.selection,name:billo_platform.selection__billo_platform_job__state__failed
+msgid "Failed"
+msgstr "Не выполнено"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Find the firms that exist on the server"
+msgstr "Найти фирмы, которые есть на сервере"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_job__finished_at
+msgid "Finished At"
+msgstr "Завершено"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Firm"
+msgstr "Фирма"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Firm name"
+msgstr "Название фирмы"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Firm saved."
+msgstr "Фирма сохранена."
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Firm, subdomain or contact..."
+msgstr "Фирма, поддомен или контакт..."
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+#: model:ir.actions.client,name:billo_platform.action_billo_platform_tenants
+#: model:ir.ui.menu,name:billo_platform.menu_billo_platform_tenants
+msgid "Firms"
+msgstr "Фирмы"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "First password"
+msgstr "Первый пароль"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid ""
+"Give these to the head of “%s”. Billo asks him to set his own password at "
+"the first sign-in."
+msgstr "Передайте это руководителю «%s». При первом входе Billo попросит его задать свой пароль."
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Handed over: erase the password here"
+msgstr "Передал: стереть пароль здесь"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Hide"
+msgstr "Скрыть"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "History"
+msgstr "История"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "History of the firm"
+msgstr "История фирмы"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform__id
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_job__id
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__id
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_worker__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "In the queue"
+msgstr "В очереди"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "In the queue: %s firm(s)."
+msgstr "В очереди: %s фирм(ы)."
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__initial_password
+msgid "Initial Password"
+msgstr "Первый пароль"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__job_ids
+msgid "Job"
+msgstr "Задание"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_job__kind
+msgid "Kind"
+msgstr "Тип"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__last_backup
+msgid "Last Backup"
+msgstr "Последняя копия"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__last_backup_dir
+msgid "Last Backup Dir"
+msgstr "Папка последней копии"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_worker__last_seen
+msgid "Last Seen"
+msgstr "Последняя активность"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_job__write_uid
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__write_uid
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_worker__write_uid
+msgid "Last Updated by"
+msgstr "Последнее изменение"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_job__write_date
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__write_date
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_worker__write_date
+msgid "Last Updated on"
+msgstr "Дата последнего изменения"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Login"
+msgstr "Логин"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_job__message
+msgid "Message"
+msgstr "Сообщение"
+
+#. module: billo_platform
+#: model:ir.model.fields.selection,name:billo_platform.selection__billo_platform_tenant__plan__monthly
+msgid "Monthly"
+msgstr "Помесячно"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__price
+msgid "Monthly fee"
+msgstr "Ежемесячная плата"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Monthly fee, so‘m"
+msgstr "Ежемесячная плата, сум"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Monthly income"
+msgstr "Доход в месяц"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__name
+msgid "Name"
+msgstr "Название"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "New firm"
+msgstr "Новая фирма"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "No firms yet"
+msgstr "Фирм пока нет"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid ""
+"Nobody of “%s” will be able to sign in, and open sessions end. The data "
+"stays as it is."
+msgstr "Никто из «%s» не сможет войти, открытые сеансы завершатся. Данные остаются как есть."
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+#: model:ir.model.fields.selection,name:billo_platform.selection__billo_platform_tenant__state__failed
+msgid "Not created"
+msgstr "Не создана"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__note
+msgid "Note"
+msgstr "Примечание"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Nothing found"
+msgstr "Ничего не найдено"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Nothing was done with this firm from the panel yet."
+msgstr "С этой фирмой из панели пока ничего не делали."
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid "Only the Billo platform operator can manage firms."
+msgstr "Управлять фирмами может только оператор платформы Billo."
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__paid_until
+msgid "Paid Until"
+msgstr "Оплачено до"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Paid until"
+msgstr "Оплачено до"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Payment is overdue"
+msgstr "Оплата просрочена"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Payment overdue"
+msgstr "Оплата просрочена"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__phone
+msgid "Phone"
+msgstr "Телефон"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__plan
+msgid "Plan"
+msgstr "Тариф"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid ""
+"Press “New firm”: choose its subdomain and the administrator's email. The "
+"firm gets its own empty database."
+msgstr "Нажмите «Новая фирма»: выберите поддомен и email администратора. Фирма получит свою пустую базу."
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_job__reason
+msgid "Reason"
+msgstr "Причина"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Result"
+msgstr "Результат"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+#: model:ir.model.fields.selection,name:billo_platform.selection__billo_platform_job__state__running
+msgid "Running"
+msgstr "Выполняется"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Save"
+msgstr "Сохранить"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Show"
+msgstr "Показать"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_job__started_at
+msgid "Started At"
+msgstr "Начато"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_job__state
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_tenant__state
+msgid "State"
+msgstr "Статус"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Subdomain"
+msgstr "Поддомен"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+#: model:ir.model.fields.selection,name:billo_platform.selection__billo_platform_job__kind__sync
+msgid "Synchronise"
+msgstr "Синхронизировать"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Synchronised"
+msgstr "Синхронизировано"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Synchronising"
+msgstr "Синхронизация"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_job__tenant_id
+msgid "Tenant"
+msgstr "Фирма"
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid ""
+"The administrator's email is changed inside the firm (Employees), not here."
+msgstr "Email администратора меняется внутри фирмы (Сотрудники), а не здесь."
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "The backup is in the queue."
+msgstr "Копия поставлена в очередь."
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid "The email address is not valid."
+msgstr "Неверный адрес электронной почты."
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "The firm is being created: it takes several minutes."
+msgstr "Фирма создаётся: это займёт несколько минут."
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid ""
+"The head of the firm signs in with this email. The first password is shown "
+"here after the firm is created."
+msgstr "Руководитель фирмы входит с этим email. Первый пароль появится здесь после создания фирмы."
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid "The monthly fee is not valid."
+msgstr "Ежемесячная плата указана неверно."
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid "The name is too long."
+msgstr "Название слишком длинное."
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid "The paid-until date is not valid."
+msgstr "Дата «оплачено до» указана неверно."
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "The server worker is not running"
+msgstr "Рабочий процесс сервера не запущен"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "The subdomain cannot be changed later."
+msgstr "Поддомен потом изменить нельзя."
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid "The subdomain cannot be changed: it is the address of the firm's data."
+msgstr "Поддомен изменить нельзя: это адрес данных фирмы."
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid "The subdomain “%s” is already taken."
+msgstr "Поддомен «%s» уже занят."
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid "The subdomain “%s” is reserved."
+msgstr "Поддомен «%s» зарезервирован."
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid ""
+"The subdomain: 2–31 lowercase Latin letters and digits, starting with a "
+"letter."
+msgstr "Поддомен: 2–31 строчных латинских букв и цифр, начинается с буквы."
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "The update is in the queue."
+msgstr "Обновление поставлено в очередь."
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid ""
+"The worker restarted while this was running. Check the firm on the server, "
+"then repeat."
+msgstr "Рабочий процесс перезапустился во время выполнения. Проверьте фирму на сервере и повторите."
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid "The worker token is too short."
+msgstr "Токен рабочего процесса слишком короткий."
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid "This cannot be done with “%s” in its current state."
+msgstr "С «%s» в текущем состоянии это сделать нельзя."
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid "This firm no longer exists."
+msgstr "Этой фирмы больше нет."
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid "This is already in the queue."
+msgstr "Это уже в очереди."
+
+#. module: billo_platform
+#: model:ir.model.constraint,message:billo_platform.constraint_billo_platform_tenant_code_unique
+msgid "This subdomain is already taken."
+msgstr "Этот поддомен уже занят."
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_worker__token_hash
+msgid "Token Hash"
+msgstr "Хеш токена"
+
+#. module: billo_platform
+#: model:ir.model.fields.selection,name:billo_platform.selection__billo_platform_tenant__plan__trial
+msgid "Trial"
+msgstr "Пробный"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Try again"
+msgstr "Повторить"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+#: model:ir.model.fields.selection,name:billo_platform.selection__billo_platform_job__kind__unblock
+msgid "Unblock"
+msgstr "Разблокировать"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Unblock the firm"
+msgstr "Разблокировать фирму"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Unblocked"
+msgstr "Разблокирована"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Unblocking"
+msgstr "Разблокировка"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Unblocking is in the queue."
+msgstr "Разблокировка поставлена в очередь."
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid "Unknown action."
+msgstr "Неизвестное действие."
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid "Unknown fields: %s"
+msgstr "Неизвестные поля: %s"
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid "Unknown plan."
+msgstr "Неизвестный тариф."
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+#: model:ir.model.fields.selection,name:billo_platform.selection__billo_platform_job__kind__update
+msgid "Update"
+msgstr "Обновление"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "Update all"
+msgstr "Обновить все"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Update all firms"
+msgstr "Обновить все фирмы"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Update the firm"
+msgstr "Обновить фирму"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Updated"
+msgstr "Обновлена"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "Updating"
+msgstr "Обновление"
+
+#. module: billo_platform
+#: model:ir.model.fields,field_description:billo_platform.field_billo_platform_job__user_id
+msgid "User"
+msgstr "Пользователь"
+
+#. module: billo_platform
+#: model:ir.model.fields.selection,name:billo_platform.selection__billo_platform_job__state__pending
+msgid "Waiting"
+msgstr "Ожидает"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "When"
+msgstr "Когда"
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid "Write why the firm is blocked: the reason is kept."
+msgstr "Напишите, почему фирма блокируется: причина сохраняется."
+
+#. module: billo_platform
+#: model:ir.model.fields.selection,name:billo_platform.selection__billo_platform_tenant__plan__yearly
+msgid "Yearly"
+msgstr "На год"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "active, date passed"
+msgstr "активные, срок прошёл"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "all customers"
+msgstr "все клиенты"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "fees of active firms"
+msgstr "плата активных фирм"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.xml:0
+msgid "overdue"
+msgstr "просрочено"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid "working now"
+msgstr "работают сейчас"
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid ""
+"“%s” is backed up and closed for good: nobody can sign in. The data is NOT "
+"deleted."
+msgstr "«%s» копируется и закрывается насовсем: войти никто не сможет. Данные НЕ удаляются."
+
+#. module: billo_platform
+#. odoo-javascript
+#: code:addons/billo_platform/static/src/pages/tenants/tenants_page.js:0
+msgid ""
+"“%s” is backed up first, then its Billo modules are updated. The firm may be"
+" slow for a few minutes."
+msgstr "«%s» сначала копируется, затем обновляются модули Billo. Несколько минут фирма может работать медленно."
+
+#. module: billo_platform
+#. odoo-python
+#: code:addons/billo_platform/models/platform.py:0
+msgid "“%s” is busy with another action. Wait until it is finished."
+msgstr "«%s» занята другим действием. Дождитесь завершения."

@@ -15,13 +15,20 @@
 # <code>.billo.uz opens only that database. A new tenant never starts from another
 # customer's database: it is installed from the modules (no demo data).
 # Nothing here drops a database. Secrets are written to secrets/tenants/<code>.env (mode 600).
+#
+# Environment: BILLO_COMPOSE_DIR  folder of docker-compose.yml, .env, secrets/ and backups/
+#                                 (default: this checkout)
+#              BILLO_URL_TEMPLATE address of a tenant, %s = code (default https://%s.$BILLO_DOMAIN)
+#              BILLO_COMPANY_NAME name of the firm for "create" (default: the code)
 set -euo pipefail
-cd "$(dirname "$0")/../.."
+cd "${BILLO_COMPOSE_DIR:-$(dirname "$0")/../..}"
 
 ODOO_SERVICE="${ODOO_SERVICE:-odoo}"
 PG_SERVICE="${PG_SERVICE:-postgres}"
 MODULES="${BILLO_MODULES:-billo_saas,billo_core,billo_brand,billo_web,billo_branch,billo_staff,billo_product,billo_inventory,billo_dashboard,billo_crm,billo_pos,billo_loyalty,billo_integrations,billo_terminal,billo_fiscal,billo_telegram,billo_accounting,billo_1c}"
 DOMAIN="${BILLO_DOMAIN:-billo.uz}"
+URL_TEMPLATE="${BILLO_URL_TEMPLATE:-https://%s.$DOMAIN}"
+url_of() { echo "${URL_TEMPLATE//%s/$1}"; }
 
 die() { echo "error: $*" >&2; exit 1; }
 code_ok() { [[ "$1" =~ ^[a-z][a-z0-9]{1,30}$ ]] || die "tenant code: lowercase letters and digits, 2–31 characters"; }
@@ -69,15 +76,21 @@ cmd_create() {
     odoo_run "$db" -i "$MODULES" --without-demo=all --load-language=uz_UZ,ru_RU --stop-after-init --no-http >/dev/null
     local password; password="$(openssl rand -base64 18 | tr -d '/+=' | cut -c1-20)"
     mkdir -p secrets/tenants && chmod 700 secrets secrets/tenants
-    (umask 077; printf 'TENANT=%s\nDATABASE=%s\nURL=https://%s.%s\nADMIN_LOGIN=%s\nADMIN_PASSWORD=%s\n' \
-        "$code" "$db" "$code" "$DOMAIN" "$email" "$password" > "secrets/tenants/$code.env")
+    local url; url="$(url_of "$code")"
+    (umask 077; printf 'TENANT=%s\nDATABASE=%s\nURL=%s\nADMIN_LOGIN=%s\nADMIN_PASSWORD=%s\n' \
+        "$code" "$db" "$url" "$email" "$password" > "secrets/tenants/$code.env")
     docker compose run --rm --no-deps -T -e BILLO_TENANT="$code" -e BILLO_EMAIL="$email" -e BILLO_PW="$password" \
-        -e BILLO_URL="https://$code.$DOMAIN" --entrypoint sh "$ODOO_SERVICE" -c '
+        -e BILLO_URL="$url" -e BILLO_COMPANY_NAME="${BILLO_COMPANY_NAME:-}" --entrypoint sh "$ODOO_SERVICE" -c '
         umask 077; cp /etc/odoo/odoo.conf /tmp/o.conf; printf "db_password = %s\n" "$PASSWORD" >> /tmp/o.conf
         odoo shell -c /tmp/o.conf -d "$0" --no-http' "$db" >/dev/null <<'PY'
 import os
 admin = env.ref("base.user_admin")
 admin.write({"login": os.environ["BILLO_EMAIL"], "email": os.environ["BILLO_EMAIL"], "password": os.environ["BILLO_PW"]})
+if "billo_must_change_password" in admin._fields:
+    # the first password comes from the platform: the administrator sets his own at the first sign-in
+    admin.billo_must_change_password = True
+if os.environ.get("BILLO_COMPANY_NAME"):
+    env.company.name = os.environ["BILLO_COMPANY_NAME"]
 ICP = env["ir.config_parameter"].sudo()
 ICP.set_param("billo_saas.tenant", os.environ["BILLO_TENANT"])
 ICP.set_param("billo_saas.state", "active")
@@ -85,7 +98,7 @@ ICP.set_param("web.base.url", os.environ["BILLO_URL"])
 ICP.set_param("web.base.url.freeze", "True")
 env.cr.commit()
 PY
-    echo "tenant $code created: https://$code.$DOMAIN — admin credentials in secrets/tenants/$code.env"
+    echo "tenant $code created: $url — admin credentials in secrets/tenants/$code.env"
     echo "add $db to db_name of the SaaS odoo.conf so its scheduled jobs run (see docs/saas.md)"
 }
 
