@@ -16,6 +16,11 @@
                     <span>·</span>
                     <span t-esc="billoNumber"/>
                 </div>
+                <div t-if="billoOrderNumber" class="billo-receipt__order">
+                    <div class="billo-receipt__small">Order</div>
+                    <div class="billo-receipt__order-no" t-esc="billoOrderNumber"/>
+                    <div class="billo-receipt__order-type" t-esc="billoOrderType"/>
+                </div>
                 <div t-if="billoCashier" class="billo-receipt__center billo-receipt__small">Cashier: <t t-esc="billoCashier"/></div>
                 <div t-if="order.partner_id" class="billo-receipt__center billo-receipt__small">Customer: <t t-esc="order.partner_id.name"/></div>
                 <div class="billo-receipt__lines">

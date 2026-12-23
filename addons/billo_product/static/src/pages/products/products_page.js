@@ -1,3 +1,4 @@
+import { useBilloLive } from "@billo_web/core/live";
 import { Component, onWillStart, useRef, useState } from "@odoo/owl";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { _t } from "@web/core/l10n/translation";
@@ -46,6 +47,8 @@ export class BilloProductsPage extends Component {
             exporting: false,
         });
         this.requestSeq = 0;
+        // New products, prices and stock appear without reloading the page.
+        useBilloLive(["products", "stock"], () => this.state.status === "ready" && this.reload());
         onWillStart(async () => {
             try {
                 this.state.options = await this.orm.call("billo.catalog", "get_form_options", []);

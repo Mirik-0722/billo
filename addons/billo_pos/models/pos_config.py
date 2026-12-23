@@ -8,10 +8,18 @@ class PosConfig(models.Model):
         "Maximum discount of a cashier (%)", default=10.0,
         help="Line discount a cashier may give on this cash desk; branch managers are not limited.")
 
+    # Billo serves shops and fast-food places with the same cash desk: the
+    # kind decides the wording and what the cashier is asked.
+    billo_mode = fields.Selection(
+        [("retail", "Shop"), ("food", "Fast food, café")], string="Kind of cash desk",
+        default="retail", required=True,
+        help="Fast food: dishes instead of barcodes, “here / take away” on every "
+             "order and the order number on the receipt.")
+
     @api.model
     def _load_pos_data_fields(self, config):
         fields_list = super()._load_pos_data_fields(config)
-        return fields_list + ["billo_cashier_max_discount"] if fields_list else fields_list
+        return fields_list + ["billo_cashier_max_discount", "billo_mode"] if fields_list else fields_list
 
 
 class ResUsers(models.Model):
@@ -26,3 +34,12 @@ class ResUsers(models.Model):
     @api.model
     def _load_pos_data_fields(self, config):
         return super()._load_pos_data_fields(config) + ["billo_discount_unlimited"]
+
+
+class PosOrder(models.Model):
+    _inherit = "pos.order"
+
+    # Fast food: where the order is eaten (printed on the receipt and on the
+    # kitchen slip). Empty on shop cash desks.
+    billo_order_type = fields.Selection(
+        [("here", "Here"), ("takeaway", "Take away")], string="Order type", copy=False)

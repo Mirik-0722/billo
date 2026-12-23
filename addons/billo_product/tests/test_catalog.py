@@ -246,18 +246,18 @@ class TestBilloCategories(TransactionCase):
 
     def test_category_lifecycle(self):
         cat = self.catalog(self.manager)
-        root = cat.save_category(False, " Gigiyena ")
-        self.assertEqual(root["name"], "Gigiyena")
-        child = cat.save_category(False, "Tagliklar", root["id"])
-        self.assertEqual(child["complete_name"], "Gigiyena / Tagliklar")
+        root = cat.save_category(False, " Sinov gigiyena ")
+        self.assertEqual(root["name"], "Sinov gigiyena")
+        child = cat.save_category(False, "Sinov tagliklar", root["id"])
+        self.assertEqual(child["complete_name"], "Sinov gigiyena / Sinov tagliklar")
         with self.assertRaises(ValidationError):
-            cat.save_category(False, "tagliklar", root["id"])  # duplicate, case-insensitive
+            cat.save_category(False, "sinov tagliklar", root["id"])  # duplicate, case-insensitive
         with self.assertRaises(ValidationError):
-            cat.save_category(root["id"], "Gigiyena", child["id"])  # inside itself
+            cat.save_category(root["id"], "Sinov gigiyena", child["id"])  # inside itself
         with self.assertRaises(ValidationError):
             cat.save_category(False, "  ")
-        renamed = cat.save_category(child["id"], "Bolalar tagliklari", root["id"])
-        self.assertEqual(renamed["complete_name"], "Gigiyena / Bolalar tagliklari")
+        renamed = cat.save_category(child["id"], "Sinov bolalar tagliklari", root["id"])
+        self.assertEqual(renamed["complete_name"], "Sinov gigiyena / Sinov bolalar tagliklari")
         listed = {c["id"]: c for c in cat.get_categories()["categories"]}
         self.assertEqual(listed[root["id"]]["child_count"], 1)
         self.env["product.template"].create({"name": "Taglik S", "categ_id": child["id"]})

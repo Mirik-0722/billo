@@ -155,6 +155,33 @@ async function loginWith(page, userLogin, password) {
     return page.waitFor("!location.pathname.startsWith('/web/login')", 15000);
 }
 
+/**
+ * A second session without a browser: what "somebody else" does meanwhile
+ * (used to check that open screens follow changes live).
+ */
+async function rpcSession(prefix) {
+    const res = await fetch(`${BASE}/web/session/authenticate`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", params: { db: env.TEST_DB, login: env[prefix + "_LOGIN"], password: env[prefix + "_PASSWORD"] } }),
+    });
+    const cookie = (res.headers.getSetCookie?.() || []).map((c) => c.split(";")[0]).join("; ");
+    const body = await res.json();
+    if (!body.result?.uid) {
+        throw new Error("rpc sign-in failed");
+    }
+    return async (model, method, args = [], kwargs = {}) => {
+        const r = await fetch(`${BASE}/web/dataset/call_kw/${model}/${method}`, {
+            method: "POST", headers: { "Content-Type": "application/json", Cookie: cookie },
+            body: JSON.stringify({ jsonrpc: "2.0", method: "call", params: { model, method, args, kwargs } }),
+        });
+        const json = await r.json();
+        if (json.error) {
+            throw new Error(json.error.data?.message || json.error.message);
+        }
+        return json.result;
+    };
+}
+
 /** PIN employees (branch manager, storekeeper, cashier): device cookie + keypad. */
 async function loginPin(page, prefix) {
     await page.send("Network.clearBrowserCookies").catch(() => {});
@@ -752,13 +779,49 @@ try {
     // earlier cashier of the same open shift is not reused.
     check("epos: header shows billo., branch / cash desk, cashier, Lock", await page.waitFor(`(() => {
         const h = document.querySelector('.billo-epos-header'); if (!h) return false;
-        return h.querySelector('.billo-epos-header__logo').textContent.trim() === 'billo.'
+        return h.querySelector('.billo-epos-header__word').textContent.trim() === 'billo.' && !!h.querySelector('.billo-epos-header__mark')
             && h.innerText.includes(${JSON.stringify(deskName)}) && h.innerText.includes(${JSON.stringify(cashierName)})
             && !!h.querySelector('.billo-epos-header__lock'); })()`, 8000),
         await page.eval(`(() => { const h = document.querySelector('.billo-epos-header'); return h ? JSON.stringify([h.querySelector('.billo-epos-header__logo')?.textContent, h.innerText, !!h.querySelector('.billo-epos-header__lock')]) : 'no header'; })()`));
     check("epos: product cards with price and stock", await page.waitFor("document.querySelectorAll('.billo-epos-product').length > 0", 10000)
         && await page.eval("/so.m/.test(document.querySelector('.billo-epos-product__price').textContent)"));
     await page.screenshot("epos-sale");
+
+    // ---------------- live: the open cash desk follows the back office.
+    // Every wait is far shorter than the 45 s fallback poll of the cash desk,
+    // so these pass only when the live messages arrive.
+    let liveProductId = null;
+    let liveHead = null;
+    let liveDesk = null;
+    let liveName = null;
+    try {
+        liveHead = await rpcSession("BILLO_HEAD");
+        const desk = (await liveHead("billo.pos", "get_cash_desks")).desks.find((d) => d.name === deskName);
+        liveDesk = desk;
+        const ctx = { context: { allowed_company_ids: [desk.company_id] } };
+        liveName = `Live ${Date.now().toString().slice(-7)}`;
+        const made = await liveHead("billo.catalog", "quick_create", [{ name: liveName, barcode: `28${Date.now()}`.slice(0, 13), list_price: 12000 }], ctx);
+        liveProductId = made.product.id;
+        const card = `document.querySelector('.billo-epos-product[data-product-id="${made.product.template_id}"]')`;
+        await page.eval(`(() => { const i = document.querySelector('.billo-epos-search__input'); i.value = ${JSON.stringify(liveName)};
+            i.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+        check("live: a product added in the back office appears on the open cash desk", await page.waitFor(`!!${card}`, 12000));
+        await liveHead("billo.inventory", "create_receipt", [desk.warehouse_id, [{ product_id: liveProductId, qty: 7 }]], ctx);
+        check("live: stock on the card follows a receipt", await page.waitFor(`/^7\\s/.test(${card}?.querySelector('.billo-epos-product__stock')?.textContent.trim() || '')`, 12000),
+            await page.eval(`${card}?.querySelector('.billo-epos-product__stock')?.textContent.trim()`));
+        // The card shows the price with VAT, so compare with what it showed before.
+        const priceBefore = await page.eval(`${card}?.querySelector('.billo-epos-product__price')?.textContent.trim()`);
+        await liveHead("billo.catalog", "update_product", [liveProductId, { list_price: 13500 }], ctx);
+        check("live: a new price reaches the open cash desk",
+            await page.waitFor(`(${card}?.querySelector('.billo-epos-product__price')?.textContent.trim() || '') !== ${JSON.stringify(priceBefore)}`, 12000),
+            `${priceBefore} → ` + await page.eval(`${card}?.querySelector('.billo-epos-product__price')?.textContent.trim()`));
+        await page.screenshot("epos-live");
+    } catch (error) {
+        check("live: cash desk follows the back office", false, String(error.message || error).slice(0, 200));
+    }
+    await page.eval(`(() => { const i = document.querySelector('.billo-epos-search__input'); i.value = '';
+        i.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+    await sleep(300);
     await page.eval("[...document.querySelectorAll('.billo-epos-product')].find(c => !/^0\\s|^1\\s/.test(c.querySelector('.billo-epos-product__price').textContent))?.click()");
     check("epos: product added to the cart", await page.waitFor("document.querySelectorAll('.billo-epos-line').length === 1", 5000));
     await page.eval("[...document.querySelectorAll('.billo-epos-line .billo-epos-qty')].pop().click()");
@@ -860,6 +923,59 @@ try {
     check("epos: card payment carries the terminal transaction (B09)", /DEMO-/.test(cardTx || ""), cardTx);
     await page.eval("document.querySelector('.billo-epos-done__next').click()");
     await page.waitFor("!!document.querySelector('.billo-epos-sale') && !document.querySelector('.billo-epos-line')", 10000);
+
+    // ---------------- fast food: the same cash desk, set to "Fast food, café"
+    const deskVals = (mode) => [liveDesk.id, { name: liveDesk.name, company_id: liveDesk.company_id, warehouse_id: liveDesk.warehouse_id, mode }];
+    try {
+        await liveHead("billo.pos", "save_cash_desk", deskVals("food"));
+        await page.goto(`${BASE}/pos/ui?config_id=${liveDesk.id}&from_backend=1`);
+        check("food: order type switch, “Here” by default", await page.waitFor(`(() => {
+            const b = [...document.querySelectorAll('.billo-epos-ordertype__btn')];
+            return b.length === 2 && b[0].classList.contains('billo-epos-ordertype__btn--on'); })()`, 30000),
+            await page.eval("document.querySelector('.billo-epos-cart')?.innerText.replace(/\\n+/g, ' | ').slice(0, 160) || 'no cart'"));
+        check("food: wording without barcodes (search, order, dish glyph)", await page.eval(`(() => {
+            const ph = document.querySelector('.billo-epos-search__input').placeholder;
+            const glyph = document.querySelector('.billo-epos-product use')?.getAttribute('href') || '#dish';
+            return !/shtrix|barcode/i.test(ph) && /taom/i.test(ph) && /Buyurtma/.test(document.querySelector('.billo-epos-cart__title').textContent)
+                && glyph.endsWith('#dish'); })()`),
+            await page.eval("document.querySelector('.billo-epos-search__input').placeholder + ' / ' + document.querySelector('.billo-epos-cart__title').textContent"));
+        await page.waitFor("document.querySelectorAll('.billo-epos-product').length > 0", 10000);
+        await sleep(800);
+        await page.screenshot("epos-food");
+        await page.eval("document.querySelectorAll('.billo-epos-ordertype__btn')[1].click()");
+        await page.eval("[...document.querySelectorAll('.billo-epos-product')].find(c => !/^0\\s|^1\\s/.test(c.querySelector('.billo-epos-product__price').textContent))?.click()");
+        await page.waitFor("document.querySelectorAll('.billo-epos-line').length === 1", 5000);
+        check("food: “Take away” chosen", await page.eval("document.querySelectorAll('.billo-epos-ordertype__btn')[1].classList.contains('billo-epos-ordertype__btn--on')"));
+        const foodUuid = await page.eval("odoo.__WOWL_DEBUG__.root.env.services.pos.getOrder().uuid");
+        await page.eval("document.querySelector('.billo-epos-cart__pay').click()");
+        await page.waitFor("document.querySelectorAll('.billo-epos-mode').length === 3", 8000);
+        await page.eval("document.querySelectorAll('.billo-epos-mode')[0].click()");
+        await sleep(200);
+        await page.eval("document.querySelectorAll('.billo-epos-chip')[1]?.click()");
+        await sleep(200);
+        await page.eval("document.querySelector('.billo-epos-pay .validation-button').click()");
+        check("food: order number and type on the result screen", await page.waitFor(`(() => {
+            const o = document.querySelector('.billo-epos-done__order'); if (!o) return false;
+            return /^\\d{3}$/.test(o.querySelector('.billo-epos-done__order-no').textContent.trim()) && /Olib ketish/.test(o.innerText)
+                && /Yangi buyurtma/.test(document.querySelector('.billo-epos-done__next').textContent); })()`, 20000),
+            await page.eval("document.querySelector('.billo-epos-done')?.innerText.replace(/\\n+/g, ' | ').slice(0, 200) || 'no result screen'"));
+        check("food: order number and type on the receipt", await page.waitFor(`(() => {
+            const o = document.querySelector('.billo-receipt .billo-receipt__order'); if (!o) return false;
+            return /^\\d{3}$/.test(o.querySelector('.billo-receipt__order-no').textContent.trim()) && /Olib ketish/i.test(o.innerText); })()`, 8000),
+            await page.eval("document.querySelector('.billo-receipt')?.innerText.replace(/\\n+/g, ' | ').slice(0, 160) || 'no receipt'"));
+        await page.screenshot("epos-food-done");
+        await sleep(1500);
+        const foodOrder = await liveHead("pos.order", "search_read", [[["uuid", "=", foodUuid]], ["state", "billo_order_type", "tracking_number"]]);
+        check("food: the sale is saved with its order type", foodOrder.length === 1 && foodOrder[0].state === "paid"
+            && foodOrder[0].billo_order_type === "takeaway", JSON.stringify(foodOrder));
+        await page.eval("document.querySelector('.billo-epos-done__next').click()");
+        await page.waitFor("!!document.querySelector('.billo-epos-sale') && !document.querySelector('.billo-epos-line')", 10000);
+    } catch (error) {
+        check("food: fast-food cash desk", false, String(error.message || error).slice(0, 200));
+    } finally {
+        // back to a shop cash desk for the next run
+        await liveHead?.("billo.pos", "save_cash_desk", deskVals("retail")).catch(() => {});
+    }
     check("epos: no console errors", page.errors.length === 0, page.errors.slice(0, 2).join(" | "));
     await page.eval("document.querySelector('.billo-epos-header__lock').click()");
     check("epos: Lock returns to the PIN page", await page.waitFor("location.pathname === '/web/login/pin' && !!document.querySelector('.billo-pin__keypad')", 15000),
@@ -870,6 +986,27 @@ try {
     check("head logs in (initial password)", headBack,
         await page.eval("location.pathname + ' | ' + (document.querySelector('.alert-danger, .alert')?.innerText || document.body.innerText.slice(0, 120))"));
     await page.viewport(1440, 900);
+
+    // ---------------- live: an open back-office page follows other people's changes
+    if (liveHead && liveProductId) {
+        await openPage(page, "billo-products", "head@live");
+        check("header: Billo logo (mark and wordmark)", await page.eval(`(() => {
+            const b = document.querySelector('.billo-header .billo-header__brand'); if (!b) return false;
+            const r = b.querySelector('.billo-header__logo').getBoundingClientRect();
+            return r.width > 20 && b.querySelector('.billo-header__wordmark').textContent.trim() === 'billo.'; })()`));
+        await page.eval(`(() => { const i = document.querySelector('.billo-search__input'); i.value = ${JSON.stringify(liveName)};
+            i.dispatchEvent(new Event('input', { bubbles: true }));
+            i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); return true; })()`);
+        const liveRow = `[...document.querySelectorAll('.billo-table tbody tr')].find(tr => tr.innerText.includes(${JSON.stringify(liveName)}))`;
+        await page.waitFor(`!!${liveRow}`, 15000);
+        const rowBefore = await page.eval(`${liveRow}?.innerText.replace(/\\s+/g, ' ')`);
+        await liveHead("billo.catalog", "update_product", [liveProductId, { list_price: 14700 }],
+            { context: { allowed_company_ids: [liveDesk.company_id] } });
+        check("live: products page shows a price changed by somebody else, no reload",
+            await page.waitFor(`/14\\s?700/.test(${liveRow}?.innerText || '')`, 12000),
+            `${rowBefore} → ` + await page.eval(`${liveRow}?.innerText.replace(/\\s+/g, ' ')`));
+        await page.screenshot("head-live-products");
+    }
     await openPage(page, "billo-staff", "head@password");
     await page.eval("document.querySelector('.billo-page-header__actions .btn-primary').click()");
     await page.waitFor("!!document.querySelector('.billo-staff__form')", 5000);

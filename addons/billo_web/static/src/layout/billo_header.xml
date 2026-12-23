@@ -6,9 +6,12 @@
                     title="Menu" aria-label="Menu" t-on-click="() => props.onToggleSidebar()">
                 <i class="fa fa-bars" aria-hidden="true"/>
             </button>
-            <span class="billo-logo billo-header__logo" aria-hidden="true">b</span>
+            <!-- The Billo logo: opens the first section of the employee. -->
+            <button type="button" class="billo-header__brand" title="Home" aria-label="Home" t-on-click="openHome">
+                <span class="billo-logo billo-header__logo" aria-hidden="true">b</span>
+                <span class="billo-wordmark billo-header__wordmark" aria-hidden="true">billo.</span>
+            </button>
             <nav class="billo-breadcrumb" aria-label="Breadcrumb">
-                <span class="billo-breadcrumb__root">Billo</span>
                 <t t-if="props.title">
                     <BilloIcon name="'chevron'" size="14" class="'billo-breadcrumb__sep'"/>
                     <span class="billo-breadcrumb__current" aria-current="page" t-esc="props.title"/>

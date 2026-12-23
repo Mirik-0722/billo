@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 12:08+0000\n"
-"PO-Revision-Date: 2026-12-22 12:08+0000\n"
+"POT-Creation-Date: 2026-12-22 19:02+0000\n"
+"PO-Revision-Date: 2026-12-22 19:02+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -75,7 +75,6 @@ msgstr ""
 #. module: billo_web
 #. odoo-javascript
 #: code:addons/billo_web/static/src/layout/billo_footer.xml:0
-#: code:addons/billo_web/static/src/layout/billo_header.xml:0
 #: model:ir.actions.client,name:billo_web.action_billo_home
 #: model:ir.ui.menu,name:billo_web.menu_billo_root
 msgid "Billo"
@@ -91,6 +90,11 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_web/static/src/layout/billo_footer.xml:0
 msgid "Billo ERP: sales, products and stock for a network of stores."
+msgstr ""
+
+#. module: billo_web
+#: model:ir.model,name:billo_web.model_billo_live
+msgid "Billo live updates"
 msgstr ""
 
 #. module: billo_web
@@ -195,7 +199,9 @@ msgid "Details"
 msgstr ""
 
 #. module: billo_web
+#: model:ir.model.fields,field_description:billo_web.field_billo_live__display_name
 #: model:ir.model.fields,field_description:billo_web.field_billo_workspace__display_name
+#: model:ir.model.fields,field_description:billo_web.field_ir_websocket__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -224,7 +230,15 @@ msgid "Help"
 msgstr ""
 
 #. module: billo_web
+#. odoo-javascript
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
+msgid "Home"
+msgstr ""
+
+#. module: billo_web
+#: model:ir.model.fields,field_description:billo_web.field_billo_live__id
 #: model:ir.model.fields,field_description:billo_web.field_billo_workspace__id
+#: model:ir.model.fields,field_description:billo_web.field_ir_websocket__id
 msgid "ID"
 msgstr ""
 
@@ -511,6 +525,7 @@ msgstr ""
 #. module: billo_web
 #. odoo-javascript
 #: code:addons/billo_web/static/src/layout/billo_footer.xml:0
+#: code:addons/billo_web/static/src/layout/billo_header.xml:0
 #: code:addons/billo_web/static/src/layout/billo_sidebar.xml:0
 msgid "billo."
 msgstr ""
@@ -519,4 +534,9 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_web/static/src/core/utils.js:0
 msgid "mln"
+msgstr ""
+
+#. module: billo_web
+#: model:ir.model,name:billo_web.model_ir_websocket
+msgid "websocket message handling"
 msgstr ""

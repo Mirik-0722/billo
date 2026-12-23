@@ -44,6 +44,7 @@
                                     t-att-class="{ 'billo-table__row--muted': !desk.active }">
                                     <td class="fw-semibold">
                                         <t t-esc="desk.name"/>
+                                        <div t-if="desk.mode === 'food'" class="billo-cash-desks__kind">Fast food</div>
                                         <div t-if="desk.this_computer" class="mt-1">
                                             <span class="billo-status billo-status--success billo-cash-desks__here">
                                                 <i class="fa fa-desktop me-1" aria-hidden="true"/>This computer
@@ -113,6 +114,11 @@
                     <option t-if="!warehouses.length" value="">A new warehouse will be created</option>
                     <option t-foreach="warehouses" t-as="w" t-key="w.id" t-att-value="w.id"
                             t-att-selected="isWarehouse(w.id)" t-esc="w.name"/>
+                </select>
+                <label class="form-label" for="billo_desk_mode">Kind of cash desk</label>
+                <select id="billo_desk_mode" class="form-select" t-model="state.mode">
+                    <option value="retail">Shop (barcodes, stock)</option>
+                    <option value="food">Fast food, café (dishes, order number)</option>
                 </select>
                 <label class="form-label" for="billo_desk_discount">Maximum discount of a cashier, %</label>
                 <input id="billo_desk_discount" type="number" min="0" max="100" step="1" class="form-control"

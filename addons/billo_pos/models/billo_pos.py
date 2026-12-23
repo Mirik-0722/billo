@@ -50,6 +50,7 @@ class BilloPos(models.AbstractModel):
             "cashiers": cashiers.mapped("name"),
             "active": config.active,
             "max_discount": config.billo_cashier_max_discount,
+            "mode": config.billo_mode,
             "devices": len(devices),
             "this_computer": bool(current_device) and current_device.pos_config_id == config,
         }
@@ -197,6 +198,10 @@ class BilloPos(models.AbstractModel):
             if not 0 <= max_discount <= 100:
                 raise ValidationError(self.env._("The maximum discount must be from 0 to 100%."))
             values["billo_cashier_max_discount"] = max_discount
+        if "mode" in vals:
+            if vals["mode"] not in ("retail", "food"):
+                raise ValidationError(self.env._("Unknown kind of cash desk."))
+            values["billo_mode"] = vals["mode"]
         if config:
             if config.current_session_id and (config.company_id != company or config.picking_type_id != warehouse.pos_type_id):
                 raise ValidationError(self.env._("Close the shift before changing the branch or the warehouse."))
@@ -254,15 +259,24 @@ class BilloPos(models.AbstractModel):
     # Cash screen (ePOS)
     # ------------------------------------------------------------------
     @api.model
-    def pos_stock(self, config_id):
-        """Stock of the cash desk's warehouse by product template:
-        ``{template_id: quantity}`` (the "84 dona" on the product cards)."""
+    def _check_desk(self, config_id):
+        """The cash desk ``config_id`` if the user may sell on it."""
         self.env["billo.workspace"]._billo_check_user()
         if not self.env.user.has_group("billo_core.group_billo_cashier"):
             raise AccessError(self.env._("You are not allowed to sell."))
-        config = self.env["pos.config"].sudo().browse(int(config_id)).exists()
+        try:
+            config = self.env["pos.config"].sudo().browse(int(config_id)).exists()
+        except (TypeError, ValueError):
+            config = self.env["pos.config"]
         if not config or config.company_id not in self.env.user.company_ids:
             raise AccessError(self.env._("This cash desk is not available."))
+        return config
+
+    @api.model
+    def pos_stock(self, config_id):
+        """Stock of the cash desk's warehouse by product template:
+        ``{template_id: quantity}`` (the "84 dona" on the product cards)."""
+        config = self._check_desk(config_id)
         location = config.picking_type_id.default_location_src_id
         if not location:
             return {}

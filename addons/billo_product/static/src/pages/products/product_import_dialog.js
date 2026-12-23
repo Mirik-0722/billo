@@ -67,7 +67,7 @@ export class ProductImportDialog extends Component {
             header.push(_t("Cost"));
         }
         header.push(_t("Category"), _t("Unit"), "MXIK", _t("Package code"), _t("Internal reference"));
-        const example = ["Pampers 4 (9-14 kg) 52 dona", "4015400736387", "189000"];
+        const example = ["Coca-Cola 0,5 l", "5449000000996", "12000"];
         if (this.props.canSeeCost) {
             example.push("150000");
         }

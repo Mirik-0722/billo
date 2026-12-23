@@ -1,3 +1,4 @@
+import { useBilloLive } from "@billo_web/core/live";
 import { Component, onWillStart, useState } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { useService } from "@web/core/utils/hooks";
@@ -23,6 +24,7 @@ export class BilloCustomersPage extends Component {
         this.dialog = useService("dialog");
         this.notification = useService("notification");
         this.state = useState({ status: "loading", error: "", data: null, query: "", offset: 0, busy: false, exporting: false });
+        useBilloLive(["sales"], () => this.state.status === "ready" && !this.state.busy && this.load());
         onWillStart(() => this.load());
     }
     async load() {

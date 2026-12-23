@@ -85,6 +85,13 @@ export class BilloHeader extends Component {
             ev.target.blur();
         }
     }
+    /** The logo opens the first section of the employee's menu. */
+    async openHome() {
+        const first = this.billo.menus?.[0];
+        if (first) {
+            await this.billo.openPage(first.page);
+        }
+    }
     async openSection(item) {
         this.search.query = "";
         this.search.open = false;

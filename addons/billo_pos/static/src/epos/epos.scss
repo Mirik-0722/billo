@@ -70,6 +70,9 @@ $billo-radius-sm: 11px;
     flex-shrink: 0;
 }
 .billo-epos-header__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     border: 0;
     background: none;
     padding: 0;
@@ -77,6 +80,25 @@ $billo-radius-sm: 11px;
     font-size: 34px;
     font-weight: 700;
     line-height: 1;
+}
+// The Billo logo: the "b" mark (as in the back office and the browser tab,
+// in the light colour of the dark header) and the wordmark.
+.billo-epos-header__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    padding-bottom: 4px;
+    border-radius: 12px;
+    background: $billo-mint;
+    color: $billo-deep;
+    font-size: 28px;
+    line-height: 1;
+}
+.billo-epos-header__word {
+    padding-bottom: 4px;
 }
 .billo-epos-header__place {
     display: flex;
@@ -357,6 +379,27 @@ $billo-radius-sm: 11px;
     margin: 0 4px 20px;
     font-size: 17px;
     font-weight: 600;
+}
+// Fast food: "here" or "take away", chosen for every order.
+.billo-epos-ordertype {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.billo-epos-ordertype__btn {
+    min-height: 48px;
+    border: 1px solid $billo-border;
+    border-radius: $billo-radius-sm;
+    background: $billo-surface;
+    color: $billo-text;
+    font-size: 16px;
+    font-weight: 600;
+}
+.billo-epos-ordertype__btn--on {
+    border-color: $billo-primary;
+    background: $billo-selected;
+    color: $billo-primary;
 }
 .billo-epos-cart__add-customer,
 .billo-epos-cart__customer {
@@ -836,6 +879,26 @@ body .modal-content {
     font-size: 36px;
     font-weight: 700;
 }
+.billo-epos-done__order {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: stretch;
+    gap: 2px;
+    padding: 10px 0 12px;
+    border-radius: $billo-radius-sm;
+    background: $billo-tint;
+    color: $billo-text;
+    font-size: 15px;
+}
+.billo-epos-done__order-no {
+    font-size: 56px;
+    line-height: 1;
+}
+.billo-epos-done__order-type {
+    font-weight: 600;
+    color: $billo-primary;
+}
 .billo-epos-done__rows {
     align-self: stretch;
     margin-top: 8px;
@@ -907,6 +970,23 @@ body .modal-content {
     gap: 4px;
     margin: 6px 0 2px;
     font-size: 0.9em;
+}
+// Fast food: the order number is the biggest thing on the receipt.
+.billo-receipt__order {
+    margin: 8px 0 6px;
+    padding: 6px 0;
+    border-top: 1px dashed #000;
+    border-bottom: 1px dashed #000;
+    text-align: center;
+}
+.billo-receipt__order-no {
+    font-size: 2.6em;
+    font-weight: 700;
+    line-height: 1.1;
+}
+.billo-receipt__order-type {
+    font-weight: 700;
+    text-transform: uppercase;
 }
 .billo-receipt__lines {
     margin-top: 10px;

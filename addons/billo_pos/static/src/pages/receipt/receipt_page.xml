@@ -53,6 +53,9 @@
                             <div class="billo-receipt-sample__meta">
                                 <span t-esc="today"/><span>·</span><span>Kassa 01</span><span>·</span><span>BL-00285</span>
                             </div>
+                            <div t-if="sampleFood" class="billo-receipt-sample__order">
+                                <small>Order</small><strong>042</strong><span>Here</span>
+                            </div>
                             <div t-foreach="sampleLines" t-as="line" t-key="line_index" class="billo-receipt-sample__row">
                                 <span><t t-esc="line.name"/><small t-if="line.qty > 1"> <t t-esc="line.qty"/> × <t t-esc="money(line.price)"/></small></span>
                                 <strong t-esc="money(line.qty * line.price)"/>

@@ -7,7 +7,10 @@
         </xpath>
         <xpath expr="//div[hasclass('pos-topheader')]" position="before">
             <header class="billo-epos-header">
-                <button type="button" class="billo-epos-header__logo" t-on-click="billoSell" title="Sale">billo.</button>
+                <button type="button" class="billo-epos-header__logo" t-on-click="billoSell" title="Sale">
+                    <span class="billo-epos-header__mark" aria-hidden="true">b</span>
+                    <span class="billo-epos-header__word">billo.</span>
+                </button>
                 <div class="billo-epos-header__place">
                     <span t-esc="billoBranch"/>
                     <span class="billo-epos-header__slash" aria-hidden="true">/</span>

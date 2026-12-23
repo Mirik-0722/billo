@@ -16,7 +16,7 @@ screens are not affected.
     "category": "Billo",
     "author": "Billo",
     "website": "https://billo.uz",
-    "depends": ["billo_core", "web"],
+    "depends": ["billo_core", "web", "bus"],
     "data": [
         "views/billo_menus.xml",
     ],

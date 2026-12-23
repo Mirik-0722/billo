@@ -32,3 +32,12 @@ export function paymentMethods(pos) {
     const card = methods.find((m) => !m.is_cash_count && m.type !== "pay_later" && !m.billo_is_bonus);
     return { cash, card };
 }
+
+/**
+ * Fast food: the short number called out when the order is ready. The last
+ * three digits of the order counter of the cash desk (the full reference
+ * stays on the receipt).
+ */
+export function billoOrderNumber(order) {
+    return String(order?.tracking_number || "").slice(-3).padStart(3, "0");
+}

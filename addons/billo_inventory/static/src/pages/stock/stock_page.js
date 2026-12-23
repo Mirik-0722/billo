@@ -1,3 +1,4 @@
+import { useBilloLive } from "@billo_web/core/live";
 import { Component, onWillStart, useState } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { useService } from "@web/core/utils/hooks";
@@ -48,6 +49,8 @@ export class BilloStockPage extends Component {
             summary: null,
         });
         this.seq = 0;
+        // Stock follows receipts, transfers and sales as they happen.
+        useBilloLive(["stock", "products"], () => this.state.status === "ready" && Promise.all([this.load(), this.loadSummary()]));
         onWillStart(async () => {
             if (!this.billo.state.warehouseId) {
                 this.state.status = "no_warehouse";

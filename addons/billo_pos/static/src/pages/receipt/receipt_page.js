@@ -7,10 +7,16 @@ import { BilloIcon } from "@billo_web/components/icon/billo_icon";
 import { BilloPageHeader } from "@billo_web/components/page_header/billo_page_header";
 import { BilloState } from "@billo_web/components/state/billo_state";
 
+// Billo serves shops and fast-food places: the sample follows the branch.
 const SAMPLE_LINES = [
     { name: "Pampers Premium Care 4", qty: 1, price: 129000 },
     { name: "Heinz grechka kashasi", qty: 2, price: 34500 },
     { name: "Baby nam salfetka 72 dona", qty: 1, price: 18500 },
+];
+const SAMPLE_LINES_FOOD = [
+    { name: "Chizburger", qty: 2, price: 32000 },
+    { name: "Kartoshka fri", qty: 1, price: 18000 },
+    { name: "Coca-Cola 0,5 l", qty: 2, price: 12000 },
 ];
 
 /** "Receipt design" (design screen "Chek dizayni"): settings + live sample. */
@@ -59,11 +65,14 @@ export class BilloReceiptPage extends Component {
     money(amount) {
         return String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
     }
+    get sampleFood() {
+        return Boolean(this.state.form?.food);
+    }
     get sampleLines() {
-        return SAMPLE_LINES;
+        return this.sampleFood ? SAMPLE_LINES_FOOD : SAMPLE_LINES;
     }
     get sampleTotal() {
-        return SAMPLE_LINES.reduce((sum, l) => sum + l.qty * l.price, 0);
+        return this.sampleLines.reduce((sum, l) => sum + l.qty * l.price, 0);
     }
     get today() {
         return luxon.DateTime.now().toFormat("dd.MM.yyyy");

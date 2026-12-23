@@ -11,3 +11,10 @@ class ProductProduct(models.Model):
         "(barcode) WHERE barcode IS NOT NULL AND barcode <> ''",
         "This barcode is already assigned to another product.",
     )
+
+    def write(self, vals):
+        res = super().write(vals)
+        # Barcode, code and archiving live on the variant.
+        if {"barcode", "default_code", "active", "standard_price"}.intersection(vals):
+            self.env["billo.live"]._billo_products_changed(self.product_tmpl_id)
+        return res

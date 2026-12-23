@@ -1,3 +1,4 @@
+import { useBilloLive } from "@billo_web/core/live";
 import { Component, onWillStart, useState } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
@@ -25,6 +26,7 @@ export class CashDeskDialog extends Component {
             companyId,
             warehouseId: desk?.warehouse_id || this.warehousesOf(companyId)[0]?.id || "",
             maxDiscount: desk ? desk.max_discount : 10,
+            mode: desk?.mode || "retail",
             // A new cash desk is usually created at the computer it will be.
             connect: !desk && !this.props.data.this_computer,
             busy: false,
@@ -65,6 +67,7 @@ export class CashDeskDialog extends Component {
                 company_id: Number(this.state.companyId) || false,
                 warehouse_id: Number(this.state.warehouseId) || false,
                 max_discount: this.state.maxDiscount,
+                mode: this.state.mode,
             }]);
             if (!this.props.desk && this.state.connect) {
                 await rpc("/billo/pos/connect", { config_id: saved.id });
@@ -90,6 +93,8 @@ export class BilloCashDesksPage extends Component {
         this.dialog = useService("dialog");
         this.notification = useService("notification");
         this.state = useState({ status: "loading", error: "", data: null, archived: false });
+        // Shifts opened or closed at the cash desks show up at once.
+        useBilloLive(["shifts"], () => this.state.status === "ready" && this.load());
         onWillStart(() => this.load());
     }
     async load() {

@@ -16,6 +16,11 @@
                         <t t-if="currentOrder.isRefund">The return is done</t>
                         <t t-else="">Payment received</t>
                     </div>
+                    <div t-if="billoOrderNumber" class="billo-epos-done__order">
+                        <span>Order</span>
+                        <strong class="billo-epos-done__order-no" t-esc="billoOrderNumber"/>
+                        <span class="billo-epos-done__order-type" t-esc="billoOrderType"/>
+                    </div>
                     <div class="billo-epos-done__amount" t-esc="formatSom(currentOrder.priceIncl)"/>
                     <div t-if="currentOrder.isUnsyncedPaid" class="billo-epos-offline billo-epos-done__pending" role="status">
                         <i class="fa fa-cloud-upload me-2" aria-hidden="true"/>
@@ -41,7 +46,7 @@
                         <i t-attf-class="fa {{ doFullPrint.status === 'loading' ? 'fa-circle-o-notch fa-spin' : 'fa-print' }} me-2" aria-hidden="true"/>Print the receipt
                     </button>
                     <button type="button" class="billo-epos-btn billo-epos-btn--primary billo-epos-done__next next validation" name="done"
-                            t-on-click="() => this.pos.orderDone(this.currentOrder)">New sale</button>
+                            t-on-click="() => this.pos.orderDone(this.currentOrder)" t-esc="billoNextLabel"/>
                 </div>
             </section>
         </xpath>

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 12:08+0000\n"
-"PO-Revision-Date: 2026-12-22 12:08+0000\n"
+"POT-Creation-Date: 2026-12-22 19:06+0000\n"
+"PO-Revision-Date: 2026-12-22 19:06+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ru_RU\n"
@@ -159,6 +159,11 @@ msgid "Billo cash desks API"
 msgstr ""
 
 #. module: billo_pos
+#: model:ir.model,name:billo_pos.model_billo_live
+msgid "Billo live updates"
+msgstr "Живые обновления Billo"
+
+#. module: billo_pos
 #: model:ir.model,name:billo_pos.model_billo_catalog
 msgid "Billo product catalog API"
 msgstr "API каталога товаров Billo"
@@ -218,6 +223,7 @@ msgstr "Карта"
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.js:0
 #: code:addons/billo_pos/static/src/epos/product_screen.xml:0
 msgid "Cart"
 msgstr "Корзина"
@@ -437,12 +443,14 @@ msgstr "Скидка, %"
 #. module: billo_pos
 #: model:ir.model.fields,field_description:billo_pos.field_billo_catalog__display_name
 #: model:ir.model.fields,field_description:billo_pos.field_billo_device__display_name
+#: model:ir.model.fields,field_description:billo_pos.field_billo_live__display_name
 #: model:ir.model.fields,field_description:billo_pos.field_billo_pos__display_name
 #: model:ir.model.fields,field_description:billo_pos.field_billo_receipt__display_name
 #: model:ir.model.fields,field_description:billo_pos.field_billo_workspace__display_name
 #: model:ir.model.fields,field_description:billo_pos.field_pos_config__display_name
 #: model:ir.model.fields,field_description:billo_pos.field_pos_order__display_name
 #: model:ir.model.fields,field_description:billo_pos.field_pos_order_line__display_name
+#: model:ir.model.fields,field_description:billo_pos.field_pos_session__display_name
 #: model:ir.model.fields,field_description:billo_pos.field_res_company__display_name
 #: model:ir.model.fields,field_description:billo_pos.field_res_users__display_name
 #: model:ir.model.fields,field_description:billo_pos.field_stock_warehouse__display_name
@@ -494,6 +502,30 @@ msgstr "Проданные просроченные партии"
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "Fast food"
+msgstr "Фастфуд"
+
+#. module: billo_pos
+#: model:ir.model.fields.selection,name:billo_pos.selection__pos_config__billo_mode__food
+msgid "Fast food, café"
+msgstr "Фастфуд, кафе"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "Fast food, café (dishes, order number)"
+msgstr "Фастфуд, кафе (блюда, номер заказа)"
+
+#. module: billo_pos
+#: model:ir.model.fields,help:billo_pos.field_pos_config__billo_mode
+msgid ""
+"Fast food: dishes instead of barcodes, “here / take away” on every order and"
+" the order number on the receipt."
+msgstr "Фастфуд: блюда вместо штрихкодов, «здесь / с собой» в каждом заказе и номер заказа на чеке."
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/customer_dialog.xml:0
 msgid "Find"
 msgstr "Найти"
@@ -524,14 +556,26 @@ msgid "Go to payment"
 msgstr "Перейти к оплате"
 
 #. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+#: code:addons/billo_pos/static/src/epos/receipt.js:0
+#: code:addons/billo_pos/static/src/epos/receipt_screen.js:0
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+#: model:ir.model.fields.selection,name:billo_pos.selection__pos_order__billo_order_type__here
+msgid "Here"
+msgstr "Здесь"
+
+#. module: billo_pos
 #: model:ir.model.fields,field_description:billo_pos.field_billo_catalog__id
 #: model:ir.model.fields,field_description:billo_pos.field_billo_device__id
+#: model:ir.model.fields,field_description:billo_pos.field_billo_live__id
 #: model:ir.model.fields,field_description:billo_pos.field_billo_pos__id
 #: model:ir.model.fields,field_description:billo_pos.field_billo_receipt__id
 #: model:ir.model.fields,field_description:billo_pos.field_billo_workspace__id
 #: model:ir.model.fields,field_description:billo_pos.field_pos_config__id
 #: model:ir.model.fields,field_description:billo_pos.field_pos_order__id
 #: model:ir.model.fields,field_description:billo_pos.field_pos_order_line__id
+#: model:ir.model.fields,field_description:billo_pos.field_pos_session__id
 #: model:ir.model.fields,field_description:billo_pos.field_res_company__id
 #: model:ir.model.fields,field_description:billo_pos.field_res_users__id
 #: model:ir.model.fields,field_description:billo_pos.field_stock_warehouse__id
@@ -550,6 +594,13 @@ msgstr "Неверный филиал."
 #: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
 msgid "Kassa 01"
 msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+#: model:ir.model.fields,field_description:billo_pos.field_pos_config__billo_mode
+msgid "Kind of cash desk"
+msgstr "Тип кассы"
 
 #. module: billo_pos
 #. odoo-javascript
@@ -633,7 +684,13 @@ msgstr "Новая касса"
 
 #. module: billo_pos
 #. odoo-javascript
-#: code:addons/billo_pos/static/src/epos/receipt_screen.xml:0
+#: code:addons/billo_pos/static/src/epos/receipt_screen.js:0
+msgid "New order"
+msgstr "Новый заказ"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/receipt_screen.js:0
 msgid "New sale"
 msgstr "Новая продажа"
 
@@ -704,6 +761,22 @@ msgstr "Открыть смену"
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.js:0
+#: code:addons/billo_pos/static/src/epos/receipt.xml:0
+#: code:addons/billo_pos/static/src/epos/receipt_screen.xml:0
+#: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
+msgid "Order"
+msgstr "Заказ"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+#: model:ir.model.fields,field_description:billo_pos.field_pos_order__billo_order_type
+msgid "Order type"
+msgstr "Тип заказа"
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/shift_popups.xml:0
 msgid "POS:"
 msgstr "Касса:"
@@ -754,6 +827,11 @@ msgstr "Строки заказа кассы"
 #: model:ir.model,name:billo_pos.model_pos_order
 msgid "Point of Sale Orders"
 msgstr "Заказы кассы"
+
+#. module: billo_pos
+#: model:ir.model,name:billo_pos.model_pos_session
+msgid "Point of Sale Session"
+msgstr "Смена кассы"
 
 #. module: billo_pos
 #: model:ir.model.fields,field_description:billo_pos.field_billo_device__pos_config_id
@@ -887,13 +965,13 @@ msgstr "Сохранить"
 
 #. module: billo_pos
 #. odoo-javascript
-#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+#: code:addons/billo_pos/static/src/epos/product_screen.js:0
 msgid "Scan a product or tap its card."
 msgstr "Отсканируйте товар или нажмите на его карточку."
 
 #. module: billo_pos
 #. odoo-javascript
-#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+#: code:addons/billo_pos/static/src/epos/product_screen.js:0
 msgid "Scan the barcode or type the name"
 msgstr "Отсканируйте штрихкод или введите название"
 
@@ -926,6 +1004,17 @@ msgstr "Настройте вид чека для термопринтера (58
 #: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
 msgid "Shift"
 msgstr "Смена"
+
+#. module: billo_pos
+#: model:ir.model.fields.selection,name:billo_pos.selection__pos_config__billo_mode__retail
+msgid "Shop"
+msgstr "Магазин"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
+msgid "Shop (barcodes, stock)"
+msgstr "Магазин (штрихкоды, остатки)"
 
 #. module: billo_pos
 #. odoo-javascript
@@ -964,11 +1053,26 @@ msgstr "ИТОГО"
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+#: code:addons/billo_pos/static/src/epos/receipt.js:0
+#: code:addons/billo_pos/static/src/epos/receipt_screen.js:0
+#: model:ir.model.fields.selection,name:billo_pos.selection__pos_order__billo_order_type__takeaway
+msgid "Take away"
+msgstr "С собой"
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
 msgid ""
 "Take the cash, then pay the terminal part. Complete after the terminal shows"
 " “Approved”."
 msgstr "Примите наличные, затем оплатите остаток через терминал. Завершите после «Одобрено» на терминале."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.js:0
+msgid "Tap a dish to add it to the order."
+msgstr "Нажмите на блюдо, чтобы добавить его в заказ."
 
 #. module: billo_pos
 #. odoo-javascript
@@ -1111,10 +1215,22 @@ msgstr "Итого"
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.js:0
+msgid "Type the name of a dish"
+msgstr "Введите название блюда"
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/receipt.xml:0
 #: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
 msgid "UZS"
 msgstr "UZS"
+
+#. module: billo_pos
+#. odoo-python
+#: code:addons/billo_pos/models/billo_pos.py:0
+msgid "Unknown kind of cash desk."
+msgstr "Неизвестный тип кассы."
 
 #. module: billo_pos
 #. odoo-javascript
@@ -1163,6 +1279,12 @@ msgstr "Вам не разрешено продавать."
 #: code:addons/billo_pos/models/billo_pos.py:0
 msgid "You cannot add a cash desk to a branch you do not have."
 msgstr "Нельзя добавить кассу в филиал, которого нет у вас."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/navbar.xml:0
+msgid "b"
+msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript

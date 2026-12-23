@@ -548,9 +548,34 @@ html .o_web_client > .o_action_manager > .billo-app.o_action {
         position: relative;
         z-index: 3;
     }
-    .billo-header .billo-header__menu-toggle,
-    .billo-header .billo-header__logo {
+    .billo-header .billo-header__menu-toggle {
         display: none;
+    }
+    // The Billo logo in the header (also the way home).
+    .billo-header__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex: 0 0 auto;
+        margin-right: 14px;
+        padding: 4px 6px 4px 0;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        &:focus-visible {
+            outline: 2px solid var(--billo-primary);
+            outline-offset: 2px;
+        }
+    }
+    .billo-header .billo-header__logo {
+        flex-basis: 30px;
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        font-size: 18px;
+    }
+    .billo-header__wordmark {
+        font-size: 22px;
     }
     .billo-breadcrumb {
         display: flex;
@@ -1186,10 +1211,10 @@ html .o_web_client > .o_action_manager > .billo-app.o_action {
     }
     @include media-breakpoint-down(md) {
         --billo-content-pad: 12px;
-        .billo-header .billo-header__logo {
-            display: inline-flex;
+        .billo-header__brand {
+            margin-right: 8px;
         }
-        .billo-breadcrumb__root,
+        .billo-header__wordmark,
         .billo-breadcrumb__sep,
         .billo-quicksearch {
             display: none;

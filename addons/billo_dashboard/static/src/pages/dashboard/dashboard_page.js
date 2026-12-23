@@ -1,3 +1,4 @@
+import { useBilloLive } from "@billo_web/core/live";
 import { Component, onWillStart, useState } from "@odoo/owl";
 import { browser } from "@web/core/browser/browser";
 import { _t } from "@web/core/l10n/translation";
@@ -40,6 +41,8 @@ export class BilloDashboardPage extends Component {
             configId: "",
         });
         this.seq = 0;
+        // Figures follow the cash desks: every sale or return refreshes them.
+        useBilloLive(["sales"], () => this.state.status === "ready" && this.load());
         onWillStart(async () => {
             try {
                 this.state.filters = await this.orm.call("billo.dashboard", "get_filters", []);

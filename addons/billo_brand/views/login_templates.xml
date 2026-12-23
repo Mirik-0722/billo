@@ -13,7 +13,8 @@
             <div class="billo-auth">
                 <aside class="billo-auth__brand">
                     <div class="billo-auth__wordmark">billo.</div>
-                    <h1 class="billo-auth__headline">Welcome to your store!</h1>
+                    <!-- Billo serves shops and fast-food places alike: no "store" in the greeting. -->
+                    <h1 class="billo-auth__headline">Welcome to Billo!</h1>
                     <t t-call="billo_brand.shop_illustration"/>
                 </aside>
                 <main class="billo-auth__main">

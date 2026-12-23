@@ -1,11 +1,25 @@
 import { patch } from "@web/core/utils/patch";
 import { ReceiptScreen } from "@point_of_sale/app/screens/receipt_screen/receipt_screen";
-import { formatSom } from "./utils";
+import { _t } from "@web/core/l10n/translation";
+import { billoOrderNumber, formatSom } from "./utils";
 
 /** Billo ePOS after the payment: result, print, next sale. */
 patch(ReceiptScreen.prototype, {
     formatSom(amount, withCurrency = true) {
         return formatSom(amount, withCurrency);
+    },
+    /** Fast food: the order number to tell the customer. */
+    get billoOrderNumber() {
+        if (this.pos.config.billo_mode !== "food" || this.currentOrder.isRefund) {
+            return "";
+        }
+        return billoOrderNumber(this.currentOrder);
+    },
+    get billoNextLabel() {
+        return this.pos.config.billo_mode === "food" ? _t("New order") : _t("New sale");
+    },
+    get billoOrderType() {
+        return this.currentOrder.billo_order_type === "takeaway" ? _t("Take away") : _t("Here");
     },
     get billoPayments() {
         const byMethod = new Map();

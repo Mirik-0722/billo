@@ -6,7 +6,7 @@
             <form class="billo-profile__form" t-on-submit.prevent="save">
                 <label class="form-label" for="billo_categ_name">Name</label>
                 <input id="billo_categ_name" class="form-control" t-model="state.name" maxlength="100" required="1"
-                       placeholder="For example: Diapers" autofocus="1"/>
+                       placeholder="For example: Drinks" autofocus="1"/>
                 <label class="form-label" for="billo_categ_parent">Parent category</label>
                 <select id="billo_categ_parent" class="form-select" t-model="state.parentId">
                     <option value="">— (top level)</option>

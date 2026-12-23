@@ -29,7 +29,9 @@ services:
       USER: odoo
       PASSWORD: ${ODOO_DB_PASSWORD:?run scripts/setup.sh first}
     ports:
-      - "127.0.0.1:${ODOO_PORT:-8069}:8069"
+      # ODOO_BIND=0.0.0.0 in .env opens the port to the local network (plain
+      # HTTP: only inside a trusted shop network). Default: this computer only.
+      - "${ODOO_BIND:-127.0.0.1}:${ODOO_PORT:-8069}:8069"
     volumes:
       - odoo_data:/var/lib/odoo
       - ./config/odoo.conf:/etc/odoo/odoo.conf

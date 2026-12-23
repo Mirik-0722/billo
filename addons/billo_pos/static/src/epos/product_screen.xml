@@ -13,7 +13,7 @@
                         <span class="visually-hidden">Search</span>
                         <input type="search" class="billo-epos-search__input" t-att-value="billoSearch"
                                t-on-input="billoOnSearch" t-on-keydown="billoOnSearchKey" autocomplete="off"
-                               placeholder="Scan the barcode or type the name"/>
+                               t-att-placeholder="billoSearchPlaceholder"/>
                         <button t-if="billoSearch" type="button" class="billo-epos-search__clear" t-on-click="billoClearSearch"
                                 aria-label="Clear" title="Clear">
                             <i class="fa fa-times" aria-hidden="true"/>
@@ -34,7 +34,7 @@
                                 t-on-click="() => this.addProductToOrder(product)">
                             <span class="billo-epos-product__top">
                                 <span class="billo-epos-product__icon" t-att-style="billoIconColor(product)" aria-hidden="true">
-                                    <svg class="billo-epos-product__glyph" width="26" height="26" focusable="false"><use href="/billo_web/static/src/img/icons.svg#box"/></svg>
+                                    <svg class="billo-epos-product__glyph" width="26" height="26" focusable="false"><use t-att-href="billoGlyph"/></svg>
                                 </span>
                                 <span class="billo-epos-product__stock" t-att-class="{ 'billo-epos-product__stock--low': billoStockLow(product) }"
                                       t-esc="billoStockLabel(product)"/>
@@ -57,9 +57,19 @@
                 </section>
                 <aside class="billo-epos-cart" aria-label="Cart">
                     <div class="billo-epos-cart__head">
-                        <span class="billo-epos-cart__title">Cart</span>
+                        <span class="billo-epos-cart__title" t-esc="billoCartTitle"/>
                         <span aria-hidden="true">·</span>
                         <span><t t-esc="billoItemCount"/> pcs</span>
+                    </div>
+                    <div t-if="billoFood" class="billo-epos-ordertype" role="radiogroup" aria-label="Order type">
+                        <button type="button" role="radio" class="billo-epos-ordertype__btn"
+                                t-att-class="{ 'billo-epos-ordertype__btn--on': billoOrderType === 'here' }"
+                                t-att-aria-checked="billoOrderType === 'here' ? 'true' : 'false'"
+                                t-on-click="() => this.billoSetOrderType('here')">Here</button>
+                        <button type="button" role="radio" class="billo-epos-ordertype__btn"
+                                t-att-class="{ 'billo-epos-ordertype__btn--on': billoOrderType === 'takeaway' }"
+                                t-att-aria-checked="billoOrderType === 'takeaway' ? 'true' : 'false'"
+                                t-on-click="() => this.billoSetOrderType('takeaway')">Take away</button>
                     </div>
                     <div t-if="billoPartner" class="billo-epos-cart__customer">
                         <i class="fa fa-user-o" aria-hidden="true"/>
@@ -70,7 +80,7 @@
                     </div>
                     <button t-else="" type="button" class="billo-epos-cart__add-customer" t-on-click="billoAddCustomer">+ Add customer</button>
                     <div class="billo-epos-cart__lines">
-                        <div t-if="!billoLines.length" class="billo-epos-cart__empty">Scan a product or tap its card.</div>
+                        <div t-if="!billoLines.length" class="billo-epos-cart__empty" t-esc="billoCartEmpty"/>
                         <div t-foreach="billoLines" t-as="line" t-key="line.uuid" class="billo-epos-line orderline">
                             <div class="billo-epos-line__name">
                                 <span class="product-name" t-esc="line.getFullProductName()"/>

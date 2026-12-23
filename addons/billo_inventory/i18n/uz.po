@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 09:21+0000\n"
-"PO-Revision-Date: 2026-12-22 09:21+0000\n"
+"POT-Creation-Date: 2026-12-22 19:02+0000\n"
+"PO-Revision-Date: 2026-12-22 19:02+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: uz_UZ\n"
@@ -295,6 +295,7 @@ msgstr "Qabul qiluvchi kompaniya"
 #: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__display_name
 #: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__display_name
 #: model:ir.model.fields,field_description:billo_inventory.field_billo_workspace__display_name
+#: model:ir.model.fields,field_description:billo_inventory.field_stock_move__display_name
 #: model:ir.model.fields,field_description:billo_inventory.field_stock_warehouse__display_name
 msgid "Display Name"
 msgstr "Ko‘rsatiladigan nom"
@@ -415,6 +416,7 @@ msgstr "Yetishmovchilik bor"
 #: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer__id
 #: model:ir.model.fields,field_description:billo_inventory.field_billo_transfer_line__id
 #: model:ir.model.fields,field_description:billo_inventory.field_billo_workspace__id
+#: model:ir.model.fields,field_description:billo_inventory.field_stock_move__id
 #: model:ir.model.fields,field_description:billo_inventory.field_stock_warehouse__id
 msgid "ID"
 msgstr "ID"
@@ -952,6 +954,11 @@ msgstr "Holat"
 #: code:addons/billo_inventory/static/src/pages/stock/stock_page.xml:0
 msgid "Stock"
 msgstr "Qoldiq"
+
+#. module: billo_inventory
+#: model:ir.model,name:billo_inventory.model_stock_move
+msgid "Stock Move"
+msgstr "Ombor harakati"
 
 #. module: billo_inventory
 #. odoo-javascript

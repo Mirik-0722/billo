@@ -1,3 +1,4 @@
+import { useBilloLive } from "@billo_web/core/live";
 import { Component, onWillStart, useState } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { deserializeDateTime, formatDateTime } from "@web/core/l10n/dates";
@@ -120,6 +121,7 @@ export class BilloLoyaltyPage extends Component {
             status: "loading", error: "", data: null, dateFrom: "", dateTo: "", busy: false,
             phone: "", customer: null, customerError: "", adjustPoints: "", adjustReason: "", adjusting: false,
         });
+        useBilloLive(["sales"], () => this.state.status === "ready" && this.load());
         onWillStart(() => this.load());
     }
     async load() {

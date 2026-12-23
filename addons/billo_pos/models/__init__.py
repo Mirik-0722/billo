@@ -6,3 +6,4 @@ from . import res_company
 from . import billo_catalog
 from . import pos_config
 from . import pos_lots
+from . import billo_live

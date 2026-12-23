@@ -31,6 +31,9 @@ class BilloReceipt(models.AbstractModel):
             "footer": company.billo_receipt_footer or self.env._("Thank you for your purchase!"),
             "width": company.billo_receipt_width or "80",
             "show_bonus": company.billo_receipt_show_bonus,
+            # The sample shows dishes and an order number for a fast-food branch.
+            "food": bool(self.env["pos.config"].sudo().search_count(
+                [("company_id", "=", company.id), ("billo_mode", "=", "food")], limit=1)),
         }
 
     @api.model

@@ -15,20 +15,38 @@ patch(ProductScreen.prototype, {
     setup() {
         super.setup();
         Object.assign(this.state, { billoCateg: 0 });
-        onMounted(() => this.billoLoadStock());
-    },
-    async billoLoadStock() {
-        if (this.pos.data.network.offline) {
-            return;
-        }
-        try {
-            this.pos.billoStock = await this.pos.data.call("billo.pos", "pos_stock", [this.pos.config.id]);
-        } catch {
-            // The stock is a hint for the cashier: the sale works without it.
-        }
+        // Loaded by the store (live.js): also refreshed while the screen is open.
+        onMounted(() => this.pos.billoLoadStock());
     },
     formatSom(amount, withCurrency = true) {
         return formatSom(amount, withCurrency);
+    },
+    // ------------------------------------------------ shop or fast food
+    /** Fast-food cash desk (kind of the cash desk, set in "Cash desks"). */
+    get billoFood() {
+        return this.pos.config.billo_mode === "food";
+    },
+    get billoSearchPlaceholder() {
+        return this.billoFood ? _t("Type the name of a dish") : _t("Scan the barcode or type the name");
+    },
+    get billoGlyph() {
+        // "?v=2": browsers keep the icon file for a week, the dish was added later
+        return this.billoFood ? "/billo_web/static/src/img/icons.svg?v=2#dish" : "/billo_web/static/src/img/icons.svg#box";
+    },
+    get billoCartTitle() {
+        return this.billoFood ? _t("Order") : _t("Cart");
+    },
+    get billoCartEmpty() {
+        return this.billoFood ? _t("Tap a dish to add it to the order.") : _t("Scan a product or tap its card.");
+    },
+    /** "Here" unless the cashier chose "Take away". */
+    get billoOrderType() {
+        return this.currentOrder?.billo_order_type || "here";
+    },
+    billoSetOrderType(type) {
+        if (this.currentOrder) {
+            this.currentOrder.billo_order_type = type;
+        }
     },
     billoTemplates() {
         return this.pos.models["product.template"].getAll();
@@ -172,6 +190,9 @@ patch(ProductScreen.prototype, {
         this.currentOrder.setPartner(false);
     },
     billoPay() {
+        if (this.billoFood && !this.currentOrder.billo_order_type) {
+            this.currentOrder.billo_order_type = "here";
+        }
         if (!this.currentOrder.isEmpty()) {
             this.pos.pay();
         }

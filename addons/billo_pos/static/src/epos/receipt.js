@@ -1,7 +1,7 @@
 import { patch } from "@web/core/utils/patch";
 import { _t } from "@web/core/l10n/translation";
 import { OrderReceipt } from "@point_of_sale/app/screens/receipt_screen/receipt/order_receipt";
-import { formatQty, formatSom } from "./utils";
+import { billoOrderNumber, formatQty, formatSom } from "./utils";
 
 /**
  * Billo receipt (design "Chek dizayni"), 58 or 80 mm by the branch setting:
@@ -38,6 +38,19 @@ patch(OrderReceipt.prototype, {
     },
     get billoNumber() {
         return this.order.pos_reference || this.order.name || "";
+    },
+    /** Fast food: the number called out when the order is ready. */
+    get billoOrderNumber() {
+        if (this.order.config?.billo_mode !== "food") {
+            return "";
+        }
+        return billoOrderNumber(this.order);
+    },
+    get billoOrderType() {
+        if (this.order.config?.billo_mode !== "food") {
+            return "";
+        }
+        return this.order.billo_order_type === "takeaway" ? _t("Take away") : _t("Here");
     },
     get billoCashier() {
         return this.order.user_id?.name || this.order.getCashierName?.() || "";
