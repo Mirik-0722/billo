@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Kitchen screen: a tablet in the kitchen, opened by the secret link of the branch. -->
+    <template id="kitchen_page" name="Billo kitchen screen">&lt;!DOCTYPE html&gt;
+<html t-att-lang="lang">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <meta name="robots" content="noindex, nofollow"/>
+        <meta name="referrer" content="no-referrer"/>
+        <title><t t-out="labels['title']"/> · <t t-out="company.name"/></title>
+        <link rel="stylesheet" href="/billo_kitchen/static/src/screens/screens.css?v=1"/>
+    </head>
+    <body class="billo-screen billo-screen--kitchen" t-att-data-config="config_json">
+        <header class="billo-screen__head">
+            <div class="billo-screen__brand"><span class="billo-screen__logo" aria-hidden="true">b</span>
+                <div><strong t-out="labels['title']"/><span t-out="company.name"/></div></div>
+            <div class="billo-screen__tools">
+                <span class="billo-screen__offline" hidden="hidden" t-out="labels['offline']"/>
+                <button type="button" class="billo-screen__sound" aria-pressed="false"><t t-out="labels['sound']"/></button>
+                <time class="billo-screen__clock"/>
+            </div>
+        </header>
+        <main class="billo-kds">
+            <section t-foreach="['new', 'cooking', 'ready']" t-as="state" class="billo-kds__col" t-att-data-state="state">
+                <h2 class="billo-kds__title"><span t-out="labels[state]"/><b class="billo-kds__count">0</b></h2>
+                <div class="billo-kds__list"/>
+            </section>
+        </main>
+        <script src="/billo_kitchen/static/src/screens/kitchen.js?v=1"/>
+    </body>
+</html>
+    </template>
+
+    <!-- Order board: a TV for the customers, opened by the secret link of the branch. -->
+    <template id="board_page" name="Billo order board">&lt;!DOCTYPE html&gt;
+<html t-att-lang="lang">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <meta name="robots" content="noindex, nofollow"/>
+        <meta name="referrer" content="no-referrer"/>
+        <title><t t-out="labels['title']"/> · <t t-out="company.name"/></title>
+        <link rel="stylesheet" href="/billo_kitchen/static/src/screens/screens.css?v=1"/>
+    </head>
+    <body class="billo-screen billo-screen--board" t-att-data-config="config_json">
+        <header class="billo-screen__head">
+            <div class="billo-screen__brand"><span class="billo-screen__logo" aria-hidden="true">b</span>
+                <div><strong t-out="company.name"/></div></div>
+            <div class="billo-screen__tools">
+                <span class="billo-screen__offline" hidden="hidden" t-out="labels['offline']"/>
+                <time class="billo-screen__clock"/>
+            </div>
+        </header>
+        <main class="billo-board">
+            <section class="billo-board__col billo-board__col--cooking">
+                <h2 class="billo-board__title" t-out="labels['cooking']"/>
+                <div class="billo-board__numbers" data-list="cooking"/>
+            </section>
+            <section class="billo-board__col billo-board__col--ready">
+                <h2 class="billo-board__title" t-out="labels['ready']"/>
+                <div class="billo-board__numbers" data-list="ready"/>
+                <p class="billo-board__hint" t-out="labels['empty_ready']"/>
+            </section>
+        </main>
+        <script src="/billo_kitchen/static/src/screens/board.js?v=1"/>
+    </body>
+</html>
+    </template>
+</odoo>

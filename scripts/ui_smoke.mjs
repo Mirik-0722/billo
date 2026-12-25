@@ -594,6 +594,26 @@ try {
     check("cash desks: no console errors", page.errors.length === 0, page.errors.slice(0, 2).join(" | "));
     await page.screenshot("head-cash-desks");
 
+    // Kitchen screens (fast food): the links dialog, the kitchen screen and the order board.
+    if (await page.eval("!!document.querySelector('.billo-cash-desks__kitchen')")) {
+        await page.eval("document.querySelector('.billo-cash-desks__kitchen').click()");
+        check("kitchen: the dialog gives a kitchen link and a board link", await page.waitFor(
+            "document.querySelectorAll('.billo-kitchen-dialog input[data-kind]').length >= 2", 8000));
+        const kitchenUrl = await page.eval("document.querySelector('.billo-kitchen-dialog input[data-kind=kitchen]').value");
+        const boardUrl = await page.eval("document.querySelector('.billo-kitchen-dialog input[data-kind=board]').value");
+        page.errors = [];
+        await page.goto(kitchenUrl);
+        check("kitchen: the screen opens by its link with three columns", await page.waitFor(
+            "document.querySelectorAll('.billo-kds__col').length === 3 && !!document.querySelector('.billo-kds__list').children.length", 10000));
+        await page.screenshot("kitchen-screen");
+        await page.goto(boardUrl);
+        check("kitchen: the order board opens by its link", await page.waitFor(
+            "document.querySelectorAll('.billo-board__col').length === 2 && !!document.querySelector('.billo-screen__clock').textContent", 10000));
+        await page.screenshot("kitchen-board");
+        check("kitchen: the screens have no console errors", page.errors.length === 0, page.errors.slice(0, 2).join(" | "));
+    } else {
+        check("kitchen: a fast-food cash desk exists for the screens check", false, "no fast-food cash desk in the test database");
+    }
     // Employees page (design screens 02 / 03): add a cashier with a PIN.
     await openPage(page, "billo-staff", "head@staff");
     check("staff: team list is shown", await page.waitFor("document.querySelectorAll('.billo-staff__table tbody tr').length > 0", 10000));
@@ -761,6 +781,15 @@ try {
     await page.screenshot("head-accounting-policy");
     await page.eval("document.querySelector('.billo-policy-dialog .modal-footer .btn-light').click()");
     check("accounting: the policy dialog closes", await page.waitFor("!document.querySelector('.billo-policy-dialog')", 5000));
+    await page.eval("document.querySelector('[data-tab=cash_bank]').click()");
+    check("accounting: cash and bank shows the sales waiting for the bank", await page.waitFor(
+        "!!document.querySelector('.billo-accounting__receipts .billo-accounting__receipt-add')", 8000));
+    await page.eval("document.querySelector('.billo-accounting__receipt-add').click()");
+    check("accounting: the bank receipt dialog lists the days and proposes their total", await page.waitFor(
+        "document.querySelectorAll('.billo-receipt-dialog tbody tr').length > 0 && Number(document.querySelector('.billo-receipt-dialog input[name=amount]').value) > 0", 8000));
+    await page.screenshot("head-accounting-receipt");
+    await page.eval("document.querySelector('.billo-receipt-dialog .modal-footer .btn-light').click()");
+    check("accounting: the bank receipt dialog closes", await page.waitFor("!document.querySelector('.billo-receipt-dialog')", 5000));
     await page.eval("document.querySelector('[data-tab=statements]').click()");
     check("accounting: balance sheet matches (assets = liabilities + equity)", await page.waitFor(
         "!!document.querySelector('[data-statement=balance]') && !document.querySelector('[data-statement=balance] .text-danger')", 5000));

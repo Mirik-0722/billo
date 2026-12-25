@@ -1,0 +1,272 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_kitchen
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 12:45+0000\n"
+"PO-Revision-Date: 2026-12-25 12:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "Back"
+msgstr "Назад"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "Being prepared"
+msgstr "Готовятся"
+
+#. module: billo_kitchen
+#: model:ir.model,name:billo_kitchen.model_billo_kitchen
+msgid "Billo kitchen screens"
+msgstr "Кухонные экраны Billo"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.js:0
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid "Close"
+msgstr "Закрыть"
+
+#. module: billo_kitchen
+#: model:ir.model,name:billo_kitchen.model_res_company
+msgid "Companies"
+msgstr "Компании"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+#: model:ir.model.fields.selection,name:billo_kitchen.selection__pos_order__billo_kitchen_state__cooking
+msgid "Cooking"
+msgstr "Готовятся"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid "Copied"
+msgstr "Скопировано"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid "Copy"
+msgstr "Копировать"
+
+#. module: billo_kitchen
+#: model:ir.model.fields,field_description:billo_kitchen.field_billo_kitchen__display_name
+#: model:ir.model.fields,field_description:billo_kitchen.field_pos_order__display_name
+#: model:ir.model.fields,field_description:billo_kitchen.field_res_company__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+#: model:ir.model.fields.selection,name:billo_kitchen.selection__pos_order__billo_kitchen_state__served
+msgid "Handed over"
+msgstr "Выдан"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "Here"
+msgstr "Здесь"
+
+#. module: billo_kitchen
+#: model:ir.model.fields,field_description:billo_kitchen.field_billo_kitchen__id
+#: model:ir.model.fields,field_description:billo_kitchen.field_pos_order__id
+#: model:ir.model.fields,field_description:billo_kitchen.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "Kitchen"
+msgstr "Кухня"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid "Kitchen screen (for the cooks)"
+msgstr "Кухонный экран (для поваров)"
+
+#. module: billo_kitchen
+#: model:ir.model.fields,field_description:billo_kitchen.field_res_company__billo_kitchen_token
+msgid "Kitchen screen key"
+msgstr "Ключ кухонного экрана"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid "Kitchen screens"
+msgstr "Кухонные экраны"
+
+#. module: billo_kitchen
+#: model:ir.model.fields,field_description:billo_kitchen.field_pos_order__billo_kitchen_state
+msgid "Kitchen status"
+msgstr "Статус на кухне"
+
+#. module: billo_kitchen
+#: model:ir.model.fields,field_description:billo_kitchen.field_pos_order__billo_kitchen_at
+msgid "Kitchen status since"
+msgstr "Время статуса на кухне"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid "Loading…"
+msgstr "Загрузка…"
+
+#. module: billo_kitchen
+#: model:ir.model.fields.selection,name:billo_kitchen.selection__pos_order__billo_kitchen_state__new
+msgid "New"
+msgstr "Новый"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "New orders"
+msgstr "Новые"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid "No branch has a fast-food cash desk yet."
+msgstr "Пока ни в одном филиале нет кассы фастфуда."
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "No connection. Trying again…"
+msgstr "Нет связи. Повторная попытка…"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "No orders"
+msgstr "Заказов нет"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid ""
+"Open the first link on the tablet in the kitchen and the second on the TV "
+"for the customers. No sign-in is needed: keep the links to yourself."
+msgstr "Откройте первую ссылку на планшете на кухне, вторую — на телевизоре для клиентов. Вход не нужен: не передавайте ссылки посторонним."
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid "Open the screen"
+msgstr "Открыть"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid "Order board (TV for the customers)"
+msgstr "Табло заказов (телевизор для клиентов)"
+
+#. module: billo_kitchen
+#: model:ir.model.fields,field_description:billo_kitchen.field_res_company__billo_board_token
+msgid "Order board key"
+msgstr "Ключ табло заказов"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "Orders"
+msgstr "Заказы"
+
+#. module: billo_kitchen
+#: model:ir.model,name:billo_kitchen.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "Заказы кассы"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+#: model:ir.model.fields.selection,name:billo_kitchen.selection__pos_order__billo_kitchen_state__ready
+msgid "Ready"
+msgstr "Готово"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.js:0
+msgid "Replace"
+msgstr "Заменить"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.js:0
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid "Replace the links"
+msgstr "Заменить ссылки"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "Sound"
+msgstr "Звук"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "Start"
+msgstr "Начать"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "Take away"
+msgstr "С собой"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "The order has already been moved: the screen is refreshed."
+msgstr "Заказ уже перемещён: экран обновлён."
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.js:0
+msgid ""
+"The screens opened with the old links stop working. Open the new links on "
+"the tablet and on the TV."
+msgstr "Экраны, открытые по старым ссылкам, перестанут работать. Откройте новые ссылки на планшете и телевизоре."
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "This branch has no fast-food cash desk."
+msgstr "В этом филиале нет кассы фастфуда."
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "This order is no longer in the kitchen."
+msgstr "Этого заказа уже нет на кухне."
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "Your number appears here when the order is ready"
+msgstr "Ваш номер появится здесь, когда заказ будет готов"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "min"
+msgstr "мин"

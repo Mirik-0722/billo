@@ -1,0 +1,54 @@
+.billo-kitchen-dialog {
+    .billo-kitchen-dialog__lead {
+        margin: 0 0 16px;
+        color: var(--billo-text-muted, #61747b);
+        font-size: 13px;
+    }
+    .billo-kitchen-dialog__branch {
+        padding: 14px 16px;
+        border: 1px solid var(--billo-border, #e2eaf0);
+        border-radius: var(--billo-radius, 13px);
+        & + .billo-kitchen-dialog__branch {
+            margin-top: 12px;
+        }
+    }
+    .billo-kitchen-dialog__head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+        strong {
+            font-size: 15px;
+            font-weight: 600;
+        }
+    }
+    .billo-kitchen-dialog__reset {
+        color: var(--billo-text-muted, #61747b);
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+    .billo-kitchen-dialog__row {
+        & + .billo-kitchen-dialog__row {
+            margin-top: 10px;
+        }
+        label {
+            margin-bottom: 4px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+    }
+    .billo-kitchen-dialog__link {
+        display: flex;
+        gap: 8px;
+        input {
+            flex: 1 1 auto;
+            min-width: 0;
+            font-size: 13px;
+        }
+        .btn {
+            flex: 0 0 auto;
+        }
+    }
+}

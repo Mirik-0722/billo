@@ -55,3 +55,27 @@ misollar neytral (ichimliklar).
 
 Hali yo‘q (keyingi bosqich uchun): stollar, oshxona ekrani / oshxona cheki,
 retsept bo‘yicha xomashyo hisobdan chiqarish, kombo to‘plamlar.
+
+## Oshxona ekrani va buyurtmalar tablosi (`billo_kitchen`)
+
+Fast food kassasida to‘langan buyurtma o‘z raqami bilan oshxonaga tushadi va to‘rt holatdan o‘tadi:
+**Yangi → Tayyorlanmoqda → Tayyor → Berildi**. Do‘kon kassasi savdolari va qaytarishlar oshxonaga tushmaydi.
+
+| Ekran | Kim uchun | Nima ko‘rsatadi |
+|---|---|---|
+| **Oshxona ekrani** (`/billo/kitchen/<kalit>`) | Oshpazlar, oshxonadagi planshet | Uch ustun: yangi, tayyorlanmoqda, tayyor. Har bir chiptada raqam, “shu yerda / olib ketish”, taomlar va izohlar, kutish vaqti. Bitta bosish chiptani keyingi holatga o‘tkazadi; “Orqaga” xato bosishni qaytaradi. |
+| **Buyurtmalar tablosi** (`/billo/board/<kalit>`) | Mijozlar, zaldagi televizor | Ikki ustun: “Tayyorlanmoqda” va “Tayyor” raqamlari. Yangi tayyor bo‘lgan raqam miltillaydi. |
+
+- **Havolalar.** Kassalar → “Oshxona ekranlari” (faqat fast food kassasi bor bo‘lsa ko‘rinadi). Har bir filial uchun
+  ikkita maxfiy havola beriladi; ular tizimga kirmasdan ochiladi. Havola tarqalib ketsa, “Havolalarni almashtirish”
+  eskisini darhol o‘chiradi.
+- **Xavfsizlik.** Ekranlarda mijoz ma’lumoti va pul summasi yo‘q — faqat raqam va taomlar. Tablo havolasi chiptani
+  o‘zgartira olmaydi. Sahifalar keshlanmaydi va `Referer` yubormaydi.
+- **Vaqt.** 10 daqiqadan ortiq kutayotgan chipta sariq, 20 daqiqadan ortig‘i qizil bo‘ladi. “Tayyor” raqam tabloda
+  15 daqiqa turadi; oshxona ekranida “Berildi” bosilguncha qoladi.
+- **Kun.** Faqat ochiq kunlarning buyurtmalari ko‘rinadi: kun yopilganda ekranlar tozalanadi.
+- **Yangilanish.** Ekranlar har 4 soniyada serverdan so‘raydi; aloqa uzilsa, yuqorida ogohlantirish chiqadi va
+  o‘zi qayta ulanadi. Oshxona ekranida “Ovoz” yoqilsa, yangi buyurtmada signal chalinadi.
+- **Hozircha yo‘q:** bir nechta oshxona bo‘limi (masalan, bar va grill alohida), kassir ekranida holatni ko‘rish,
+  mijozga SMS/Telegram xabari.
+

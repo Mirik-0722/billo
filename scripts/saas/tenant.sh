@@ -31,7 +31,7 @@ cd "${BILLO_COMPOSE_DIR:-$(dirname "$0")/../..}"
 
 ODOO_SERVICE="${ODOO_SERVICE:-odoo}"
 PG_SERVICE="${PG_SERVICE:-postgres}"
-MODULES="${BILLO_MODULES:-billo_saas,billo_core,billo_brand,billo_web,billo_branch,billo_staff,billo_product,billo_inventory,billo_dashboard,billo_crm,billo_pos,billo_loyalty,billo_integrations,billo_terminal,billo_pay,billo_fiscal,billo_telegram,billo_accounting,billo_1c}"
+MODULES="${BILLO_MODULES:-billo_saas,billo_core,billo_brand,billo_web,billo_branch,billo_staff,billo_product,billo_inventory,billo_dashboard,billo_crm,billo_pos,billo_kitchen,billo_loyalty,billo_integrations,billo_terminal,billo_pay,billo_fiscal,billo_telegram,billo_accounting,billo_1c}"
 DOMAIN="${BILLO_DOMAIN:-billo.uz}"
 URL_TEMPLATE="${BILLO_URL_TEMPLATE:-https://%s.$DOMAIN}"
 url_of() { echo "${URL_TEMPLATE//%s/$1}"; }

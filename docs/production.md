@@ -85,6 +85,7 @@ Indekslar modul kodida e’lon qilinadi (`index=`, `models.Index`), shuning uchu
 | Jadval | Indeks | Qaysi so‘rov uchun |
 |---|---|---|
 | `pos_order` | `(id) WHERE billo_loyalty_done IS NOT TRUE` | bonus cron: hali hisoblanmagan to‘langan savdolar |
+| `pos_order` | `(company_id) WHERE billo_kitchen_state IN ('new', 'cooking', 'ready')` | oshxona ekrani va tablo: har 4 soniyada faol chiptalar |
 | `billo_terminal_payment`, `billo_pay_payment` | `(pos_config_id, create_date)` | kun yopilishidagi solishtirish |
 | `billo_terminal_payment`, `billo_pay_payment` | `(company_id) WHERE needs_review IS TRUE` | Integratsiyalar: e’tibor talab qiladigan to‘lovlar |
 | `billo_terminal_payment`, `billo_pay_payment` | `(refund_of_id)` | qaytarishda avval qaytarilgan summa |

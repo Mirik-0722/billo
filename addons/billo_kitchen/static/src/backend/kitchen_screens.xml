@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="billo_pos.CashDesksPage" t-inherit-mode="extension">
+        <xpath expr="//t[@t-set-slot='actions']/button[1]" position="before">
+            <button t-if="billoHasFoodDesk" type="button" class="btn btn-light billo-btn billo-cash-desks__kitchen"
+                    t-on-click="billoOpenKitchenScreens">
+                <BilloIcon name="'pos'" size="18" class="'me-1'"/>Kitchen screens
+            </button>
+        </xpath>
+    </t>
+
+    <t t-name="billo_kitchen.ScreensDialog">
+        <Dialog title.translate="Kitchen screens" size="'lg'" contentClass="'billo-dialog billo-kitchen-dialog'">
+            <div t-if="!state.rows and !state.error" class="text-muted">Loading…</div>
+            <p t-if="state.rows" class="billo-kitchen-dialog__lead">Open the first link on the tablet in the kitchen and the second on the TV for the customers. No sign-in is needed: keep the links to yourself.</p>
+            <p t-if="state.rows and !state.rows.length" class="text-muted">No branch has a fast-food cash desk yet.</p>
+            <section t-foreach="state.rows or []" t-as="row" t-key="row.company_id" class="billo-kitchen-dialog__branch" t-att-data-company="row.company_id">
+                <div class="billo-kitchen-dialog__head">
+                    <strong t-esc="row.company"/>
+                    <button type="button" class="btn btn-link p-0 billo-kitchen-dialog__reset" t-on-click="() => this.reset(row)">Replace the links</button>
+                </div>
+                <div class="billo-kitchen-dialog__row">
+                    <label t-attf-for="billo_kitchen_{{ row.company_id }}">Kitchen screen (for the cooks)</label>
+                    <div class="billo-kitchen-dialog__link">
+                        <input t-attf-id="billo_kitchen_{{ row.company_id }}" class="form-control" readonly="1" data-kind="kitchen" t-att-value="url(row.kitchen_path)"/>
+                        <button type="button" class="btn btn-light" t-on-click="() => this.copy('k' + row.company_id, row.kitchen_path)">
+                            <t t-if="state.copied === 'k' + row.company_id">Copied</t><t t-else="">Copy</t></button>
+                        <a class="btn btn-light" target="_blank" rel="noopener noreferrer" t-att-href="row.kitchen_path">Open the screen</a>
+                    </div>
+                </div>
+                <div class="billo-kitchen-dialog__row">
+                    <label t-attf-for="billo_board_{{ row.company_id }}">Order board (TV for the customers)</label>
+                    <div class="billo-kitchen-dialog__link">
+                        <input t-attf-id="billo_board_{{ row.company_id }}" class="form-control" readonly="1" data-kind="board" t-att-value="url(row.board_path)"/>
+                        <button type="button" class="btn btn-light" t-on-click="() => this.copy('b' + row.company_id, row.board_path)">
+                            <t t-if="state.copied === 'b' + row.company_id">Copied</t><t t-else="">Copy</t></button>
+                        <a class="btn btn-light" target="_blank" rel="noopener noreferrer" t-att-href="row.board_path">Open the screen</a>
+                    </div>
+                </div>
+            </section>
+            <div t-if="state.error" class="alert alert-danger mt-2" role="alert" t-esc="state.error"/>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-light" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

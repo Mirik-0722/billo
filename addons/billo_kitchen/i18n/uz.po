@@ -1,0 +1,272 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_kitchen
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 12:45+0000\n"
+"PO-Revision-Date: 2026-12-25 12:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uz_UZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "Back"
+msgstr "Orqaga"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "Being prepared"
+msgstr "Tayyorlanmoqda"
+
+#. module: billo_kitchen
+#: model:ir.model,name:billo_kitchen.model_billo_kitchen
+msgid "Billo kitchen screens"
+msgstr "Billo oshxona ekranlari"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.js:0
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid "Close"
+msgstr "Yopish"
+
+#. module: billo_kitchen
+#: model:ir.model,name:billo_kitchen.model_res_company
+msgid "Companies"
+msgstr "Kompaniyalar"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+#: model:ir.model.fields.selection,name:billo_kitchen.selection__pos_order__billo_kitchen_state__cooking
+msgid "Cooking"
+msgstr "Tayyorlanmoqda"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid "Copied"
+msgstr "Nusxa olindi"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid "Copy"
+msgstr "Nusxa olish"
+
+#. module: billo_kitchen
+#: model:ir.model.fields,field_description:billo_kitchen.field_billo_kitchen__display_name
+#: model:ir.model.fields,field_description:billo_kitchen.field_pos_order__display_name
+#: model:ir.model.fields,field_description:billo_kitchen.field_res_company__display_name
+msgid "Display Name"
+msgstr "Ko‘rsatiladigan nom"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+#: model:ir.model.fields.selection,name:billo_kitchen.selection__pos_order__billo_kitchen_state__served
+msgid "Handed over"
+msgstr "Berildi"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "Here"
+msgstr "Shu yerda"
+
+#. module: billo_kitchen
+#: model:ir.model.fields,field_description:billo_kitchen.field_billo_kitchen__id
+#: model:ir.model.fields,field_description:billo_kitchen.field_pos_order__id
+#: model:ir.model.fields,field_description:billo_kitchen.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "Kitchen"
+msgstr "Oshxona"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid "Kitchen screen (for the cooks)"
+msgstr "Oshxona ekrani (oshpazlar uchun)"
+
+#. module: billo_kitchen
+#: model:ir.model.fields,field_description:billo_kitchen.field_res_company__billo_kitchen_token
+msgid "Kitchen screen key"
+msgstr "Oshxona ekrani kaliti"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid "Kitchen screens"
+msgstr "Oshxona ekranlari"
+
+#. module: billo_kitchen
+#: model:ir.model.fields,field_description:billo_kitchen.field_pos_order__billo_kitchen_state
+msgid "Kitchen status"
+msgstr "Oshxona holati"
+
+#. module: billo_kitchen
+#: model:ir.model.fields,field_description:billo_kitchen.field_pos_order__billo_kitchen_at
+msgid "Kitchen status since"
+msgstr "Oshxona holati vaqti"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid "Loading…"
+msgstr "Yuklanmoqda…"
+
+#. module: billo_kitchen
+#: model:ir.model.fields.selection,name:billo_kitchen.selection__pos_order__billo_kitchen_state__new
+msgid "New"
+msgstr "Yangi"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "New orders"
+msgstr "Yangi"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid "No branch has a fast-food cash desk yet."
+msgstr "Hali hech bir filialda fast-food kassasi yo‘q."
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "No connection. Trying again…"
+msgstr "Aloqa yo‘q. Qayta urinilmoqda…"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "No orders"
+msgstr "Buyurtma yo‘q"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid ""
+"Open the first link on the tablet in the kitchen and the second on the TV "
+"for the customers. No sign-in is needed: keep the links to yourself."
+msgstr "Birinchi havolani oshxonadagi planshetda, ikkinchisini mijozlar uchun televizorda oching. Tizimga kirish shart emas: havolalarni begonalarga bermang."
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid "Open the screen"
+msgstr "Ochish"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid "Order board (TV for the customers)"
+msgstr "Buyurtmalar tablosi (mijozlar uchun televizor)"
+
+#. module: billo_kitchen
+#: model:ir.model.fields,field_description:billo_kitchen.field_res_company__billo_board_token
+msgid "Order board key"
+msgstr "Buyurtmalar tablosi kaliti"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "Orders"
+msgstr "Buyurtmalar"
+
+#. module: billo_kitchen
+#: model:ir.model,name:billo_kitchen.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "Kassa buyurtmalari"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+#: model:ir.model.fields.selection,name:billo_kitchen.selection__pos_order__billo_kitchen_state__ready
+msgid "Ready"
+msgstr "Tayyor"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.js:0
+msgid "Replace"
+msgstr "Almashtirish"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.js:0
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+msgid "Replace the links"
+msgstr "Havolalarni almashtirish"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "Sound"
+msgstr "Ovoz"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "Start"
+msgstr "Boshlash"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "Take away"
+msgstr "Olib ketish"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "The order has already been moved: the screen is refreshed."
+msgstr "Buyurtma allaqachon o‘tkazilgan: ekran yangilandi."
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/backend/kitchen_screens.js:0
+msgid ""
+"The screens opened with the old links stop working. Open the new links on "
+"the tablet and on the TV."
+msgstr "Eski havolalar bilan ochilgan ekranlar ishlamay qoladi. Yangi havolalarni planshet va televizorda oching."
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "This branch has no fast-food cash desk."
+msgstr "Bu filialda fast-food kassasi yo‘q."
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "This order is no longer in the kitchen."
+msgstr "Bu buyurtma endi oshxonada emas."
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "Your number appears here when the order is ready"
+msgstr "Buyurtmangiz tayyor bo‘lganda raqamingiz shu yerda chiqadi"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "min"
+msgstr "daq"
