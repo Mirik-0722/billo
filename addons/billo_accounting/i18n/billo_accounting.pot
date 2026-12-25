@@ -6,14 +6,34 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 12:14+0000\n"
-"PO-Revision-Date: 2026-12-25 12:14+0000\n"
+"POT-Creation-Date: 2026-12-25 12:34+0000\n"
+"PO-Revision-Date: 2026-12-25 12:34+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "%(kind)s commission"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "%(kind)s receipt"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid ""
+"%(note)s; card and wallet sales waiting for the bank longer than %(days)s "
+"days: %(n)s"
+msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -80,9 +100,21 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "All days"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Amount"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Amount that came, so‘m"
 msgstr ""
 
 #. module: billo_accounting
@@ -116,9 +148,32 @@ msgid "Bank"
 msgstr ""
 
 #. module: billo_accounting
+#: model:ir.model,name:billo_accounting.model_account_bank_statement_line
+msgid "Bank Statement Line"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Bank account"
+msgstr ""
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Bank balance"
+msgstr ""
+
+#. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_res_company__billo_bank_fee_account_id
+msgid "Bank commission account"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Bank receipt"
 msgstr ""
 
 #. module: billo_accounting
@@ -127,8 +182,19 @@ msgid "Billo accounting page"
 msgstr ""
 
 #. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__billo_receipt_fee
+msgid "Billo: commission of the receipt"
+msgstr ""
+
+#. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__billo_receipt_source_id
+msgid "Billo: payment type of the receipt"
+msgstr ""
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 msgid "Branch"
 msgstr ""
 
@@ -145,9 +211,30 @@ msgid "CSV export"
 msgstr ""
 
 #. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Came"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Came to the bank"
+msgstr ""
+
+#. module: billo_accounting
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Cancelled"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid ""
+"Card, Click and Payme sales of the closed days that have not reached the "
+"bank account yet. Enter a receipt when the money comes: the difference is "
+"posted as the commission."
 msgstr ""
 
 #. module: billo_accounting
@@ -178,8 +265,26 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Cash desk day"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Cash desk days"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Check"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "Check the date and the amount."
 msgstr ""
 
 #. module: billo_accounting
@@ -202,20 +307,62 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "Choose the bank account the money came to."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid ""
+"Choose the cash desk days the bank paid for and enter the amount that came "
+"to the account."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid ""
+"Choose the days the bank paid for. The list has changed: open it again."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "Choose the expense account of the commission."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
 #: code:addons/billo_accounting/models/policy.py:0
 msgid "Choose the stock account."
 msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid "Choose…"
 msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid "Close"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Commission"
+msgstr ""
+
+#. module: billo_accounting
+#: model:ir.model,name:billo_accounting.model_res_company
+msgid "Companies"
 msgstr ""
 
 #. module: billo_accounting
@@ -266,8 +413,15 @@ msgstr ""
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.xml:0
 msgid "Date"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Date of the receipt"
 msgstr ""
 
 #. module: billo_accounting
@@ -301,7 +455,9 @@ msgid "Difference"
 msgstr ""
 
 #. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__display_name
 #: model:ir.model.fields,field_description:billo_accounting.field_billo_accounting__display_name
+#: model:ir.model.fields,field_description:billo_accounting.field_res_company__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -339,6 +495,18 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Enter the receipt"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Entered receipts"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Entries"
 msgstr ""
@@ -353,6 +521,18 @@ msgstr ""
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Expense"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Expense account of the commission"
+msgstr ""
+
+#. module: billo_accounting
+#: model:ir.model.fields,help:billo_accounting.field_res_company__billo_bank_fee_account_id
+msgid ""
+"Expense account of the commission of the bank terminal, Click and Payme."
 msgstr ""
 
 #. module: billo_accounting
@@ -400,7 +580,9 @@ msgid "Gross profit"
 msgstr ""
 
 #. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__id
 #: model:ir.model.fields,field_description:billo_accounting.field_billo_accounting__id
+#: model:ir.model.fields,field_description:billo_accounting.field_res_company__id
 msgid "ID"
 msgstr ""
 
@@ -541,6 +723,12 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Nothing is waiting for the bank."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "November"
 msgstr ""
@@ -549,6 +737,18 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "October"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Oldest day"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "One receipt covers one payment type of one legal entity."
 msgstr ""
 
 #. module: billo_accounting
@@ -591,6 +791,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Partner"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Payment type"
 msgstr ""
 
 #. module: billo_accounting
@@ -669,6 +875,12 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Receipt"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Receivables"
 msgstr ""
@@ -720,6 +932,18 @@ msgid "Sale return"
 msgstr ""
 
 #. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Sales"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Sales of the chosen days"
+msgstr ""
+
+#. module: billo_accounting
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Sales operations"
@@ -739,6 +963,12 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Save the receipt"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid ""
 "Sending electronic invoices (EHF) to the operator is a separate process and "
@@ -752,6 +982,13 @@ msgid "September"
 msgstr ""
 
 #. module: billo_accounting
+#: model:ir.model.fields,help:billo_accounting.field_account_bank_statement_line__billo_receipt_source_id
+msgid ""
+"Set on a bank receipt entered in Billo: the journal of the card or wallet "
+"payments it settles."
+msgstr ""
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Set up"
@@ -761,6 +998,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "State"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Statement or register number"
 msgstr ""
 
 #. module: billo_accounting
@@ -789,6 +1032,19 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Take back"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Take the receipt back"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
@@ -810,8 +1066,27 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid ""
+"The amount is above the sales of the chosen days: add the days it covers."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "The balance does not match: check the entries."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "The chosen days give nothing to receive."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "The commission is unusually high: check the days and the amount."
 msgstr ""
 
 #. module: billo_accounting
@@ -823,11 +1098,25 @@ msgid ""
 msgstr ""
 
 #. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "The date of the receipt cannot be in the future."
+msgstr ""
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid ""
 "The entry of the day gets “Dr cost of goods sold, Cr stock” at the cost of "
 "the goods."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid ""
+"The entry of this receipt is removed and its cash desk days wait for the "
+"bank again."
 msgstr ""
 
 #. module: billo_accounting
@@ -851,6 +1140,14 @@ msgid "The rate and adjustments are confirmed by the accountant."
 msgstr ""
 
 #. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid ""
+"The received amount must be above 0 and not above the sales of the chosen "
+"days."
+msgstr ""
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid "The warehouse and the accounts differ by"
@@ -867,6 +1164,7 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 #: code:addons/billo_accounting/models/policy.py:0
 msgid "This branch is not available."
@@ -876,6 +1174,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "This entry is not available."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "This receipt is not found."
 msgstr ""
 
 #. module: billo_accounting
@@ -971,6 +1275,12 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Waiting for the bank"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "debit = credit"
 msgstr ""
@@ -1021,6 +1331,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "so‘m · estimate"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "so‘m · on the way: %s"
 msgstr ""
 
 #. module: billo_accounting

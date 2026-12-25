@@ -24,7 +24,7 @@ Bitta operatsiya ikki marta provodka qilinmaydi.
 | Qaytarish | POS (manfiy buyurtma) | Savdo tushumi | Kassa / Bank / Bonus | Asl to‘lov usuli bo‘yicha |
 | Tannarx | POS kun yopilganda (Odoo), “Hisob siyosati”da yoqilgan bo‘lsa | Sotilgan tovar tannarxi (9120) | Tovar zaxirasi (2920) | 2.1-bo‘limga qarang; yoqilmagan bo‘lsa provodka yo‘q, sahifa hisob-kitobni ko‘rsatadi |
 | Yetkazib beruvchidan kirim | Ombor / xarid hisob-fakturasi | Tovar zaxirasi | Yetkazib beruvchi qarzi | |
-| Terminal komissiyasi | Bank ko‘chirmasi solishtirilganda | Bank xizmatlari xarajati | Bank | Bank tushumi savdodan kam keladi; farq komissiya |
+| Bank tushumi va komissiya (karta, Click, Payme) | “Bank tushumi” oynasi → Odoo bank ko‘chirmasi satri | Bank (tushgan summa) + komissiya xarajati (9430) | To‘lanmagan tushumlar (5112) | 2.2-bo‘limga qarang; tushum savdodan kam keladi, farq — komissiya |
 
 POS uchun kassalar debitor schyoti — **4011 “Kassalar debitor qarzi (POS)”**. U `billo_pos` tomonidan bosh
 kompaniyada bir marta yaratiladi, filiallar shu schyotdan foydalanadi.
@@ -46,6 +46,27 @@ filiallari) uchun bitta tanlovni saqlaydi. Uni tarmoq rahbari yoki bosh kompaniy
 - **Cheklov:** zaxira schyoti faqat sotuvda kamayadi. Boshlang‘ich qoldiq va yetkazib beruvchidan kirimlar
   schyotlarga tushmaguncha balansda zaxira manfiy ko‘rinadi. Oyna “ombor bo‘yicha” va “schyotlar bo‘yicha”
   zaxirani yonma-yon ko‘rsatadi. Kirim hujjatidan xarid hisob-fakturasi — keyingi ish.
+
+### 2.2. Bank tushumi — karta, Click va Payme pullari
+
+Kun yopilganda karta, Click va Payme savdolari **5112 “To‘lanmagan tushumlar”** schyotida qoladi: pul hali bankka
+tushmagan. “Kassa va bank” bo‘limidagi **“Bankdan kutilayotgan tushumlar”** ro‘yxati ularni to‘lov turi bo‘yicha ko‘rsatadi.
+
+Pul kelganda tarmoq rahbari yoki buxgalter **“Tushumni kiritish”** ni bosadi:
+
+1. Bank qaysi kassa kunlari uchun to‘laganini belgilaydi (bitta tushum — bitta to‘lov turi).
+2. Tushum sanasi, bank hisobi va **hisobga tushgan summani** kiritadi; ko‘chirma yoki reyestr raqami ixtiyoriy.
+3. Farq avtomatik **komissiya** bo‘ladi va tanlangan xarajat schyotiga yoziladi (birinchi taklif — 9430; tanlov eslab qolinadi).
+
+Natijada Odoo bitta bank ko‘chirmasi satrini yaratadi: “Dt bank (tushgan summa), Dt komissiya xarajati,
+Kt 5112 (savdo summasi)” va uni o‘sha kunlarning POS to‘lovlari bilan solishtiradi. Billo alohida provodka yaratmaydi.
+
+- Tushgan summa tanlangan kunlar savdosidan katta bo‘lishi mumkin emas; bir kun ikki marta qabul qilinmaydi.
+- Komissiya 5% dan yuqori chiqsa, oyna ogohlantiradi (kunlar yoki summa xato bo‘lishi mumkin), lekin taqiqlamaydi.
+- Xato kiritilgan tushum **“Qaytarib olish”** bilan bekor qilinadi: provodka olib tashlanadi, kunlar yana kutiladi.
+- Bonus bilan to‘lov bu ro‘yxatga kirmaydi: bonus bankdan kelmaydi (6-bo‘lim, 2-savol).
+- 3 kundan ortiq kutilayotgan savdo bo‘lsa, “Oy yakuni”da “Kassa va bank” satri “Tekshirish” bo‘ladi.
+- Bank ko‘chirmasini fayldan import qilish hali yo‘q: summa qo‘lda kiritiladi.
 
 ## 3. Uch alohida jarayon
 
@@ -77,7 +98,7 @@ filiallari) uchun bitta tanlovni saqlaydi. Uni tarmoq rahbari yoki bosh kompaniy
 
 1. Har STIR uchun schyotlar rejasi (`l10n_uz`), QQS stavkalari va qaysi mahsulotlar QQSsiz.
 2. Bonus majburiyati qaysi schyotda turadi va bonus bilan to‘langan qism tushumga qanday kiradi.
-3. Terminal komissiyasi: foizi, qaysi schyot, bank ko‘chirmasi qanday keladi.
+3. Terminal, Click va Payme komissiyasi: xarajat schyoti (hozir 9430 taklif qilinadi) va bank ko‘chirmasi qaysi formatda keladi (fayldan import uchun).
 4. Kompaniyalararo savdo (bitta mijoz bonusi A filialda yig‘ilib, B filialda sarflanganda): hisob-kitob qoidasi va jamlanmada eliminatsiya.
 5. 1C: konfiguratsiya, versiya, asosiy tizim (hozir 1C deb belgilangan), import shabloni.
 6. Foyda solig‘i stavkasi va aylanmadan soliq rejimidagi kompaniyalar ro‘yxati.

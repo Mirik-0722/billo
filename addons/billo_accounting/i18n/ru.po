@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 12:14+0000\n"
-"PO-Revision-Date: 2026-12-25 12:14+0000\n"
+"POT-Creation-Date: 2026-12-25 12:34+0000\n"
+"PO-Revision-Date: 2026-12-25 12:34+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ru_RU\n"
@@ -15,6 +15,26 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "%(kind)s commission"
+msgstr "Комиссия: %(kind)s"
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "%(kind)s receipt"
+msgstr "Поступление: %(kind)s"
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid ""
+"%(note)s; card and wallet sales waiting for the bank longer than %(days)s "
+"days: %(n)s"
+msgstr "%(note)s; продажи по карте и кошелькам, ожидающие банк дольше %(days)s дней: %(n)s"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -81,10 +101,22 @@ msgstr "Все филиалы"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "All days"
+msgstr "Все дни"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Amount"
 msgstr "Сумма"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Amount that came, so‘m"
+msgstr "Поступившая сумма, сум"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -117,10 +149,33 @@ msgid "Bank"
 msgstr "Банк"
 
 #. module: billo_accounting
+#: model:ir.model,name:billo_accounting.model_account_bank_statement_line
+msgid "Bank Statement Line"
+msgstr "Строка банковской выписки"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Bank account"
+msgstr "Банковский счёт"
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Bank balance"
 msgstr "Остаток в банке"
+
+#. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_res_company__billo_bank_fee_account_id
+msgid "Bank commission account"
+msgstr "Счёт банковской комиссии"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Bank receipt"
+msgstr "Поступление из банка"
 
 #. module: billo_accounting
 #: model:ir.model,name:billo_accounting.model_billo_accounting
@@ -128,8 +183,19 @@ msgid "Billo accounting page"
 msgstr "Страница бухгалтерии Billo"
 
 #. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__billo_receipt_fee
+msgid "Billo: commission of the receipt"
+msgstr "Billo: комиссия поступления"
+
+#. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__billo_receipt_source_id
+msgid "Billo: payment type of the receipt"
+msgstr "Billo: способ оплаты поступления"
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 msgid "Branch"
 msgstr "Филиал"
 
@@ -146,10 +212,31 @@ msgid "CSV export"
 msgstr "Экспорт CSV"
 
 #. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Came"
+msgstr "Поступило"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Came to the bank"
+msgstr "Поступило в банк"
+
+#. module: billo_accounting
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Cancelled"
 msgstr "Отменён"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid ""
+"Card, Click and Payme sales of the closed days that have not reached the "
+"bank account yet. Enter a receipt when the money comes: the difference is "
+"posted as the commission."
+msgstr "Продажи закрытых дней по карте, Click и Payme, ещё не поступившие на банковский счёт. Когда деньги придут, введите поступление: разница проводится как комиссия."
 
 #. module: billo_accounting
 #. odoo-python
@@ -179,9 +266,27 @@ msgstr "Остаток в кассе"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Cash desk day"
+msgstr "Кассовый день"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Cash desk days"
+msgstr "Кассовые дни"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Check"
 msgstr "Проверить"
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "Check the date and the amount."
+msgstr "Проверьте дату и сумму."
 
 #. module: billo_accounting
 #. odoo-python
@@ -203,21 +308,63 @@ msgstr "Выберите счёт себестоимости продаж."
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "Choose the bank account the money came to."
+msgstr "Выберите банковский счёт, на который поступили деньги."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid ""
+"Choose the cash desk days the bank paid for and enter the amount that came "
+"to the account."
+msgstr "Выберите кассовые дни, за которые заплатил банк, и введите сумму, поступившую на счёт."
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid ""
+"Choose the days the bank paid for. The list has changed: open it again."
+msgstr "Выберите дни, за которые заплатил банк. Список изменился: откройте его снова."
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "Choose the expense account of the commission."
+msgstr "Выберите счёт расходов на комиссию."
+
+#. module: billo_accounting
+#. odoo-python
 #: code:addons/billo_accounting/models/policy.py:0
 msgid "Choose the stock account."
 msgstr "Выберите счёт товаров."
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid "Choose…"
 msgstr "Выберите…"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid "Close"
 msgstr "Закрыть"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Commission"
+msgstr "Комиссия"
+
+#. module: billo_accounting
+#: model:ir.model,name:billo_accounting.model_res_company
+msgid "Companies"
+msgstr "Компании"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -267,9 +414,16 @@ msgstr "Оборот по кредиту"
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.xml:0
 msgid "Date"
 msgstr "Дата"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Date of the receipt"
+msgstr "Дата поступления"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -302,7 +456,9 @@ msgid "Difference"
 msgstr "Разница"
 
 #. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__display_name
 #: model:ir.model.fields,field_description:billo_accounting.field_billo_accounting__display_name
+#: model:ir.model.fields,field_description:billo_accounting.field_res_company__display_name
 msgid "Display Name"
 msgstr "Отображаемое имя"
 
@@ -340,6 +496,18 @@ msgstr "ЭСФ"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Enter the receipt"
+msgstr "Ввести поступление"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Entered receipts"
+msgstr "Введённые поступления"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Entries"
 msgstr "Проводки"
@@ -355,6 +523,18 @@ msgstr "Капитал"
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Expense"
 msgstr "Расход"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Expense account of the commission"
+msgstr "Счёт расходов на комиссию"
+
+#. module: billo_accounting
+#: model:ir.model.fields,help:billo_accounting.field_res_company__billo_bank_fee_account_id
+msgid ""
+"Expense account of the commission of the bank terminal, Click and Payme."
+msgstr "Счёт расходов на комиссию банковского терминала, Click и Payme."
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -401,7 +581,9 @@ msgid "Gross profit"
 msgstr "Валовая прибыль"
 
 #. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__id
 #: model:ir.model.fields,field_description:billo_accounting.field_billo_accounting__id
+#: model:ir.model.fields,field_description:billo_accounting.field_res_company__id
 msgid "ID"
 msgstr "ID"
 
@@ -542,6 +724,12 @@ msgstr "Не отправлен (ЭСФ — отдельный процесс)"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Nothing is waiting for the bank."
+msgstr "От банка ничего не ожидается."
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "November"
 msgstr "Ноябрь"
@@ -551,6 +739,18 @@ msgstr "Ноябрь"
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "October"
 msgstr "Октябрь"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Oldest day"
+msgstr "Самый ранний день"
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "One receipt covers one payment type of one legal entity."
+msgstr "Одно поступление покрывает один способ оплаты одного юридического лица."
 
 #. module: billo_accounting
 #. odoo-python
@@ -593,6 +793,12 @@ msgstr "Обзор"
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Partner"
 msgstr "Контрагент"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Payment type"
+msgstr "Способ оплаты"
 
 #. module: billo_accounting
 #. odoo-python
@@ -670,6 +876,12 @@ msgstr "Готово"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Receipt"
+msgstr "Поступление"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Receivables"
 msgstr "Дебиторская задолженность"
@@ -721,6 +933,18 @@ msgid "Sale return"
 msgstr "Возврат продажи"
 
 #. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Sales"
+msgstr "Продажи"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Sales of the chosen days"
+msgstr "Продажи выбранных дней"
+
+#. module: billo_accounting
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Sales operations"
@@ -740,6 +964,12 @@ msgstr "Сохранить"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Save the receipt"
+msgstr "Сохранить поступление"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid ""
 "Sending electronic invoices (EHF) to the operator is a separate process and "
@@ -753,6 +983,13 @@ msgid "September"
 msgstr "Сентябрь"
 
 #. module: billo_accounting
+#: model:ir.model.fields,help:billo_accounting.field_account_bank_statement_line__billo_receipt_source_id
+msgid ""
+"Set on a bank receipt entered in Billo: the journal of the card or wallet "
+"payments it settles."
+msgstr "Заполняется для поступления, введённого в Billo: журнал оплат картой или кошельком, которые оно закрывает."
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Set up"
@@ -763,6 +1000,12 @@ msgstr "Настроить"
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "State"
 msgstr "Статус"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Statement or register number"
+msgstr "Номер выписки или реестра"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -790,6 +1033,19 @@ msgstr "Запасы по складу, по себестоимости"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Take back"
+msgstr "Отменить"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Take the receipt back"
+msgstr "Отменить поступление"
+
+#. module: billo_accounting
+#. odoo-javascript
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
@@ -811,9 +1067,28 @@ msgstr "Учётная политика меняется из головной �
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid ""
+"The amount is above the sales of the chosen days: add the days it covers."
+msgstr "Сумма больше продаж выбранных дней: добавьте дни, которые она покрывает."
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "The balance does not match: check the entries."
 msgstr "Баланс не сходится: проверьте проводки."
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "The chosen days give nothing to receive."
+msgstr "По выбранным дням нечего получать."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "The commission is unusually high: check the days and the amount."
+msgstr "Комиссия необычно высокая: проверьте дни и сумму."
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -824,12 +1099,26 @@ msgid ""
 msgstr "Себестоимость проданных товаров пока не проводится по счетам: показатель ниже рассчитан по продажам."
 
 #. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "The date of the receipt cannot be in the future."
+msgstr "Дата поступления не может быть в будущем."
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid ""
 "The entry of the day gets “Dr cost of goods sold, Cr stock” at the cost of "
 "the goods."
 msgstr "В проводку дня добавляется «Дт себестоимость продаж, Кт товары» по себестоимости товаров."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid ""
+"The entry of this receipt is removed and its cash desk days wait for the "
+"bank again."
+msgstr "Проводка этого поступления удаляется, его кассовые дни снова ожидают банк."
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -852,6 +1141,14 @@ msgid "The rate and adjustments are confirmed by the accountant."
 msgstr "Ставку и корректировки подтверждает бухгалтер."
 
 #. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid ""
+"The received amount must be above 0 and not above the sales of the chosen "
+"days."
+msgstr "Поступившая сумма должна быть больше 0 и не больше продаж выбранных дней."
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid "The warehouse and the accounts differ by"
@@ -868,6 +1165,7 @@ msgstr "Это черновики по проводкам. Официальна�
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 #: code:addons/billo_accounting/models/policy.py:0
 msgid "This branch is not available."
@@ -878,6 +1176,12 @@ msgstr "Этот филиал недоступен."
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "This entry is not available."
 msgstr "Эта проводка недоступна."
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "This receipt is not found."
+msgstr "Это поступление не найдено."
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -972,6 +1276,12 @@ msgstr "Смотреть"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Waiting for the bank"
+msgstr "Ожидается от банка"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "debit = credit"
 msgstr "дебет = кредит"
@@ -1023,6 +1333,12 @@ msgstr "сум"
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "so‘m · estimate"
 msgstr "сум · расчётно"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "so‘m · on the way: %s"
+msgstr "сум · в пути: %s"
 
 #. module: billo_accounting
 #. odoo-python

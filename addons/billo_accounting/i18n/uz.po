@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 12:14+0000\n"
-"PO-Revision-Date: 2026-12-25 12:14+0000\n"
+"POT-Creation-Date: 2026-12-25 12:34+0000\n"
+"PO-Revision-Date: 2026-12-25 12:34+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: uz_UZ\n"
@@ -15,6 +15,26 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "%(kind)s commission"
+msgstr "%(kind)s komissiyasi"
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "%(kind)s receipt"
+msgstr "%(kind)s tushumi"
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid ""
+"%(note)s; card and wallet sales waiting for the bank longer than %(days)s "
+"days: %(n)s"
+msgstr "%(note)s; bankdan %(days)s kundan ortiq kutilayotgan karta va hamyon savdolari: %(n)s"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -81,10 +101,22 @@ msgstr "Barcha filiallar"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "All days"
+msgstr "Barcha kunlar"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Amount"
 msgstr "Summa"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Amount that came, so‘m"
+msgstr "Tushgan summa, so‘m"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -117,10 +149,33 @@ msgid "Bank"
 msgstr "Bank"
 
 #. module: billo_accounting
+#: model:ir.model,name:billo_accounting.model_account_bank_statement_line
+msgid "Bank Statement Line"
+msgstr "Bank ko‘chirmasi satri"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Bank account"
+msgstr "Bank hisobi"
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Bank balance"
 msgstr "Bank qoldig‘i"
+
+#. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_res_company__billo_bank_fee_account_id
+msgid "Bank commission account"
+msgstr "Bank komissiyasi schyoti"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Bank receipt"
+msgstr "Bank tushumi"
 
 #. module: billo_accounting
 #: model:ir.model,name:billo_accounting.model_billo_accounting
@@ -128,8 +183,19 @@ msgid "Billo accounting page"
 msgstr "Billo buxgalteriya sahifasi"
 
 #. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__billo_receipt_fee
+msgid "Billo: commission of the receipt"
+msgstr "Billo: tushum komissiyasi"
+
+#. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__billo_receipt_source_id
+msgid "Billo: payment type of the receipt"
+msgstr "Billo: tushumning to‘lov turi"
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 msgid "Branch"
 msgstr "Filial"
 
@@ -146,10 +212,31 @@ msgid "CSV export"
 msgstr "CSV eksport"
 
 #. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Came"
+msgstr "Tushdi"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Came to the bank"
+msgstr "Bankka tushdi"
+
+#. module: billo_accounting
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Cancelled"
 msgstr "Bekor qilingan"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid ""
+"Card, Click and Payme sales of the closed days that have not reached the "
+"bank account yet. Enter a receipt when the money comes: the difference is "
+"posted as the commission."
+msgstr "Yopilgan kunlarning karta, Click va Payme savdolari — hali bank hisobiga tushmagan. Pul kelganda tushumni kiriting: farq komissiya sifatida o‘tkaziladi."
 
 #. module: billo_accounting
 #. odoo-python
@@ -179,9 +266,27 @@ msgstr "Kassa qoldig‘i"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Cash desk day"
+msgstr "Kassa kuni"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Cash desk days"
+msgstr "Kassa kunlari"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Check"
 msgstr "Tekshirish"
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "Check the date and the amount."
+msgstr "Sana va summani tekshiring."
 
 #. module: billo_accounting
 #. odoo-python
@@ -203,21 +308,63 @@ msgstr "Sotilgan tovar tannarxi schyotini tanlang."
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "Choose the bank account the money came to."
+msgstr "Pul tushgan bank hisobini tanlang."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid ""
+"Choose the cash desk days the bank paid for and enter the amount that came "
+"to the account."
+msgstr "Bank qaysi kassa kunlari uchun to‘laganini tanlang va hisobga tushgan summani kiriting."
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid ""
+"Choose the days the bank paid for. The list has changed: open it again."
+msgstr "Bank to‘lagan kunlarni tanlang. Ro‘yxat o‘zgargan: uni qayta oching."
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "Choose the expense account of the commission."
+msgstr "Komissiya xarajati schyotini tanlang."
+
+#. module: billo_accounting
+#. odoo-python
 #: code:addons/billo_accounting/models/policy.py:0
 msgid "Choose the stock account."
 msgstr "Tovar zaxirasi schyotini tanlang."
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid "Choose…"
 msgstr "Tanlang…"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid "Close"
 msgstr "Yopish"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Commission"
+msgstr "Komissiya"
+
+#. module: billo_accounting
+#: model:ir.model,name:billo_accounting.model_res_company
+msgid "Companies"
+msgstr "Kompaniyalar"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -267,9 +414,16 @@ msgstr "Kredit aylanmasi"
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.xml:0
 msgid "Date"
 msgstr "Sana"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Date of the receipt"
+msgstr "Tushum sanasi"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -302,7 +456,9 @@ msgid "Difference"
 msgstr "Farq"
 
 #. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__display_name
 #: model:ir.model.fields,field_description:billo_accounting.field_billo_accounting__display_name
+#: model:ir.model.fields,field_description:billo_accounting.field_res_company__display_name
 msgid "Display Name"
 msgstr "Ko‘rsatiladigan nom"
 
@@ -340,6 +496,18 @@ msgstr "EHF"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Enter the receipt"
+msgstr "Tushumni kiritish"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Entered receipts"
+msgstr "Kiritilgan tushumlar"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Entries"
 msgstr "Provodkalar"
@@ -355,6 +523,18 @@ msgstr "Kapital"
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Expense"
 msgstr "Chiqim"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Expense account of the commission"
+msgstr "Komissiya xarajati schyoti"
+
+#. module: billo_accounting
+#: model:ir.model.fields,help:billo_accounting.field_res_company__billo_bank_fee_account_id
+msgid ""
+"Expense account of the commission of the bank terminal, Click and Payme."
+msgstr "Bank terminali, Click va Payme komissiyasining xarajat schyoti."
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -401,7 +581,9 @@ msgid "Gross profit"
 msgstr "Yalpi foyda"
 
 #. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__id
 #: model:ir.model.fields,field_description:billo_accounting.field_billo_accounting__id
+#: model:ir.model.fields,field_description:billo_accounting.field_res_company__id
 msgid "ID"
 msgstr "ID"
 
@@ -542,6 +724,12 @@ msgstr "Yuborilmagan (EHF alohida jarayon)"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Nothing is waiting for the bank."
+msgstr "Bankdan kutilayotgan tushum yo‘q."
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "November"
 msgstr "Noyabr"
@@ -551,6 +739,18 @@ msgstr "Noyabr"
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "October"
 msgstr "Oktabr"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Oldest day"
+msgstr "Eng eski kun"
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "One receipt covers one payment type of one legal entity."
+msgstr "Bitta tushum bitta yuridik shaxsning bitta to‘lov turini qoplaydi."
 
 #. module: billo_accounting
 #. odoo-python
@@ -593,6 +793,12 @@ msgstr "Umumiy"
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Partner"
 msgstr "Kontragent"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Payment type"
+msgstr "To‘lov turi"
 
 #. module: billo_accounting
 #. odoo-python
@@ -670,6 +876,12 @@ msgstr "Tayyor"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Receipt"
+msgstr "Tushum"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Receivables"
 msgstr "Debitor qarzlari"
@@ -721,6 +933,18 @@ msgid "Sale return"
 msgstr "Sotuv qaytarish"
 
 #. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Sales"
+msgstr "Savdo"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Sales of the chosen days"
+msgstr "Tanlangan kunlar savdosi"
+
+#. module: billo_accounting
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Sales operations"
@@ -740,6 +964,12 @@ msgstr "Saqlash"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Save the receipt"
+msgstr "Tushumni saqlash"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid ""
 "Sending electronic invoices (EHF) to the operator is a separate process and "
@@ -753,6 +983,13 @@ msgid "September"
 msgstr "Sentabr"
 
 #. module: billo_accounting
+#: model:ir.model.fields,help:billo_accounting.field_account_bank_statement_line__billo_receipt_source_id
+msgid ""
+"Set on a bank receipt entered in Billo: the journal of the card or wallet "
+"payments it settles."
+msgstr "Billo’da kiritilgan bank tushumida qo‘yiladi: u yopadigan karta yoki hamyon to‘lovlari jurnali."
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Set up"
@@ -763,6 +1000,12 @@ msgstr "Sozlash"
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "State"
 msgstr "Holat"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "Statement or register number"
+msgstr "Ko‘chirma yoki reyestr raqami"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -790,6 +1033,19 @@ msgstr "Ombor bo‘yicha zaxira, tannarxda"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Take back"
+msgstr "Qaytarib olish"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Take the receipt back"
+msgstr "Tushumni qaytarib olish"
+
+#. module: billo_accounting
+#. odoo-javascript
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
@@ -811,9 +1067,28 @@ msgstr "Hisob siyosati yuridik shaxsning bosh kompaniyasidan o‘zgartiriladi."
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid ""
+"The amount is above the sales of the chosen days: add the days it covers."
+msgstr "Summa tanlangan kunlar savdosidan katta: u qoplaydigan kunlarni qo‘shing."
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "The balance does not match: check the entries."
 msgstr "Balans mos emas: provodkalarni tekshiring."
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "The chosen days give nothing to receive."
+msgstr "Tanlangan kunlar bo‘yicha olinadigan summa yo‘q."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+msgid "The commission is unusually high: check the days and the amount."
+msgstr "Komissiya odatdagidan yuqori: kunlar va summani tekshiring."
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -824,12 +1099,26 @@ msgid ""
 msgstr "Sotilgan tovar tannarxi hali schyotlarga o‘tkazilmayapti: pastdagi raqam savdolar bo‘yicha hisob-kitob."
 
 #. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "The date of the receipt cannot be in the future."
+msgstr "Tushum sanasi kelajakda bo‘lishi mumkin emas."
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid ""
 "The entry of the day gets “Dr cost of goods sold, Cr stock” at the cost of "
 "the goods."
 msgstr "Kun provodkasiga tovar tannarxi bo‘yicha “Dt sotilgan tovar tannarxi, Kt tovar zaxirasi” qo‘shiladi."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid ""
+"The entry of this receipt is removed and its cash desk days wait for the "
+"bank again."
+msgstr "Bu tushumning provodkasi olib tashlanadi, uning kassa kunlari yana bankdan kutiladi."
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -852,6 +1141,14 @@ msgid "The rate and adjustments are confirmed by the accountant."
 msgstr "Stavka va tuzatishlarni buxgalter tasdiqlaydi."
 
 #. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid ""
+"The received amount must be above 0 and not above the sales of the chosen "
+"days."
+msgstr "Tushgan summa 0 dan katta va tanlangan kunlar savdosidan oshmasligi kerak."
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid "The warehouse and the accounts differ by"
@@ -868,6 +1165,7 @@ msgstr "Bular provodkalardan olingan qoralamalar. Rasmiy deklaratsiya vakolat, t
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 #: code:addons/billo_accounting/models/policy.py:0
 msgid "This branch is not available."
@@ -878,6 +1176,12 @@ msgstr "Bu filial mavjud emas."
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "This entry is not available."
 msgstr "Bu provodka mavjud emas."
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/bank_receipt.py:0
+msgid "This receipt is not found."
+msgstr "Bu tushum topilmadi."
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -972,6 +1276,12 @@ msgstr "Ko‘rish"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Waiting for the bank"
+msgstr "Bankdan kutilayotgan tushumlar"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "debit = credit"
 msgstr "debet = kredit"
@@ -1023,6 +1333,12 @@ msgstr "so‘m"
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "so‘m · estimate"
 msgstr "so‘m · hisob-kitob"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "so‘m · on the way: %s"
+msgstr "so‘m · yo‘lda: %s"
 
 #. module: billo_accounting
 #. odoo-python

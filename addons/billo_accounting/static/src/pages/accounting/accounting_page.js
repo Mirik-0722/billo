@@ -9,6 +9,8 @@ import { BilloState } from "@billo_web/components/state/billo_state";
 import { BilloKpiCard } from "@billo_web/components/kpi/billo_kpi_card";
 import { BilloIcon } from "@billo_web/components/icon/billo_icon";
 import { PolicyDialog } from "./policy_dialog";
+import { BankReceiptDialog } from "./bank_receipt_dialog";
+import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 
 /**
  * Extra tabs (1C exchange, billo_1c):
@@ -38,7 +40,7 @@ export class BilloAccountingPage extends Component {
         this.dialog = useService("dialog");
         this.state = useState({
             status: "loading", error: "", filters: null, companyId: false, period: "", tab: "overview",
-            data: null, move: null, moveId: null,
+            data: null, move: null, moveId: null, receiptError: "",
         });
         onWillStart(() => this.init());
     }
@@ -115,6 +117,31 @@ export class BilloAccountingPage extends Component {
     openPolicy() {
         this.dialog.add(PolicyDialog, { companyId: this.state.companyId || false, onChanged: () => this.load() });
     }
+    openReceipt(source) {
+        this.dialog.add(BankReceiptDialog, {
+            companyId: this.state.companyId || false,
+            data: this.state.data.bank_receipts,
+            journalId: source.journal_id,
+            onChanged: () => this.load(),
+        });
+    }
+    cancelReceipt(receipt) {
+        this.dialog.add(ConfirmationDialog, {
+            title: _t("Take the receipt back"),
+            body: _t("The entry of this receipt is removed and its cash desk days wait for the bank again."),
+            confirmLabel: _t("Take back"),
+            cancelLabel: _t("Close"),
+            confirm: async () => {
+                try {
+                    await this.orm.call("billo.accounting", "cancel_bank_receipt", [this.state.companyId || false, receipt.id]);
+                    await this.load();
+                } catch (error) {
+                    this.state.receiptError = errorMessage(error);
+                }
+            },
+            cancel: () => {},
+        });
+    }
     get kpisOverview() {
         const pl = this.state.data.pl;
         const costHint = this.costEstimated ? _t("so‘m · estimate") : _t("so‘m");
@@ -138,7 +165,8 @@ export class BilloAccountingPage extends Component {
         const c = this.state.data.cash_bank;
         return [
             { key: "cash", label: _t("Cash balance"), value: formatMln(c.cash), hint: _t("so‘m"), icon: "wallet" },
-            { key: "bank", label: _t("Bank balance"), value: formatMln(c.bank), hint: _t("so‘m"), icon: "box" },
+            { key: "bank", label: _t("Bank balance"), value: formatMln(c.bank), icon: "box",
+              hint: c.awaiting ? _t("so‘m · on the way: %s", formatMln(c.awaiting)) : _t("so‘m") },
             { key: "in", label: _t("Income in the period"), value: formatMln(c.in), hint: _t("so‘m"), icon: "chart" },
             { key: "out", label: _t("Expense in the period"), value: formatMln(c.out), hint: _t("so‘m"), icon: "file" },
         ];

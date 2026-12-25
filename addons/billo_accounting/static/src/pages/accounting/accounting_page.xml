@@ -141,6 +141,35 @@
                     <div class="billo-grid billo-grid--4">
                         <BilloKpiCard t-foreach="kpisCash" t-as="k" t-key="k.key" label="k.label" value="k.value" hint="k.hint" icon="k.icon"/>
                     </div>
+                    <section class="billo-table-wrap billo-accounting__receipts">
+                        <h2 class="billo-card__title billo-accounting__table-title">Waiting for the bank</h2>
+                        <p class="billo-accounting__muted billo-accounting__table-note">Card, Click and Payme sales of the closed days that have not reached the bank account yet. Enter a receipt when the money comes: the difference is posted as the commission.</p>
+                        <div t-if="state.receiptError" class="alert alert-danger mx-3" role="alert" t-esc="state.receiptError"/>
+                        <table class="billo-table">
+                            <thead><tr><th>Payment type</th><th>Cash desk days</th><th>Oldest day</th><th>Amount</th><th/></tr></thead>
+                            <tbody>
+                                <tr t-foreach="d.bank_receipts.sources" t-as="s" t-key="s.journal_id" t-att-data-source="s.journal_id">
+                                    <td><b t-esc="s.name"/></td><td t-esc="s.rows.length"/><td t-esc="date(s.rows[0].date)"/>
+                                    <td t-esc="money(s.total)"/>
+                                    <td class="text-end"><button type="button" class="btn btn-light btn-sm billo-accounting__receipt-add" t-on-click="() => this.openReceipt(s)">Enter the receipt</button></td>
+                                </tr>
+                                <tr t-if="!d.bank_receipts.sources.length"><td colspan="5" class="billo-accounting__empty">Nothing is waiting for the bank.</td></tr>
+                            </tbody>
+                        </table>
+                        <t t-if="d.bank_receipts.recent.length">
+                            <h3 class="billo-accounting__sub-title">Entered receipts</h3>
+                            <table class="billo-table">
+                                <thead><tr><th>Date</th><th>Receipt</th><th>Bank account</th><th>Came</th><th>Commission</th><th/></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="d.bank_receipts.recent" t-as="r" t-key="r.id" t-att-data-receipt="r.id">
+                                        <td><b t-esc="date(r.date)"/></td><td t-esc="r.ref"/><td t-esc="r.bank"/>
+                                        <td t-esc="money(r.amount)"/><td t-esc="money(r.fee)"/>
+                                        <td class="text-end"><button type="button" class="btn btn-link p-0 billo-accounting__view billo-accounting__receipt-cancel" t-on-click="() => this.cancelReceipt(r)">Take back</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                    </section>
                     <section class="billo-table-wrap">
                         <h2 class="billo-card__title billo-accounting__table-title">Cash and bank operations</h2>
                         <table class="billo-table">

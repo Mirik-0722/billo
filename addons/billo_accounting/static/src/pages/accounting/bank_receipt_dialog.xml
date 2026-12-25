@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_accounting.BankReceiptDialog">
+        <Dialog title.translate="Bank receipt" size="'lg'" contentClass="'billo-dialog billo-receipt-dialog'">
+            <p class="billo-receipt-dialog__lead"><strong t-esc="source.name"/>
+                <span>Choose the cash desk days the bank paid for and enter the amount that came to the account.</span></p>
+            <div class="billo-receipt-dialog__days">
+                <table class="billo-receipt-dialog__table">
+                    <thead><tr>
+                        <th><input type="checkbox" aria-label="All days" t-att-checked="allPicked" t-on-change="toggleAll"/></th>
+                        <th>Date</th><th>Cash desk day</th><th>Branch</th><th class="text-end">Sales</th>
+                    </tr></thead>
+                    <tbody>
+                        <tr t-foreach="source.rows" t-as="r" t-key="r.id">
+                            <td><input type="checkbox" t-att-aria-label="r.name" t-att-checked="state.picked[r.id]" t-on-change="(ev) => this.toggle(r, ev)"/></td>
+                            <td t-esc="date(r.date)"/><td t-esc="r.name"/><td t-esc="r.branch"/>
+                            <td class="text-end" t-esc="money(r.amount)"/>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <form class="billo-receipt-dialog__grid" t-on-submit.prevent="() => this.save()">
+                <label>Date of the receipt
+                    <input class="form-control" type="date" name="date" t-att-max="props.data.today" t-model="state.date"/></label>
+                <label>Bank account
+                    <select class="form-select" name="bank_journal_id" t-model="state.bank_journal_id">
+                        <option value="">Choose…</option>
+                        <option t-foreach="props.data.bank_journals" t-as="j" t-key="j.id" t-att-value="j.id" t-esc="j.name"/>
+                    </select></label>
+                <label>Amount that came, so‘m
+                    <input class="form-control" type="text" inputmode="decimal" name="amount" autocomplete="off" t-model="state.amount"/></label>
+                <label>Statement or register number
+                    <input class="form-control" type="text" name="ref" maxlength="100" autocomplete="off" t-model="state.ref"/></label>
+                <label t-if="fee > 0" class="billo-receipt-dialog__wide">Expense account of the commission
+                    <select class="form-select" name="fee_account_id" t-model="state.fee_account_id">
+                        <option value="">Choose…</option>
+                        <option t-foreach="props.data.fee_accounts" t-as="a" t-key="a.id" t-att-value="a.id" t-esc="a.name"/>
+                    </select></label>
+            </form>
+            <dl class="billo-receipt-dialog__sum">
+                <div><dt>Sales of the chosen days</dt><dd t-esc="money(gross)"/></div>
+                <div><dt>Came to the bank</dt><dd t-esc="money(amount)"/></div>
+                <div t-att-class="{ 'billo-receipt-dialog__warn': highFee or fee &lt; 0 }"><dt>Commission</dt>
+                    <dd><t t-esc="money(fee)"/><t t-if="gross > 0"> · <t t-esc="feePercent"/>%</t></dd></div>
+            </dl>
+            <p t-if="fee &lt; 0" class="billo-receipt-dialog__note billo-receipt-dialog__warn">The amount is above the sales of the chosen days: add the days it covers.</p>
+            <p t-elif="highFee" class="billo-receipt-dialog__note billo-receipt-dialog__warn">The commission is unusually high: check the days and the amount.</p>
+            <div t-if="state.error" class="alert alert-danger mt-2" role="alert" t-esc="state.error"/>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary billo-receipt-dialog__save"
+                        t-att-disabled="state.busy or !rows.length or fee &lt; 0 or amount &lt;= 0" t-on-click="() => this.save()">Save the receipt</button>
+                <button type="button" class="btn btn-light" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>
