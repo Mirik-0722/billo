@@ -1,0 +1,19 @@
+# Billo SaaS server. scripts/saas/server.sh app copies this file next to docker-compose.yml
+# as docker-compose.override.yml (docker compose reads it by itself).
+services:
+  odoo:
+    # the Odoo build that was tested, pinned in .env (ODOO_IMAGE)
+    image: ${ODOO_IMAGE:-odoo:19.0}
+    ports:
+      # websocket (live updates of the cash desks), loopback only: nginx is in front
+      - "127.0.0.1:${ODOO_GEVENT_PORT:-8072}:8072"
+    logging:
+      driver: json-file
+      options: {max-size: "20m", max-file: "10"}
+  postgres:
+    # every Odoo process keeps a connection per firm it served: the default of 100 was
+    # passed with 20 firms and 6 processes (124 in the stress test)
+    command: ["postgres", "-c", "max_connections=400"]
+    logging:
+      driver: json-file
+      options: {max-size: "20m", max-file: "5"}

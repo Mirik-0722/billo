@@ -13,6 +13,7 @@
 #
 # Environment: BILLO_COMPOSE_DIR  folder of docker-compose.yml, .env, secrets/ (default: this checkout)
 #              BILLO_ADDONS_DIR   addons folder that has billo_platform (default: ./addons of the compose folder)
+#              BILLO_PLATFORM_CONNECT host:port of Odoo for the worker (the server: 127.0.0.1:8069)
 #              BILLO_URL_TEMPLATE address of a firm, %s = code (default https://%s.billo.uz;
 #                                 the local trial server uses http://%s.localhost:<port>)
 # Secrets go to secrets/platform.env and secrets/platform-worker.env (mode 600, never in Git).
@@ -48,9 +49,9 @@ odoo_shell() {  # odoo_shell KEY=value...   (python on stdin; the values reach i
 
 set_token() {
     local token; token="$(openssl rand -hex 32)"
-    local url="${URL_TEMPLATE//%s/admin}" connect=""
+    local url="${URL_TEMPLATE//%s/admin}" connect="${BILLO_PLATFORM_CONNECT:-}"
     # *.localhost is not resolved by every program: connect to the loopback address
-    [[ "$url" =~ ^http://admin\.localhost(:[0-9]+)?$ ]] && connect="127.0.0.1${BASH_REMATCH[1]:-:80}"
+    [[ -z "$connect" && "$url" =~ ^http://admin\.localhost(:[0-9]+)?$ ]] && connect="127.0.0.1${BASH_REMATCH[1]:-:80}"
     mkdir -p secrets && chmod 700 secrets
     (umask 077; printf 'BILLO_PLATFORM_URL=%s\nBILLO_PLATFORM_CONNECT=%s\nBILLO_URL_TEMPLATE=%s\nBILLO_WORKER_TOKEN=%s\n' \
         "$url" "$connect" "$URL_TEMPLATE" "$token" > secrets/platform-worker.env)

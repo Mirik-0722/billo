@@ -12,7 +12,8 @@ Settings come from ``secrets/platform-worker.env`` (written by
 ``scripts/saas/platform.sh init``) or from the environment:
 
     BILLO_PLATFORM_URL      address of the panel, e.g. https://admin.billo.uz
-    BILLO_PLATFORM_CONNECT  optional host:port to connect to instead (local trial server)
+    BILLO_PLATFORM_CONNECT  optional host:port of Odoo itself to connect to instead, plain HTTP
+                            (127.0.0.1:8069 on the server: no proxy in between)
     BILLO_WORKER_TOKEN      the worker token
     BILLO_URL_TEMPLATE      address of a firm, %s = code
     BILLO_COMPOSE_DIR       folder of docker-compose.yml, secrets/ and backups/ (default: this checkout)
@@ -71,7 +72,8 @@ def call(cfg, route, params):
     target = cfg["BILLO_PLATFORM_URL"].rstrip("/")
     if cfg.get("BILLO_PLATFORM_CONNECT"):
         headers["Host"] = url.netloc
-        target = f"{url.scheme}://{cfg['BILLO_PLATFORM_CONNECT']}"
+        # straight to Odoo on the loopback address: plain HTTP, whatever the public address uses
+        target = f"http://{cfg['BILLO_PLATFORM_CONNECT']}"
     body = json.dumps({"jsonrpc": "2.0", "method": "call", "params": params}).encode()
     request = urllib.request.Request(target + route, data=body, headers=headers, method="POST")
     with urllib.request.urlopen(request, timeout=60) as response:

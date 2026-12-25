@@ -1,0 +1,15 @@
+[Unit]
+Description=Billo SaaS worker (runs what the platform panel queued)
+After=docker.service network-online.target
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+User=__USER__
+WorkingDirectory=__DIR__
+ExecStart=/usr/bin/env python3 __DIR__/scripts/saas/worker.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

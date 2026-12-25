@@ -16,11 +16,16 @@ o‘rnatiladi, demo ma’lumotlarsiz.
 
 Domen sxemasi **tasdiqlangan** (egasi, 2026-12-23): `<kod>.billo.uz` — har bir firma, `admin.billo.uz` — boshqaruv
 paneli, `billo.uz` — landing. DNS: `billo.uz` va `*.billo.uz` uchun server IP manziliga A yozuvi.
-Wildcard TLS sertifikat (`*.billo.uz`) Let’s Encrypt’da faqat DNS-01 tekshiruvi bilan olinadi.
+DNS Cloudflare’da boshqariladi: TLS uchun Cloudflare “Origin Certificate” (`billo.uz`, `*.billo.uz`) ishlatiladi,
+SSL rejimi — **Full (strict)**. O‘rnatish tartibi: 7-bo‘lim.
 
 Fayllar:
 - `config/odoo.saas.conf.example` — SaaS serverining `odoo.conf` namunasi.
-- `docs/saas/nginx.conf.example` — TLS va host→baza yo‘naltirish.
+- `deploy/saas/nginx/` — nginx: panel va firmalar uchun sayt, Cloudflare va proxy sozlamalari.
+- `deploy/saas/systemd/` — worker xizmati va tungi zaxira taymeri.
+- `deploy/saas/docker-compose.override.yml` — server uchun qo‘shimcha (websocket porti, jurnal hajmi).
+- `scripts/saas/server.sh` — serverni tekshirish va o‘rnatish.
+- `scripts/saas/backup-all.sh` — panel va barcha firmalarning zaxirasi.
 - `scripts/saas/tenant.sh` — mijozni boshqarish.
 - `scripts/saas/acceptance.py` — izolyatsiya bo‘yicha qabul sinovi.
 
@@ -85,7 +90,7 @@ scripts/saas/worker.py
 ```
 
 Sinov serveri rejalashtirilgan ishlarsiz (`--max-cron-threads=0`) ishlaydi: tashqariga hech narsa yubormaydi.
-Haqiqiy subdomenlar uchun domen, `*.domen` DNS yozuvi, TLS sertifikat va nginx kerak (`docs/saas/nginx.conf.example`).
+Haqiqiy subdomenlar uchun domen, `*.domen` DNS yozuvi, TLS sertifikat va nginx kerak (7-bo‘lim).
 
 Hali yo‘q: to‘lovlar tarixi va avtomatik hisob-faktura, firma subdomenini o‘zgartirish, firmaning o‘z domeni.
 
@@ -114,7 +119,8 @@ scripts/saas/tenant.sh update --all billo_pos      # faqat bitta modul
 
 ## 5. Monitoring
 
-- Odoo jurnalining har bir satrida baza nomi bor. Bitta mijozni kuzatish uchun: `grep tenant_<kod> /var/log/odoo/odoo.log`.
+- Odoo jurnalining har bir satrida baza nomi bor. Bitta mijozni kuzatish uchun: `docker compose logs odoo | grep tenant_<kod>`.
+- Umumiy holat: `scripts/saas/server.sh status`.
 - Kuzatiladigan narsalar:
   - `/web/login` sog‘liq tekshiruvi (har bir host uchun);
   - disk joyi (filestore va zaxiralar);
@@ -134,3 +140,86 @@ scripts/saas/tenant.sh update --all billo_pos      # faqat bitta modul
 - A ni zaxiradan tiklash B ni o‘zgartirmaydi.
 
 2026-12-21 natijasi: **17/17 PASS**. Sinov vaqtinchalik server orqali o‘tkazildi: `dbfilter=^tenant_%d$`, `list_db=False`, 8072-port.
+
+## 7. Serverga o‘rnatish (VPS, Cloudflare)
+
+Server: Ubuntu, Docker va nginx. Serverda boshqa saytlar bo‘lishi mumkin: Billo ularning fayllariga tegmaydi,
+`default_server` qo‘shmaydi, Odoo faqat `127.0.0.1` da tinglaydi.
+
+**Cloudflare’da (qo‘lda):**
+1. DNS: `admin` va `*` uchun server IP manziliga A yozuvi (Proxied). `billo.uz` va `www` landing uchun o‘zgarmaydi.
+2. SSL/TLS → rejim **Full (strict)**.
+3. SSL/TLS → Origin Server → sertifikat yaratish (`billo.uz`, `*.billo.uz`). Sertifikat va kalitni serverga
+   saqlang (masalan `/etc/ssl/billo/origin.pem`, `/etc/ssl/billo/origin.key`, kalit 600). Kalit chatga, Git’ga
+   yoki jurnalga tushmasin.
+
+**Serverda:**
+
+```bash
+git clone https://github.com/Mirik-0722/billo.git /opt/billo && cd /opt/billo
+scripts/saas/server.sh check                         # faqat o‘qiydi: RAM, disk, portlar, mavjud saytlar, DNS
+scripts/saas/server.sh app operator@billo.uz         # .env, odoo.conf, konteynerlar, panel bazasi
+scripts/saas/server.sh nginx /etc/ssl/billo/origin.pem /etc/ssl/billo/origin.key
+scripts/saas/server.sh services                      # worker + tungi zaxira (03:30)
+scripts/saas/server.sh status
+```
+
+- 8069 yoki 8072 port band bo‘lsa: `ODOO_PORT=… ODOO_GEVENT_PORT=… scripts/saas/server.sh app …`.
+- `nginx` qadami avval `nginx -t` qiladi; xato bo‘lsa Billo sayti yoqilmaydi va nginx qayta yuklanmaydi.
+- Operator paroli: `secrets/platform.env`. Panelni faqat o‘z manzillaringizga ochish:
+  `/etc/nginx/snippets/billo-admin-allow.conf`.
+- Odoo versiyasi `.env` da qotirilgan (`ODOO_IMAGE`): sinovdan o‘tgan yig‘ma.
+- Rejalashtirilgan ishlar serverdagi **har bir** bazada ishlaydi (`db_name` bo‘sh). `restore` dan keyin
+  saqlangan eski nusxa (`tenant_<kod>_pre_…`) ulanishga yopiladi: kirib bo‘lmaydi, ishlari ham yurmaydi.
+
+**Zaxira.** `backup-all.sh` har tunda panel va har bir firmani `backups/` ga yozadi. Eski zaxiralar o‘zi
+o‘chirilmaydi; o‘chirish kerak bo‘lsa `BILLO_BACKUP_KEEP_DAYS=14` (firmaning eng oxirgi zaxirasi doim qoladi).
+`backups/` ni boshqa mashinaga ham nusxalang.
+
+**Yangilash.** `git pull` → `scripts/saas/platform.sh update` → `docker compose restart odoo` → panelda
+“Hammasini yangilash” (har bir firma oldin zaxiralanadi).
+
+**Mavjud bazani boshqa serverdan ko‘chirish** (masalan, do‘kon kompyuteridagi baza):
+
+```bash
+# manba kompyuterda (sotuv to‘xtatilgan holda): pg_dump -Fc va filestore arxivi
+# serverda:
+scripts/saas/tenant.sh import-file babyshop mirik0722.dump mirik0722-filestore.tgz --live
+```
+
+Keyin panelda **Sinxronlash**. `--live` bo‘lmasa nusxa tashqariga hech narsa yubormaydi. Ko‘chirilgach, eski
+serverda sotuv davom etmasligi kerak: ikki joyda yuritilgan ma’lumot birlashtirilmaydi.
+
+## 8. Yuklama sinovi (20 firma, 100 kassa)
+
+`scripts/saas/stress.py` — har bir firmada mahsulot va kassalarni tayyorlaydi, so‘ng barcha kassalar bir vaqtda
+kiradi, kassa ma’lumotini yuklaydi va sotadi (`pos.order.sync_from_ui`); har firmada bitta rahbar bosh sahifani
+ochiq tutadi. Faqat **bir martalik** stendda ishlatiladi (o‘z PostgreSQL’i bilan): mijozlar bor serverda emas.
+
+```bash
+scripts/saas/stress.py --secrets <stend>/secrets/tenants --firms 20 --desks 5 \
+    --phases 180:20,180:5 --containers <odoo>,<postgres>
+```
+
+Natija (2026-12-24, MacBook, Docker: 12 CPU / 7,6 GB; 20 firma × 5 kassa; har bosqich 3 daqiqa):
+
+| Ko‘rsatkich | 2 jarayon, PostgreSQL 100 ulanish | 6 jarayon, 400 ulanish |
+|---|---|---|
+| 100 kassa bir soniyada kirishi (o‘rtacha / eng sekin) | 10,1 s / 32,3 s | 3,4 s / 7,4 s |
+| Kassa ma’lumotini yuklash, p95 | 3,1 s | 2,9 s |
+| Sotuv, har kassa 20 s da bitta (4,8 / s): p95 | 0,25 s | 0,16 s |
+| Sotuv, har kassa 5 s da bitta (17–19 / s): p95 / p99 | 1,53 s / 2,30 s | 0,16 s / 1,15 s |
+| Xato | 6201 dan 1 | 6490 dan 0 |
+| PostgreSQL ulanishlari (eng ko‘pi) | 82 | 124 |
+| Xotira: Odoo / PostgreSQL | 0,9 GB / 1,0 GB | 2,0 GB / 1,7 GB |
+
+Ikkala holatda ham har bir sotuv o‘z firmasida aniq bir marta saqlandi, boshqa firmaga tushmadi.
+
+Xulosa va sozlamalar:
+- PostgreSQL’ning standart 100 ulanishi yetmaydi: `max_connections=400`, Odoo’da `db_maxconn = 32`.
+- Jarayonlar soni (`workers`) protsessor yadrolariga qarab: 4 — standart, 6 — yuqori yuklama uchun.
+- Bir firmadagi kassalar bir xil mahsulotni bir vaqtda sotganda qoldiq satri uchun to‘qnashuv bo‘ladi; Odoo
+  bunday sotuvni o‘zi qayta bajaradi (3342 sotuvdan 106 marta), shu sabab p99 bir soniyadan oshadi.
+- Sinov brauzersiz, server chaqiruvlari darajasida: websocket va PIN bilan kirish o‘lchanmagan; har kassa
+  firma administratori nomidan ishlagan. Haqiqiy server (VPS) boshqa natija beradi: u yerda qayta o‘lchang.
+

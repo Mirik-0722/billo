@@ -1,6 +1,6 @@
 [options]
 ; Billo SaaS server: one database per customer, chosen by the host name only.
-; <code>.billo.uz -> database tenant_<code>. Copy to the SaaS host as odoo.conf.
+; <code>.billo.uz -> database tenant_<code>. scripts/saas/server.sh app writes odoo.conf from it.
 addons_path = /mnt/extra-addons
 data_dir = /var/lib/odoo
 
@@ -15,14 +15,17 @@ dbfilter = ^(tenant|platform)_%d$
 ; no database list, no database manager for anybody
 list_db = False
 admin_passwd = __MASTER_PASSWORD__
-; scheduled jobs of each tenant: keep this list equal to the tenant databases
-; (scripts/saas/tenant.sh create prints a reminder)
-db_name = tenant_babyshop
+; db_name stays empty: every database of this server gets its scheduled jobs, and a firm
+; created in the panel works at once
 
 proxy_mode = True
+; Measured with 20 firms and 100 cash desks selling at once (docs/saas.md, section 8):
+; 2 processes are enough for the usual load, 6 keep the peak and a common sign-in fast.
+; Memory: about 0.9 GB with 2 processes, 2 GB with 6.
 workers = 4
-max_cron_threads = 2
+; connections one process may keep; PostgreSQL allows 400 (docker-compose.override.yml)
+db_maxconn = 32
+max_cron_threads = 1
 limit_time_real = 300
 log_level = info
-; every log line has the database name: grep tenant_<code> to follow one customer
-logfile = /var/log/odoo/odoo.log
+; the log goes to the container output: docker compose logs odoo | grep tenant_<code>
