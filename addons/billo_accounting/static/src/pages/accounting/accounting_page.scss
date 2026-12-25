@@ -184,6 +184,25 @@
         padding: 18px 20px 17px;
         margin: 0;
     }
+    .billo-accounting__scroll {
+        max-height: 348px;
+        overflow-y: auto;
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+    }
+    .billo-accounting__row-actions {
+        white-space: nowrap;
+        .btn + .btn {
+            margin-left: 12px;
+        }
+    }
+    .billo-accounting__cell-note {
+        font-size: 12px;
+        font-weight: 400;
+    }
     .billo-accounting__sub-title {
         margin: 0;
         padding: 16px 20px 10px;

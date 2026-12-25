@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_accounting.VendorBillDialog">
+        <Dialog title.translate="Supplier invoice" size="'lg'" contentClass="'billo-dialog billo-bill-dialog'">
+            <div t-if="state.loadError" class="alert alert-danger" role="alert" t-esc="state.loadError"/>
+            <t t-elif="state.form">
+                <t t-set="f" t-value="state.form"/>
+                <p class="billo-bill-dialog__lead"><strong><t t-esc="f.name"/> · <t t-esc="date(f.date)"/> · <t t-esc="f.branch"/></strong>
+                    <span>Enter what the supplier's invoice says: the goods are already in stock, the invoice adds the debt to the supplier and the VAT.</span></p>
+                <form class="billo-bill-dialog__grid" t-on-submit.prevent="() => this.save()">
+                    <label>Supplier
+                        <select class="form-select" name="partner" t-model="state.partner">
+                            <option value="">Choose…</option>
+                            <option t-foreach="f.suppliers" t-as="p" t-key="p.id" t-att-value="p.id"><t t-esc="p.name"/><t t-if="p.tin"> · <t t-esc="p.tin"/></t></option>
+                            <option value="new">+ New supplier</option>
+                        </select></label>
+                    <label>Invoice number
+                        <input class="form-control" type="text" name="ref" maxlength="60" autocomplete="off" t-model="state.ref"/></label>
+                    <t t-if="isNewSupplier">
+                        <label>Name of the supplier
+                            <input class="form-control" type="text" name="partner_name" maxlength="120" autocomplete="off" t-model="state.partnerName"/></label>
+                        <label>STIR of the supplier
+                            <input class="form-control" type="text" inputmode="numeric" name="partner_tin" maxlength="14" autocomplete="off" t-model="state.partnerTin"/></label>
+                    </t>
+                    <label>Date of the invoice
+                        <input class="form-control" type="date" name="date" t-att-max="f.today" t-model="state.date"/></label>
+                    <label>VAT
+                        <select class="form-select" name="tax" t-model="state.tax">
+                            <option value="">Without VAT</option>
+                            <option t-foreach="f.taxes" t-as="t" t-key="t.id" t-att-value="t.id" t-esc="t.name"/>
+                        </select></label>
+                </form>
+                <div class="billo-bill-dialog__lines">
+                    <table class="billo-bill-dialog__table">
+                        <thead><tr>
+                            <th>Product</th><th class="text-end">Quantity</th>
+                            <th class="text-end"><t t-if="tax and tax.included">Price with VAT, so‘m</t><t t-else="">Price without VAT, so‘m</t></th>
+                            <th class="text-end">Amount</th>
+                        </tr></thead>
+                        <tbody>
+                            <tr t-foreach="f.lines" t-as="l" t-key="l.move_id">
+                                <td t-esc="l.product"/>
+                                <td class="text-end"><t t-esc="qty(l.qty)"/> <t t-esc="l.uom"/></td>
+                                <td class="text-end"><input class="form-control form-control-sm billo-bill-dialog__price" type="text" inputmode="decimal" autocomplete="off"
+                                        t-att-aria-label="l.product" t-att-value="state.prices[l.move_id]" t-on-input="(ev) => this.onPrice(l, ev)"/></td>
+                                <td class="text-end" t-esc="money(lineAmount(l))"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <dl class="billo-bill-dialog__sum">
+                    <div><dt>Without VAT</dt><dd t-esc="money(sums.untaxed)"/></div>
+                    <div><dt>VAT</dt><dd t-esc="money(sums.tax)"/></div>
+                    <div><dt>To pay to the supplier</dt><dd t-esc="money(sums.total)"/></div>
+                </dl>
+                <div t-if="state.error" class="alert alert-danger mt-2" role="alert" t-esc="state.error"/>
+            </t>
+            <t t-set-slot="footer">
+                <button t-if="state.form" type="button" class="btn btn-primary billo-bill-dialog__save" t-att-disabled="!canSave" t-on-click="() => this.save()">Post the invoice</button>
+                <button type="button" class="btn btn-light" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

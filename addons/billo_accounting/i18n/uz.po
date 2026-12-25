@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 12:34+0000\n"
-"PO-Revision-Date: 2026-12-25 12:34+0000\n"
+"POT-Creation-Date: 2026-12-25 16:13+0000\n"
+"PO-Revision-Date: 2026-12-25 16:13+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: uz_UZ\n"
@@ -35,6 +35,18 @@ msgid ""
 "%(note)s; card and wallet sales waiting for the bank longer than %(days)s "
 "days: %(n)s"
 msgstr "%(note)s; bankdan %(days)s kundan ortiq kutilayotgan karta va hamyon savdolari: %(n)s"
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "%(note)s; receipts without a supplier invoice: %(n)s"
+msgstr "%(note)s; hisob-fakturasiz kirimlar: %(n)s"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "+ New supplier"
+msgstr "+ Yangi yetkazib beruvchi"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -109,6 +121,7 @@ msgstr "Barcha kunlar"
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
 msgid "Amount"
 msgstr "Summa"
 
@@ -188,9 +201,19 @@ msgid "Billo: commission of the receipt"
 msgstr "Billo: tushum komissiyasi"
 
 #. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_stock_picking__billo_bill_skip
+msgid "Billo: no supplier invoice"
+msgstr "Billo: hisob-faktura kerak emas"
+
+#. module: billo_accounting
 #: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__billo_receipt_source_id
 msgid "Billo: payment type of the receipt"
 msgstr "Billo: tushumning to‘lov turi"
+
+#. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_stock_picking__billo_bill_id
+msgid "Billo: supplier invoice"
+msgstr "Billo: yetkazib beruvchi hisob-fakturasi"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -290,6 +313,12 @@ msgstr "Sana va summani tekshiring."
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "Check the date and the prices."
+msgstr "Sana va narxlarni tekshiring."
+
+#. module: billo_accounting
+#. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Choose a branch."
 msgstr "Filialni tanlang."
@@ -299,6 +328,12 @@ msgstr "Filialni tanlang."
 #: code:addons/billo_accounting/models/policy.py:0
 msgid "Choose how the cost is posted."
 msgstr "Tannarx qanday o‘tkazilishini tanlang."
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "Choose the VAT of the invoice."
+msgstr "Hisob-fakturaning QQS stavkasini tanlang."
 
 #. module: billo_accounting
 #. odoo-python
@@ -340,9 +375,16 @@ msgid "Choose the stock account."
 msgstr "Tovar zaxirasi schyotini tanlang."
 
 #. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "Choose the supplier."
+msgstr "Yetkazib beruvchini tanlang."
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
 msgid "Choose…"
 msgstr "Tanlang…"
 
@@ -351,6 +393,7 @@ msgstr "Tanlang…"
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 #: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
 msgid "Close"
 msgstr "Yopish"
 
@@ -421,6 +464,12 @@ msgstr "Sana"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "Date of the invoice"
+msgstr "Hisob-faktura sanasi"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 msgid "Date of the receipt"
 msgstr "Tushum sanasi"
@@ -459,6 +508,7 @@ msgstr "Farq"
 #: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__display_name
 #: model:ir.model.fields,field_description:billo_accounting.field_billo_accounting__display_name
 #: model:ir.model.fields,field_description:billo_accounting.field_res_company__display_name
+#: model:ir.model.fields,field_description:billo_accounting.field_stock_picking__display_name
 msgid "Display Name"
 msgstr "Ko‘rsatiladigan nom"
 
@@ -497,8 +547,34 @@ msgstr "EHF"
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Enter the invoice"
+msgstr "Hisob-fakturani kiritish"
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "Enter the name of the supplier."
+msgstr "Yetkazib beruvchi nomini kiriting."
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "Enter the purchase prices."
+msgstr "Xarid narxlarini kiriting."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Enter the receipt"
 msgstr "Tushumni kiritish"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid ""
+"Enter what the supplier's invoice says: the goods are already in stock, the "
+"invoice adds the debt to the supplier and the VAT."
+msgstr "Yetkazib beruvchining hisob-fakturasidagi ma’lumotni kiriting: tovar allaqachon omborda, hisob-faktura yetkazib beruvchiga qarz va QQSni qo‘shadi."
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -517,6 +593,12 @@ msgstr "Provodkalar"
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Equity"
 msgstr "Kapital"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Every receipt has its supplier invoice."
+msgstr "Barcha kirimlarning hisob-fakturasi kiritilgan."
 
 #. module: billo_accounting
 #. odoo-python
@@ -576,6 +658,14 @@ msgstr "Omborda yuritiladigan tovarlar"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid ""
+"Goods received into stock from suppliers. Enter the supplier's invoice for "
+"each receipt: it posts the debt to the supplier and the VAT to offset."
+msgstr "Yetkazib beruvchilardan omborga qabul qilingan tovarlar. Har bir kirim uchun yetkazib beruvchining hisob-fakturasini kiriting: u yetkazib beruvchiga qarzni va hisobga olinadigan QQSni provodka qiladi."
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Gross profit"
 msgstr "Yalpi foyda"
@@ -584,6 +674,7 @@ msgstr "Yalpi foyda"
 #: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__id
 #: model:ir.model.fields,field_description:billo_accounting.field_billo_accounting__id
 #: model:ir.model.fields,field_description:billo_accounting.field_res_company__id
+#: model:ir.model.fields,field_description:billo_accounting.field_stock_picking__id
 msgid "ID"
 msgstr "ID"
 
@@ -610,6 +701,12 @@ msgstr "Ro‘yxatdagi kirim"
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Invalid period."
 msgstr "Noto‘g‘ri davr."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "Invoice number"
+msgstr "Hisob-faktura raqami"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -688,9 +785,21 @@ msgstr "Oy yakuni"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "Name of the supplier"
+msgstr "Yetkazib beruvchi nomi"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "No entries in this period."
 msgstr "Bu davrda provodka yo‘q."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "No invoice"
+msgstr "Hisob-faktura yo‘q"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -703,6 +812,12 @@ msgstr "Bu davrda hisob-faktura yo‘q."
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "No operations in this period."
 msgstr "Bu davrda operatsiya yo‘q."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "No supplier invoice"
+msgstr "Hisob-faktura kerak emas"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -721,6 +836,12 @@ msgstr "Uzoq muddatli aktivlar"
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Not sent (EHF is a separate process)"
 msgstr "Yuborilmagan (EHF alohida jarayon)"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Not set"
+msgstr "Berilmagan"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -763,6 +884,13 @@ msgstr "Faqat aylanmadan soliq to‘lovchi kompaniya uchun."
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Only the accountant and the head of the network see the accounting."
 msgstr "Buxgalteriyani faqat buxgalter va tarmoq rahbari ko‘radi."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid ""
+"Only the newest receipts are shown. Receipts without an invoice in total:"
+msgstr "Faqat eng yangi kirimlar ko‘rsatilgan. Hisob-fakturasiz kirimlar jami:"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -814,6 +942,12 @@ msgstr "Davr"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "Post the invoice"
+msgstr "Hisob-fakturani o‘tkazish"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid "Post with every closed day"
 msgstr "Har yopilgan kun bilan o‘tkazish"
@@ -823,6 +957,30 @@ msgstr "Har yopilgan kun bilan o‘tkazish"
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Posted"
 msgstr "Yopilgan"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "Price with VAT, so‘m"
+msgstr "Narx QQS bilan, so‘m"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "Price without VAT, so‘m"
+msgstr "Narx QQSsiz, so‘m"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "Product"
+msgstr "Mahsulot"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Products"
+msgstr "Mahsulotlar"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -865,6 +1023,7 @@ msgstr "Xarid qaytarish"
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
 msgid "Quantity"
 msgstr "Miqdor"
 
@@ -882,9 +1041,21 @@ msgstr "Tushum"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Receipts without a supplier invoice"
+msgstr "Hisob-fakturasiz kirimlar"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Receivables"
 msgstr "Debitor qarzlari"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Remove from the list"
+msgstr "Ro‘yxatdan olib tashlash"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -903,6 +1074,12 @@ msgstr "STIR"
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "STIR has 9 digits (JShShIR has 14)."
+msgstr "STIR 9 ta raqamdan iborat (JShShIR 14 ta)."
+
+#. module: billo_accounting
+#. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "STIR is missing"
 msgstr "STIR yo‘q"
@@ -913,6 +1090,12 @@ msgstr "STIR yo‘q"
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid "STIR is not set"
 msgstr "STIR kiritilmagan"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "STIR of the supplier"
+msgstr "Yetkazib beruvchi STIRi"
 
 #. module: billo_accounting
 #. odoo-python
@@ -1033,10 +1216,35 @@ msgstr "Ombor bo‘yicha zaxira, tannarxda"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Stock receipt"
+msgstr "Kirim"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "Supplier"
+msgstr "Yetkazib beruvchi"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "Supplier invoice"
+msgstr "Yetkazib beruvchi hisob-fakturasi"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Take back"
 msgstr "Qaytarib olish"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Take the invoice back"
+msgstr "Hisob-fakturani qaytarib olish"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -1057,6 +1265,13 @@ msgstr "Soliq hisobotlari"
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Tax reports centre"
 msgstr "Soliq hisobotlari markazi"
+
+#. module: billo_accounting
+#: model:ir.model.fields,help:billo_accounting.field_stock_picking__billo_bill_skip
+msgid ""
+"The accountant marked that this receipt gets no supplier invoice (opening "
+"stock, own goods)."
+msgstr "Buxgalter bu kirim uchun hisob-faktura bo‘lmasligini belgilagan (boshlang‘ich qoldiq, o‘z tovari)."
 
 #. module: billo_accounting
 #. odoo-python
@@ -1100,6 +1315,12 @@ msgstr "Sotilgan tovar tannarxi hali schyotlarga o‘tkazilmayapti: pastdagi raq
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "The date of the invoice cannot be in the future."
+msgstr "Hisob-faktura sanasi kelajakda bo‘lishi mumkin emas."
+
+#. module: billo_accounting
+#. odoo-python
 #: code:addons/billo_accounting/models/bank_receipt.py:0
 msgid "The date of the receipt cannot be in the future."
 msgstr "Tushum sanasi kelajakda bo‘lishi mumkin emas."
@@ -1119,6 +1340,19 @@ msgid ""
 "The entry of this receipt is removed and its cash desk days wait for the "
 "bank again."
 msgstr "Bu tushumning provodkasi olib tashlanadi, uning kassa kunlari yana bankdan kutiladi."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid ""
+"The invoice is cancelled and its receipt waits for a supplier invoice again."
+msgstr "Hisob-faktura bekor qilinadi va uning kirimi yana hisob-fakturani kutadi."
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "The legal entity has no purchase journal."
+msgstr "Yuridik shaxsda xarid jurnali yo‘q."
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -1142,11 +1376,22 @@ msgstr "Stavka va tuzatishlarni buxgalter tasdiqlaydi."
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "The receipt has changed: open it again."
+msgstr "Kirim o‘zgargan: uni qayta oching."
+
+#. module: billo_accounting
+#. odoo-python
 #: code:addons/billo_accounting/models/bank_receipt.py:0
 msgid ""
 "The received amount must be above 0 and not above the sales of the chosen "
 "days."
 msgstr "Tushgan summa 0 dan katta va tanlangan kunlar savdosidan oshmasligi kerak."
+
+#. module: billo_accounting
+#: model:ir.model.fields,help:billo_accounting.field_stock_picking__billo_bill_id
+msgid "The supplier invoice entered in Billo for this receipt."
+msgstr "Bu kirim uchun Billo’da kiritilgan yetkazib beruvchi hisob-fakturasi."
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -1168,6 +1413,7 @@ msgstr "Bular provodkalardan olingan qoralamalar. Rasmiy deklaratsiya vakolat, t
 #: code:addons/billo_accounting/models/bank_receipt.py:0
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 #: code:addons/billo_accounting/models/policy.py:0
+#: code:addons/billo_accounting/models/vendor_bill.py:0
 msgid "This branch is not available."
 msgstr "Bu filial mavjud emas."
 
@@ -1179,15 +1425,41 @@ msgstr "Bu provodka mavjud emas."
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "This invoice was not entered from a receipt in Billo."
+msgstr "Bu hisob-faktura Billo’da kirimdan kiritilmagan."
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "This receipt already has a supplier invoice or is not available."
+msgstr "Bu kirimning hisob-fakturasi allaqachon bor yoki u mavjud emas."
+
+#. module: billo_accounting
+#. odoo-python
 #: code:addons/billo_accounting/models/bank_receipt.py:0
 msgid "This receipt is not found."
 msgstr "Bu tushum topilmadi."
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid ""
+"This receipt will no longer wait for a supplier invoice. Use it for opening "
+"stock and goods that came without an invoice."
+msgstr "Bu kirim endi hisob-fakturani kutmaydi. Boshlang‘ich qoldiq va hisob-fakturasiz kelgan tovarlar uchun ishlating."
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.xml:0
 msgid "To"
 msgstr "Gacha"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "To pay to the supplier"
+msgstr "Yetkazib beruvchiga to‘lanadi"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -1210,6 +1482,7 @@ msgstr "Jami majburiyatlar va kapital"
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.xml:0
+#: model:ir.model,name:billo_accounting.model_stock_picking
 msgid "Transfer"
 msgstr "Ko‘chirish"
 
@@ -1242,6 +1515,12 @@ msgstr "Aylanmadan soliq ma’lumotlari"
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Type"
 msgstr "Turi"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "VAT"
+msgstr "QQS"
 
 #. module: billo_accounting
 #. odoo-python
@@ -1279,6 +1558,12 @@ msgstr "Ko‘rish"
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Waiting for the bank"
 msgstr "Bankdan kutilayotgan tushumlar"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "Without VAT"
+msgstr "QQSsiz"
 
 #. module: billo_accounting
 #. odoo-javascript

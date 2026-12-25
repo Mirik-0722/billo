@@ -10,6 +10,7 @@ import { BilloKpiCard } from "@billo_web/components/kpi/billo_kpi_card";
 import { BilloIcon } from "@billo_web/components/icon/billo_icon";
 import { PolicyDialog } from "./policy_dialog";
 import { BankReceiptDialog } from "./bank_receipt_dialog";
+import { VendorBillDialog } from "./vendor_bill_dialog";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 
 /**
@@ -40,7 +41,7 @@ export class BilloAccountingPage extends Component {
         this.dialog = useService("dialog");
         this.state = useState({
             status: "loading", error: "", filters: null, companyId: false, period: "", tab: "overview",
-            data: null, move: null, moveId: null, receiptError: "",
+            data: null, move: null, moveId: null, receiptError: "", billError: "",
         });
         onWillStart(() => this.init());
     }
@@ -141,6 +142,41 @@ export class BilloAccountingPage extends Component {
             },
             cancel: () => {},
         });
+    }
+    openBill(receipt) {
+        this.state.billError = "";
+        this.dialog.add(VendorBillDialog, {
+            companyId: this.state.companyId || false,
+            pickingId: receipt.id,
+            onChanged: () => this.load(),
+        });
+    }
+    /** Ask first, then call a supplier invoice method and reload. */
+    confirmBill(title, body, confirmLabel, method, id) {
+        this.state.billError = "";
+        this.dialog.add(ConfirmationDialog, {
+            title, body, confirmLabel,
+            cancelLabel: _t("Close"),
+            confirm: async () => {
+                try {
+                    await this.orm.call("billo.accounting", method, [this.state.companyId || false, id]);
+                    await this.load();
+                } catch (error) {
+                    this.state.billError = errorMessage(error);
+                }
+            },
+            cancel: () => {},
+        });
+    }
+    skipBill(receipt) {
+        this.confirmBill(_t("No supplier invoice"),
+            _t("This receipt will no longer wait for a supplier invoice. Use it for opening stock and goods that came without an invoice."),
+            _t("Remove from the list"), "skip_vendor_bill", receipt.id);
+    }
+    cancelBill(invoice) {
+        this.confirmBill(_t("Take the invoice back"),
+            _t("The invoice is cancelled and its receipt waits for a supplier invoice again."),
+            _t("Take back"), "cancel_vendor_bill", invoice.id);
     }
     get kpisOverview() {
         const pl = this.state.data.pl;

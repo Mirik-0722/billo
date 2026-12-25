@@ -118,19 +118,43 @@
 
                 <!-- Invoices -->
                 <t t-elif="state.tab === 'invoices'">
+                    <section class="billo-table-wrap billo-accounting__bills">
+                        <h2 class="billo-card__title billo-accounting__table-title">Receipts without a supplier invoice</h2>
+                        <p class="billo-accounting__muted billo-accounting__table-note">Goods received into stock from suppliers. Enter the supplier's invoice for each receipt: it posts the debt to the supplier and the VAT to offset.</p>
+                        <div t-if="state.billError" class="alert alert-danger mx-3" role="alert" t-esc="state.billError"/>
+                        <div class="billo-accounting__scroll">
+                        <table class="billo-table">
+                            <thead><tr><th>Stock receipt</th><th>Date</th><th>Branch</th><th>Supplier</th><th>Products</th><th/></tr></thead>
+                            <tbody>
+                                <tr t-foreach="d.invoices.pending" t-as="p" t-key="p.id" t-att-data-receipt="p.id">
+                                    <td><b t-esc="p.name"/></td><td t-esc="date(p.date)"/><td t-esc="p.branch"/>
+                                    <td t-att-class="{ 'billo-accounting__muted': !p.partner }"><t t-if="p.partner" t-esc="p.partner"/><t t-else="">Not set</t></td>
+                                    <td t-esc="p.lines"/>
+                                    <td class="text-end billo-accounting__row-actions">
+                                        <button type="button" class="btn btn-light btn-sm billo-accounting__bill-add" t-on-click="() => this.openBill(p)">Enter the invoice</button>
+                                        <button type="button" class="btn btn-link p-0 billo-accounting__view billo-accounting__bill-skip" t-on-click="() => this.skipBill(p)">No invoice</button>
+                                    </td>
+                                </tr>
+                                <tr t-if="!d.invoices.pending.length"><td colspan="6" class="billo-accounting__empty">Every receipt has its supplier invoice.</td></tr>
+                            </tbody>
+                        </table>
+                        </div>
+                        <p t-if="d.invoices.pending_count > d.invoices.pending.length" class="billo-accounting__muted billo-accounting__table-note">Only the newest receipts are shown. Receipts without an invoice in total: <t t-esc="d.invoices.pending_count"/></p>
+                    </section>
                     <section class="billo-table-wrap">
                         <h2 class="billo-card__title billo-accounting__table-title">Invoices</h2>
                         <p class="billo-accounting__muted billo-accounting__table-note">Sending electronic invoices (EHF) to the operator is a separate process and needs the signature of the company.</p>
                         <table class="billo-table">
-                            <thead><tr><th>Document</th><th>Date</th><th>Partner</th><th>Type</th><th>Amount</th><th>State</th><th>EHF</th></tr></thead>
+                            <thead><tr><th>Document</th><th>Date</th><th>Partner</th><th>Type</th><th>Amount</th><th>State</th><th>EHF</th><th/></tr></thead>
                             <tbody>
                                 <tr t-foreach="d.invoices.rows" t-as="r" t-key="r.id">
-                                    <td><b t-esc="r.name"/></td><td t-esc="date(r.date)"/><td t-esc="r.partner"/><td t-esc="r.kind"/>
+                                    <td><b t-esc="r.name"/><div t-if="r.receipt" class="billo-accounting__muted billo-accounting__cell-note" t-esc="r.receipt"/></td><td t-esc="date(r.date)"/><td t-esc="r.partner"/><td t-esc="r.kind"/>
                                     <td t-esc="money(r.amount)"/>
                                     <td><span t-att-class="r.state === 'posted' ? 'billo-accounting__ok' : 'billo-accounting__todo'" t-esc="r.state_label"/></td>
                                     <td class="billo-accounting__muted" t-esc="r.ehf"/>
+                                    <td class="text-end"><button t-if="r.receipt and r.state === 'posted'" type="button" class="btn btn-link p-0 billo-accounting__view billo-accounting__bill-cancel" t-on-click="() => this.cancelBill(r)">Take back</button></td>
                                 </tr>
-                                <tr t-if="!d.invoices.rows.length"><td colspan="7" class="billo-accounting__empty">No invoices in this period.</td></tr>
+                                <tr t-if="!d.invoices.rows.length"><td colspan="8" class="billo-accounting__empty">No invoices in this period.</td></tr>
                             </tbody>
                         </table>
                     </section>

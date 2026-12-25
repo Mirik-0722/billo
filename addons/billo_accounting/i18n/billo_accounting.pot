@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 12:34+0000\n"
-"PO-Revision-Date: 2026-12-25 12:34+0000\n"
+"POT-Creation-Date: 2026-12-25 16:13+0000\n"
+"PO-Revision-Date: 2026-12-25 16:13+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -33,6 +33,18 @@ msgstr ""
 msgid ""
 "%(note)s; card and wallet sales waiting for the bank longer than %(days)s "
 "days: %(n)s"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "%(note)s; receipts without a supplier invoice: %(n)s"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "+ New supplier"
 msgstr ""
 
 #. module: billo_accounting
@@ -108,6 +120,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
 msgid "Amount"
 msgstr ""
 
@@ -187,8 +200,18 @@ msgid "Billo: commission of the receipt"
 msgstr ""
 
 #. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_stock_picking__billo_bill_skip
+msgid "Billo: no supplier invoice"
+msgstr ""
+
+#. module: billo_accounting
 #: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__billo_receipt_source_id
 msgid "Billo: payment type of the receipt"
+msgstr ""
+
+#. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_stock_picking__billo_bill_id
+msgid "Billo: supplier invoice"
 msgstr ""
 
 #. module: billo_accounting
@@ -289,6 +312,12 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "Check the date and the prices."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Choose a branch."
 msgstr ""
@@ -297,6 +326,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/billo_accounting/models/policy.py:0
 msgid "Choose how the cost is posted."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "Choose the VAT of the invoice."
 msgstr ""
 
 #. module: billo_accounting
@@ -339,9 +374,16 @@ msgid "Choose the stock account."
 msgstr ""
 
 #. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "Choose the supplier."
+msgstr ""
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
 msgid "Choose…"
 msgstr ""
 
@@ -350,6 +392,7 @@ msgstr ""
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 #: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
 msgid "Close"
 msgstr ""
 
@@ -420,6 +463,12 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "Date of the invoice"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 msgid "Date of the receipt"
 msgstr ""
@@ -458,6 +507,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__display_name
 #: model:ir.model.fields,field_description:billo_accounting.field_billo_accounting__display_name
 #: model:ir.model.fields,field_description:billo_accounting.field_res_company__display_name
+#: model:ir.model.fields,field_description:billo_accounting.field_stock_picking__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -496,7 +546,33 @@ msgstr ""
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Enter the invoice"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "Enter the name of the supplier."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "Enter the purchase prices."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Enter the receipt"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid ""
+"Enter what the supplier's invoice says: the goods are already in stock, the "
+"invoice adds the debt to the supplier and the VAT."
 msgstr ""
 
 #. module: billo_accounting
@@ -515,6 +591,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Equity"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Every receipt has its supplier invoice."
 msgstr ""
 
 #. module: billo_accounting
@@ -575,6 +657,14 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid ""
+"Goods received into stock from suppliers. Enter the supplier's invoice for "
+"each receipt: it posts the debt to the supplier and the VAT to offset."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Gross profit"
 msgstr ""
@@ -583,6 +673,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__id
 #: model:ir.model.fields,field_description:billo_accounting.field_billo_accounting__id
 #: model:ir.model.fields,field_description:billo_accounting.field_res_company__id
+#: model:ir.model.fields,field_description:billo_accounting.field_stock_picking__id
 msgid "ID"
 msgstr ""
 
@@ -608,6 +699,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Invalid period."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "Invoice number"
 msgstr ""
 
 #. module: billo_accounting
@@ -687,8 +784,20 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "Name of the supplier"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "No entries in this period."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "No invoice"
 msgstr ""
 
 #. module: billo_accounting
@@ -701,6 +810,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "No operations in this period."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "No supplier invoice"
 msgstr ""
 
 #. module: billo_accounting
@@ -719,6 +834,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Not sent (EHF is a separate process)"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Not set"
 msgstr ""
 
 #. module: billo_accounting
@@ -761,6 +882,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Only the accountant and the head of the network see the accounting."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid ""
+"Only the newest receipts are shown. Receipts without an invoice in total:"
 msgstr ""
 
 #. module: billo_accounting
@@ -813,6 +941,12 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "Post the invoice"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid "Post with every closed day"
 msgstr ""
@@ -821,6 +955,30 @@ msgstr ""
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Posted"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "Price with VAT, so‘m"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "Price without VAT, so‘m"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "Product"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Products"
 msgstr ""
 
 #. module: billo_accounting
@@ -864,6 +1022,7 @@ msgstr ""
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
 msgid "Quantity"
 msgstr ""
 
@@ -881,8 +1040,20 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Receipts without a supplier invoice"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Receivables"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Remove from the list"
 msgstr ""
 
 #. module: billo_accounting
@@ -902,6 +1073,12 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "STIR has 9 digits (JShShIR has 14)."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "STIR is missing"
 msgstr ""
@@ -911,6 +1088,12 @@ msgstr ""
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid "STIR is not set"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "STIR of the supplier"
 msgstr ""
 
 #. module: billo_accounting
@@ -1032,9 +1215,34 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Stock receipt"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "Supplier"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "Supplier invoice"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Take back"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Take the invoice back"
 msgstr ""
 
 #. module: billo_accounting
@@ -1055,6 +1263,13 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Tax reports centre"
+msgstr ""
+
+#. module: billo_accounting
+#: model:ir.model.fields,help:billo_accounting.field_stock_picking__billo_bill_skip
+msgid ""
+"The accountant marked that this receipt gets no supplier invoice (opening "
+"stock, own goods)."
 msgstr ""
 
 #. module: billo_accounting
@@ -1099,6 +1314,12 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "The date of the invoice cannot be in the future."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
 #: code:addons/billo_accounting/models/bank_receipt.py:0
 msgid "The date of the receipt cannot be in the future."
 msgstr ""
@@ -1117,6 +1338,19 @@ msgstr ""
 msgid ""
 "The entry of this receipt is removed and its cash desk days wait for the "
 "bank again."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid ""
+"The invoice is cancelled and its receipt waits for a supplier invoice again."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "The legal entity has no purchase journal."
 msgstr ""
 
 #. module: billo_accounting
@@ -1141,10 +1375,21 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "The receipt has changed: open it again."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
 #: code:addons/billo_accounting/models/bank_receipt.py:0
 msgid ""
 "The received amount must be above 0 and not above the sales of the chosen "
 "days."
+msgstr ""
+
+#. module: billo_accounting
+#: model:ir.model.fields,help:billo_accounting.field_stock_picking__billo_bill_id
+msgid "The supplier invoice entered in Billo for this receipt."
 msgstr ""
 
 #. module: billo_accounting
@@ -1167,6 +1412,7 @@ msgstr ""
 #: code:addons/billo_accounting/models/bank_receipt.py:0
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 #: code:addons/billo_accounting/models/policy.py:0
+#: code:addons/billo_accounting/models/vendor_bill.py:0
 msgid "This branch is not available."
 msgstr ""
 
@@ -1178,14 +1424,40 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "This invoice was not entered from a receipt in Billo."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/vendor_bill.py:0
+msgid "This receipt already has a supplier invoice or is not available."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
 #: code:addons/billo_accounting/models/bank_receipt.py:0
 msgid "This receipt is not found."
 msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid ""
+"This receipt will no longer wait for a supplier invoice. Use it for opening "
+"stock and goods that came without an invoice."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.xml:0
 msgid "To"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "To pay to the supplier"
 msgstr ""
 
 #. module: billo_accounting
@@ -1209,6 +1481,7 @@ msgstr ""
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.xml:0
+#: model:ir.model,name:billo_accounting.model_stock_picking
 msgid "Transfer"
 msgstr ""
 
@@ -1240,6 +1513,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Type"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "VAT"
 msgstr ""
 
 #. module: billo_accounting
@@ -1277,6 +1556,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Waiting for the bank"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
+msgid "Without VAT"
 msgstr ""
 
 #. module: billo_accounting

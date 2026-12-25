@@ -23,7 +23,7 @@ Bitta operatsiya ikki marta provodka qilinmaydi.
 | Bonus bilan to‘lov | POS smena yopilganda | Bonus jurnali (BNS) | Savdo tushumi | Bonus — oldindan berilgan chegirma majburiyati; schyotni buxgalter tasdiqlaydi |
 | Qaytarish | POS (manfiy buyurtma) | Savdo tushumi | Kassa / Bank / Bonus | Asl to‘lov usuli bo‘yicha |
 | Tannarx | POS kun yopilganda (Odoo), “Hisob siyosati”da yoqilgan bo‘lsa | Sotilgan tovar tannarxi (9120) | Tovar zaxirasi (2920) | 2.1-bo‘limga qarang; yoqilmagan bo‘lsa provodka yo‘q, sahifa hisob-kitobni ko‘rsatadi |
-| Yetkazib beruvchidan kirim | Ombor / xarid hisob-fakturasi | Tovar zaxirasi | Yetkazib beruvchi qarzi | |
+| Yetkazib beruvchidan kirim | “Hisob-fakturani kiritish” oynasi → Odoo xarid hisob-fakturasi | Tovar zaxirasi (2920) + kiritilgan QQS (4411) | Yetkazib beruvchi qarzi (6010) | Ombor kirimi faqat tovarni harakatlantiradi; provodkani hisob-faktura beradi. 2.3-bo‘limga qarang |
 | Bank tushumi va komissiya (karta, Click, Payme) | “Bank tushumi” oynasi → Odoo bank ko‘chirmasi satri | Bank (tushgan summa) + komissiya xarajati (9430) | To‘lanmagan tushumlar (5112) | 2.2-bo‘limga qarang; tushum savdodan kam keladi, farq — komissiya |
 
 POS uchun kassalar debitor schyoti — **4011 “Kassalar debitor qarzi (POS)”**. U `billo_pos` tomonidan bosh
@@ -45,7 +45,8 @@ filiallari) uchun bitta tanlovni saqlaydi. Uni tarmoq rahbari yoki bosh kompaniy
 - Omborda yuritilmaydigan mahsulot (masalan, tayyor taom) uchun provodka bo‘lmaydi, faqat hisob-kitob.
 - **Cheklov:** zaxira schyoti faqat sotuvda kamayadi. Boshlang‘ich qoldiq va yetkazib beruvchidan kirimlar
   schyotlarga tushmaguncha balansda zaxira manfiy ko‘rinadi. Oyna “ombor bo‘yicha” va “schyotlar bo‘yicha”
-  zaxirani yonma-yon ko‘rsatadi. Kirim hujjatidan xarid hisob-fakturasi — keyingi ish.
+  zaxirani yonma-yon ko‘rsatadi. Kirimlar 2.3-bo‘limdagi xarid hisob-fakturasi bilan schyotga tushadi;
+  boshlang‘ich qoldiqni buxgalter alohida provodka bilan kiritadi.
 
 ### 2.2. Bank tushumi — karta, Click va Payme pullari
 
@@ -67,6 +68,30 @@ Kt 5112 (savdo summasi)” va uni o‘sha kunlarning POS to‘lovlari bilan soli
 - Bonus bilan to‘lov bu ro‘yxatga kirmaydi: bonus bankdan kelmaydi (6-bo‘lim, 2-savol).
 - 3 kundan ortiq kutilayotgan savdo bo‘lsa, “Oy yakuni”da “Kassa va bank” satri “Tekshirish” bo‘ladi.
 - Bank ko‘chirmasini fayldan import qilish hali yo‘q: summa qo‘lda kiritiladi.
+
+### 2.3. Xarid hisob-fakturasi — yetkazib beruvchidan kirim
+
+Ombordagi kirim hujjati tovarni omborga qo‘shadi, lekin buxgalteriyada hech narsa yozmaydi. Buxgalteriya →
+**Hisob-fakturalar** → “Hisob-fakturasiz kirimlar” ro‘yxatida yetkazib beruvchidan qabul qilingan va hali
+hisob-fakturasi kiritilmagan kirimlar turadi (filiallararo ko‘chirishlar bu yerga tushmaydi).
+
+- **“Hisob-fakturani kiritish”**: yetkazib beruvchi (ro‘yxatdan yoki yangi: nom va STIR), hisob-faktura raqami va
+  sanasi, QQS stavkasi, har bir mahsulotning xarid narxi. Miqdor kirimdan olinadi va o‘zgartirilmaydi; narx
+  sifatida mahsulot tannarxi taklif qilinadi.
+- **Provodkani Odoo yaratadi** (xarid hisob-fakturasi, `HISOB` jurnali): Dt tovar, Dt kiritilgan QQS,
+  Kt yetkazib beruvchi qarzi. Billo o‘zi provodka yozmaydi. Bir kirimga bitta hisob-faktura.
+- **Tovar qaysi schyotga tushadi** — “Hisob siyosati”ga bog‘liq:
+  - tannarx o‘tkazish **yoqilgan** bo‘lsa: tovar zaxirasi (2920) — balansdagi zaxira to‘g‘rilanadi;
+  - **o‘chirilgan** bo‘lsa: Odoo xaridni xarajat schyotiga (9120) yozadi va zaxira davr oxiridagi provodka bilan
+    to‘g‘rilanadi. Sahifadagi foyda hisobi bu xaridni tannarx sifatida ikkinchi marta sanamaydi (sotilgan tovar
+    tannarxi savdo satrlaridan olinadi), ammo bosh kitobda u xarajat bo‘lib turadi. Shuning uchun xaridlarni
+    kiritishdan oldin tannarx o‘tkazishni yoqish tavsiya etiladi.
+- **“Hisob-faktura yo‘q”** — boshlang‘ich qoldiq yoki hisob-fakturasiz kelgan tovar kirimini ro‘yxatdan olib tashlaydi.
+- **“Qaytarib olish”** — xato kiritilgan hisob-fakturani bekor qiladi; kirim yana ro‘yxatga qaytadi.
+- Davrda hisob-fakturasiz kirim qolgan bo‘lsa, “Oy yakuni”da “Hisob-fakturalar” satri “Tekshirish” bo‘ladi.
+- **Hozircha yo‘q:** yetkazib beruvchiga to‘lovni kiritish (qarz 6010 da ochiq turadi), hisob-faktura narxidan
+  mahsulot tannarxini avtomatik yangilash, har bir satrga alohida QQS stavkasi, elektron hisob-fakturani (EHF)
+  operatordan yuklab olish.
 
 ## 3. Uch alohida jarayon
 
@@ -102,3 +127,4 @@ Kt 5112 (savdo summasi)” va uni o‘sha kunlarning POS to‘lovlari bilan soli
 4. Kompaniyalararo savdo (bitta mijoz bonusi A filialda yig‘ilib, B filialda sarflanganda): hisob-kitob qoidasi va jamlanmada eliminatsiya.
 5. 1C: konfiguratsiya, versiya, asosiy tizim (hozir 1C deb belgilangan), import shabloni.
 6. Foyda solig‘i stavkasi va aylanmadan soliq rejimidagi kompaniyalar ro‘yxati.
+7. Xarid: tovar (2920), kiritilgan QQS (4411) va yetkazib beruvchi qarzi (6010) schyotlari; yetkazib beruvchiga to‘lov qaysi hujjat bilan kiritiladi; boshlang‘ich qoldiq provodkasi.
