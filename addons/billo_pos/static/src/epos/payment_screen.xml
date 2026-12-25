@@ -65,7 +65,7 @@
                             <div class="billo-epos-pay__amount" t-esc="formatSom(billoToPay)"/>
                             <p t-if="billoManualCard" class="billo-epos-pay__note">Enter this amount on the bank terminal. Press the button only after the terminal shows “Approved”.</p>
                         </t>
-                        <t t-else="">
+                        <t t-elif="billoForm.mode === 'mixed'">
                             <label class="billo-epos-pay__sub" for="billo_epos_cash_part">Cash part</label>
                             <input id="billo_epos_cash_part" class="billo-epos-pay__input" inputmode="numeric" autocomplete="off"
                                    placeholder="0" t-att-value="billoForm.cashPart" t-on-input="billoOnCashPart"/>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_pos.DayDialog">
+        <Dialog title="title" size="'lg'" contentClass="'billo-day'">
+            <div t-if="state.loading" class="billo-day__state">
+                <i class="fa fa-circle-o-notch fa-spin" aria-hidden="true"/>
+            </div>
+            <div t-elif="state.error" class="billo-day__state" role="alert">
+                <span t-esc="state.error"/>
+                <button type="button" class="btn btn-secondary mt-3" t-on-click="load">Try again</button>
+            </div>
+            <div t-elif="!state.data.open" class="billo-day__state">The day is not open yet.</div>
+            <t t-else="">
+                <div class="billo-day__opened" t-esc="openedLine"/>
+                <div class="billo-day__cards">
+                    <div class="billo-day__card billo-day__card--main">
+                        <span class="billo-day__label">Sales</span>
+                        <strong class="billo-day__value" t-esc="som(state.data.totals.sales_total)"/>
+                        <small><t t-esc="state.data.totals.sales"/> pcs</small>
+                    </div>
+                    <div t-foreach="state.data.totals.methods" t-as="m" t-key="m.id" class="billo-day__card">
+                        <span class="billo-day__label" t-esc="m.name"/>
+                        <strong class="billo-day__value" t-esc="som(m.amount)"/>
+                    </div>
+                    <div t-if="state.data.totals.refunds" class="billo-day__card billo-day__card--refund">
+                        <span class="billo-day__label">Returns</span>
+                        <strong class="billo-day__value" t-esc="som(state.data.totals.refund_total)"/>
+                        <small><t t-esc="state.data.totals.refunds"/> pcs</small>
+                    </div>
+                </div>
+                <div t-if="unsynced" class="billo-day__note" role="status" t-esc="unsyncedLine"/>
+                <div t-if="!state.data.orders.length" class="billo-day__state">No sales yet today.</div>
+                <div t-else="" class="billo-day__list">
+                    <div class="billo-day__row billo-day__row--head">
+                        <span>No.</span>
+                        <span>Time</span>
+                        <span>Cashier</span>
+                        <span>Customer</span>
+                        <span>Payment</span>
+                        <span class="text-end">Amount</span>
+                    </div>
+                    <t t-foreach="state.data.orders" t-as="o" t-key="o.id">
+                        <button type="button" class="billo-day__row billo-day__order" t-on-click="() => this.toggle(o)" t-att-data-order="o.id"
+                                t-att-class="{ 'billo-day__row--refund': o.refund, 'billo-day__row--open': state.opened === o.id }"
+                                t-att-aria-expanded="state.opened === o.id ? 'true' : 'false'">
+                            <span class="billo-day__number">
+                                <t t-esc="number(o)"/>
+                                <small t-if="o.refund" class="billo-day__tag">Return</small>
+                                <small t-elif="o.type" class="billo-day__tag billo-day__tag--type" t-esc="typeLabel(o)"/>
+                            </span>
+                            <span t-esc="time(o)"/>
+                            <span t-esc="o.cashier"/>
+                            <span t-esc="o.customer or '—'"/>
+                            <span t-esc="payments(o)"/>
+                            <strong class="text-end" t-esc="som(o.total)"/>
+                        </button>
+                        <div t-if="state.opened === o.id" class="billo-day__detail">
+                            <div t-foreach="o.lines" t-as="l" t-key="l_index" class="billo-day__line">
+                                <span t-esc="l.name"/>
+                                <span>× <t t-esc="qty(l.qty)"/></span>
+                                <span class="text-end" t-esc="som(l.total)"/>
+                            </div>
+                            <div class="billo-day__detail-foot">
+                                <span class="billo-day__ref" t-esc="o.reference"/>
+                                <button type="button" class="btn btn-secondary billo-day__open-order" t-on-click="() => this.openOrder(o)">Receipt and return</button>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+                <div t-if="state.data.more" class="billo-day__note" t-esc="moreLine"/>
+            </t>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-lg btn-secondary" t-on-click="props.close">Back to sales</button>
+                <button t-if="state.data and state.data.open" type="button" class="btn btn-lg btn-primary billo-day__close ms-auto"
+                        t-on-click="closeDay">Close the day</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

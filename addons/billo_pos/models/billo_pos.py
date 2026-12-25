@@ -1,4 +1,4 @@
-from odoo import api, models
+from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
 MANAGER_ROLES = {"branch_manager", "network_head", "admin"}
@@ -131,7 +131,14 @@ class BilloPos(models.AbstractModel):
     @api.model
     def _is_card_method(self, method):
         bonus = "billo_is_bonus" in method._fields and method.billo_is_bonus
-        return not method.is_cash_count and method.journal_id.type == "bank" and not bonus
+        # Click, Payme and the like (billo_pay) are not the bank terminal
+        wallet = "billo_pay_provider" in method._fields and method.billo_pay_provider
+        return not method.is_cash_count and method.journal_id.type == "bank" and not bonus and not wallet
+
+    @api.model
+    def _special_journal_codes(self):
+        """Bank journals that are not the card journal (bonus; billo_pay adds its own)."""
+        return ["BNS"]
 
     @api.model
     def _card_method(self, company):
@@ -140,11 +147,14 @@ class BilloPos(models.AbstractModel):
         domain = [("company_id", "=", company.id), ("is_cash_count", "=", False), ("journal_id.type", "=", "bank")]
         if "billo_is_bonus" in Method._fields:
             domain.append(("billo_is_bonus", "=", False))
+        if "billo_pay_provider" in Method._fields:
+            domain.append(("billo_pay_provider", "=", False))
         method = Method.search(domain, limit=1)
         if method:
             return method
         Journal = self.env["account.journal"].sudo()
-        journal = Journal.search([("company_id", "=", company.id), ("type", "=", "bank"), ("code", "!=", "BNS")], limit=1)
+        journal = Journal.search([("company_id", "=", company.id), ("type", "=", "bank"),
+                                  ("code", "not in", self._special_journal_codes())], limit=1)
         if not journal:
             journal = Journal.with_company(company).create({
                 "name": self.env._("Card"), "type": "bank", "code": "CARD", "company_id": company.id})
@@ -312,3 +322,79 @@ class BilloPosShiftChecks(models.AbstractModel):
             raise AccessError(self.env._("This cash desk is not available."))
         session = config.current_session_id
         return self._shift_checks(session) if session else []
+
+
+class BilloPosDay(models.AbstractModel):
+    """The working day of a cash desk: from "Open the day" to "Close the day"
+    (one cash desk session). Every cashier of the desk sees its sales."""
+
+    _inherit = "billo.pos"
+
+    DAY_ORDERS_LIMIT = 500
+
+    @api.model
+    def day_summary(self, config_id, with_orders=True):
+        config = self._check_desk(config_id)
+        role = self.env["billo.staff"]._role_of(self.env.user)
+        res = {
+            "open": False,
+            "desk": config.name,
+            # branch staff sign in with the PIN: after closing the day the desk is locked
+            "pin_user": role in ("branch_manager", "storekeeper", "cashier"),
+        }
+        session = config.current_session_id
+        if not session or session.state == "closed":
+            return res
+        Order = self.env["pos.order"].sudo()
+        domain = [("session_id", "=", session.id), ("state", "in", ("paid", "done"))]
+        sales = refunds = 0
+        sales_total = refund_total = 0.0
+        for is_refund, count, total in Order._read_group(domain, ["is_refund"], ["__count", "amount_total:sum"]):
+            if is_refund:
+                refunds, refund_total = count, total or 0.0
+            else:
+                sales, sales_total = count, total or 0.0
+        methods = [
+            {"id": method.id, "name": method.name, "cash": bool(method.is_cash_count), "amount": amount or 0.0}
+            for method, amount in self.env["pos.payment"].sudo()._read_group(
+                [("session_id", "=", session.id), ("pos_order_id.state", "in", ("paid", "done"))],
+                ["payment_method_id"], ["amount:sum"])
+        ]
+        methods.sort(key=lambda m: (not m["cash"], m["name"]))
+        res.update(
+            open=session.state != "opening_control",
+            session={
+                "id": session.id,
+                "name": session.name,
+                "opened_at": session.start_at and fields.Datetime.to_string(session.start_at) or False,
+                "opened_by": session.user_id.name or "",
+                "opening_cash": session.cash_register_balance_start or 0.0,
+            },
+            totals={
+                "sales": sales, "sales_total": sales_total,
+                "refunds": refunds, "refund_total": refund_total,
+                "net": sales_total + refund_total,
+                "methods": methods,
+            },
+        )
+        if with_orders:
+            orders = Order.search(domain, order="date_order desc, id desc", limit=self.DAY_ORDERS_LIMIT)
+            res["orders"] = [{
+                "id": order.id,
+                "number": order.tracking_number or "",
+                "reference": order.pos_reference or order.name or "",
+                "time": fields.Datetime.to_string(order.date_order),
+                "cashier": order.user_id.name or "",
+                "customer": order.partner_id.name or "",
+                "total": order.amount_total,
+                "refund": bool(order.is_refund),
+                "type": order.billo_order_type if config.billo_mode == "food" else "",
+                "payments": [{"name": p.payment_method_id.name, "amount": p.amount} for p in order.payment_ids],
+                "lines": [{
+                    "name": line.full_product_name or line.product_id.display_name,
+                    "qty": line.qty,
+                    "total": line.price_subtotal_incl,
+                } for line in order.lines],
+            } for order in orders]
+            res["more"] = max(0, sales + refunds - len(orders))
+        return res

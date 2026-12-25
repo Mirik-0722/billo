@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 19:06+0000\n"
-"PO-Revision-Date: 2026-12-22 19:06+0000\n"
+"POT-Creation-Date: 2026-12-24 21:56+0000\n"
+"PO-Revision-Date: 2026-12-24 21:56+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: uz_UZ\n"
@@ -24,9 +24,23 @@ msgstr "%(product)s: sotilganidan (%(qty)s) ko‘p qaytarib bo‘lmaydi."
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.js:0
+msgid "%s older sale(s) of the day are not listed; the totals include them."
+msgstr "Kunning yana %s ta oldingi sotuvi ro‘yxatda ko‘rsatilmagan; jami summalarga ular kiritilgan."
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/product_screen.js:0
 msgid "%s pcs"
 msgstr "%s dona"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.js:0
+msgid ""
+"%s sale(s) of this cash desk are not sent yet: they appear here after the "
+"connection is back."
+msgstr "Bu kassaning %s ta sotuvi hali yuborilmagan: aloqa tiklangach shu yerda ko‘rinadi."
 
 #. module: billo_pos
 #. odoo-javascript
@@ -96,6 +110,12 @@ msgstr "Barchasi"
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "Amount"
+msgstr "Summa"
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
 msgid "Amount to return to the customer"
 msgstr "Mijozga qaytariladigan summa"
@@ -136,6 +156,12 @@ msgstr "Arxivlangan"
 #: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
 msgid "BL-00285"
 msgstr "BL-00285"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "Back to sales"
+msgstr "Sotuvga qaytish"
 
 #. module: billo_pos
 #. odoo-javascript
@@ -290,7 +316,7 @@ msgstr "Kassaga kirim / chiqim"
 #. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/shift_popups.xml:0
 msgid "Cash in the drawer at the start"
-msgstr "Smena boshidagi naqd pul"
+msgstr "Kun boshidagi naqd pul"
 
 #. module: billo_pos
 #. odoo-javascript
@@ -303,6 +329,12 @@ msgstr "Naqd qismi"
 #: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
 msgid "Cash received"
 msgstr "Olingan naqd pul"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "Cashier"
+msgstr "Kassir"
 
 #. module: billo_pos
 #. odoo-javascript
@@ -356,22 +388,23 @@ msgstr "Tozalash"
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
 #: code:addons/billo_pos/static/src/epos/navbar.xml:0
 #: code:addons/billo_pos/static/src/epos/shift_popups.xml:0
-msgid "Close the shift"
-msgstr "Smenani yopish"
+msgid "Close the day"
+msgstr "Kunni yopish"
 
 #. module: billo_pos
 #. odoo-python
 #: code:addons/billo_pos/models/billo_pos.py:0
 msgid "Close the shift before archiving the cash desk."
-msgstr "Kassani arxivlashdan oldin smenani yoping."
+msgstr "Kassani arxivlashdan oldin kunni yoping."
 
 #. module: billo_pos
 #. odoo-python
 #: code:addons/billo_pos/models/billo_pos.py:0
 msgid "Close the shift before changing the branch or the warehouse."
-msgstr "Filial yoki omborni o‘zgartirishdan oldin smenani yoping."
+msgstr "Filial yoki omborni o‘zgartirishdan oldin kunni yoping."
 
 #. module: billo_pos
 #. odoo-javascript
@@ -418,6 +451,7 @@ msgstr "Shu kompyuterni ushbu kassaga ulash (kassirlar bu yerda PIN-kod bilan ki
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
 #: code:addons/billo_pos/static/src/epos/receipt_screen.xml:0
 msgid "Customer"
 msgstr "Mijoz"
@@ -427,6 +461,24 @@ msgstr "Mijoz"
 #: code:addons/billo_pos/static/src/epos/receipt.xml:0
 msgid "Customer:"
 msgstr "Mijoz:"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/navbar.js:0
+msgid "Day"
+msgstr "Kun"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/shift_checks.js:0
+msgid "Day opened at %(time)s · %(count)s sales · %(total)s"
+msgstr "Kun %(time)s da ochilgan · %(count)s ta sotuv · %(total)s"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/navbar.js:0
+msgid "Day · %s"
+msgstr "Kun · %s"
 
 #. module: billo_pos
 #. odoo-javascript
@@ -557,6 +609,7 @@ msgstr "To‘lovga o‘tish"
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.js:0
 #: code:addons/billo_pos/static/src/epos/product_screen.xml:0
 #: code:addons/billo_pos/static/src/epos/receipt.js:0
 #: code:addons/billo_pos/static/src/epos/receipt_screen.js:0
@@ -717,6 +770,18 @@ msgstr "Internet yo‘q. Savdo shu kompyuterda saqlanadi va internet qaytganda y
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "No sales yet today."
+msgstr "Bugun hali sotuv yo‘q."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "No."
+msgstr "№"
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
 msgid "Not enough:"
 msgstr "Yetishmaydi:"
@@ -743,6 +808,12 @@ msgstr "“%s” bo‘yicha hech narsa topilmadi."
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/shift_checks.js:0
+msgid "OK"
+msgstr "OK"
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/navbar.xml:0
 msgid "Offline"
 msgstr "Oflayn"
@@ -756,8 +827,14 @@ msgstr "Ochiq"
 #. module: billo_pos
 #. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/shift_popups.xml:0
-msgid "Open the shift"
-msgstr "Smenani ochish"
+msgid "Open the day"
+msgstr "Kunni ochish"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.js:0
+msgid "Opened at %(time)s by %(name)s"
+msgstr "Ochilgan: %(time)s, %(name)s"
 
 #. module: billo_pos
 #. odoo-javascript
@@ -790,6 +867,7 @@ msgstr "Qog‘oz kengligi"
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
 #: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
 #: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
 msgid "Payment"
@@ -831,7 +909,7 @@ msgstr "Kassa buyurtmalari"
 #. module: billo_pos
 #: model:ir.model,name:billo_pos.model_pos_session
 msgid "Point of Sale Session"
-msgstr "Kassa smenasi"
+msgstr "Kassa kuni"
 
 #. module: billo_pos
 #: model:ir.model.fields,field_description:billo_pos.field_billo_device__pos_config_id
@@ -851,6 +929,12 @@ msgstr "Kassa qatoridagi “Shu kompyuterni ulash” tugmasini bosing: shundan s
 #: code:addons/billo_pos/static/src/epos/receipt_screen.xml:0
 msgid "Print the receipt"
 msgstr "Chekni chop etish"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "Receipt and return"
+msgstr "Chek va qaytarish"
 
 #. module: billo_pos
 #. odoo-javascript
@@ -934,6 +1018,7 @@ msgstr "Kassani tiklash"
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
 #: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
 msgid "Return"
 msgstr "Qaytarish"
@@ -946,8 +1031,20 @@ msgstr "Pulni qaytarish"
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "Returns"
+msgstr "Qaytarishlar"
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/navbar.xml:0
 msgid "Sale"
+msgstr "Savdo"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "Sales"
 msgstr "Savdo"
 
 #. module: billo_pos
@@ -955,6 +1052,27 @@ msgstr "Savdo"
 #: code:addons/billo_pos/static/src/epos/navbar.xml:0
 msgid "Sales and returns"
 msgstr "Savdolar va qaytarish"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.js:0
+#: code:addons/billo_pos/static/src/epos/navbar.xml:0
+msgid "Sales of the day"
+msgstr "Kun sotuvlari"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/navbar.js:0
+msgid "Sales of the day and closing the day"
+msgstr "Kun sotuvlari va kunni yopish"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/shift_checks.js:0
+msgid ""
+"Sales: %(count)s, total %(total)s. The next day starts with \"Open the "
+"day\"."
+msgstr "Sotuvlar: %(count)s ta, jami %(total)s. Keyingi kun “Kunni ochish” bilan boshlanadi."
 
 #. module: billo_pos
 #. odoo-javascript
@@ -1003,7 +1121,7 @@ msgstr "Termal printer uchun 58 yoki 80 mm chek ko‘rinishini moslang."
 #. odoo-javascript
 #: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
 msgid "Shift"
-msgstr "Smena"
+msgstr "Kun"
 
 #. module: billo_pos
 #: model:ir.model.fields.selection,name:billo_pos.selection__pos_config__billo_mode__retail
@@ -1053,6 +1171,7 @@ msgstr "JAMI"
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.js:0
 #: code:addons/billo_pos/static/src/epos/product_screen.xml:0
 #: code:addons/billo_pos/static/src/epos/receipt.js:0
 #: code:addons/billo_pos/static/src/epos/receipt_screen.js:0
@@ -1109,6 +1228,18 @@ msgstr "Filialda “%s” kassasi allaqachon bor."
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/shift_checks.js:0
+msgid "The day is closed"
+msgstr "Kun yopildi"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "The day is not open yet."
+msgstr "Kun hali ochilmagan."
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/product_screen.js:0
 msgid "The discount must be from 0 to %s%."
 msgstr "Chegirma 0 dan %s% gacha bo‘lishi kerak."
@@ -1127,6 +1258,12 @@ msgstr "Nom juda uzun."
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/shift_checks.js:0
+msgid "The next day starts with \"Open the day\"."
+msgstr "Keyingi kun “Kunni ochish” bilan boshlanadi."
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/payment_screen.js:0
 msgid "The payment could not be completed."
 msgstr "To‘lovni yakunlab bo‘lmadi."
@@ -1136,6 +1273,12 @@ msgstr "To‘lovni yakunlab bo‘lmadi."
 #: code:addons/billo_pos/static/src/epos/receipt_screen.xml:0
 msgid "The return is done"
 msgstr "Qaytarish bajarildi"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.js:0
+msgid "The sales of the day are shown when the connection is back."
+msgstr "Kun sotuvlari aloqa tiklangach ko‘rinadi."
 
 #. module: billo_pos
 #. odoo-python
@@ -1203,6 +1346,12 @@ msgstr "Shu kompyuter:"
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "Time"
+msgstr "Vaqt"
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
 msgid "Toshkent, Chilonzor filiali"
 msgstr "Toshkent, Chilonzor filiali"
@@ -1212,6 +1361,12 @@ msgstr "Toshkent, Chilonzor filiali"
 #: code:addons/billo_pos/static/src/epos/product_screen.xml:0
 msgid "Total"
 msgstr "Jami"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "Try again"
+msgstr "Qayta urinish"
 
 #. module: billo_pos
 #. odoo-javascript
@@ -1260,7 +1415,7 @@ msgstr "Chekni o‘zgartirishga ruxsatingiz yo‘q."
 #. odoo-python
 #: code:addons/billo_pos/models/billo_pos.py:0
 msgid "You are not allowed to close shifts."
-msgstr "Sizga smenani yopishga ruxsat yo‘q."
+msgstr "Sizga kunni yopishga ruxsat yo‘q."
 
 #. module: billo_pos
 #. odoo-python
@@ -1294,6 +1449,7 @@ msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
 #: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
 #: code:addons/billo_pos/static/src/epos/product_screen.xml:0
 msgid "pcs"

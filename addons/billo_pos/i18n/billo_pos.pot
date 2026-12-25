@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 19:06+0000\n"
-"PO-Revision-Date: 2026-12-22 19:06+0000\n"
+"POT-Creation-Date: 2026-12-24 21:56+0000\n"
+"PO-Revision-Date: 2026-12-24 21:56+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -23,8 +23,22 @@ msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.js:0
+msgid "%s older sale(s) of the day are not listed; the totals include them."
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/product_screen.js:0
 msgid "%s pcs"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.js:0
+msgid ""
+"%s sale(s) of this cash desk are not sent yet: they appear here after the "
+"connection is back."
 msgstr ""
 
 #. module: billo_pos
@@ -95,6 +109,12 @@ msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "Amount"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
 msgid "Amount to return to the customer"
 msgstr ""
@@ -134,6 +154,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
 msgid "BL-00285"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "Back to sales"
 msgstr ""
 
 #. module: billo_pos
@@ -305,6 +331,12 @@ msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "Cashier"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/receipt.xml:0
 msgid "Cashier:"
 msgstr ""
@@ -355,9 +387,10 @@ msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
 #: code:addons/billo_pos/static/src/epos/navbar.xml:0
 #: code:addons/billo_pos/static/src/epos/shift_popups.xml:0
-msgid "Close the shift"
+msgid "Close the day"
 msgstr ""
 
 #. module: billo_pos
@@ -417,6 +450,7 @@ msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
 #: code:addons/billo_pos/static/src/epos/receipt_screen.xml:0
 msgid "Customer"
 msgstr ""
@@ -425,6 +459,24 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/receipt.xml:0
 msgid "Customer:"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/navbar.js:0
+msgid "Day"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/shift_checks.js:0
+msgid "Day opened at %(time)s · %(count)s sales · %(total)s"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/navbar.js:0
+msgid "Day · %s"
 msgstr ""
 
 #. module: billo_pos
@@ -556,6 +608,7 @@ msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.js:0
 #: code:addons/billo_pos/static/src/epos/product_screen.xml:0
 #: code:addons/billo_pos/static/src/epos/receipt.js:0
 #: code:addons/billo_pos/static/src/epos/receipt_screen.js:0
@@ -716,6 +769,18 @@ msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "No sales yet today."
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "No."
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
 msgid "Not enough:"
 msgstr ""
@@ -742,6 +807,12 @@ msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/shift_checks.js:0
+msgid "OK"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/navbar.xml:0
 msgid "Offline"
 msgstr ""
@@ -755,7 +826,13 @@ msgstr ""
 #. module: billo_pos
 #. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/shift_popups.xml:0
-msgid "Open the shift"
+msgid "Open the day"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.js:0
+msgid "Opened at %(time)s by %(name)s"
 msgstr ""
 
 #. module: billo_pos
@@ -789,6 +866,7 @@ msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
 #: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
 #: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
 msgid "Payment"
@@ -849,6 +927,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/receipt_screen.xml:0
 msgid "Print the receipt"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "Receipt and return"
 msgstr ""
 
 #. module: billo_pos
@@ -933,6 +1017,7 @@ msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
 #: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
 msgid "Return"
 msgstr ""
@@ -945,14 +1030,47 @@ msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "Returns"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/navbar.xml:0
 msgid "Sale"
 msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "Sales"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/navbar.xml:0
 msgid "Sales and returns"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.js:0
+#: code:addons/billo_pos/static/src/epos/navbar.xml:0
+msgid "Sales of the day"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/navbar.js:0
+msgid "Sales of the day and closing the day"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/shift_checks.js:0
+msgid ""
+"Sales: %(count)s, total %(total)s. The next day starts with \"Open the "
+"day\"."
 msgstr ""
 
 #. module: billo_pos
@@ -1052,6 +1170,7 @@ msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.js:0
 #: code:addons/billo_pos/static/src/epos/product_screen.xml:0
 #: code:addons/billo_pos/static/src/epos/receipt.js:0
 #: code:addons/billo_pos/static/src/epos/receipt_screen.js:0
@@ -1108,6 +1227,18 @@ msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/shift_checks.js:0
+msgid "The day is closed"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "The day is not open yet."
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/product_screen.js:0
 msgid "The discount must be from 0 to %s%."
 msgstr ""
@@ -1126,6 +1257,12 @@ msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/shift_checks.js:0
+msgid "The next day starts with \"Open the day\"."
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/payment_screen.js:0
 msgid "The payment could not be completed."
 msgstr ""
@@ -1134,6 +1271,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/receipt_screen.xml:0
 msgid "The return is done"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.js:0
+msgid "The sales of the day are shown when the connection is back."
 msgstr ""
 
 #. module: billo_pos
@@ -1202,6 +1345,12 @@ msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "Time"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
 msgid "Toshkent, Chilonzor filiali"
 msgstr ""
@@ -1210,6 +1359,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/product_screen.xml:0
 msgid "Total"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
+msgid "Try again"
 msgstr ""
 
 #. module: billo_pos
@@ -1293,6 +1448,7 @@ msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
 #: code:addons/billo_pos/static/src/epos/payment_screen.xml:0
 #: code:addons/billo_pos/static/src/epos/product_screen.xml:0
 msgid "pcs"

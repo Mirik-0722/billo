@@ -129,6 +129,17 @@ class BilloTerminalPayment(models.Model):
         "An unfinished terminal payment of this sale already exists.",
     )
 
+    # Other payment channels (billo_pay: Click, Payme) reuse this attempt
+    # logic on their own tables through these three hooks.
+    _billo_event_model = "billo.terminal.event"
+
+    def _billo_adapter(self):
+        return self.terminal_id._adapter()
+
+    def _billo_supports(self, what):
+        """``what``: "status" or "refund"."""
+        return bool(self.terminal_id[f"supports_{what}"])
+
     def write(self, vals):
         if not self.env.context.get("billo_terminal_post"):
             raise UserError(self.env._("Terminal payments cannot be changed."))
@@ -139,7 +150,7 @@ class BilloTerminalPayment(models.Model):
 
     # ---------------------------------------------------------------- state
     def _event(self, from_state, to_state, source, note=""):
-        self.env["billo.terminal.event"].sudo().create({
+        self.env[self._billo_event_model].sudo().create({
             "payment_id": self.id, "from_state": from_state, "to_state": to_state, "source": source,
             "note": json.dumps(sanitize(note), ensure_ascii=False)[:1000] if not isinstance(note, str) else sanitize(note)[:1000],
         })
@@ -245,7 +256,7 @@ class BilloTerminalPayment(models.Model):
         :return: (payment id, info of an earlier attempt to return instead | None)
         """
         def earlier(env):
-            Payment = env["billo.terminal.payment"]
+            Payment = env[self._name]
             existing = Payment.search([("op_id", "=", values["op_id"])], limit=1)
             if existing:
                 return existing._info(repeated=True)
@@ -266,7 +277,7 @@ class BilloTerminalPayment(models.Model):
                 found = earlier(env)
                 if found:
                     return None, found
-                payment = env["billo.terminal.payment"].create(dict(values, state="created"))
+                payment = env[self._name].create(dict(values, state="created"))
                 payment._apply({"state": "pending", "message": "sent to the terminal"}, "pos")
                 env.flush_all()
                 return payment.id, None
@@ -278,8 +289,8 @@ class BilloTerminalPayment(models.Model):
     def _run(self, payment_id, operation, source):
         """Call the provider and store its answer (committed at once)."""
         with self._own_transaction() as env:
-            payment = env["billo.terminal.payment"].browse(payment_id)
-            adapter = payment.terminal_id._adapter()
+            payment = env[self._name].browse(payment_id)
+            adapter = payment._billo_adapter()
             try:
                 result = getattr(adapter, operation)(payment)
             except TerminalTimeout as error:
@@ -329,7 +340,7 @@ class BilloTerminalPayment(models.Model):
             raise UserError(self.env._("Terminal operation not found."))
         if payment.state not in OPEN_STATES:
             return payment._info()
-        if not payment.terminal_id.supports_status:
+        if not payment._billo_supports("status"):
             return payment._info(message=self.env._("The terminal has no status query: check the bank slip with the manager."))
         return self._run(payment.id, "status", "status")
 
@@ -437,7 +448,7 @@ class BilloTerminalPayment(models.Model):
     def _cron_check_unfinished(self):
         limit = fields.Datetime.subtract(fields.Datetime.now(), minutes=2)
         for payment in self.sudo().search([("state", "in", OPEN_STATES), ("create_date", "<", limit)], limit=100):
-            if payment.terminal_id.supports_status:
+            if payment._billo_supports("status"):
                 self._run(payment.id, "status", "cron")
 
 

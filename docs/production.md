@@ -8,7 +8,7 @@ Asosiy server (8070, `mirik0722`) rahbarning alohida ruxsati va zaxiradan keyin 
 | Talab | Holat | Fayl / qaror |
 |---|---|---|
 | Lokal, staging, production uchun alohida baza, filestore, kalitlar | ✅ sxema tayyor: har mijozga alohida baza (`tenant_<kod>`), alohida filestore, `secrets/tenants/<kod>.env` | `docs/saas.md`, `scripts/saas/tenant.sh` |
-| Nginx orqali HTTPS, proxy, real vaqt ulanishi; PostgreSQL ommaga yopiq | ✅ namuna tayyor: `proxy_mode`, `/websocket`, baza menejeri yopiq; compose’da Postgres portsiz, Odoo faqat `127.0.0.1` da | `docs/saas/nginx.conf.example`, `config/odoo.saas.conf.example` · ⏳ VPS va domen |
+| Nginx orqali HTTPS, proxy, real vaqt ulanishi; PostgreSQL ommaga yopiq | ✅ namuna tayyor: `proxy_mode`, `/websocket`, baza menejeri yopiq; compose’da Postgres portsiz, Odoo faqat `127.0.0.1` da | `deploy/saas/nginx/`, `scripts/saas/server.sh`, `config/odoo.saas.conf.example` · ⏳ VPS va domen |
 | Worker va DB ulanishlari | ⏳ T17 lokal natijasi bor (4 worker, 25 kassa, xato 0 %). VPS da qayta o‘lchanadi | `docs/testing.md` (T17) |
 | Monitoring | ✅ ro‘yxat tayyor: xatolar, javob vaqti, disk, zaxira yoshi, cron, navbatlar, noma’lum to‘lov va fiskal holatlar | 3-bo‘lim · ⏳ vosita tanlanadi |
 | Kunlik va reliz oldidan zaxira, boshqa joyda nusxa, tiklash sinovi | ✅ skriptlar bor, T18 o‘tdi (zaxira 5 s, tiklash 11 s, 42 MB) | `tenant.sh backup/restore`, `scripts/restore_t18.py` · ⏳ RPO/RTO va ikkinchi saqlash joyi |
@@ -45,6 +45,7 @@ Asosiy server (8070, `mirik0722`) rahbarning alohida ruxsati va zaxiradan keyin 
 | Cron | fiskal, Telegram, terminal tekshiruvi 15 daqiqadan ko‘p ishlamasa | `ir_cron.lastcall` |
 | Fiskal navbat | `failed` > 0 yoki `queued` 30 daqiqadan eski | `billo_fiscal_document` |
 | Terminal | `unknown` yoki `needs_review` > 0 | `billo_terminal_payment` |
+| Click / Payme | `unknown` yoki `needs_review` > 0 | `billo_pay_payment` |
 | Telegram | `failed` > 0 | `billo_telegram_message` |
 | Muddati o‘tgan partiya sotildi | har bir belgi | `pos_order.billo_expired_lots` |
 | Ko‘chirish yetishmovchiligi | har biri | `billo_transfer.has_shortage` |
@@ -71,7 +72,7 @@ Asosiy server (8070, `mirik0722`) rahbarning alohida ruxsati va zaxiradan keyin 
 
 1. **Kirish.** Kassa kompyuterida 6 xonali PIN kiriting.
    - “Kompyuter ro‘yxatdan o‘tmagan” chiqsa, rahbarni chaqiring. U “Kassalar” sahifasida “Shu kompyuterni ulash”ni bosadi.
-2. **Smena.** Ochishda kassadagi naqd pulni kiriting. Yopishda sanang va farqni izoh bilan yozing.
+2. **Kun.** Ertalab “Kunni ochish”da kassadagi naqd pulni kiriting. Sarlavhadagi “Kun · 09:12” tugmasi kun ochilgandan beri shu kassadagi barcha sotuv va qaytarishlarni, to‘lov turlari bo‘yicha jamini ko‘rsatadi. Ish tugagach shu oynadan “Kunni yopish”ni bosing, naqd pulni sanang va farqni izoh bilan yozing. Yopilgach kassa qulflanadi, ertasi kun yana “Kunni ochish” bilan boshlanadi.
 3. **Internet uzilsa.** Oddiy naqd savdo davom etadi va keyin o‘zi yuboriladi. Bonus bilan to‘lash va terminal kutadi.
 4. **Terminal javob bermasa.** Qayta pul yechmang. “Holatni tekshirish”ni bosing. Noma’lum bo‘lsa, menejer hal qiladi.
 5. **Muddati o‘tgan mahsulot** kassada tanlanmaydi. Uni menejerga bering.

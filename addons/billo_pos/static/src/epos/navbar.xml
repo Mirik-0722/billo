@@ -24,6 +24,10 @@
                         <i class="fa fa-circle-o-notch fa-spin" aria-hidden="true"/>
                     </span>
                     <span class="billo-epos-header__cashier" t-esc="billoCashier"/>
+                    <button type="button" class="billo-epos-header__day" t-on-click="billoDay" t-att-title="billoDayTitle">
+                        <i class="fa fa-sun-o" aria-hidden="true"/>
+                        <span t-esc="billoDayLabel"/>
+                    </button>
                     <Dropdown>
                         <button type="button" class="billo-epos-header__menu" aria-label="Menu" title="Menu">
                             <i class="fa fa-bars" aria-hidden="true"/>
@@ -31,6 +35,9 @@
                         <t t-set-slot="content">
                             <DropdownItem onSelected="() => this.billoSell()">
                                 <i class="fa fa-fw fa-shopping-basket me-2" aria-hidden="true"/>Sale
+                            </DropdownItem>
+                            <DropdownItem onSelected="() => this.billoDay()">
+                                <i class="fa fa-fw fa-list-ul me-2" aria-hidden="true"/>Sales of the day
                             </DropdownItem>
                             <DropdownItem onSelected="() => this.billoOrders()">
                                 <i class="fa fa-fw fa-undo me-2" aria-hidden="true"/>Sales and returns
@@ -42,7 +49,7 @@
                                 <i class="fa fa-fw fa-refresh me-2" aria-hidden="true"/>Reload products
                             </DropdownItem>
                             <DropdownItem onSelected="() => this.pos.closeSession()">
-                                <i class="fa fa-fw fa-power-off me-2" aria-hidden="true"/>Close the shift
+                                <i class="fa fa-fw fa-power-off me-2" aria-hidden="true"/>Close the day
                             </DropdownItem>
                         </t>
                     </Dropdown>

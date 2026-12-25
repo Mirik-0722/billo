@@ -1,0 +1,809 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_pay
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 06:13+0000\n"
+"PO-Revision-Date: 2026-12-25 06:13+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uz_UZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.js:0
+msgid ""
+"%(provider)s declined the payment: %(reason)s. Scan a new code or choose "
+"another way to pay."
+msgstr "%(provider)s to‘lovni rad etdi: %(reason)s. Yangi kodni skanerlang yoki boshqa to‘lov usulini tanlang."
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.js:0
+msgid ""
+"%(provider)s has already approved %(amount)s for this sale: the amount to "
+"pay must be the same."
+msgstr "%(provider)s bu savdo uchun %(amount)s ni allaqachon tasdiqlagan: to‘lanadigan summa shu bo‘lishi kerak."
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.js:0
+msgid ""
+"%s already has a payment of this sale. Complete it or check its status "
+"first."
+msgstr "%s da bu savdoning to‘lovi bor. Avval uni yakunlang yoki holatini tekshiring."
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "%s cannot refund now: return the money in cash."
+msgstr "%s hozir pulni qaytara olmaydi: pulni naqd qaytaring."
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "%s unfinished payment(s)"
+msgstr "%s ta tugallanmagan to‘lov"
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid ""
+"%s works in DEMO only for now: its protocol is not confirmed with the "
+"provider yet."
+msgstr "%s hozircha faqat DEMO rejimida ishlaydi: protokoli provayder bilan hali tasdiqlanmagan."
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.js:0
+msgid "%s — not connected yet"
+msgstr "%s — hali ulanmagan"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__active
+msgid "Active"
+msgstr "Faol"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__amount
+msgid "Amount"
+msgstr "Summa"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__amount_minor
+msgid "Amount sent"
+msgstr "Yuborilgan summa"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.js:0
+msgid ""
+"An earlier payment of this sale is not finished: check its status first."
+msgstr "Bu savdoning oldingi to‘lovi tugallanmagan: avval holatini tekshiring."
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_pay.selection__billo_pay_account__demo_scenario__approve
+msgid "Approve"
+msgstr "Tasdiqlash"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.xml:0
+msgid "Approved by the provider."
+msgstr "Provayder tasdiqladi."
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "At most %(amount)s can be refunded through %(provider)s."
+msgstr "%(provider)s orqali ko‘pi bilan %(amount)s qaytarish mumkin."
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__auth_code
+msgid "Auth Code"
+msgstr "Avtorizatsiya kodi"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Back"
+msgstr "Orqaga"
+
+#. module: billo_pay
+#: model:ir.model,name:billo_pay.model_billo_pos
+msgid "Billo cash desks API"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model,name:billo_pay.model_billo_integrations
+msgid "Billo integrations"
+msgstr "Billo integratsiyalari"
+
+#. module: billo_pay
+#: model:ir.model,name:billo_pay.model_billo_pay_account
+msgid "Billo payment provider account"
+msgstr "Billo to‘lov provayderi hisobi"
+
+#. module: billo_pay
+#: model:ir.model,name:billo_pay.model_billo_pay_settings
+msgid "Billo payment providers settings API"
+msgstr "Billo to‘lov provayderlari sozlamalari API"
+
+#. module: billo_pay
+#: model:ir.actions.server,name:billo_pay.ir_cron_pay_status_ir_actions_server
+msgid "Billo payments: ask the status of unfinished Click / Payme payments"
+msgstr "Billo to‘lovlari: tugallanmagan Click / Payme to‘lovlari holatini so‘rash"
+
+#. module: billo_pay
+#: model:ir.model,name:billo_pay.model_billo_pay_payment
+msgid "Billo provider payment attempt"
+msgstr "Billo provayder to‘lovi urinishi"
+
+#. module: billo_pay
+#: model:ir.model,name:billo_pay.model_billo_pay_event
+msgid "Billo provider payment history"
+msgstr "Billo provayder to‘lovi tarixi"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__company_id
+msgid "Branch"
+msgstr "Filial"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__card_mask
+msgid "Card Mask"
+msgstr "Karta niqobi"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__pos_config_id
+msgid "Cash desk"
+msgstr "Kassa"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Cash desks"
+msgstr "Kassalar"
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/providers.py:0
+msgid "Cash register ID (merchant ID)"
+msgstr "Kassa ID (merchant ID)"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.js:0
+msgid "Charge through %s"
+msgstr "%s orqali yechish"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.xml:0
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Check the status"
+msgstr "Holatini tekshirish"
+
+#. module: billo_pay
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Click / Payme"
+msgstr "Click / Payme"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Close"
+msgstr "Yopish"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__company_id
+msgid "Company"
+msgstr "Kompaniya"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.js:0
+msgid "Complete the payment"
+msgstr "To‘lovni yakunlash"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Conflicting answers"
+msgstr "Qarama-qarshi javoblar"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Connect"
+msgstr "Ulash"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Connected"
+msgstr "Ulangan"
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "Connected: %s"
+msgstr "Ulangan: %s"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Create a cash desk first."
+msgstr "Avval kassa yarating."
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "Create a cash desk in this branch first."
+msgstr "Avval shu filialda kassa yarating."
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__create_uid
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__create_uid
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__create_uid
+msgid "Created by"
+msgstr "Yaratgan"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__create_date
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__create_date
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__create_date
+msgid "Created on"
+msgstr "Yaratilgan sana"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__currency_id
+msgid "Currency"
+msgstr "Valyuta"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.xml:0
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "DEMO"
+msgstr "DEMO"
+
+#. module: billo_pay
+#: model:ir.model.fields.selection,name:billo_pay.selection__billo_pay_account__environment__demo
+msgid "DEMO (no real money)"
+msgstr "DEMO (haqiqiy pul yechilmaydi)"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid ""
+"DEMO moves no real money and does not need the keys. You can save the keys "
+"now: they are used when the real connection with the provider is switched "
+"on."
+msgstr "DEMO rejimida haqiqiy pul yechilmaydi va kalitlar shart emas. Kalitlarni hozir saqlab qo‘yishingiz mumkin: ular provayder bilan haqiqiy ulanish yoqilganda ishlatiladi."
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.xml:0
+msgid "DEMO: no real money moves"
+msgstr "DEMO: haqiqiy pul yechilmaydi"
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid ""
+"DEMO: no real money moves. The real connection needs the contract and a test"
+" with the provider."
+msgstr "DEMO: haqiqiy pul yechilmaydi. Haqiqiy ulanish uchun shartnoma va provayder bilan sinov kerak."
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_pay.selection__billo_pay_account__demo_scenario__decline
+msgid "Decline"
+msgstr "Rad etish"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__demo_scenario
+msgid "Demo Scenario"
+msgstr "DEMO javobi"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_integrations__display_name
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__display_name
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__display_name
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__display_name
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_settings__display_name
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pos__display_name
+#: model:ir.model.fields,field_description:billo_pay.field_pos_payment_method__display_name
+msgid "Display Name"
+msgstr "Ko‘rsatiladigan nom"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__environment
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__environment
+msgid "Environment"
+msgstr "Rejim"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Erase"
+msgstr "O‘chirish"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Erase the keys"
+msgstr "Kalitlarni o‘chirish"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__event_ids
+msgid "Event"
+msgstr "Hodisa"
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "Fill in: %s"
+msgstr "To‘ldiring: %s"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__from_state
+msgid "From State"
+msgstr "Oldingi holat"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "How was it checked?"
+msgstr "Qanday tekshirildi?"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_integrations__id
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__id
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__id
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__id
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_settings__id
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pos__id
+#: model:ir.model.fields,field_description:billo_pay.field_pos_payment_method__id
+msgid "ID"
+msgstr "ID"
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "Invalid amount."
+msgstr "Noto‘g‘ri summa."
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/providers.py:0
+msgid "Key"
+msgstr "Kalit"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.js:0
+msgid "Keys of the contract with %s"
+msgstr "%s bilan shartnoma kalitlari"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Keys saved"
+msgstr "Kalitlar saqlangan"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__kind
+msgid "Kind"
+msgstr "Turi"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__write_uid
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__write_uid
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__write_uid
+msgid "Last Updated by"
+msgstr "Oxirgi o‘zgartirgan"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__write_date
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__write_date
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__write_date
+msgid "Last Updated on"
+msgstr "Oxirgi o‘zgarish sanasi"
+
+#. module: billo_pay
+#: model:ir.model.fields.selection,name:billo_pay.selection__billo_pay_account__environment__live
+msgid "Live"
+msgstr "Haqiqiy (ishchi)"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Loading…"
+msgstr "Yuklanmoqda…"
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/providers.py:0
+msgid "Merchant ID"
+msgstr "Merchant ID"
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/providers.py:0
+msgid "Merchant user ID"
+msgstr "Merchant user ID"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__message
+msgid "Message"
+msgstr "Xabar"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Mode"
+msgstr "Rejim"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Money received"
+msgstr "Pul tushgan"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__needs_review
+msgid "Needs Review"
+msgstr "Tekshirish kerak"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "No"
+msgstr "Yo‘q"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_pay.selection__billo_pay_account__demo_scenario__timeout_approve
+msgid "No answer, then approved"
+msgstr "Javob yo‘q, keyin tasdiqlandi"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_pay.selection__billo_pay_account__demo_scenario__timeout_decline
+msgid "No answer, then declined"
+msgstr "Javob yo‘q, keyin rad etildi"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.js:0
+msgid "No connection to the server. Try again."
+msgstr "Server bilan aloqa yo‘q. Qayta urinib ko‘ring."
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "Not connected"
+msgstr "Ulanmagan"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Not received"
+msgstr "Pul tushmagan"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__note
+msgid "Note"
+msgstr "Izoh"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Off"
+msgstr "O‘chirilgan"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__op_id
+msgid "Operation ID"
+msgstr "Operatsiya ID"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__order_uuid
+msgid "Order Uuid"
+msgstr "Buyurtma UUID"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__payment_id
+msgid "Payment"
+msgstr "To‘lov"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__method_id
+msgid "Payment method"
+msgstr "To‘lov usuli"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_pos_payment_method__billo_pay_provider
+msgid "Payment provider"
+msgstr "To‘lov provayderi"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Payments that need attention"
+msgstr "E’tibor talab qiladigan to‘lovlar"
+
+#. module: billo_pay
+#: model:ir.model,name:billo_pay.model_pos_payment_method
+msgid "Point of Sale Payment Methods"
+msgstr "Kassa to‘lov usullari"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__provider
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__provider
+#: model:ir.model.fields.selection,name:billo_pay.selection__billo_pay_event__source__provider
+msgid "Provider"
+msgstr "Provayder"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__account_id
+msgid "Provider account"
+msgstr "Provayder hisobi"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__provider_tx_id
+msgid "Provider transaction ID"
+msgstr "Provayder tranzaksiya ID"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__rrn
+msgid "RRN"
+msgstr "RRN"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__refund_of_id
+msgid "Refund of"
+msgstr "Qaytarilgan chek"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.js:0
+msgid "Refund through %s"
+msgstr "%s orqali qaytarish"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Save and switch on"
+msgstr "Saqlash va yoqish"
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "Scan the payment code in the customer's app."
+msgstr "Mijoz ilovasidagi to‘lov kodini skanerlang."
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.xml:0
+msgid "Scan the payment code in the customer’s app"
+msgstr "Mijoz ilovasidagi to‘lov kodini skanerlang"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Secret"
+msgstr "Maxfiy"
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/providers.py:0
+msgid "Secret key"
+msgstr "Maxfiy kalit"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid ""
+"Secret keys are kept on the server only and are never shown again. Leave a "
+"secret field empty to keep the saved key."
+msgstr "Maxfiy kalitlar faqat serverda saqlanadi va qayta ko‘rsatilmaydi. Saqlangan kalitni qoldirish uchun maxfiy maydonni bo‘sh qoldiring."
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__secrets
+msgid "Secrets"
+msgstr "Maxfiy kalitlar"
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/providers.py:0
+msgid "Service ID"
+msgstr "Service ID"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__settings
+msgid "Settings"
+msgstr "Sozlamalar"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__source
+msgid "Source"
+msgstr "Manba"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__state
+msgid "State"
+msgstr "Holat"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.js:0
+msgid "Switch %s off in this branch and erase its saved keys?"
+msgstr "Shu filialda %s o‘chirilsin va saqlangan kalitlari o‘chirib tashlansinmi?"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Switch off"
+msgstr "O‘chirib qo‘yish"
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__terminal_id
+msgid "Terminal"
+msgstr "Terminal"
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "Test (DEMO): %s"
+msgstr "Sinov (DEMO): %s"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Test answer in DEMO"
+msgstr "DEMO rejimidagi sinov javobi"
+
+#. module: billo_pay
+#: model:ir.model.fields.selection,name:billo_pay.selection__billo_pay_account__environment__test
+msgid "Test environment of the provider"
+msgstr "Provayderning sinov muhiti"
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/providers.py:0
+msgid "Test key"
+msgstr "Sinov kaliti"
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "The amount must be positive."
+msgstr "Summa musbat bo‘lishi kerak."
+
+#. module: billo_pay
+#: model:ir.model.constraint,message:billo_pay.constraint_billo_pay_account_company_provider_unique
+msgid "The branch already has this provider."
+msgstr "Bu filialda ushbu provayder allaqachon bor."
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid ""
+"The customer opens the payment code in the Click or Payme app, the cashier "
+"scans it, and the sale is completed when the provider approves. Every branch"
+" (legal entity) has its own contract and keys."
+msgstr "Mijoz Click yoki Payme ilovasida to‘lov kodini ochadi, kassir uni skanerlaydi va provayder tasdiqlagach savdo yakunlanadi. Har bir filial (yuridik shaxs) o‘z shartnomasi va kalitlariga ega."
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid ""
+"The customer pays in the Click or Payme app; the cashier scans the payment "
+"code."
+msgstr "Mijoz Click yoki Payme ilovasi orqali to‘laydi; kassir to‘lov kodini skanerlaydi."
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.xml:0
+msgid ""
+"The money goes back the way the sale was paid. The return is completed when "
+"the provider approves it."
+msgstr "Pul savdo qanday to‘langan bo‘lsa, shu yo‘l bilan qaytadi. Qaytarish provayder tasdiqlagach yakunlanadi."
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.js:0
+msgid "The payment did not reach the provider. Scan the code again."
+msgstr "To‘lov provayderga yetib bormadi. Kodni qayta skanerlang."
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "The payment provider is not available."
+msgstr "To‘lov provayderi mavjud emas."
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.xml:0
+msgid "The result is unknown. Check the status before charging again."
+msgstr "Natija noma’lum. Qayta yechishdan oldin holatini tekshiring."
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.xml:0
+msgid "The sale is completed when the provider approves the payment."
+msgstr "Savdo provayder to‘lovni tasdiqlagach yakunlanadi."
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "The sale was not paid with a payment app: return the money in cash."
+msgstr "Savdo to‘lov ilovasi orqali to‘lanmagan: pulni naqd qaytaring."
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "This branch is not available."
+msgstr "Bu filial mavjud emas."
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "This cash desk does not take %s payments."
+msgstr "Bu kassa %s to‘lovlarini qabul qilmaydi."
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__to_state
+msgid "To State"
+msgstr "Yangi holat"
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "Unknown DEMO answer."
+msgstr "Noma’lum DEMO javobi."
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "Unknown payment provider."
+msgstr "Noma’lum to‘lov provayderi."
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__user_id
+msgid "User"
+msgstr "Foydalanuvchi"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.xml:0
+msgid "Waiting for the answer of the provider… Do not close the page."
+msgstr "Provayder javobi kutilmoqda… Sahifani yopmang."
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pos.py:0
+msgid "unknown: %(u)s, to review: %(r)s"
+msgstr "noma’lum: %(u)s, tekshirish kerak: %(r)s"

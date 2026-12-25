@@ -226,6 +226,9 @@ const VIEWPORTS = [
 ];
 
 const { chrome, page } = await openBrowser();
+// The browser profile is reused between runs, and the cash desk keeps its open
+// orders in IndexedDB: a run that was cut short must not leave a cart to the next one.
+await page.send("Storage.clearDataForOrigin", { origin: BASE, storageTypes: "indexeddb" }).catch(() => {});
 try {
     await page.send("Network.enable");
 
@@ -701,6 +704,53 @@ try {
     await sleep(300);
     await page.eval("document.querySelector('.modal-footer .btn-light')?.click()");
     await sleep(300);
+    // Click / Payme (B09, billo_pay): providers and their keys from the settings, DEMO
+    await page.waitFor("!document.querySelector('.billo-telegram-dialog')", 5000);
+    await page.eval("document.querySelector('.billo-integrations__card[data-key=online_pay] .billo-integrations__open').click()");
+    check("pay: dialog lists the branches with Click and Payme columns", await page.waitFor(`(() => {
+        const head = [...document.querySelectorAll('.billo-pay-dialog__branches thead th')].map(th => th.textContent.trim());
+        return head.includes('Click') && head.includes('Payme') && !!document.querySelector('.billo-pay-dialog__branches tbody td[data-provider=click]'); })()`, 8000));
+    const payCell = (code) => `[...document.querySelectorAll('.billo-pay-dialog__branches tbody tr')].find(tr => tr.children[0].textContent.trim() === ${JSON.stringify(deskCompany)})?.querySelector('td[data-provider=${code}]')`;
+    const paySecret = `smoke-secret-${Math.random().toString(36).slice(2, 12)}`;
+    const payFill = (name, value) => page.eval(`(() => { const i = document.querySelector('.billo-pay-dialog__form [name=${name}]');
+        i.value = ${JSON.stringify(value)}; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+    for (const code of ["click", "payme"]) {
+        await page.eval(`${payCell(code)}.querySelector('.billo-pay-dialog__edit').click()`);
+        await page.waitFor("!!document.querySelector('.billo-pay-dialog__form')", 5000);
+        if (code === "click") {
+            check("pay: the form is built from the provider; only DEMO can be chosen", await page.eval(`(() => {
+                const f = document.querySelector('.billo-pay-dialog__form');
+                const names = [...f.querySelectorAll('input.form-control')].map(i => i.name + ':' + i.type).join();
+                const env = [...f.querySelectorAll('select[name=environment] option')].map(o => o.value + ':' + o.disabled).join();
+                return names === 'merchant_id:text,service_id:text,merchant_user_id:text,secret_key:password' && env === 'demo:false,test:true,live:true'; })()`),
+                await page.eval("[...document.querySelectorAll('.billo-pay-dialog__form input.form-control, .billo-pay-dialog__form option')].map(i => (i.name || i.value) + ':' + (i.type || i.disabled)).join()"));
+            await payFill("merchant_id", "12345");
+            await payFill("service_id", "67890");
+            await payFill("merchant_user_id", "111");
+            await payFill("secret_key", paySecret);
+            await sleep(200);
+            await page.screenshot("head-pay-form");
+        }
+        await page.eval("document.querySelector('.billo-pay-dialog__save').click()");
+        check(`pay: ${code} switched on in DEMO for the branch`, await page.waitFor(
+            `!document.querySelector('.billo-pay-dialog__form') && /DEMO/.test(${payCell(code)}?.querySelector('.badge')?.textContent || '')`, 8000),
+            await page.eval("document.querySelector('.billo-pay-dialog .alert-danger')?.innerText || ''"));
+    }
+    await page.screenshot("head-pay-dialog");
+    await page.eval(`${payCell("click")}.querySelector('.billo-pay-dialog__edit').click()`);
+    await page.waitFor("!!document.querySelector('.billo-pay-dialog__form')", 5000);
+    check("pay: IDs are kept, the secret key is not shown back", await page.eval(`(() => {
+        const f = document.querySelector('.billo-pay-dialog__form');
+        const secret = f.querySelector('[name=secret_key]');
+        return f.querySelector('[name=merchant_id]').value === '12345' && secret.value === '' && secret.placeholder.includes('•')
+            && !document.body.innerHTML.includes(${JSON.stringify(paySecret)}); })()`));
+    await page.eval("[...document.querySelectorAll('.modal-footer .btn-light')].pop().click()");
+    await sleep(300);
+    await page.eval("[...document.querySelectorAll('.modal-footer .btn-light')].pop().click()");
+    check("pay: the card shows the DEMO providers", await page.waitFor(
+        "/DEMO.*Click, Payme/.test(document.querySelector('.billo-integrations__card[data-key=online_pay]')?.innerText.replace(/\\n/g, ' ') || '')", 8000),
+        await page.eval("document.querySelector('.billo-integrations__card[data-key=online_pay]')?.innerText.replace(/\\n+/g, ' | ') || ''"));
+    await sleep(300);
     // Accounting (B12): 7 tabs, statements, 1C package without duplicates
     await openPage(page, "billo-accounting", "head@accounting");
     check("accounting: 7 tabs and 4 KPIs", await page.waitFor(
@@ -924,6 +974,80 @@ try {
     await page.eval("document.querySelector('.billo-epos-done__next').click()");
     await page.waitFor("!!document.querySelector('.billo-epos-sale') && !document.querySelector('.billo-epos-line')", 10000);
 
+    // ---------------- Click / Payme (DEMO): the cashier scans the customer's payment code
+    try {
+        const firstProduct = "[...document.querySelectorAll('.billo-epos-product')].find(c => !/^0\\s|^1\\s/.test(c.querySelector('.billo-epos-product__price').textContent))?.click()";
+        const scan = (code) => page.eval(`(() => { const i = document.querySelector('.billo-epos-pay__code');
+            i.value = ${JSON.stringify(code)}; i.dispatchEvent(new Event('input', { bubbles: true }));
+            i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); })()`);
+        await page.eval(firstProduct);
+        await page.waitFor("document.querySelectorAll('.billo-epos-line').length === 1", 5000);
+        await page.eval("document.querySelector('.billo-epos-cart__pay').click()");
+        check("pay: Click and Payme under the payment modes, marked DEMO", await page.waitFor(`(() => {
+            const w = [...document.querySelectorAll('.billo-epos-wallet')];
+            return document.querySelectorAll('.billo-epos-mode').length === 3 && w.map(b => b.dataset.provider).join() === 'click,payme'
+                && w.every(b => /DEMO/.test(b.textContent)); })()`, 10000),
+            await page.eval("[...document.querySelectorAll('.billo-epos-wallet')].map(b => b.textContent.trim()).join(' | ') || 'no provider buttons'"));
+        await page.eval("document.querySelector('.billo-epos-wallet[data-provider=click]').click()");
+        check("pay: Click asks to scan the customer's code; nothing can be charged without it", await page.waitFor(
+            "!!document.querySelector('.billo-epos-pay__code') && document.querySelector('.billo-epos-pay .validation-button').disabled && /Click orqali yechish/.test(document.querySelector('.billo-epos-pay .validation-button').textContent)", 5000),
+            await page.eval("document.querySelector('.billo-epos-pay')?.innerText.replace(/\\n+/g, ' | ').slice(0, 300) || ''"));
+        await sleep(300);
+        check("pay: the Click screen fits 768 px without scrolling", await page.eval(
+            "document.querySelector('.billo-epos-pay .validation-button').getBoundingClientRect().bottom <= window.innerHeight"),
+            await page.eval("Math.round(document.querySelector('.billo-epos-pay .validation-button').getBoundingClientRect().bottom) + ' / ' + window.innerHeight"));
+        await page.screenshot("epos-pay-click");
+        const clickUuid = await page.eval("odoo.__WOWL_DEBUG__.root.env.services.pos.getOrder().uuid");
+        await scan("880012345678901234");
+        check("pay: Click approved, sale done", await page.waitFor("!!document.querySelector('.billo-epos-done')", 20000),
+            await page.eval("document.querySelector('.billo-epos-wallet__error, .billo-epos-wallet-state')?.innerText || ''"));
+        await sleep(1500);
+        const clickOrder = await liveHead("pos.order", "search_read", [[["uuid", "=", clickUuid]], ["state", "amount_total", "payment_ids"]]);
+        const clickLines = clickOrder.length ? await liveHead("pos.payment", "search_read", [[["id", "in", clickOrder[0].payment_ids]], ["payment_method_id", "amount", "transaction_id"]]) : [];
+        check("pay: the sale is saved as paid with Click and carries the provider transaction", clickOrder.length === 1 && clickOrder[0].state === "paid"
+            && clickLines.length === 1 && clickLines[0].payment_method_id[1] === "Click" && /^DEMO-CLICK-/.test(clickLines[0].transaction_id || ""),
+            JSON.stringify(clickLines));
+        const clickAttempt = await liveHead("billo.pay.payment", "order_state", [liveDesk.id, clickUuid]);
+        check("pay: one approved Click attempt for the sale", clickAttempt.length === 1 && clickAttempt[0].state === "approved"
+            && clickAttempt[0].provider === "click" && clickAttempt[0].amount === clickOrder[0]?.amount_total, JSON.stringify(clickAttempt));
+        check("pay: the receipt names Click", await page.eval("/Click/.test(document.querySelector('.billo-receipt')?.innerText || '')"),
+            await page.eval("document.querySelector('.billo-receipt')?.innerText.replace(/\\n+/g, ' | ').slice(-200) || 'no receipt'"));
+        await page.eval("document.querySelector('.billo-epos-done__next').click()");
+        await page.waitFor("!!document.querySelector('.billo-epos-sale') && !document.querySelector('.billo-epos-line')", 10000);
+
+        // Payme does not answer: the result is unknown until the status is asked
+        await liveHead("billo.pay.settings", "save_account", [liveDesk.company_id, "payme", { demo_scenario: "timeout_approve" }]);
+        await page.eval(firstProduct);
+        await page.waitFor("document.querySelectorAll('.billo-epos-line').length === 1", 5000);
+        await page.eval("document.querySelector('.billo-epos-cart__pay').click()");
+        await page.waitFor("!!document.querySelector('.billo-epos-wallet[data-provider=payme]')", 10000);
+        await page.eval("document.querySelector('.billo-epos-wallet[data-provider=payme]').click()");
+        await page.waitFor("!!document.querySelector('.billo-epos-pay__code')", 5000);
+        await scan("PAYME-GO-TOKEN-1234567890");
+        check("pay: no answer → unknown, with “Check the status” and no new charge", await page.waitFor(
+            "!!document.querySelector('.billo-epos-wallet__check') && !document.querySelector('.billo-epos-pay__code') && document.querySelector('.billo-epos-pay .validation-button').disabled", 15000),
+            await page.eval("document.querySelector('.billo-epos-pay')?.innerText.replace(/\\n+/g, ' | ').slice(0, 300) || ''"));
+        await page.eval("document.querySelectorAll('.billo-epos-mode')[0].click()");
+        await sleep(300);
+        check("pay: another way to pay cannot be chosen while the result is unknown", await page.eval(
+            "document.querySelector('.billo-epos-wallet[data-provider=payme]').classList.contains('billo-epos-wallet--active') && !document.querySelector('.billo-epos-mode--active') && !!document.querySelector('.billo-epos-wallet__error')"),
+            await page.eval("document.querySelector('.billo-epos-wallet__error')?.innerText || 'no message'"));
+        check("pay: the unknown-result screen fits 768 px too", await page.eval(
+            "document.querySelector('.billo-epos-pay .validation-button').getBoundingClientRect().bottom <= window.innerHeight"),
+            await page.eval("Math.round(document.querySelector('.billo-epos-pay .validation-button').getBoundingClientRect().bottom) + ' / ' + window.innerHeight"));
+        await page.screenshot("epos-pay-unknown");
+        await page.eval("document.querySelector('.billo-epos-wallet__check').click()");
+        check("pay: status asked → approved, sale done", await page.waitFor("!!document.querySelector('.billo-epos-done')", 20000),
+            await page.eval("document.querySelector('.billo-epos-wallet__error, .billo-epos-wallet-state')?.innerText || ''"));
+        await sleep(1500); // the sale is sent to the server before the page is left
+        await page.eval("document.querySelector('.billo-epos-done__next').click()");
+        await page.waitFor("!!document.querySelector('.billo-epos-sale') && !document.querySelector('.billo-epos-line')", 10000);
+    } catch (error) {
+        check("pay: Click / Payme at the cash desk", false, String(error.message || error).slice(0, 200));
+    } finally {
+        await liveHead?.("billo.pay.settings", "save_account", [liveDesk.company_id, "payme", { demo_scenario: "approve" }]).catch(() => {});
+    }
+
     // ---------------- fast food: the same cash desk, set to "Fast food, café"
     const deskVals = (mode) => [liveDesk.id, { name: liveDesk.name, company_id: liveDesk.company_id, warehouse_id: liveDesk.warehouse_id, mode }];
     try {
@@ -976,10 +1100,95 @@ try {
         // back to a shop cash desk for the next run
         await liveHead?.("billo.pos", "save_cash_desk", deskVals("retail")).catch(() => {});
     }
+    // ---------------- the day: every sale since the cashier opened it (B07)
+    try {
+        const day = await liveHead("billo.pos", "day_summary", [liveDesk.id]);
+        check("day: header shows since when the day is open", await page.eval(
+            "/^Kun · (\\d{2}\\.\\d{2} )?\\d{2}:\\d{2}$/.test(document.querySelector('.billo-epos-header__day')?.innerText.trim() || '')"),
+            await page.eval("document.querySelector('.billo-epos-header__day')?.innerText || 'no day button'"));
+        await page.eval("document.querySelector('.billo-epos-header__day').click()");
+        const cardId = cardOrder[0]?.id;
+        check("day: list of all sales of the open day, the card sale among them", await page.waitFor(
+            `document.querySelectorAll('.billo-day__order').length === ${Math.min(day.orders.length, 500)} && !!document.querySelector('.billo-day__order[data-order="${cardId}"]')`, 10000)
+            && day.open && day.totals.sales >= 3,
+            await page.eval("document.querySelectorAll('.billo-day__order').length + ' rows | ' + (document.querySelector('.billo-day')?.innerText.replace(/\\n+/g, ' | ').slice(0, 200) || 'no dialog')")
+            + ` | server: ${day.totals.sales} sales`);
+        check("day: totals in so‘m, by payment type, opening time and cashier", await page.eval(`(() => {
+            const d = document.querySelector('.billo-day'); if (!d) return false;
+            const cards = [...d.querySelectorAll('.billo-day__card')];
+            return /Kun sotuvlari/.test(d.querySelector('.modal-title').textContent) && /Ochilgan: \\d{2}\\.\\d{2}\\.\\d{4} \\d{2}:\\d{2}/.test(d.querySelector('.billo-day__opened').textContent)
+                && cards.length >= 3 && cards.every(c => /so.m/.test(c.querySelector('.billo-day__value').textContent))
+                && cards[0].innerText.includes('${day.totals.sales} ') && !/[$]|лв|Odoo/.test(d.innerText)
+                && ['Click', 'Payme'].every(name => cards.some(c => c.querySelector('.billo-day__label').textContent.trim() === name)); })()`),
+            await page.eval("document.querySelector('.billo-day__cards')?.innerText.replace(/\\n+/g, ' | ') || ''"));
+        await page.eval(`document.querySelector('.billo-day__order[data-order="${cardId}"]').click()`);
+        check("day: a sale opens with its lines and “Receipt and return”", await page.waitFor(
+            "document.querySelectorAll('.billo-day__line').length >= 1 && /Chek va qaytarish/.test(document.querySelector('.billo-day__open-order')?.textContent || '')", 5000));
+        await page.screenshot("epos-day");
+        await page.eval("document.querySelector('.billo-day .modal-footer .btn-secondary').click()");
+        check("day: “Back to sales” returns to the cash screen", await page.waitFor("!document.querySelector('.billo-day') && !!document.querySelector('.billo-epos-sale')", 5000));
+    } catch (error) {
+        check("day: sales of the day", false, String(error.message || error).slice(0, 200));
+    }
     check("epos: no console errors", page.errors.length === 0, page.errors.slice(0, 2).join(" | "));
     await page.eval("document.querySelector('.billo-epos-header__lock').click()");
     check("epos: Lock returns to the PIN page", await page.waitFor("location.pathname === '/web/login/pin' && !!document.querySelector('.billo-pin__keypad')", 15000),
         await page.eval("location.pathname"));
+
+    // ---------------- the day is closed in the evening; the next one starts with "Open the day"
+    try {
+        for (const digit of pin) {
+            await page.eval(`document.querySelector('.billo-pin__key[data-digit="${digit}"]').click()`);
+        }
+        await page.eval("document.querySelector('.billo-pin__key--submit').click()");
+        await page.waitFor("location.pathname.startsWith('/pos/ui') && !!document.querySelector('.billo-epos-header__day')", 40000);
+        await sleep(2500);
+        await page.eval("document.querySelector('.billo-epos-header__day').click()");
+        await page.waitFor("!!document.querySelector('.billo-day__close')", 10000);
+        await page.eval("document.querySelector('.billo-day__close').click()");
+        check("day: closing shows the day in numbers", await page.waitFor(
+            "/Kun (\\d{2}\\.\\d{2} )?\\d{2}:\\d{2} da ochilgan · \\d+ ta sotuv · .*so.m/.test(document.querySelector('.modal .payment-methods-overview')?.previousElementSibling?.textContent || '') && /Kunni yopish/.test(document.querySelector('.billo-shift-close')?.textContent || '')", 15000),
+            await page.eval("document.querySelector('.modal')?.innerText.replace(/\\n+/g, ' | ').slice(0, 260) || 'no popup'"));
+        await page.screenshot("epos-day-closing");
+        // count the cash as the cash desk expects it
+        await page.eval("document.querySelector('.modal .fa-clone')?.closest('button')?.click()");
+        await sleep(400);
+        await page.eval("document.querySelector('.billo-shift-close').click()");
+        // a difference in cash is asked about once more
+        if (!(await page.waitFor("!!document.querySelector('.billo-day-closed')", 8000))) {
+            await page.screenshot("epos-day-difference");
+            await page.eval("[...document.querySelectorAll('.modal')].pop()?.querySelector('.modal-footer .btn-primary')?.click()");
+        }
+        check("day: “The day is closed” with the totals", await page.waitFor(
+            "/Kun yopildi/.test(document.querySelector('.billo-day-closed .modal-title')?.textContent || '') && /Sotuvlar: \\d+ ta, jami .*so.m/.test(document.querySelector('.billo-day-closed .modal-body')?.textContent || '')", 25000),
+            await page.eval("[...document.querySelectorAll('.modal')].map(m => m.innerText.replace(/\\n+/g, ' | ').slice(0, 200)).join(' || ') || 'no dialog'"));
+        await page.screenshot("epos-day-closed");
+        await page.eval("document.querySelector('.billo-day-closed .modal-footer .btn-primary').click()");
+        check("day: after closing the cash desk is locked (PIN page, no Odoo)", await page.waitFor("location.pathname === '/web/login/pin' && !!document.querySelector('.billo-pin__keypad')", 15000),
+            await page.eval("location.pathname"));
+        const closed = await liveHead("billo.pos", "day_summary", [liveDesk.id]);
+        check("day: the server has no open day for the cash desk", closed.open === false && !closed.session, JSON.stringify(closed).slice(0, 160));
+        for (const digit of pin) {
+            await page.eval(`document.querySelector('.billo-pin__key[data-digit="${digit}"]').click()`);
+        }
+        await page.eval("document.querySelector('.billo-pin__key--submit').click()");
+        check("day: next sign-in asks to open the day", await page.waitFor("/Kunni ochish/.test(document.querySelector('.modal .billo-shift-open')?.textContent || '')", 40000),
+            await page.eval("document.querySelector('.modal')?.innerText.replace(/\\n+/g, ' | ').slice(0, 160) || location.pathname"));
+        await page.screenshot("epos-day-open");
+        await page.eval("document.querySelector('.modal .billo-shift-open').click()");
+        await page.waitFor("!document.querySelector('.modal .billo-shift-open')", 10000);
+        check("day: the header shows the opening time at once", await page.waitFor(
+            "/^Kun · \\d{2}:\\d{2}$/.test(document.querySelector('.billo-epos-header__day')?.innerText.trim() || '')", 5000),
+            await page.eval("document.querySelector('.billo-epos-header__day')?.innerText || 'no day button'"));
+        await page.eval("document.querySelector('.billo-epos-header__day').click()");
+        check("day: the new day starts empty", await page.waitFor("/Bugun hali sotuv yo.q/.test(document.querySelector('.billo-day')?.innerText || '') && !document.querySelector('.billo-day__order')", 10000),
+            await page.eval("document.querySelector('.billo-day')?.innerText.replace(/\\n+/g, ' | ').slice(0, 200) || 'no dialog'"));
+        await page.screenshot("epos-day-new");
+        check("day: no console errors", page.errors.length === 0, page.errors.slice(0, 2).join(" | "));
+        await page.goto(`${BASE}/web/session/logout`);
+    } catch (error) {
+        check("day: closing the day", false, String(error.message || error).slice(0, 200));
+    }
 
     // ------------- initial password: manager gives it, employee changes it
     const headBack = await login(page, "BILLO_HEAD");

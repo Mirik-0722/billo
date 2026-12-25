@@ -49,9 +49,9 @@ kompaniyada bir marta yaratiladi, filiallar shu schyotdan foydalanadi.
 - Buxgalter 1C’da tekshirgach, paketni “Import qilindi” deb belgilaydi.
 - REST almashuv 1C konfiguratsiyasi va versiyasi kelishilgandan keyin qo‘shiladi.
 
-## 5. Smena yopilishida solishtirish
+## 5. Kun (smena) yopilishida solishtirish
 
-“Smenani yopish” oynasida quyidagilar ko‘rsatiladi:
+“Kunni yopish” oynasida quyidagilar ko‘rsatiladi:
 - **Bank terminali:** terminal tasdiqlagan summa POS karta to‘lovlari bilan solishtiriladi. Noma’lum va ziddiyatli javoblar soni ham chiqadi.
 - **Fiskal cheklar:** ro‘yxatdan o‘tgan summa POS summasi bilan solishtiriladi. Kutilayotgan va to‘xtagan cheklar soni ham chiqadi.
 

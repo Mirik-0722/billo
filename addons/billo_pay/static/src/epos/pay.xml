@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- What the provider is doing with the payment; an error takes the place of the hint (the screen fits 768 px). -->
+    <t t-name="billo_pay.WalletState">
+        <div class="billo-epos-terminal billo-epos-wallet-state"
+             t-att-class="{ 'billo-epos-terminal--warn': billoPay.unknown, 'billo-epos-terminal--ok': billoPay.approved and !billoPay.error }">
+            <i class="fa fa-qrcode" aria-hidden="true"/>
+            <div class="billo-epos-terminal__text">
+                <strong t-esc="billoPayTitle"/>
+                <span t-if="billoPay.error" class="billo-epos-wallet__error" role="alert" t-esc="billoPay.error"/>
+                <t t-elif="billoPay.busy">
+                    <span>Waiting for the answer of the provider… Do not close the page.</span>
+                </t>
+                <t t-elif="billoPay.unknown">
+                    <span>The result is unknown. Check the status before charging again.</span>
+                </t>
+                <t t-elif="billoPay.approved">
+                    <span>Approved by the provider.</span>
+                </t>
+                <t t-elif="billoIsRefund">
+                    <span>The money goes back the way the sale was paid. The return is completed when the provider approves it.</span>
+                </t>
+                <t t-else="">
+                    <span>The sale is completed when the provider approves the payment.</span>
+                </t>
+                <span t-if="billoPayProvider and billoPayProvider.demo" class="billo-epos-terminal__test">DEMO: no real money moves</span>
+            </div>
+            <button t-if="billoPay.unknown" type="button" class="billo-epos-btn billo-epos-btn--light billo-epos-wallet__check"
+                    t-att-disabled="billoPay.busy" t-on-click="billoPayCheck">Check the status</button>
+        </div>
+    </t>
+
+    <t t-inherit="point_of_sale.PaymentScreen" t-inherit-mode="extension">
+        <!-- Provider buttons share the row of Cash / Terminal / Mixed. -->
+        <xpath expr="//div[hasclass('billo-epos-pay__modes')]" position="inside">
+            <button t-foreach="billoPayModes" t-as="p" t-key="p.code" type="button" role="tab" class="billo-epos-wallet"
+                    t-att-class="{ 'billo-epos-wallet--active': billoForm.mode === 'pay:' + p.code }"
+                    t-att-data-provider="p.code" t-on-click="() => this.billoSetMode('pay:' + p.code)">
+                <span t-esc="p.label"/>
+                <small t-if="p.demo" class="billo-epos-wallet__demo">DEMO</small>
+            </button>
+        </xpath>
+        <xpath expr="//t[@t-elif=&quot;billoForm.mode === 'mixed'&quot;]" position="after">
+            <t t-elif="billoPayProvider">
+                <t t-if="!billoPay.approved and !billoPay.unknown">
+                    <label class="billo-epos-pay__sub" for="billo_epos_pay_code">Scan the payment code in the customer’s app</label>
+                    <input id="billo_epos_pay_code" t-ref="billoPayCode" class="billo-epos-pay__input billo-epos-pay__code"
+                           autocomplete="off" spellcheck="false" maxlength="256" t-att-value="billoPay.code"
+                           t-att-disabled="billoPay.busy ? 'disabled' : None"
+                           t-on-input="billoOnPayCode" t-on-keydown="billoOnPayKey"/>
+                </t>
+                <t t-call="billo_pay.WalletState"/>
+            </t>
+        </xpath>
+        <!-- A return shows its own body; the provider state goes under it. -->
+        <xpath expr="//div[hasclass('billo-epos-pay__actions')]" position="before">
+            <t t-if="billoIsRefund and billoPayProvider" t-call="billo_pay.WalletState"/>
+        </xpath>
+    </t>
+</templates>

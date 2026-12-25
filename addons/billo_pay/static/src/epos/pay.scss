@@ -1,0 +1,56 @@
+// Provider buttons (Click, Payme …) in the row of Cash / Terminal / Mixed.
+// One row whatever the number of buttons: the payment screen fits 768 px.
+.billo-epos-pay__modes {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+}
+.billo-epos-wallet {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 78px;
+    border: 1px solid #E2EAF0;
+    border-radius: 11px;
+    background: #FFFFFF;
+    color: #182B2A;
+    font-size: 19px;
+    font-weight: 600;
+    &:disabled {
+        opacity: 0.4;
+    }
+}
+.billo-epos-wallet--active {
+    border-color: #D6F8E8;
+    background: #D6F8E8;
+    color: #087F5B;
+}
+.billo-epos-wallet__demo {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: #FFF3CD;
+    color: #B45309;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 14px;
+}
+.billo-epos-pay__code {
+    letter-spacing: 0.04em;
+}
+@media (max-width: 640px) {
+    .billo-epos-pay__modes {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .billo-epos-wallet {
+        height: 60px;
+        font-size: 16px;
+    }
+}
+.billo-epos-wallet-state .billo-epos-wallet__error {
+    color: #AE423D;
+    font-weight: 600;
+}

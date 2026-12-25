@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_cron_pay_status" model="ir.cron">
+        <field name="name">Billo payments: ask the status of unfinished Click / Payme payments</field>
+        <field name="model_id" ref="model_billo_pay_payment"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_check_unfinished()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+    </record>
+</odoo>

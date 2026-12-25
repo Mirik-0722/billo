@@ -1,0 +1,808 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* billo_pay
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 06:13+0000\n"
+"PO-Revision-Date: 2026-12-25 06:13+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.js:0
+msgid ""
+"%(provider)s declined the payment: %(reason)s. Scan a new code or choose "
+"another way to pay."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.js:0
+msgid ""
+"%(provider)s has already approved %(amount)s for this sale: the amount to "
+"pay must be the same."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.js:0
+msgid ""
+"%s already has a payment of this sale. Complete it or check its status "
+"first."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "%s cannot refund now: return the money in cash."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "%s unfinished payment(s)"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid ""
+"%s works in DEMO only for now: its protocol is not confirmed with the "
+"provider yet."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.js:0
+msgid "%s — not connected yet"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__active
+msgid "Active"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__amount
+msgid "Amount"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__amount_minor
+msgid "Amount sent"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.js:0
+msgid ""
+"An earlier payment of this sale is not finished: check its status first."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_pay.selection__billo_pay_account__demo_scenario__approve
+msgid "Approve"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.xml:0
+msgid "Approved by the provider."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "At most %(amount)s can be refunded through %(provider)s."
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__auth_code
+msgid "Auth Code"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Back"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model,name:billo_pay.model_billo_pos
+msgid "Billo cash desks API"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model,name:billo_pay.model_billo_integrations
+msgid "Billo integrations"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model,name:billo_pay.model_billo_pay_account
+msgid "Billo payment provider account"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model,name:billo_pay.model_billo_pay_settings
+msgid "Billo payment providers settings API"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.actions.server,name:billo_pay.ir_cron_pay_status_ir_actions_server
+msgid "Billo payments: ask the status of unfinished Click / Payme payments"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model,name:billo_pay.model_billo_pay_payment
+msgid "Billo provider payment attempt"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model,name:billo_pay.model_billo_pay_event
+msgid "Billo provider payment history"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__company_id
+msgid "Branch"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__card_mask
+msgid "Card Mask"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__pos_config_id
+msgid "Cash desk"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Cash desks"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/providers.py:0
+msgid "Cash register ID (merchant ID)"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.js:0
+msgid "Charge through %s"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.xml:0
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Check the status"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Click / Payme"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Close"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__company_id
+msgid "Company"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.js:0
+msgid "Complete the payment"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Conflicting answers"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Connect"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Connected"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "Connected: %s"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Create a cash desk first."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "Create a cash desk in this branch first."
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__create_uid
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__create_uid
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__create_date
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__create_date
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.xml:0
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "DEMO"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields.selection,name:billo_pay.selection__billo_pay_account__environment__demo
+msgid "DEMO (no real money)"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid ""
+"DEMO moves no real money and does not need the keys. You can save the keys "
+"now: they are used when the real connection with the provider is switched "
+"on."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.xml:0
+msgid "DEMO: no real money moves"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid ""
+"DEMO: no real money moves. The real connection needs the contract and a test"
+" with the provider."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_pay.selection__billo_pay_account__demo_scenario__decline
+msgid "Decline"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__demo_scenario
+msgid "Demo Scenario"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_integrations__display_name
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__display_name
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__display_name
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__display_name
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_settings__display_name
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pos__display_name
+#: model:ir.model.fields,field_description:billo_pay.field_pos_payment_method__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__environment
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__environment
+msgid "Environment"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Erase"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Erase the keys"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__event_ids
+msgid "Event"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "Fill in: %s"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__from_state
+msgid "From State"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "How was it checked?"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_integrations__id
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__id
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__id
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__id
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_settings__id
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pos__id
+#: model:ir.model.fields,field_description:billo_pay.field_pos_payment_method__id
+msgid "ID"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "Invalid amount."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/providers.py:0
+msgid "Key"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.js:0
+msgid "Keys of the contract with %s"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Keys saved"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__kind
+msgid "Kind"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__write_uid
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__write_uid
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__write_date
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__write_date
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields.selection,name:billo_pay.selection__billo_pay_account__environment__live
+msgid "Live"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Loading…"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/providers.py:0
+msgid "Merchant ID"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/providers.py:0
+msgid "Merchant user ID"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__message
+msgid "Message"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Mode"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Money received"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__needs_review
+msgid "Needs Review"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "No"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_pay.selection__billo_pay_account__demo_scenario__timeout_approve
+msgid "No answer, then approved"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+#: model:ir.model.fields.selection,name:billo_pay.selection__billo_pay_account__demo_scenario__timeout_decline
+msgid "No answer, then declined"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.js:0
+msgid "No connection to the server. Try again."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "Not connected"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Not received"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__note
+msgid "Note"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Off"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__op_id
+msgid "Operation ID"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__order_uuid
+msgid "Order Uuid"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__payment_id
+msgid "Payment"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__method_id
+msgid "Payment method"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_pos_payment_method__billo_pay_provider
+msgid "Payment provider"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Payments that need attention"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model,name:billo_pay.model_pos_payment_method
+msgid "Point of Sale Payment Methods"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__provider
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__provider
+#: model:ir.model.fields.selection,name:billo_pay.selection__billo_pay_event__source__provider
+msgid "Provider"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__account_id
+msgid "Provider account"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__provider_tx_id
+msgid "Provider transaction ID"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__rrn
+msgid "RRN"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__refund_of_id
+msgid "Refund of"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.js:0
+msgid "Refund through %s"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Save and switch on"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "Scan the payment code in the customer's app."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.xml:0
+msgid "Scan the payment code in the customer’s app"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Secret"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/providers.py:0
+msgid "Secret key"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid ""
+"Secret keys are kept on the server only and are never shown again. Leave a "
+"secret field empty to keep the saved key."
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__secrets
+msgid "Secrets"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/providers.py:0
+msgid "Service ID"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_account__settings
+msgid "Settings"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__source
+msgid "Source"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__state
+msgid "State"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.js:0
+msgid "Switch %s off in this branch and erase its saved keys?"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Switch off"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__terminal_id
+msgid "Terminal"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "Test (DEMO): %s"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid "Test answer in DEMO"
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields.selection,name:billo_pay.selection__billo_pay_account__environment__test
+msgid "Test environment of the provider"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/providers.py:0
+msgid "Test key"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "The amount must be positive."
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.constraint,message:billo_pay.constraint_billo_pay_account_company_provider_unique
+msgid "The branch already has this provider."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/integrations/pay_dialog.xml:0
+msgid ""
+"The customer opens the payment code in the Click or Payme app, the cashier "
+"scans it, and the sale is completed when the provider approves. Every branch"
+" (legal entity) has its own contract and keys."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid ""
+"The customer pays in the Click or Payme app; the cashier scans the payment "
+"code."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.xml:0
+msgid ""
+"The money goes back the way the sale was paid. The return is completed when "
+"the provider approves it."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.js:0
+msgid "The payment did not reach the provider. Scan the code again."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "The payment provider is not available."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.xml:0
+msgid "The result is unknown. Check the status before charging again."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.xml:0
+msgid "The sale is completed when the provider approves the payment."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "The sale was not paid with a payment app: return the money in cash."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "This branch is not available."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "This cash desk does not take %s payments."
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_event__to_state
+msgid "To State"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "Unknown DEMO answer."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pay.py:0
+msgid "Unknown payment provider."
+msgstr ""
+
+#. module: billo_pay
+#: model:ir.model.fields,field_description:billo_pay.field_billo_pay_payment__user_id
+msgid "User"
+msgstr ""
+
+#. module: billo_pay
+#. odoo-javascript
+#: code:addons/billo_pay/static/src/epos/pay.xml:0
+msgid "Waiting for the answer of the provider… Do not close the page."
+msgstr ""
+
+#. module: billo_pay
+#. odoo-python
+#: code:addons/billo_pay/models/pos.py:0
+msgid "unknown: %(u)s, to review: %(r)s"
+msgstr ""

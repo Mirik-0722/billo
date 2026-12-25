@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_pay.Dialog">
+        <Dialog title.translate="Click / Payme" size="'lg'" contentClass="'billo-dialog billo-pay-dialog'">
+            <div t-if="!state.data" class="text-muted">Loading…</div>
+            <t t-elif="state.edit">
+                <h3 class="h6 billo-pay-dialog__title"><t t-esc="provider.label"/> · <t t-esc="branch.name"/></h3>
+                <form class="billo-pay-dialog__form" t-on-submit.prevent="() => this.save()">
+                    <div class="billo-pay-dialog__grid">
+                        <label>Mode
+                            <select class="form-select" name="environment" t-model="state.form.environment">
+                                <option t-foreach="provider.environments" t-as="e" t-key="e.value" t-att-value="e.value"
+                                        t-att-disabled="e.available ? None : 'disabled'">
+                                    <t t-esc="envLabel(e)"/>
+                                </option>
+                            </select></label>
+                        <label t-if="state.form.environment === 'demo'">Test answer in DEMO
+                            <select class="form-select" name="demo_scenario" t-model="state.form.demo_scenario">
+                                <option value="approve">Approve</option>
+                                <option value="decline">Decline</option>
+                                <option value="timeout_approve">No answer, then approved</option>
+                                <option value="timeout_decline">No answer, then declined</option>
+                            </select></label>
+                    </div>
+                    <h4 class="billo-pay-dialog__sub" t-esc="keysTitle"/>
+                    <div class="billo-pay-dialog__grid">
+                        <label t-foreach="provider.fields" t-as="f" t-key="f.key">
+                            <span><t t-esc="f.label"/><span t-if="f.secret" class="billo-pay-dialog__lock" title="Secret"><i class="fa fa-lock ms-1" aria-hidden="true"/></span></span>
+                            <input t-if="f.secret" class="form-control" type="password" autocomplete="new-password" maxlength="300"
+                                   t-att-name="f.key" t-model="state.form.values[f.key]"
+                                   t-att-placeholder="hasSecret(f) ? '••••••••  (saved)' : ''"/>
+                            <input t-else="" class="form-control" maxlength="300" autocomplete="off" t-att-name="f.key"
+                                   t-model="state.form.values[f.key]"/>
+                        </label>
+                    </div>
+                    <p class="billo-pay-dialog__hint">
+                        <i class="fa fa-lock me-1" aria-hidden="true"/>Secret keys are kept on the server only and are never shown again. Leave a secret field empty to keep the saved key.
+                    </p>
+                    <p t-if="state.form.environment === 'demo'" class="billo-pay-dialog__warn">
+                        DEMO moves no real money and does not need the keys. You can save the keys now: they are used when the real connection with the provider is switched on.
+                    </p>
+                    <div t-if="state.forget" class="alert alert-warning billo-pay-dialog__forget" role="alert">
+                        <span t-esc="forgetQuestion"/>
+                        <button type="button" class="btn btn-sm btn-danger" t-att-disabled="state.busy" t-on-click="() => this.save({ forget: true })">Erase</button>
+                        <button type="button" class="btn btn-sm btn-light" t-on-click="cancelForget">No</button>
+                    </div>
+                    <div t-if="state.error" class="alert alert-danger" role="alert" t-esc="state.error"/>
+                </form>
+            </t>
+            <t t-else="">
+                <p class="text-muted">The customer opens the payment code in the Click or Payme app, the cashier scans it, and the sale is completed when the provider approves. Every branch (legal entity) has its own contract and keys.</p>
+                <table class="table billo-pay-dialog__branches">
+                    <thead><tr><th>Branch</th><th>Cash desks</th>
+                        <th t-foreach="state.data.providers" t-as="p" t-key="p.code" t-esc="p.label"/></tr></thead>
+                    <tbody>
+                        <tr t-foreach="state.data.branches" t-as="b" t-key="b.id">
+                            <td t-esc="b.name"/>
+                            <td t-esc="b.desks"/>
+                            <td t-foreach="state.data.providers" t-as="p" t-key="p.code" t-att-data-provider="p.code">
+                                <t t-set="status" t-value="statusOf(b, p)"/>
+                                <span t-if="status === 'demo'" class="badge text-bg-warning">DEMO</span>
+                                <span t-elif="status === 'on'" class="badge text-bg-success">Connected</span>
+                                <span t-else="" class="text-muted">Off</span>
+                                <span t-if="account(b, p) and account(b, p).keys_complete" class="billo-pay-dialog__keys" title="Keys saved">
+                                    <i class="fa fa-key" aria-hidden="true"/></span>
+                                <button type="button" class="btn btn-link p-0 ms-2 billo-pay-dialog__edit" t-on-click="() => this.edit(b, p)">
+                                    <t t-if="status === 'off'">Connect</t><t t-else="">Settings</t></button>
+                            </td>
+                        </tr>
+                        <tr t-if="!state.data.branches.length">
+                            <td t-att-colspan="2 + state.data.providers.length" class="text-muted">Create a cash desk first.</td></tr>
+                    </tbody>
+                </table>
+                <t t-if="state.data.problems.length">
+                    <h3 class="h6 mt-3">Payments that need attention</h3>
+                    <div t-foreach="state.data.problems" t-as="p" t-key="p.op_id" class="billo-pay-dialog__problem">
+                        <div>
+                            <strong t-esc="p.provider_label"/> · <span t-esc="p.desk"/> · <span t-esc="p.amount"/> · <span t-esc="p.state"/>
+                            <span t-if="p.needs_review" class="badge text-bg-danger ms-1">Conflicting answers</span>
+                            <div class="small text-muted"><t t-esc="p.date"/> · <t t-esc="p.op_id"/></div>
+                        </div>
+                        <t t-if="!p.needs_review">
+                            <button type="button" class="btn btn-sm btn-light" t-on-click="() => this.check(p)">Check the status</button>
+                            <input class="form-control form-control-sm" placeholder="How was it checked?" maxlength="150"
+                                   t-on-input="(ev) => this.onNote(p, ev)"/>
+                            <button type="button" class="btn btn-sm btn-outline-success" t-on-click="() => this.resolve(p, 'approved')">Money received</button>
+                            <button type="button" class="btn btn-sm btn-outline-danger" t-on-click="() => this.resolve(p, 'declined')">Not received</button>
+                        </t>
+                    </div>
+                </t>
+                <div t-if="state.error" class="alert alert-danger mt-2" role="alert" t-esc="state.error"/>
+            </t>
+            <t t-set-slot="footer">
+                <t t-if="state.edit">
+                    <button type="button" class="btn btn-primary billo-pay-dialog__save" t-att-disabled="state.busy" t-on-click="() => this.save()">Save and switch on</button>
+                    <button t-if="saved and saved.active" type="button" class="btn btn-outline-secondary" t-att-disabled="state.busy"
+                            t-on-click="() => this.save({ active: false })">Switch off</button>
+                    <button t-if="saved" type="button" class="btn btn-outline-danger" t-att-disabled="state.busy" t-on-click="askForget">Erase the keys</button>
+                    <button type="button" class="btn btn-light" t-on-click="cancel">Back</button>
+                </t>
+                <button t-else="" type="button" class="btn btn-light" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

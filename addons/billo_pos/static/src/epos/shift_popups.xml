@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
-    <!-- Opening the shift: Billo words; "Discard" locks the cash desk (PIN page). -->
+    <!-- Opening the day (one cash desk session): Billo words; "Discard" locks the cash desk (PIN page). -->
     <t t-inherit="point_of_sale.OpeningControlPopup" t-inherit-mode="extension">
         <xpath expr="//h4[hasclass('modal-title')]" position="replace">
-            <h4 class="modal-title text-break">Open the shift</h4>
+            <h4 class="modal-title text-break">Open the day</h4>
         </xpath>
         <xpath expr="//div[hasclass('opening-cash-section')]/label" position="replace">
             <label class="form-label">Cash in the drawer at the start</label>
@@ -13,17 +13,20 @@
         </xpath>
         <xpath expr="//t[@t-set-slot='footer']/button[1]" position="replace">
             <button class="button btn btn-lg btn-primary billo-shift-open" t-if="!(this.pos.cashier._role === 'minimal')"
-                    t-on-click="confirm" t-att-disabled="!env.utils.isValidFloat(state.openingCash)">Open the shift</button>
+                    t-on-click="confirm" t-att-disabled="!env.utils.isValidFloat(state.openingCash)">Open the day</button>
         </xpath>
         <xpath expr="//button[hasclass('backend-button')]" position="replace">
             <button class="backend-button button btn btn-lg btn-secondary"
                     t-on-click="() => { window.location.href = '/web/session/logout?redirect=/web/login/pin'; }">Lock</button>
         </xpath>
     </t>
-    <!-- Closing the shift -->
+    <!-- Closing the day -->
     <t t-inherit="point_of_sale.ClosePosPopup" t-inherit-mode="extension">
         <xpath expr="//h4[contains(text(), 'Closing Register')]" position="replace">
-            <h4 class="align-middle my-1">Close the shift</h4>
+            <h4 class="align-middle my-1">Close the day</h4>
+        </xpath>
+        <xpath expr="//div[hasclass('payment-methods-overview')]" position="before">
+            <div t-if="billoDayLine" class="billo-shift-day" t-esc="billoDayLine"/>
         </xpath>
         <xpath expr="//div[hasclass('notes-container')]" position="before">
             <div t-if="billoChecks.items.length" class="billo-shift-checks">
@@ -39,7 +42,7 @@
         </xpath>
         <xpath expr="//button[@t-on-click='confirm']" position="replace">
             <button class="button highlight btn btn-primary billo-shift-close" t-att-disabled="!canConfirm()" t-on-click="confirm"
-                    t-att-class="this.ui.isSmall ? 'w-100' : 'btn-lg'">Close the shift</button>
+                    t-att-class="this.ui.isSmall ? 'w-100' : 'btn-lg'">Close the day</button>
         </xpath>
     </t>
 </templates>

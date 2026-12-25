@@ -29,7 +29,10 @@ export function paymentMethods(pos) {
     const methods = pos.config.payment_method_ids || [];
     const cash = methods.find((m) => m.is_cash_count);
     // bonus points (billo_loyalty) are not a card
-    const card = methods.find((m) => !m.is_cash_count && m.type !== "pay_later" && !m.billo_is_bonus);
+    // … and neither are Click, Payme and the like (billo_pay)
+    const card = methods.find(
+        (m) => !m.is_cash_count && m.type !== "pay_later" && !m.billo_is_bonus && !m.billo_pay_provider
+    );
     return { cash, card };
 }
 

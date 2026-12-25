@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:17+0000\n"
-"PO-Revision-Date: 2026-12-20 20:17+0000\n"
+"POT-Creation-Date: 2026-12-24 21:56+0000\n"
+"PO-Revision-Date: 2026-12-24 21:56+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ru_RU\n"
@@ -62,7 +62,7 @@ msgstr "Закреплённые склады: приёмка, перемеще�
 #. module: billo_core
 #: model:ir.module.category,name:billo_core.module_category_billo
 msgid "Billo"
-msgstr "Billo"
+msgstr ""
 
 #. module: billo_core
 #: model:ir.model.fields,field_description:billo_core.field_res_company__billo_code
@@ -155,9 +155,15 @@ msgid "Created on"
 msgstr "Дата создания"
 
 #. module: billo_core
+#: model:ir.model,name:billo_core.model_res_currency
+msgid "Currency"
+msgstr "Валюта"
+
+#. module: billo_core
 #: model:ir.model.fields,field_description:billo_core.field_billo_request__display_name
 #: model:ir.model.fields,field_description:billo_core.field_billo_workspace__display_name
 #: model:ir.model.fields,field_description:billo_core.field_res_company__display_name
+#: model:ir.model.fields,field_description:billo_core.field_res_currency__display_name
 msgid "Display Name"
 msgstr "Отображаемое имя"
 
@@ -165,6 +171,7 @@ msgstr "Отображаемое имя"
 #: model:ir.model.fields,field_description:billo_core.field_billo_request__id
 #: model:ir.model.fields,field_description:billo_core.field_billo_workspace__id
 #: model:ir.model.fields,field_description:billo_core.field_res_company__id
+#: model:ir.model.fields,field_description:billo_core.field_res_currency__id
 msgid "ID"
 msgstr "ID"
 

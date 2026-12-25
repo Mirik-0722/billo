@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:17+0000\n"
-"PO-Revision-Date: 2026-12-20 20:17+0000\n"
+"POT-Creation-Date: 2026-12-24 21:56+0000\n"
+"PO-Revision-Date: 2026-12-24 21:56+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -154,9 +154,15 @@ msgid "Created on"
 msgstr ""
 
 #. module: billo_core
+#: model:ir.model,name:billo_core.model_res_currency
+msgid "Currency"
+msgstr ""
+
+#. module: billo_core
 #: model:ir.model.fields,field_description:billo_core.field_billo_request__display_name
 #: model:ir.model.fields,field_description:billo_core.field_billo_workspace__display_name
 #: model:ir.model.fields,field_description:billo_core.field_res_company__display_name
+#: model:ir.model.fields,field_description:billo_core.field_res_currency__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -164,6 +170,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:billo_core.field_billo_request__id
 #: model:ir.model.fields,field_description:billo_core.field_billo_workspace__id
 #: model:ir.model.fields,field_description:billo_core.field_res_company__id
+#: model:ir.model.fields,field_description:billo_core.field_res_currency__id
 msgid "ID"
 msgstr ""
 

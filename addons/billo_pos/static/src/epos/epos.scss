@@ -150,6 +150,24 @@ $billo-radius-sm: 11px;
         background: lighten($billo-deep-2, 6%);
     }
 }
+.billo-epos-header__day {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: $billo-radius-sm;
+    background: transparent;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    &:hover,
+    &:focus-visible {
+        background: rgba(255, 255, 255, 0.1);
+    }
+}
 .billo-epos-header__menu {
     width: 52px;
     font-size: 18px;
@@ -1126,5 +1144,194 @@ body .modal-content {
         .fa {
             color: #B45309;
         }
+    }
+}
+
+// ------------------------------------------------------------- the day
+.billo-day {
+    .modal-body {
+        padding: 20px 24px;
+    }
+    .modal-footer {
+        justify-content: flex-start;
+    }
+}
+.billo-day__state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 0;
+    color: $billo-muted;
+    font-size: 16px;
+}
+.billo-day__opened {
+    margin-bottom: 12px;
+    color: $billo-muted;
+    font-size: 14px;
+}
+.billo-day__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.billo-day__card {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border: 1px solid $billo-border;
+    border-radius: $billo-radius-sm;
+    background: #fff;
+    small {
+        color: $billo-muted;
+    }
+}
+.billo-day__card--main {
+    border-color: transparent;
+    background: $billo-tint;
+}
+.billo-day__card--refund .billo-day__value {
+    color: $billo-danger;
+}
+.billo-day__label {
+    color: $billo-muted;
+    font-size: 13px;
+}
+.billo-day__value {
+    font-size: 20px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.billo-day__note {
+    margin: 8px 0;
+    padding: 10px 12px;
+    border-radius: $billo-radius-sm;
+    background: #fff8e6;
+    font-size: 14px;
+}
+.billo-day__list {
+    max-height: 46vh;
+    overflow-y: auto;
+    border: 1px solid $billo-border;
+    border-radius: $billo-radius-sm;
+}
+.billo-day__row {
+    display: grid;
+    grid-template-columns: 96px 92px minmax(90px, 1fr) minmax(90px, 1fr) minmax(90px, 1fr) 130px;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 14px;
+    border: 0;
+    border-bottom: 1px solid $billo-border;
+    background: #fff;
+    color: inherit;
+    font-size: 15px;
+    text-align: left;
+    > span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+.billo-day__row--head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    min-height: 36px;
+    background: #f5f7f6;
+    color: $billo-muted;
+    font-size: 12px;
+    font-weight: 600;
+}
+.billo-day__order {
+    cursor: pointer;
+    &:hover,
+    &:focus-visible,
+    &.billo-day__row--open {
+        background: #f3faf6;
+    }
+}
+.billo-day__row--refund strong {
+    color: $billo-danger;
+}
+.billo-day__number {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+}
+.billo-day__tag {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: rgba($billo-danger, 0.12);
+    color: $billo-danger;
+    font-size: 11px;
+    font-weight: 600;
+}
+.billo-day__tag--type {
+    background: $billo-tint;
+    color: $billo-deep;
+}
+.billo-day__detail {
+    padding: 10px 14px 12px 120px;
+    border-bottom: 1px solid $billo-border;
+    background: #fafcfb;
+}
+.billo-day__line {
+    display: grid;
+    grid-template-columns: 1fr 70px 130px;
+    gap: 10px;
+    padding: 3px 0;
+    font-size: 14px;
+}
+.billo-day__detail-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+}
+.billo-day__ref {
+    color: $billo-muted;
+    font-size: 12px;
+}
+.billo-shift-day {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border-radius: $billo-radius-sm;
+    background: $billo-tint;
+    font-weight: 600;
+}
+@media (max-width: 900px) {
+    .billo-epos-header__day span {
+        display: none;
+    }
+    .billo-day__row {
+        grid-template-columns: 70px 86px 1fr 110px;
+        > span:nth-child(3),
+        > span:nth-child(4) {
+            display: none;
+        }
+    }
+    .billo-day__detail {
+        padding-left: 14px;
+    }
+}
+// 1024 px cash desks: the day button must not cut the cash desk name
+@media (max-width: 1100px) {
+    .billo-epos-header__right {
+        gap: 8px;
+    }
+    .billo-epos-header__cashier {
+        margin-right: 4px;
+    }
+    .billo-epos-header__day {
+        padding: 0 12px;
+    }
+    .billo-epos-header__lock {
+        min-width: 0;
+        padding: 0 14px;
     }
 }

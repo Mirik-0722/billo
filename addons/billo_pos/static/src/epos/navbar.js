@@ -1,6 +1,7 @@
 import { patch } from "@web/core/utils/patch";
 import { _t } from "@web/core/l10n/translation";
 import { Navbar } from "@point_of_sale/app/components/navbar/navbar";
+import { BilloDayDialog, dayTime } from "./day_dialog";
 
 /**
  * Billo ePOS header (design "Windows ePOS"): "billo.", branch / cash desk,
@@ -30,6 +31,20 @@ patch(Navbar.prototype, {
             // Unsent sales stay in this browser and are sent after the next sign-in.
         }
         window.location.href = "/web/session/logout?redirect=/web/login/pin";
+    },
+    /** "Day · 09:12": the working day of this cash desk is open since then. */
+    get billoDayLabel() {
+        const session = this.pos.session;
+        // "billoDayOpenedAt": the day was opened on this screen a moment ago
+        const time =
+            session && session.state !== "opening_control" ? dayTime(this.pos.billoDayOpenedAt || session.start_at) : "";
+        return time ? _t("Day · %s", time) : _t("Day");
+    },
+    get billoDayTitle() {
+        return _t("Sales of the day and closing the day");
+    },
+    billoDay() {
+        this.dialog.add(BilloDayDialog, {});
     },
     billoOrders() {
         this.pos.navigate("TicketScreen");
