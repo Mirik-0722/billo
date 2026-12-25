@@ -22,12 +22,30 @@ Bitta operatsiya ikki marta provodka qilinmaydi.
 | Terminal (karta) savdo | POS smena yopilganda | Bank (“Card” jurnali, CARD) | Savdo tushumi | Terminal komissiyasi — bank ko‘chirmasi bilan (quyida) |
 | Bonus bilan to‘lov | POS smena yopilganda | Bonus jurnali (BNS) | Savdo tushumi | Bonus — oldindan berilgan chegirma majburiyati; schyotni buxgalter tasdiqlaydi |
 | Qaytarish | POS (manfiy buyurtma) | Savdo tushumi | Kassa / Bank / Bonus | Asl to‘lov usuli bo‘yicha |
-| Tannarx | Ombor baholash (Odoo, real-time valuation) | Sotilgan tovar tannarxi | Tovar zaxirasi | Mahsulot kategoriyasida baholash usuli tanlanadi |
+| Tannarx | POS kun yopilganda (Odoo), “Hisob siyosati”da yoqilgan bo‘lsa | Sotilgan tovar tannarxi (9120) | Tovar zaxirasi (2920) | 2.1-bo‘limga qarang; yoqilmagan bo‘lsa provodka yo‘q, sahifa hisob-kitobni ko‘rsatadi |
 | Yetkazib beruvchidan kirim | Ombor / xarid hisob-fakturasi | Tovar zaxirasi | Yetkazib beruvchi qarzi | |
 | Terminal komissiyasi | Bank ko‘chirmasi solishtirilganda | Bank xizmatlari xarajati | Bank | Bank tushumi savdodan kam keladi; farq komissiya |
 
 POS uchun kassalar debitor schyoti — **4011 “Kassalar debitor qarzi (POS)”**. U `billo_pos` tomonidan bosh
 kompaniyada bir marta yaratiladi, filiallar shu schyotdan foydalanadi.
+
+### 2.1. Sotilgan tovar tannarxi — “Hisob siyosati”
+
+Buxgalteriya sahifasining yuqorisidagi **“Hisob siyosati”** oynasi yuridik shaxs (bosh kompaniya va uning
+filiallari) uchun bitta tanlovni saqlaydi. Uni tarmoq rahbari yoki bosh kompaniya buxgalteri o‘zgartiradi.
+
+| Tanlov | Nima bo‘ladi |
+|---|---|
+| **O‘tkazmaslik** (boshlang‘ich holat) | Kun provodkasida tannarx yo‘q. Sahifa savdo satrlaridagi tannarxni (miqdor × mahsulot tannarxi) “hisob-kitob” belgisi bilan ko‘rsatadi; “Oy yakuni”da “Tekshirish” turadi. |
+| **Har yopilgan kun bilan o‘tkazish** | Odoo kun provodkasiga “Dt sotilgan tovar tannarxi, Kt tovar zaxirasi” satrlarini qo‘shadi. Hisob-fakturali savdoda shu satrlar hisob-fakturaga tushadi. Billo provodka yaratmaydi. |
+
+- Schyotlar oynada tanlanadi; `l10n_uz` uchun birinchi taklif — **2920** va **9120**. Tanlovni buxgalter tasdiqlaydi.
+- Yoqilgunga qadar yopilgan kunlar qayta provodka qilinmaydi: ular uchun sahifada hisob-kitob qoladi, ikki marta sanalmaydi.
+- Tannarxi kiritilmagan mahsulot 0 tannarx bilan sotiladi; oyna shunday mahsulotlar sonini ko‘rsatadi.
+- Omborda yuritilmaydigan mahsulot (masalan, tayyor taom) uchun provodka bo‘lmaydi, faqat hisob-kitob.
+- **Cheklov:** zaxira schyoti faqat sotuvda kamayadi. Boshlang‘ich qoldiq va yetkazib beruvchidan kirimlar
+  schyotlarga tushmaguncha balansda zaxira manfiy ko‘rinadi. Oyna “ombor bo‘yicha” va “schyotlar bo‘yicha”
+  zaxirani yonma-yon ko‘rsatadi. Kirim hujjatidan xarid hisob-fakturasi — keyingi ish.
 
 ## 3. Uch alohida jarayon
 

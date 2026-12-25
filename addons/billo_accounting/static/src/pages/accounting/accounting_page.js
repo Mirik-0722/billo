@@ -8,6 +8,7 @@ import { BilloPageHeader } from "@billo_web/components/page_header/billo_page_he
 import { BilloState } from "@billo_web/components/state/billo_state";
 import { BilloKpiCard } from "@billo_web/components/kpi/billo_kpi_card";
 import { BilloIcon } from "@billo_web/components/icon/billo_icon";
+import { PolicyDialog } from "./policy_dialog";
 
 /**
  * Extra tabs (1C exchange, billo_1c):
@@ -34,6 +35,7 @@ export class BilloAccountingPage extends Component {
 
     setup() {
         this.orm = useService("orm");
+        this.dialog = useService("dialog");
         this.state = useState({
             status: "loading", error: "", filters: null, companyId: false, period: "", tab: "overview",
             data: null, move: null, moveId: null,
@@ -106,11 +108,19 @@ export class BilloAccountingPage extends Component {
     date(value) {
         return value ? value.split("-").reverse().join(".") : "";
     }
+    /** Part of the cost is not in the entries: it is an estimate from the sales. */
+    get costEstimated() {
+        return Boolean(this.state.data.pl.cogs_estimate);
+    }
+    openPolicy() {
+        this.dialog.add(PolicyDialog, { companyId: this.state.companyId || false, onChanged: () => this.load() });
+    }
     get kpisOverview() {
         const pl = this.state.data.pl;
+        const costHint = this.costEstimated ? _t("so‘m · estimate") : _t("so‘m");
         return [
             { key: "revenue", label: _t("Sales revenue"), value: formatMln(pl.revenue), hint: _t("so‘m"), icon: "wallet" },
-            { key: "cogs", label: _t("Cost of goods sold"), value: formatMln(pl.cogs), hint: _t("so‘m"), icon: "box" },
+            { key: "cogs", label: _t("Cost of goods sold"), value: formatMln(pl.cogs), hint: costHint, icon: "box" },
             { key: "opex", label: _t("Operating expenses"), value: formatMln(pl.opex), hint: _t("so‘m"), icon: "chart" },
             { key: "profit", label: _t("Profit before tax"), value: formatMln(pl.profit), hint: _t("so‘m"), icon: "file" },
         ];
@@ -148,7 +158,7 @@ export class BilloAccountingPage extends Component {
         const pl = this.state.data.pl;
         return [
             { label: _t("Sales revenue"), value: pl.revenue },
-            { label: _t("Cost of goods sold"), value: -pl.cogs },
+            { label: this.costEstimated ? _t("Cost of goods sold (estimate)") : _t("Cost of goods sold"), value: -pl.cogs },
             { label: _t("Gross profit"), value: pl.gross, strong: true },
             { label: _t("Other income"), value: pl.other_income },
             { label: _t("Operating expenses"), value: -pl.opex },

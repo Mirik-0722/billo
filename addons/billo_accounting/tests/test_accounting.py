@@ -76,7 +76,7 @@ class TestBilloAccounting(TransactionCase):
     def test_checks_and_taxes(self):
         data = self.data()
         keys = [c["key"] for c in data["checks"]]
-        self.assertEqual(keys, ["pos", "cash_bank", "invoices", "transfers", "taxes"])
+        self.assertEqual(keys, ["pos", "cogs", "cash_bank", "invoices", "transfers", "taxes"])
         self.assertEqual([c["key"] for c in data["taxes"]["cards"]], ["vat", "profit", "turnover", "payroll"])
         filters = self.env["billo.accounting"].with_user(self.accountant).get_filters()
         self.assertEqual(len(filters["periods"]), 12)

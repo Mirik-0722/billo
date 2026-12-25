@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 21:56+0000\n"
-"PO-Revision-Date: 2026-12-24 21:56+0000\n"
+"POT-Creation-Date: 2026-12-25 12:14+0000\n"
+"PO-Revision-Date: 2026-12-25 12:14+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ru_RU\n"
@@ -18,9 +18,31 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid ""
+": the opening stock and the receipts from suppliers are not in the accounts "
+"yet. The accountant posts them."
+msgstr ". Начальные остатки и поступления от поставщиков ещё не отражены на счетах. Их проводит бухгалтер."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid ""
+"A product without a cost is sold with a cost of 0. Set the cost on the "
+"product card."
+msgstr "Товар без себестоимости продаётся с себестоимостью 0. Укажите её в карточке товара."
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Account"
 msgstr "Счёт"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Account of the cost of goods sold"
+msgstr "Счёт себестоимости продаж"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -35,6 +57,13 @@ msgstr "Бухгалтерия"
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Accounting entries"
 msgstr "Бухгалтерские проводки"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Accounting policy"
+msgstr "Учётная политика"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -106,6 +135,12 @@ msgstr "Филиал"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Branches:"
+msgstr "Филиалы:"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "CSV export"
 msgstr "Экспорт CSV"
@@ -155,6 +190,36 @@ msgid "Choose a branch."
 msgstr "Выберите филиал."
 
 #. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/policy.py:0
+msgid "Choose how the cost is posted."
+msgstr "Выберите способ проведения себестоимости."
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/policy.py:0
+msgid "Choose the account of the cost of goods sold."
+msgstr "Выберите счёт себестоимости продаж."
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/policy.py:0
+msgid "Choose the stock account."
+msgstr "Выберите счёт товаров."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Choose…"
+msgstr "Выберите…"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Close"
+msgstr "Закрыть"
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Cost"
@@ -162,9 +227,24 @@ msgstr "Себестоимость"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Cost of a product"
+msgstr "Метод себестоимости товара"
+
+#. module: billo_accounting
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_accounting/models/policy.py:0
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid "Cost of goods sold"
 msgstr "Себестоимость проданных товаров"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Cost of goods sold (estimate)"
+msgstr "Себестоимость проданных товаров (расчётная)"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -225,6 +305,12 @@ msgstr "Разница"
 #: model:ir.model.fields,field_description:billo_accounting.field_billo_accounting__display_name
 msgid "Display Name"
 msgstr "Отображаемое имя"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Do not post"
+msgstr "Не проводить"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -301,6 +387,12 @@ msgid ""
 "Goods go to another STIR only after your approval. Make the sale and "
 "purchase documents between the companies in the accounting."
 msgstr "Товар уходит на другой ИНН только после вашего подтверждения. Документы продажи и покупки между компаниями оформите в бухгалтерии."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Goods kept in stock"
+msgstr "Товары с учётом остатков"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -387,6 +479,12 @@ msgstr "Обязательства"
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Line"
 msgstr "Строка"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Loading…"
+msgstr "Загрузка…"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -509,6 +607,12 @@ msgid "Period"
 msgstr "Период"
 
 #. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Post with every closed day"
+msgstr "Проводить с каждым закрытым днём"
+
+#. module: billo_accounting
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Posted"
@@ -581,6 +685,7 @@ msgstr "Выручка"
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid "STIR"
 msgstr "ИНН"
 
@@ -593,8 +698,9 @@ msgstr "ИНН не указан"
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid "STIR is not set"
-msgstr "ИНН не настроен"
+msgstr "ИНН не указан"
 
 #. module: billo_accounting
 #. odoo-python
@@ -628,6 +734,12 @@ msgstr "Выручка от продаж"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Save"
+msgstr "Сохранить"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid ""
 "Sending electronic invoices (EHF) to the operator is a separate process and "
@@ -643,14 +755,38 @@ msgstr "Сентябрь"
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Set up"
+msgstr "Настроить"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "State"
 msgstr "Статус"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Stock account"
+msgstr "Счёт товаров"
 
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Stock and other current assets"
 msgstr "Запасы и прочие текущие активы"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Stock by the accounts"
+msgstr "Запасы по счетам"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Stock by the warehouse, at cost"
+msgstr "Запасы по складу, по себестоимости"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -667,16 +803,59 @@ msgid "Tax reports centre"
 msgstr "Центр налоговой отчётности"
 
 #. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/policy.py:0
+msgid ""
+"The accounting policy is changed from the head company of the legal entity."
+msgstr "Учётная политика меняется из головной компании юридического лица."
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "The balance does not match: check the entries."
 msgstr "Баланс не сходится: проверьте проводки."
 
 #. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid ""
+"The cost of goods sold is not posted to the accounts yet: the figure below "
+"is an estimate from the sales."
+msgstr "Себестоимость проданных товаров пока не проводится по счетам: показатель ниже рассчитан по продажам."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid ""
+"The entry of the day gets “Dr cost of goods sold, Cr stock” at the cost of "
+"the goods."
+msgstr "В проводку дня добавляется «Дт себестоимость продаж, Кт товары» по себестоимости товаров."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid ""
+"The page shows an estimate from the sales; the accounts carry no cost and no"
+" stock."
+msgstr "Страница показывает расчёт по продажам; на счетах нет ни себестоимости, ни запасов."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "The policy is changed from the head company of the legal entity."
+msgstr "Политика меняется из головной компании юридического лица."
+
+#. module: billo_accounting
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "The rate and adjustments are confirmed by the accountant."
 msgstr "Ставку и корректировки подтверждает бухгалтер."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "The warehouse and the accounts differ by"
+msgstr "Расхождение между складом и счетами:"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -690,6 +869,7 @@ msgstr "Это черновики по проводкам. Официальна�
 #. module: billo_accounting
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
+#: code:addons/billo_accounting/models/policy.py:0
 msgid "This branch is not available."
 msgstr "Этот филиал недоступен."
 
@@ -827,10 +1007,28 @@ msgid "posted entries"
 msgstr "проведённые записи"
 
 #. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/policy.py:0
+msgid "posted with every closed day"
+msgstr "проводится с каждым закрытым днём"
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "so‘m"
 msgstr "сум"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "so‘m · estimate"
+msgstr "сум · расчётно"
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/policy.py:0
+msgid "the cost is not posted: switch it on in the accounting policy"
+msgstr "себестоимость не проводится: включите в учётной политике"
 
 #. module: billo_accounting
 #. odoo-python
@@ -843,3 +1041,9 @@ msgstr "несверенных строк банка: %s"
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "waiting for approval: %(a)s, in transit: %(t)s, shortages: %(s)s"
 msgstr "ждут подтверждения: %(a)s, в пути: %(t)s, недостачи: %(s)s"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "· without a cost:"
+msgstr "· без себестоимости:"

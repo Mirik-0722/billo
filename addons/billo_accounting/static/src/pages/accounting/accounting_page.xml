@@ -29,6 +29,7 @@
                     <div class="billo-accounting__entity">
                         <strong t-esc="d.company"/>
                         <span><t t-if="d.tin">STIR <t t-esc="d.tin"/></t><t t-elif="state.companyId">STIR is not set</t><t t-else="">Together, for the head of the network</t> · <t t-esc="periodLabel(state.period)"/></span>
+                        <button type="button" class="btn btn-link p-0 billo-accounting__policy" t-on-click="openPolicy">Accounting policy</button>
                     </div>
                     <nav class="billo-accounting__tabs" role="tablist">
                         <button t-foreach="tabs" t-as="tab" t-key="tab.key" type="button" role="tab" class="billo-accounting__tab"
@@ -39,6 +40,10 @@
 
                 <!-- Overview -->
                 <t t-if="state.tab === 'overview'">
+                    <div t-if="!d.cost_posted" class="billo-accounting__notice" role="status">
+                        <span>The cost of goods sold is not posted to the accounts yet: the figure below is an estimate from the sales.</span>
+                        <button type="button" class="btn btn-light btn-sm" t-on-click="openPolicy">Set up</button>
+                    </div>
                     <div class="billo-grid billo-grid--4">
                         <BilloKpiCard t-foreach="kpisOverview" t-as="k" t-key="k.key" label="k.label" value="k.value" hint="k.hint" icon="k.icon"/>
                     </div>

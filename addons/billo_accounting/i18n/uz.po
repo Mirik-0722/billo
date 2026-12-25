@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 21:56+0000\n"
-"PO-Revision-Date: 2026-12-24 21:56+0000\n"
+"POT-Creation-Date: 2026-12-25 12:14+0000\n"
+"PO-Revision-Date: 2026-12-25 12:14+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: uz_UZ\n"
@@ -18,9 +18,31 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid ""
+": the opening stock and the receipts from suppliers are not in the accounts "
+"yet. The accountant posts them."
+msgstr ". Boshlang‘ich qoldiq va yetkazib beruvchilardan kirimlar hali schyotlarda yo‘q. Ularni buxgalter o‘tkazadi."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid ""
+"A product without a cost is sold with a cost of 0. Set the cost on the "
+"product card."
+msgstr "Tannarxi kiritilmagan mahsulot 0 tannarx bilan sotiladi. Tannarxni mahsulot kartasida kiriting."
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Account"
 msgstr "Hisob"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Account of the cost of goods sold"
+msgstr "Sotilgan tovar tannarxi schyoti"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -35,6 +57,13 @@ msgstr "Buxgalteriya"
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Accounting entries"
 msgstr "Buxgalteriya provodkalari"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Accounting policy"
+msgstr "Hisob siyosati"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -106,6 +135,12 @@ msgstr "Filial"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Branches:"
+msgstr "Filiallar:"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "CSV export"
 msgstr "CSV eksport"
@@ -155,6 +190,36 @@ msgid "Choose a branch."
 msgstr "Filialni tanlang."
 
 #. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/policy.py:0
+msgid "Choose how the cost is posted."
+msgstr "Tannarx qanday o‘tkazilishini tanlang."
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/policy.py:0
+msgid "Choose the account of the cost of goods sold."
+msgstr "Sotilgan tovar tannarxi schyotini tanlang."
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/policy.py:0
+msgid "Choose the stock account."
+msgstr "Tovar zaxirasi schyotini tanlang."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Choose…"
+msgstr "Tanlang…"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Close"
+msgstr "Yopish"
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Cost"
@@ -162,9 +227,24 @@ msgstr "Tannarx"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Cost of a product"
+msgstr "Mahsulot tannarxi usuli"
+
+#. module: billo_accounting
+#. odoo-javascript
+#. odoo-python
+#: code:addons/billo_accounting/models/policy.py:0
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid "Cost of goods sold"
 msgstr "Sotilgan tovar tannarxi"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Cost of goods sold (estimate)"
+msgstr "Sotilgan tovar tannarxi (hisob-kitob)"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -225,6 +305,12 @@ msgstr "Farq"
 #: model:ir.model.fields,field_description:billo_accounting.field_billo_accounting__display_name
 msgid "Display Name"
 msgstr "Ko‘rsatiladigan nom"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Do not post"
+msgstr "O‘tkazmaslik"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -301,6 +387,12 @@ msgid ""
 "Goods go to another STIR only after your approval. Make the sale and "
 "purchase documents between the companies in the accounting."
 msgstr "Tovar boshqa STIRga faqat sizning tasdig‘ingizdan keyin jo‘natiladi. Kompaniyalar o‘rtasidagi sotuv va xarid hujjatlarini buxgalteriyada rasmiylashtiring."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Goods kept in stock"
+msgstr "Omborda yuritiladigan tovarlar"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -387,6 +479,12 @@ msgstr "Majburiyatlar"
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Line"
 msgstr "Satr"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Loading…"
+msgstr "Yuklanmoqda…"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -509,6 +607,12 @@ msgid "Period"
 msgstr "Davr"
 
 #. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Post with every closed day"
+msgstr "Har yopilgan kun bilan o‘tkazish"
+
+#. module: billo_accounting
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Posted"
@@ -581,6 +685,7 @@ msgstr "Daromad"
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid "STIR"
 msgstr "STIR"
 
@@ -593,8 +698,9 @@ msgstr "STIR yo‘q"
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid "STIR is not set"
-msgstr "STIR sozlanmagan"
+msgstr "STIR kiritilmagan"
 
 #. module: billo_accounting
 #. odoo-python
@@ -628,6 +734,12 @@ msgstr "Sotuv daromadi"
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Save"
+msgstr "Saqlash"
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid ""
 "Sending electronic invoices (EHF) to the operator is a separate process and "
@@ -643,14 +755,38 @@ msgstr "Sentabr"
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Set up"
+msgstr "Sozlash"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "State"
 msgstr "Holat"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Stock account"
+msgstr "Tovar zaxirasi schyoti"
 
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Stock and other current assets"
 msgstr "Tovar zaxirasi va boshqa joriy aktivlar"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Stock by the accounts"
+msgstr "Schyotlar bo‘yicha zaxira"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "Stock by the warehouse, at cost"
+msgstr "Ombor bo‘yicha zaxira, tannarxda"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -667,16 +803,59 @@ msgid "Tax reports centre"
 msgstr "Soliq hisobotlari markazi"
 
 #. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/policy.py:0
+msgid ""
+"The accounting policy is changed from the head company of the legal entity."
+msgstr "Hisob siyosati yuridik shaxsning bosh kompaniyasidan o‘zgartiriladi."
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "The balance does not match: check the entries."
 msgstr "Balans mos emas: provodkalarni tekshiring."
 
 #. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid ""
+"The cost of goods sold is not posted to the accounts yet: the figure below "
+"is an estimate from the sales."
+msgstr "Sotilgan tovar tannarxi hali schyotlarga o‘tkazilmayapti: pastdagi raqam savdolar bo‘yicha hisob-kitob."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid ""
+"The entry of the day gets “Dr cost of goods sold, Cr stock” at the cost of "
+"the goods."
+msgstr "Kun provodkasiga tovar tannarxi bo‘yicha “Dt sotilgan tovar tannarxi, Kt tovar zaxirasi” qo‘shiladi."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid ""
+"The page shows an estimate from the sales; the accounts carry no cost and no"
+" stock."
+msgstr "Sahifa savdolar bo‘yicha hisob-kitobni ko‘rsatadi; schyotlarda tannarx ham, zaxira ham bo‘lmaydi."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "The policy is changed from the head company of the legal entity."
+msgstr "Siyosat yuridik shaxsning bosh kompaniyasidan o‘zgartiriladi."
+
+#. module: billo_accounting
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "The rate and adjustments are confirmed by the accountant."
 msgstr "Stavka va tuzatishlarni buxgalter tasdiqlaydi."
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "The warehouse and the accounts differ by"
+msgstr "Ombor va schyotlar orasidagi farq:"
 
 #. module: billo_accounting
 #. odoo-javascript
@@ -690,6 +869,7 @@ msgstr "Bular provodkalardan olingan qoralamalar. Rasmiy deklaratsiya vakolat, t
 #. module: billo_accounting
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
+#: code:addons/billo_accounting/models/policy.py:0
 msgid "This branch is not available."
 msgstr "Bu filial mavjud emas."
 
@@ -827,10 +1007,28 @@ msgid "posted entries"
 msgstr "tasdiqlangan provodkalar"
 
 #. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/policy.py:0
+msgid "posted with every closed day"
+msgstr "har yopilgan kun bilan o‘tkaziladi"
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "so‘m"
 msgstr "so‘m"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "so‘m · estimate"
+msgstr "so‘m · hisob-kitob"
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/policy.py:0
+msgid "the cost is not posted: switch it on in the accounting policy"
+msgstr "tannarx o‘tkazilmayapti: hisob siyosatida yoqing"
 
 #. module: billo_accounting
 #. odoo-python
@@ -843,3 +1041,9 @@ msgstr "solishtirilmagan bank satrlari: %s"
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "waiting for approval: %(a)s, in transit: %(t)s, shortages: %(s)s"
 msgstr "tasdiq kutmoqda: %(a)s, yo‘lda: %(t)s, yetishmovchilik: %(s)s"
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
+msgid "· without a cost:"
+msgstr "· tannarxsiz:"

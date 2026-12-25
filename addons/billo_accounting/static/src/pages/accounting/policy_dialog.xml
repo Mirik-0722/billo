@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_accounting.PolicyDialog">
+        <Dialog title.translate="Accounting policy" size="'lg'" contentClass="'billo-dialog billo-policy-dialog'">
+            <div t-if="!state.data and !state.error" class="text-muted">Loading…</div>
+            <t t-if="state.data">
+                <t t-set="d" t-value="state.data"/>
+                <p class="billo-policy-dialog__entity">
+                    <strong t-esc="d.company"/>
+                    <span t-if="d.tin">STIR <t t-esc="d.tin"/></span>
+                    <span t-else="" class="billo-policy-dialog__warn">STIR is not set</span>
+                    <span t-if="d.branches.length">Branches: <t t-esc="d.branches.join(', ')"/></span>
+                </p>
+                <form class="billo-policy-dialog__form" t-on-submit.prevent="() => this.save()">
+                    <fieldset class="billo-policy-dialog__methods" t-att-disabled="!d.can_edit">
+                        <legend>Cost of goods sold</legend>
+                        <label class="billo-policy-dialog__method" t-att-class="{ 'billo-policy-dialog__method--on': state.form.method === 'real_time' }">
+                            <input type="radio" name="method" value="real_time" t-model="state.form.method"/>
+                            <span><strong>Post with every closed day</strong>
+                                <small>The entry of the day gets “Dr cost of goods sold, Cr stock” at the cost of the goods.</small></span>
+                        </label>
+                        <label class="billo-policy-dialog__method" t-att-class="{ 'billo-policy-dialog__method--on': state.form.method === 'off' }">
+                            <input type="radio" name="method" value="off" t-model="state.form.method"/>
+                            <span><strong>Do not post</strong>
+                                <small>The page shows an estimate from the sales; the accounts carry no cost and no stock.</small></span>
+                        </label>
+                    </fieldset>
+                    <div t-if="state.form.method === 'real_time'" class="billo-policy-dialog__grid">
+                        <label>Stock account
+                            <select class="form-select" name="stock_account_id" t-model="state.form.stock_account_id" t-att-disabled="!d.can_edit">
+                                <option value="">Choose…</option>
+                                <option t-foreach="d.stock_accounts" t-as="a" t-key="a.id" t-att-value="a.id" t-esc="a.name"/>
+                            </select></label>
+                        <label>Account of the cost of goods sold
+                            <select class="form-select" name="cogs_account_id" t-model="state.form.cogs_account_id" t-att-disabled="!d.can_edit">
+                                <option value="">Choose…</option>
+                                <option t-foreach="d.cogs_accounts" t-as="a" t-key="a.id" t-att-value="a.id" t-esc="a.name"/>
+                            </select></label>
+                    </div>
+                </form>
+                <dl class="billo-policy-dialog__facts">
+                    <div><dt>Cost of a product</dt><dd t-esc="d.cost_method"/></div>
+                    <div><dt>Goods kept in stock</dt><dd><t t-esc="d.products"/>
+                        <span t-if="d.products_without_cost" class="billo-policy-dialog__warn"> · without a cost: <t t-esc="d.products_without_cost"/></span></dd></div>
+                    <div><dt>Stock by the warehouse, at cost</dt><dd t-esc="money(d.stock_value)"/></div>
+                    <div><dt>Stock by the accounts</dt><dd t-esc="money(d.stock_balance)"/></div>
+                </dl>
+                <p t-if="stockGap" class="billo-policy-dialog__note">The warehouse and the accounts differ by <strong t-esc="money(stockGap)"/>: the opening stock and the receipts from suppliers are not in the accounts yet. The accountant posts them.</p>
+                <p t-if="d.products_without_cost" class="billo-policy-dialog__note">A product without a cost is sold with a cost of 0. Set the cost on the product card.</p>
+                <p t-if="!d.can_edit" class="billo-policy-dialog__note">The policy is changed from the head company of the legal entity.</p>
+            </t>
+            <div t-if="state.error" class="alert alert-danger mt-2" role="alert" t-esc="state.error"/>
+            <t t-set-slot="footer">
+                <button t-if="state.data and state.data.can_edit" type="button" class="btn btn-primary billo-policy-dialog__save"
+                        t-att-disabled="state.busy" t-on-click="() => this.save()">Save</button>
+                <button type="button" class="btn btn-light" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

@@ -755,6 +755,12 @@ try {
     await openPage(page, "billo-accounting", "head@accounting");
     check("accounting: 7 tabs and 4 KPIs", await page.waitFor(
         "document.querySelectorAll('.billo-accounting__tab').length === 7 && document.querySelectorAll('.billo-accounting .billo-kpi').length === 4", 10000));
+    await page.eval("document.querySelector('.billo-accounting__policy').click()");
+    check("accounting: the policy dialog shows the cost method and the stock figures", await page.waitFor(
+        "document.querySelectorAll('.billo-policy-dialog input[name=method]').length === 2 && !!document.querySelector('.billo-policy-dialog__facts')", 8000));
+    await page.screenshot("head-accounting-policy");
+    await page.eval("document.querySelector('.billo-policy-dialog .modal-footer .btn-light').click()");
+    check("accounting: the policy dialog closes", await page.waitFor("!document.querySelector('.billo-policy-dialog')", 5000));
     await page.eval("document.querySelector('[data-tab=statements]').click()");
     check("accounting: balance sheet matches (assets = liabilities + equity)", await page.waitFor(
         "!!document.querySelector('[data-statement=balance]') && !document.querySelector('[data-statement=balance] .text-danger')", 5000));
