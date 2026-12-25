@@ -210,6 +210,68 @@
                 </t>
 
                 <!-- Balance and profit -->
+                <!-- Expenses -->
+                <t t-elif="state.tab === 'expenses'">
+                    <t t-set="e" t-value="d.expenses"/>
+                    <div class="billo-grid billo-grid--4">
+                        <BilloKpiCard t-foreach="kpisExpenses" t-as="k" t-key="k.key" label="k.label" value="k.value" hint="k.hint" icon="k.icon"/>
+                    </div>
+                    <div t-if="state.expenseError" class="alert alert-danger" role="alert" t-esc="state.expenseError"/>
+                    <section t-if="e.pending.length" class="billo-table-wrap billo-accounting__cash-outs">
+                        <h2 class="billo-card__title billo-accounting__table-title">Cash taken from the cash desks</h2>
+                        <p class="billo-accounting__muted billo-accounting__table-note">The cashiers took this cash out of the cash desks. Say what each amount was: an expense, or cash taken to the bank.</p>
+                        <div class="billo-accounting__scroll">
+                            <table class="billo-table">
+                                <thead><tr><th>Date</th><th>Cash desk</th><th>Reason</th><th>Amount</th><th/></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="e.pending" t-as="p" t-key="p.id" t-att-data-cash-out="p.id">
+                                        <td><b t-esc="date(p.date)"/></td><td t-esc="p.desk or p.journal"/><td t-esc="p.note"/>
+                                        <td t-esc="money(p.amount)"/>
+                                        <td class="text-end"><button type="button" class="btn btn-light btn-sm billo-accounting__cash-out-assign" t-on-click="() => this.openExpense(p)">Explain</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="billo-table-wrap billo-accounting__expenses">
+                        <div class="billo-accounting__section-head">
+                            <h2 class="billo-card__title billo-accounting__table-title">Expenses</h2>
+                            <button type="button" class="btn btn-primary btn-sm billo-accounting__expense-add" t-on-click="() => this.openExpense()">Add an expense</button>
+                        </div>
+                        <p class="billo-accounting__muted billo-accounting__table-note">Rent, utilities, salary and other expenses paid from the cash or the bank account.</p>
+                        <div t-if="e.by_type.length" class="billo-accounting__types">
+                            <span t-foreach="e.by_type" t-as="g" t-key="g.id" class="billo-accounting__type"><t t-esc="g.name"/> <b t-esc="money(g.amount)"/></span>
+                        </div>
+                        <table class="billo-table">
+                            <thead><tr><th>Date</th><th>Type</th><th>Note</th><th>Paid from</th><th>Branch</th><th>Amount</th><th/></tr></thead>
+                            <tbody>
+                                <tr t-foreach="e.rows" t-as="r" t-key="r.id" t-att-data-expense="r.id">
+                                    <td><b t-esc="date(r.date)"/></td>
+                                    <td><t t-esc="r.type"/><div class="billo-accounting__muted billo-accounting__cell-note" t-esc="r.account"/></td>
+                                    <td t-esc="r.note"/>
+                                    <td><t t-esc="r.journal"/><div t-if="r.desk" class="billo-accounting__muted billo-accounting__cell-note" t-esc="r.desk"/></td>
+                                    <td t-esc="r.branch"/><td t-esc="money(r.amount)"/>
+                                    <td class="text-end"><button type="button" class="btn btn-link p-0 billo-accounting__view billo-accounting__expense-cancel" t-on-click="() => this.cancelExpense(r)">Take back</button></td>
+                                </tr>
+                                <tr t-if="!e.rows.length"><td colspan="7" class="billo-accounting__empty">No expenses entered in this period.</td></tr>
+                            </tbody>
+                        </table>
+                        <t t-if="e.deposits.length">
+                            <h3 class="billo-accounting__sub-title">Cash taken to the bank</h3>
+                            <table class="billo-table">
+                                <thead><tr><th>Date</th><th>Cash desk</th><th>Bank account</th><th>Amount</th><th/></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="e.deposits" t-as="r" t-key="r.id" t-att-data-deposit="r.id">
+                                        <td><b t-esc="date(r.date)"/></td><td t-esc="r.desk or r.journal"/><td t-esc="r.bank"/>
+                                        <td t-esc="money(r.amount)"/>
+                                        <td class="text-end"><button type="button" class="btn btn-link p-0 billo-accounting__view" t-on-click="() => this.cancelExpense(r)">Take back</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                    </section>
+                </t>
+
                 <t t-elif="state.tab === 'statements'">
                     <div class="billo-accounting__two billo-accounting__two--even">
                         <section class="billo-card billo-accounting__statement" data-statement="pl">

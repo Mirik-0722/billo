@@ -773,8 +773,8 @@ try {
     await sleep(300);
     // Accounting (B12): 7 tabs, statements, 1C package without duplicates
     await openPage(page, "billo-accounting", "head@accounting");
-    check("accounting: 7 tabs and 4 KPIs", await page.waitFor(
-        "document.querySelectorAll('.billo-accounting__tab').length === 7 && document.querySelectorAll('.billo-accounting .billo-kpi').length === 4", 10000));
+    check("accounting: 8 tabs and 4 KPIs", await page.waitFor(
+        "document.querySelectorAll('.billo-accounting__tab').length === 8 && document.querySelectorAll('.billo-accounting .billo-kpi').length === 4", 10000));
     await page.eval("document.querySelector('.billo-accounting__policy').click()");
     check("accounting: the policy dialog shows the cost method and the stock figures", await page.waitFor(
         "document.querySelectorAll('.billo-policy-dialog input[name=method]').length === 2 && !!document.querySelector('.billo-policy-dialog__facts')", 8000));
@@ -800,6 +800,33 @@ try {
     await page.screenshot("accounting-vendor-bill");
     await page.eval("document.querySelector('.billo-bill-dialog .modal-footer .btn-light').click()");
     check("accounting: the supplier invoice dialog closes", await page.waitFor("!document.querySelector('.billo-bill-dialog')", 5000));
+    // Expenses: one expense is entered and taken back, so the test database keeps no trace.
+    await page.eval("document.querySelector('.billo-accounting__tab[data-tab=expenses]').click()");
+    check("accounting: the expenses tab shows the totals and the add button", await page.waitFor(
+        "document.querySelectorAll('.billo-accounting .billo-kpi').length === 4 && !!document.querySelector('.billo-accounting__expense-add')", 8000));
+    await page.eval("document.querySelector('.billo-accounting__expense-add').click()");
+    check("accounting: the expense dialog offers expense types and cash / bank accounts", await page.waitFor(
+        "document.querySelectorAll('.billo-expense-dialog select[name=type] option').length > 3 && document.querySelectorAll('.billo-expense-dialog select[name=journal] option').length > 1", 8000));
+    const expenseNote = `smoke xarajat ${Math.floor(1000 + Math.random() * 8999)}`;
+    // "All branches" view: the branch is chosen first, the lists below depend on it
+    await page.eval(`(() => { const el = document.querySelector('.billo-expense-dialog select[name=branch]');
+        if (el && !el.value) { el.value = el.options[1].value; el.dispatchEvent(new Event('change', { bubbles: true })); } })()`);
+    await sleep(300);
+    await page.eval(`(() => { const d = document.querySelector('.billo-expense-dialog');
+        const pick = (sel, index) => { const el = d.querySelector(sel); el.value = el.options[index].value; el.dispatchEvent(new Event('change', { bubbles: true })); };
+        const type = (sel, value) => { const el = d.querySelector(sel); el.value = value; el.dispatchEvent(new Event('input', { bubbles: true })); };
+        pick('select[name=type]', 1); pick('select[name=journal]', d.querySelector('select[name=journal]').options.length - 1);
+        type('input[name=amount]', '12000'); type('input[name=note]', ${JSON.stringify(expenseNote)}); })()`);
+    await sleep(300);
+    await page.eval("document.querySelector('.billo-expense-dialog__save').click()");
+    const expenseRow = `[...document.querySelectorAll('tr[data-expense]')].find(r => r.innerText.includes(${JSON.stringify(expenseNote)}))`;
+    check("accounting: the expense is saved and listed", await page.waitFor(`!document.querySelector('.billo-expense-dialog') && !!${expenseRow}`, 10000),
+        await page.eval("document.querySelector('.billo-expense-dialog .alert')?.innerText || ''"));
+    await page.screenshot("accounting-expenses");
+    await page.eval(`${expenseRow}.querySelector('.billo-accounting__expense-cancel').click()`);
+    await page.waitFor("!!document.querySelector('.modal .modal-footer .btn-primary')", 5000);
+    await page.eval("document.querySelector('.modal .modal-footer .btn-primary').click()");
+    check("accounting: the expense is taken back", await page.waitFor(`!${expenseRow} && !document.querySelector('.modal')`, 10000));
     await page.eval("document.querySelector('[data-tab=statements]').click()");
     check("accounting: balance sheet matches (assets = liabilities + equity)", await page.waitFor(
         "!!document.querySelector('[data-statement=balance]') && !document.querySelector('[data-statement=balance] .text-danger')", 5000));

@@ -21,7 +21,7 @@ The design screens “Buxgalteriya” over the entries Odoo already posts
     "author": "Billo",
     "website": "https://billo.uz",
     "depends": ["billo_pos", "account", "stock_account"],
-    "data": ["views/billo_accounting_menus.xml"],
+    "data": ["security/ir.model.access.csv", "views/billo_accounting_menus.xml"],
     "assets": {"web.assets_backend": ["billo_accounting/static/src/**/*"]},
     "installable": True,
     "license": "LGPL-3",

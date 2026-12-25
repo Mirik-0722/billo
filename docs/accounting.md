@@ -93,6 +93,33 @@ hisob-fakturasi kiritilmagan kirimlar turadi (filiallararo ko‘chirishlar bu ye
   mahsulot tannarxini avtomatik yangilash, har bir satrga alohida QQS stavkasi, elektron hisob-fakturani (EHF)
   operatordan yuklab olish.
 
+### 2.4. Xarajatlar — ijara, kommunal, ish haqi va boshqalar
+
+Buxgalteriya → **Xarajatlar**. Xarajat — Odoo’ning kassa yoki bank jurnalidagi ko‘chirma satri, qarshi tomoni
+xarajat schyoti: Dt xarajat, Kt kassa yoki bank. Billo o‘zi provodka yozmaydi.
+
+- **Xarajat turi** — egasi tushunadigan nom (ijara, kommunal, ish haqi, transport, reklama…). Har bir tur bitta
+  xarajat schyotiga bog‘langan: egasi xarajatni turlar bo‘yicha ko‘radi, bosh kitob esa buxgalter schyotlar
+  rejasida qoladi. Yangi yuridik shaxsga 9 ta boshlang‘ich tur beriladi (`l10n_uz`: 9410, 9420, 9430);
+  oynada “+ Yangi tur” bilan nom va schyot tanlab qo‘shiladi. Schyotlarni buxgalter tasdiqlaydi.
+- **“Xarajat qo‘shish”**: filial, tur, summa, sana, qayerdan to‘langani (kassa yoki bank hisobi), izoh.
+  Xarajat tanlangan filialga yoziladi, hisob yuridik shaxsniki bo‘lsa ham.
+- **Kassalardan olingan naqd pul.** Kassir kassadan pul olsa (“Kirim / chiqim”), Odoo o‘zi ko‘chirma satrini
+  yaratadi, lekin u nima uchun olingani noma’lum bo‘lib turadi. Ro‘yxatda har bir summa **belgilanadi**:
+  - **“Xarajat bo‘lgan”** → tur tanlanadi; Odoo yaratgan provodkaning noma’lum tomoni xarajat schyotiga
+    almashtiriladi, ikkinchi provodka yaratilmaydi;
+  - **“Bankka topshirilgan”** (inkassatsiya) → bank hisobi tanlanadi; pul kassadan “yo‘ldagi pul” schyoti (5710)
+    orqali shu kuni bankka tushadi. Bu xarajat emas va foydaga ta’sir qilmaydi.
+- **“Qaytarib olish”**: sahifada kiritilgan xarajat o‘chiriladi; kassa chiqimi esa qoladi (uni kassir qilgan) va
+  yana belgilanishini kutadi.
+- **Yuqoridagi to‘rt ko‘rsatkich**: davr xarajatlari (xarajat schyotlari bo‘yicha jami), shu yerda kiritilgani,
+  boshqa hujjatlardan kelgani (bank komissiyasi, xarajat schyotiga yozilgan hisob-fakturalar) va
+  belgilanmagan kassa chiqimi.
+- **Hozircha yo‘q:** QQSli xarajat hisob-fakturasi (masalan, ijara uchun QQS bilan — bu yetkazib beruvchi
+  hisob-fakturasi sifatida keyin qo‘shiladi), to‘lanmagan (qarzga) xarajat, ish haqi hisob-kitobi (soliqlar,
+  6710 orqali hisoblash — hozir faqat to‘langan summa xarajatga yoziladi), kassaga kirimni (masalan, egasi
+  qo‘ygan mayda pul) belgilash, xarajat turini qayta nomlash yoki arxivlash.
+
 ## 3. Uch alohida jarayon
 
 1. **Fiskal chek** (`billo_fiscal`) — har bir savdo/qaytarish uchun bitta hujjat, provayder operatsiya ID, navbat va tiklash.
@@ -128,3 +155,4 @@ hisob-fakturasi kiritilmagan kirimlar turadi (filiallararo ko‘chirishlar bu ye
 5. 1C: konfiguratsiya, versiya, asosiy tizim (hozir 1C deb belgilangan), import shabloni.
 6. Foyda solig‘i stavkasi va aylanmadan soliq rejimidagi kompaniyalar ro‘yxati.
 7. Xarid: tovar (2920), kiritilgan QQS (4411) va yetkazib beruvchi qarzi (6010) schyotlari; yetkazib beruvchiga to‘lov qaysi hujjat bilan kiritiladi; boshlang‘ich qoldiq provodkasi.
+8. Xarajat turlari qaysi schyotlarga yoziladi (hozir 9410 / 9420 / 9430 taklif qilinadi), ish haqi va soliqlar qanday hisoblanadi, inkassatsiya uchun “yo‘ldagi pul” schyoti (5710).

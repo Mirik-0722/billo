@@ -11,6 +11,7 @@ import { BilloIcon } from "@billo_web/components/icon/billo_icon";
 import { PolicyDialog } from "./policy_dialog";
 import { BankReceiptDialog } from "./bank_receipt_dialog";
 import { VendorBillDialog } from "./vendor_bill_dialog";
+import { ExpenseDialog } from "./expense_dialog";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 
 /**
@@ -41,7 +42,7 @@ export class BilloAccountingPage extends Component {
         this.dialog = useService("dialog");
         this.state = useState({
             status: "loading", error: "", filters: null, companyId: false, period: "", tab: "overview",
-            data: null, move: null, moveId: null, receiptError: "", billError: "",
+            data: null, move: null, moveId: null, receiptError: "", billError: "", expenseError: "",
         });
         onWillStart(() => this.init());
     }
@@ -75,6 +76,7 @@ export class BilloAccountingPage extends Component {
             { key: "entries", label: _t("Entries") },
             { key: "invoices", label: _t("Invoices") },
             { key: "cash_bank", label: _t("Cash and bank") },
+            { key: "expenses", label: _t("Expenses") },
             { key: "statements", label: _t("Balance and profit") },
             { key: "taxes", label: _t("Tax reports") },
         ];
@@ -177,6 +179,45 @@ export class BilloAccountingPage extends Component {
         this.confirmBill(_t("Take the invoice back"),
             _t("The invoice is cancelled and its receipt waits for a supplier invoice again."),
             _t("Take back"), "cancel_vendor_bill", invoice.id);
+    }
+    /** A new expense, or (with ``line``) what a cash-out of a cash desk was. */
+    openExpense(line = null) {
+        this.state.expenseError = "";
+        this.dialog.add(ExpenseDialog, {
+            companyId: this.state.companyId || false,
+            ...(line ? { line } : {}),
+            onChanged: () => this.load(),
+        });
+    }
+    cancelExpense(row) {
+        this.state.expenseError = "";
+        const body = row.origin === "new"
+            ? _t("The entry of this expense is removed.")
+            : _t("The cash movement of the cash desk stays and waits for an explanation again.");
+        this.dialog.add(ConfirmationDialog, {
+            title: _t("Take the expense back"), body,
+            confirmLabel: _t("Take back"),
+            cancelLabel: _t("Close"),
+            confirm: async () => {
+                try {
+                    await this.orm.call("billo.accounting", "cancel_expense", [this.state.companyId || false, row.id]);
+                    await this.load();
+                } catch (error) {
+                    this.state.expenseError = errorMessage(error);
+                }
+            },
+            cancel: () => {},
+        });
+    }
+    get kpisExpenses() {
+        const e = this.state.data.expenses;
+        return [
+            { key: "total", label: _t("Expenses of the period"), value: formatMln(e.total), hint: _t("so‘m"), icon: "file" },
+            { key: "entered", label: _t("Entered here"), value: formatMln(e.entered), hint: _t("so‘m"), icon: "wallet" },
+            { key: "other", label: _t("From other documents"), value: formatMln(e.other), hint: _t("so‘m · commission, invoices"), icon: "box" },
+            { key: "pending", label: _t("Cash-outs not explained"), value: formatMln(e.pending_total),
+              hint: e.pending.length ? _t("so‘m · %s movements", e.pending.length) : _t("so‘m"), icon: "chart" },
+        ];
     }
     get kpisOverview() {
         const pl = this.state.data.pl;

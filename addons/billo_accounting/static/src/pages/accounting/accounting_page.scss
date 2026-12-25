@@ -193,6 +193,34 @@
             z-index: 1;
         }
     }
+    .billo-accounting__expenses .billo-accounting__view,
+    .billo-accounting__bills .billo-accounting__view {
+        white-space: nowrap;
+    }
+    .billo-accounting__section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-right: 20px;
+    }
+    .billo-accounting__types {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 0 20px 14px;
+    }
+    .billo-accounting__type {
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: var(--billo-surface-muted, #f9faf8);
+        color: var(--billo-text-muted, #61747b);
+        font-size: 13px;
+        b {
+            color: var(--billo-text, #182b2a);
+            font-weight: 600;
+        }
+    }
     .billo-accounting__row-actions {
         white-space: nowrap;
         .btn + .btn {

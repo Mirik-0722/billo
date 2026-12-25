@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 16:13+0000\n"
-"PO-Revision-Date: 2026-12-25 16:13+0000\n"
+"POT-Creation-Date: 2026-12-25 17:13+0000\n"
+"PO-Revision-Date: 2026-12-25 17:13+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -45,6 +45,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
 msgid "+ New supplier"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.xml:0
+msgid "+ New type"
 msgstr ""
 
 #. module: billo_accounting
@@ -103,6 +109,24 @@ msgid "Accounts, documents and reports of each legal entity."
 msgstr ""
 
 #. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_billo_expense_type__active
+msgid "Active"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.js:0
+msgid "Add an expense"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/expense.py:0
+msgid "Advertising"
+msgstr ""
+
+#. module: billo_accounting
 #. odoo-javascript
 #. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
@@ -128,6 +152,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 msgid "Amount that came, so‘m"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.xml:0
+msgid "Amount, so‘m"
 msgstr ""
 
 #. module: billo_accounting
@@ -174,6 +204,12 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.xml:0
+msgid "Bank account the cash came to"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Bank balance"
 msgstr ""
@@ -195,8 +231,28 @@ msgid "Billo accounting page"
 msgstr ""
 
 #. module: billo_accounting
+#: model:ir.model,name:billo_accounting.model_billo_expense_type
+msgid "Billo expense type"
+msgstr ""
+
+#. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__billo_deposit_line_id
+msgid "Billo: bank side of the cash deposit"
+msgstr ""
+
+#. module: billo_accounting
 #: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__billo_receipt_fee
 msgid "Billo: commission of the receipt"
+msgstr ""
+
+#. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__billo_expense_new
+msgid "Billo: entered as an expense"
+msgstr ""
+
+#. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__billo_expense_type_id
+msgid "Billo: expense type"
 msgstr ""
 
 #. module: billo_accounting
@@ -219,6 +275,12 @@ msgstr ""
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 msgid "Branch"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.xml:0
+msgid "Branch that bears the expense"
 msgstr ""
 
 #. module: billo_accounting
@@ -288,6 +350,12 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Cash desk"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 msgid "Cash desk day"
 msgstr ""
@@ -299,6 +367,36 @@ msgid "Cash desk days"
 msgstr ""
 
 #. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/expense.py:0
+msgid "Cash from the cash desk: %(ref)s"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.js:0
+msgid "Cash taken from the cash desk"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Cash taken from the cash desks"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Cash taken to the bank"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Cash-outs not explained"
+msgstr ""
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Check"
@@ -307,6 +405,7 @@ msgstr ""
 #. module: billo_accounting
 #. odoo-python
 #: code:addons/billo_accounting/models/bank_receipt.py:0
+#: code:addons/billo_accounting/models/expense.py:0
 msgid "Check the date and the amount."
 msgstr ""
 
@@ -342,8 +441,20 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/expense.py:0
+msgid "Choose the bank account the cash was taken to."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
 #: code:addons/billo_accounting/models/bank_receipt.py:0
 msgid "Choose the bank account the money came to."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/expense.py:0
+msgid "Choose the branch that bears the expense."
 msgstr ""
 
 #. module: billo_accounting
@@ -352,6 +463,12 @@ msgstr ""
 msgid ""
 "Choose the cash desk days the bank paid for and enter the amount that came "
 "to the account."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/expense.py:0
+msgid "Choose the cash or bank account the expense was paid from."
 msgstr ""
 
 #. module: billo_accounting
@@ -369,6 +486,18 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/expense.py:0
+msgid "Choose the expense account of the new type."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/expense.py:0
+msgid "Choose the expense type."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
 #: code:addons/billo_accounting/models/policy.py:0
 msgid "Choose the stock account."
 msgstr ""
@@ -382,6 +511,7 @@ msgstr ""
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
 msgid "Choose…"
@@ -391,6 +521,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 #: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
 msgid "Close"
@@ -401,6 +532,12 @@ msgstr ""
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 msgid "Commission"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/expense.py:0
+msgid "Communication and internet"
 msgstr ""
 
 #. module: billo_accounting
@@ -436,6 +573,16 @@ msgid "Cost of goods sold (estimate)"
 msgstr ""
 
 #. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_billo_expense_type__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_billo_expense_type__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Credit"
@@ -457,6 +604,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.xml:0
 msgid "Date"
 msgstr ""
@@ -506,6 +654,7 @@ msgstr ""
 #. module: billo_accounting
 #: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__display_name
 #: model:ir.model.fields,field_description:billo_accounting.field_billo_accounting__display_name
+#: model:ir.model.fields,field_description:billo_accounting.field_billo_expense_type__display_name
 #: model:ir.model.fields,field_description:billo_accounting.field_res_company__display_name
 #: model:ir.model.fields,field_description:billo_accounting.field_stock_picking__display_name
 msgid "Display Name"
@@ -544,6 +693,12 @@ msgid "EHF"
 msgstr ""
 
 #. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/expense.py:0
+msgid "Enter the amount of the expense."
+msgstr ""
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Enter the invoice"
@@ -573,6 +728,12 @@ msgstr ""
 msgid ""
 "Enter what the supplier's invoice says: the goods are already in stock, the "
 "invoice adds the debt to the supplier and the VAT."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Entered here"
 msgstr ""
 
 #. module: billo_accounting
@@ -607,6 +768,13 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.xml:0
+#: model:ir.model.fields,field_description:billo_accounting.field_billo_expense_type__account_id
+msgid "Expense account"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/bank_receipt_dialog.xml:0
 msgid "Expense account of the commission"
 msgstr ""
@@ -625,8 +793,27 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.xml:0
+msgid "Expense type"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Expenses"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Expenses of the period"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Explain"
 msgstr ""
 
 #. module: billo_accounting
@@ -639,6 +826,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/transfers_tab.xml:0
 msgid "From"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "From other documents"
 msgstr ""
 
 #. module: billo_accounting
@@ -670,8 +863,15 @@ msgid "Gross profit"
 msgstr ""
 
 #. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/expense.py:0
+msgid "Household goods and stationery"
+msgstr ""
+
+#. module: billo_accounting
 #: model:ir.model.fields,field_description:billo_accounting.field_account_bank_statement_line__id
 #: model:ir.model.fields,field_description:billo_accounting.field_billo_accounting__id
+#: model:ir.model.fields,field_description:billo_accounting.field_billo_expense_type__id
 #: model:ir.model.fields,field_description:billo_accounting.field_res_company__id
 #: model:ir.model.fields,field_description:billo_accounting.field_stock_picking__id
 msgid "ID"
@@ -718,6 +918,12 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.xml:0
+msgid "It was an expense"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "January"
 msgstr ""
@@ -741,9 +947,24 @@ msgid "June"
 msgstr ""
 
 #. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_billo_expense_type__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_billo_expense_type__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Last entries"
+msgstr ""
+
+#. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_billo_expense_type__company_id
+msgid "Legal entity"
 msgstr ""
 
 #. module: billo_accounting
@@ -783,6 +1004,11 @@ msgid "Month end"
 msgstr ""
 
 #. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_billo_expense_type__name
+msgid "Name"
+msgstr ""
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/vendor_bill_dialog.xml:0
 msgid "Name of the supplier"
@@ -790,8 +1016,20 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.xml:0
+msgid "Name of the type"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "No entries in this period."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "No expenses entered in this period."
 msgstr ""
 
 #. module: billo_accounting
@@ -840,6 +1078,13 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Not set"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.xml:0
+msgid "Note"
 msgstr ""
 
 #. module: billo_accounting
@@ -904,6 +1149,12 @@ msgid "Operation"
 msgstr ""
 
 #. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/expense.py:0
+msgid "Other expenses"
+msgstr ""
+
+#. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Other income"
@@ -913,6 +1164,13 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Overview"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.xml:0
+msgid "Paid from"
 msgstr ""
 
 #. module: billo_accounting
@@ -1035,6 +1293,12 @@ msgstr ""
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid "Reason"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Receipt"
 msgstr ""
 
@@ -1054,6 +1318,32 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Remove from the list"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/expense.py:0
+msgid "Rent"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.xml:0
+msgid "Rent for December, invoice 15…"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid ""
+"Rent, utilities, salary and other expenses paid from the cash or the bank "
+"account."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/expense.py:0
+msgid "Repair and maintenance"
 msgstr ""
 
 #. module: billo_accounting
@@ -1104,6 +1394,12 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/expense.py:0
+msgid "Salary"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Sale"
 msgstr ""
@@ -1140,6 +1436,7 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.xml:0
 #: code:addons/billo_accounting/static/src/pages/accounting/policy_dialog.xml:0
 msgid "Save"
 msgstr ""
@@ -1162,6 +1459,11 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "September"
+msgstr ""
+
+#. module: billo_accounting
+#: model:ir.model.fields,field_description:billo_accounting.field_billo_expense_type__sequence
+msgid "Sequence"
 msgstr ""
 
 #. module: billo_accounting
@@ -1242,6 +1544,12 @@ msgstr ""
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "Take the expense back"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Take the invoice back"
 msgstr ""
 
@@ -1249,6 +1557,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "Take the receipt back"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.xml:0
+msgid "Taken to the bank"
 msgstr ""
 
 #. module: billo_accounting
@@ -1293,6 +1607,35 @@ msgid "The balance does not match: check the entries."
 msgstr ""
 
 #. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.xml:0
+msgid ""
+"The cash leaves the cash desk and comes to the bank account on the same day."
+" It is not an expense."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid ""
+"The cash movement of the cash desk stays and waits for an explanation again."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.xml:0
+msgid "The cashier took this cash out of the cash desk. Say what it was."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
+msgid ""
+"The cashiers took this cash out of the cash desks. Say what each amount was:"
+" an expense, or cash taken to the bank."
+msgstr ""
+
+#. module: billo_accounting
 #. odoo-python
 #: code:addons/billo_accounting/models/bank_receipt.py:0
 msgid "The chosen days give nothing to receive."
@@ -1310,6 +1653,12 @@ msgstr ""
 msgid ""
 "The cost of goods sold is not posted to the accounts yet: the figure below "
 "is an estimate from the sales."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/expense.py:0
+msgid "The date of the expense cannot be in the future."
 msgstr ""
 
 #. module: billo_accounting
@@ -1335,6 +1684,12 @@ msgstr ""
 #. module: billo_accounting
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "The entry of this expense is removed."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid ""
 "The entry of this receipt is removed and its cash desk days wait for the "
 "bank again."
@@ -1349,8 +1704,21 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/expense.py:0
+msgid "The legal entity has no account for money in transit."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
 #: code:addons/billo_accounting/models/vendor_bill.py:0
 msgid "The legal entity has no purchase journal."
+msgstr ""
+
+#. module: billo_accounting
+#: model:ir.model.fields,help:billo_accounting.field_account_bank_statement_line__billo_expense_new
+msgid ""
+"The line was entered on the Billo expenses page (not a cash movement of a "
+"cash desk)."
 msgstr ""
 
 #. module: billo_accounting
@@ -1411,6 +1779,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/billo_accounting/models/bank_receipt.py:0
 #: code:addons/billo_accounting/models/billo_accounting.py:0
+#: code:addons/billo_accounting/models/expense.py:0
 #: code:addons/billo_accounting/models/policy.py:0
 #: code:addons/billo_accounting/models/vendor_bill.py:0
 msgid "This branch is not available."
@@ -1418,8 +1787,20 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/expense.py:0
+msgid "This cash movement is already explained or not available."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "This entry is not available."
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/expense.py:0
+msgid "This expense is not found."
 msgstr ""
 
 #. module: billo_accounting
@@ -1505,6 +1886,12 @@ msgstr ""
 
 #. module: billo_accounting
 #. odoo-python
+#: code:addons/billo_accounting/models/expense.py:0
+msgid "Transport and delivery"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
 #: code:addons/billo_accounting/models/billo_accounting.py:0
 msgid "Turnover tax data"
 msgstr ""
@@ -1513,6 +1900,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Type"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-python
+#: code:addons/billo_accounting/models/expense.py:0
+msgid "Utilities"
 msgstr ""
 
 #. module: billo_accounting
@@ -1556,6 +1949,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.xml:0
 msgid "Waiting for the bank"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/expense_dialog.xml:0
+msgid "What was it"
 msgstr ""
 
 #. module: billo_accounting
@@ -1610,6 +2009,18 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
 msgid "so‘m"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "so‘m · %s movements"
+msgstr ""
+
+#. module: billo_accounting
+#. odoo-javascript
+#: code:addons/billo_accounting/static/src/pages/accounting/accounting_page.js:0
+msgid "so‘m · commission, invoices"
 msgstr ""
 
 #. module: billo_accounting

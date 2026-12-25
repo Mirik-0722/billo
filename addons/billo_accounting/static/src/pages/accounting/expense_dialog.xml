@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_accounting.ExpenseDialog">
+        <Dialog title="title" size="'md'" contentClass="'billo-dialog billo-expense-dialog'">
+            <div t-if="state.loadError" class="alert alert-danger" role="alert" t-esc="state.loadError"/>
+            <t t-elif="state.form">
+                <t t-if="line">
+                    <p class="billo-expense-dialog__lead"><strong><t t-esc="money(line.amount)"/> · <t t-esc="date(line.date)"/></strong>
+                        <span><t t-esc="line.desk or line.journal"/> · <t t-esc="line.note"/></span>
+                        <span>The cashier took this cash out of the cash desk. Say what it was.</span></p>
+                    <div class="billo-expense-dialog__kinds" role="radiogroup" aria-label="What was it">
+                        <button type="button" role="radio" class="billo-expense-dialog__kind" data-kind="expense"
+                                t-att-class="{ 'billo-expense-dialog__kind--on': state.kind === 'expense' }"
+                                t-att-aria-checked="state.kind === 'expense' ? 'true' : 'false'" t-on-click="() => this.setKind('expense')">It was an expense</button>
+                        <button type="button" role="radio" class="billo-expense-dialog__kind" data-kind="deposit"
+                                t-att-class="{ 'billo-expense-dialog__kind--on': state.kind === 'deposit' }"
+                                t-att-aria-checked="state.kind === 'deposit' ? 'true' : 'false'" t-on-click="() => this.setKind('deposit')">Taken to the bank</button>
+                    </div>
+                </t>
+                <form class="billo-expense-dialog__grid" t-on-submit.prevent="() => this.save()">
+                    <label t-if="!line and state.form.branches.length > 1" class="billo-expense-dialog__wide">Branch that bears the expense
+                        <select class="form-select" name="branch" t-model="state.branch" t-on-change="onBranch">
+                            <option value="">Choose…</option>
+                            <option t-foreach="state.form.branches" t-as="b" t-key="b.id" t-att-value="b.id" t-esc="b.name"/>
+                        </select></label>
+                    <t t-if="!isDeposit">
+                        <label class="billo-expense-dialog__wide">Expense type
+                            <select class="form-select" name="type" t-model="state.type">
+                                <option value="">Choose…</option>
+                                <option t-foreach="types" t-as="t" t-key="t.id" t-att-value="t.id"><t t-esc="t.name"/> · <t t-esc="t.account"/></option>
+                                <option value="new">+ New type</option>
+                            </select></label>
+                        <t t-if="isNewType">
+                            <label>Name of the type
+                                <input class="form-control" type="text" name="type_name" maxlength="60" autocomplete="off" t-model="state.typeName"/></label>
+                            <label>Expense account
+                                <select class="form-select" name="account" t-model="state.account">
+                                    <option value="">Choose…</option>
+                                    <option t-foreach="accounts" t-as="a" t-key="a.id" t-att-value="a.id" t-esc="a.name"/>
+                                </select></label>
+                        </t>
+                    </t>
+                    <t t-if="!line">
+                        <label>Amount, so‘m
+                            <input class="form-control" type="text" inputmode="decimal" name="amount" autocomplete="off" t-model="state.amount"/></label>
+                        <label>Date
+                            <input class="form-control" type="date" name="date" t-att-max="state.form.today" t-model="state.date"/></label>
+                    </t>
+                    <label t-if="!line or isDeposit" class="billo-expense-dialog__wide"><t t-if="isDeposit">Bank account the cash came to</t><t t-else="">Paid from</t>
+                        <select class="form-select" name="journal" t-model="state.journal">
+                            <option value="">Choose…</option>
+                            <option t-foreach="journals" t-as="j" t-key="j.id" t-att-value="j.id" t-esc="journalName(j)"/>
+                        </select></label>
+                    <label t-if="!line" class="billo-expense-dialog__wide">Note
+                        <input class="form-control" type="text" name="note" maxlength="100" autocomplete="off"
+                               placeholder="Rent for December, invoice 15…" t-model="state.note"/></label>
+                </form>
+                <p t-if="isDeposit" class="billo-expense-dialog__hint">The cash leaves the cash desk and comes to the bank account on the same day. It is not an expense.</p>
+                <div t-if="state.error" class="alert alert-danger mt-2" role="alert" t-esc="state.error"/>
+            </t>
+            <t t-set-slot="footer">
+                <button t-if="state.form" type="button" class="btn btn-primary billo-expense-dialog__save" t-att-disabled="!canSave" t-on-click="() => this.save()">Save</button>
+                <button type="button" class="btn btn-light" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>
