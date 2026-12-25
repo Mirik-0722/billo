@@ -1,7 +1,8 @@
 import { Component } from "@odoo/owl";
 
 /** Path of the icon sprite extracted from the Figma file (scripts/figma/figicons.py). */
-export const BILLO_ICONS_URL = "/billo_web/static/src/img/icons.svg";
+// Browsers keep the sprite for a week: raise the version when an icon is added.
+export const BILLO_ICONS_URL = "/billo_web/static/src/img/icons.svg?v=3";
 
 /**
  * Line icon from the Billo sprite: ``<BilloIcon name="'box'" size="19"/>``.

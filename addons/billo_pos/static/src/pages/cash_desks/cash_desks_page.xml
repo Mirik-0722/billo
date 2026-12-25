@@ -10,7 +10,7 @@
                     <t t-set-slot="actions">
                         <button type="button" class="btn btn-light billo-btn" t-att-class="{ active: state.archived }"
                                 t-att-aria-pressed="state.archived ? 'true' : 'false'" t-on-click="toggleArchived">
-                            <i class="fa fa-archive me-1" aria-hidden="true"/>Archived
+                            <BilloIcon name="'archive'" size="18" class="'me-1'"/>Archived
                         </button>
                         <button type="button" class="btn btn-primary billo-btn" t-on-click="() => this.edit()">
                             <BilloIcon name="'plus'" size="17"/>Add cash desk
@@ -80,11 +80,11 @@
                                             </button>
                                             <button t-if="desk.active" type="button" class="btn billo-btn-icon" title="Archive"
                                                     aria-label="Archive" t-on-click="() => this.toggleActive(desk)">
-                                                <i class="fa fa-archive" aria-hidden="true"/>
+                                                <BilloIcon name="'archive'" size="17"/>
                                             </button>
                                             <button t-else="" type="button" class="btn billo-btn-icon" title="Restore"
                                                     aria-label="Restore" t-on-click="() => this.toggleActive(desk)">
-                                                <i class="fa fa-undo" aria-hidden="true"/>
+                                                <BilloIcon name="'restore'" size="17"/>
                                             </button>
                                         </div>
                                     </td>

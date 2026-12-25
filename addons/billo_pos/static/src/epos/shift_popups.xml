@@ -25,6 +25,7 @@
         <xpath expr="//h4[contains(text(), 'Closing Register')]" position="replace">
             <h4 class="align-middle my-1">Close the day</h4>
         </xpath>
+        <xpath expr="//div[hasclass('total-orders')]" position="replace"/>
         <xpath expr="//div[hasclass('payment-methods-overview')]" position="before">
             <div t-if="billoDayLine" class="billo-shift-day" t-esc="billoDayLine"/>
         </xpath>

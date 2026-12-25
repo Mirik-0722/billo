@@ -360,7 +360,8 @@ class BilloPosDay(models.AbstractModel):
                 [("session_id", "=", session.id), ("pos_order_id.state", "in", ("paid", "done"))],
                 ["payment_method_id"], ["amount:sum"])
         ]
-        methods.sort(key=lambda m: (not m["cash"], m["name"]))
+        # cash first, then the methods in the order they were added (card, bonus, providers)
+        methods.sort(key=lambda m: (not m["cash"], m["id"]))
         res.update(
             open=session.state != "opening_control",
             session={

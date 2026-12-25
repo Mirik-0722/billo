@@ -38,7 +38,7 @@
                             </label>
                             <button type="button" class="btn btn-light billo-btn" t-att-class="{ active: state.archived }"
                                     t-att-aria-pressed="state.archived ? 'true' : 'false'" t-on-click="toggleArchived">
-                                <i class="fa fa-archive me-1" aria-hidden="true"/>Archived
+                                <BilloIcon name="'archive'" size="18" class="'me-1'"/>Archived
                             </button>
                         </div>
                     </div>

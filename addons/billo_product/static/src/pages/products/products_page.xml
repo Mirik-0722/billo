@@ -99,7 +99,7 @@
                                             t-att-title="archiveLabel(scope.row)"
                                             t-att-aria-label="archiveLabel(scope.row)"
                                             t-on-click="() => this.confirmArchive(scope.row)">
-                                        <i t-attf-class="fa {{ scope.row.active ? 'fa-archive' : 'fa-undo' }}" aria-hidden="true"/>
+                                        <BilloIcon name="scope.row.active ? 'archive' : 'restore'" size="18"/>
                                     </button>
                                 </div>
                             </t>

@@ -269,9 +269,8 @@ $billo-radius-sm: 11px;
     scrollbar-width: none;
 }
 .billo-epos-tab {
-    flex: 1 1 0;
+    flex: 1 0 auto;
     min-width: 140px;
-    max-width: 240px;
     height: 52px;
     padding: 0 18px;
     border: 1px solid $billo-border;
@@ -846,6 +845,59 @@ body .modal-content {
         font-weight: 600;
     }
 }
+body .modal-content .btn-secondary {
+    border: 1px solid $billo-border;
+    background: $billo-surface;
+    color: $billo-text;
+    &:hover,
+    &:focus-visible {
+        border-color: #C9D5DE;
+        background: $billo-bg;
+        color: $billo-text;
+    }
+    &:active {
+        background: $billo-tint;
+    }
+    &:disabled {
+        opacity: 0.5;
+    }
+}
+body .modal-header {
+    padding: 16px 24px;
+    .modal-title,
+    h4 {
+        font-size: 19px;
+        font-weight: 700;
+    }
+}
+body .modal-footer {
+    padding: 14px 24px 16px;
+}
+.close-pos-popup,
+.opening-control-popup,
+.modal-content {
+    .form-control,
+    .o_input,
+    input.cash-input,
+    textarea {
+        border: 1px solid $billo-border;
+        border-radius: $billo-radius-sm;
+    }
+}
+// closing the day: one calm list, the method total stands out
+.close-pos-popup {
+    .payment-methods-overview .fs-3 {
+        font-size: 17px !important;
+        font-weight: 600;
+    }
+    .payment-methods-overview .text-muted {
+        font-size: 14px;
+        line-height: 24px;
+    }
+    .payment-methods-overview .border-start {
+        border-color: $billo-border !important;
+    }
+}
 .modal .form-control:focus {
     border-color: $billo-primary;
     box-shadow: 0 0 0 0.2rem rgba($billo-primary, 0.15);
@@ -938,13 +990,17 @@ body .modal-content {
 }
 .billo-epos-done__actions {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-columns: max-content minmax(0, 1fr);
     gap: 14px;
-    margin-top: auto;
     .billo-epos-btn {
         min-height: 70px;
+        padding: 0 22px;
         border-radius: $billo-radius;
         font-size: 18px;
+        white-space: nowrap;
+    }
+    .billo-epos-btn--light {
+        font-size: 16px;
     }
 }
 
