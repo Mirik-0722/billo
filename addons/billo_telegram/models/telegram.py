@@ -67,7 +67,8 @@ class BilloTelegramMessage(models.Model):
     kind = fields.Selection([("sale", "Sale"), ("refund", "Return"), ("test", "Test message")], required=True, readonly=True)
     company_id = fields.Many2one("res.company", required=True, readonly=True, ondelete="cascade")
     bot_id = fields.Many2one("billo.telegram.bot", required=True, readonly=True, ondelete="cascade")
-    order_id = fields.Many2one("pos.order", readonly=True, ondelete="set null")
+    # indexed: deleting a draft order checks this column
+    order_id = fields.Many2one("pos.order", readonly=True, ondelete="set null", index="btree_not_null")
     text = fields.Text(readonly=True)
     state = fields.Selection([
         ("queued", "Queued"), ("sending", "Sending"), ("sent", "Sent"), ("retry", "Waiting for a retry"),
@@ -81,6 +82,7 @@ class BilloTelegramMessage(models.Model):
     sent_at = fields.Datetime(readonly=True)
 
     _key_unique = models.UniqueIndex("(key)", "This message is already queued.")
+    _company_state_idx = models.Index("(company_id, state)")
 
     def write(self, vals):
         if not self.env.context.get("billo_telegram_post"):

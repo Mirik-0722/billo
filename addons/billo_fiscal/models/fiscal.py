@@ -126,6 +126,7 @@ class BilloFiscalDocument(models.Model):
     log = fields.Text(readonly=True)
 
     _op_unique = models.UniqueIndex("(op_id)", "This sale already has a fiscal document.")
+    _company_state_idx = models.Index("(company_id, state)")
 
     def write(self, vals):
         if not self.env.context.get("billo_fiscal_post"):

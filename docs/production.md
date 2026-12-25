@@ -77,3 +77,23 @@ Asosiy server (8070, `mirik0722`) rahbarning alohida ruxsati va zaxiradan keyin 
 4. **Terminal javob bermasa.** Qayta pul yechmang. “Holatni tekshirish”ni bosing. Noma’lum bo‘lsa, menejer hal qiladi.
 5. **Muddati o‘tgan mahsulot** kassada tanlanmaydi. Uni menejerga bering.
 6. **Yordam.** ⏳ mas’ul telefon / Telegram (rahbar belgilaydi).
+
+## Indekslar
+
+Indekslar modul kodida e’lon qilinadi (`index=`, `models.Index`), shuning uchun har bir firma bazasida modul yangilanganda o‘zi yaratiladi. Bazaga qo‘lda `CREATE INDEX` yozilmaydi.
+
+| Jadval | Indeks | Qaysi so‘rov uchun |
+|---|---|---|
+| `pos_order` | `(id) WHERE billo_loyalty_done IS NOT TRUE` | bonus cron: hali hisoblanmagan to‘langan savdolar |
+| `billo_terminal_payment`, `billo_pay_payment` | `(pos_config_id, create_date)` | kun yopilishidagi solishtirish |
+| `billo_terminal_payment`, `billo_pay_payment` | `(company_id) WHERE needs_review IS TRUE` | Integratsiyalar: e’tibor talab qiladigan to‘lovlar |
+| `billo_terminal_payment`, `billo_pay_payment` | `(refund_of_id)` | qaytarishda avval qaytarilgan summa |
+| `billo_fiscal_document`, `billo_telegram_message` | `(company_id, state)` | filial bo‘yicha holat hisoblagichlari |
+| `billo_telegram_message` | `(order_id)` | qoralama savdo o‘chirilganda tashqi kalit tekshiruvi |
+| `billo_loyalty_move` | `(create_date) WHERE kind = 'reserve' AND reserve_state = 'active'` | unutilgan bandlovlarni bo‘shatish croni |
+| `billo_loyalty_move` | `(company_id, create_date)` | davr bo‘yicha bonus hisoboti |
+| `res_partner` | trigram: `name`, `billo_phone` (faqat Billo mijozlari) | mijozni ism yoki telefon qismi bo‘yicha qidirish (`pg_trgm` bo‘lsa) |
+| `stock_move` | `(date) WHERE is_inventory IS TRUE` | inventarizatsiya harakatlari ro‘yxati |
+
+Qoida: Odoo mantiqiy shartni `x IS TRUE` deb yozadi, shuning uchun qisman indeks sharti ham `IS TRUE` bilan yoziladi, aks holda PostgreSQL indeksni ishlatmaydi. Yangi indeksni `EXPLAIN` bilan tekshiring.
+

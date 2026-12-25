@@ -90,6 +90,10 @@ class BilloLoyaltyMove(models.Model):
     user_id = fields.Many2one("res.users", readonly=True, default=lambda self: self.env.user, ondelete="set null")
 
     _op_key_unique = models.UniqueIndex("(op_key)", "This bonus operation was already booked.")
+    # the cron that releases forgotten reservations reads only the active ones
+    _reserve_active_idx = models.Index("(create_date) WHERE kind = 'reserve' AND reserve_state = 'active'")
+    # the bonus report of a period
+    _company_period_idx = models.Index("(company_id, create_date)")
 
     def write(self, vals):
         # Only the state of a reservation moves (active → redeemed/released).

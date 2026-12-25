@@ -106,7 +106,8 @@ class BilloTerminalPayment(models.Model):
     op_id = fields.Char("Operation ID", required=True, readonly=True)
     kind = fields.Selection([("sale", "Payment"), ("refund", "Refund")], required=True, readonly=True)
     order_uuid = fields.Char(required=True, readonly=True, index=True)
-    refund_of_id = fields.Many2one("billo.terminal.payment", "Refund of", readonly=True, ondelete="restrict")
+    refund_of_id = fields.Many2one("billo.terminal.payment", "Refund of", readonly=True, ondelete="restrict",
+                                   index="btree_not_null")
     terminal_id = fields.Many2one("billo.terminal", required=True, readonly=True, ondelete="restrict")
     pos_config_id = fields.Many2one("pos.config", "Cash desk", readonly=True, ondelete="set null")
     company_id = fields.Many2one("res.company", required=True, readonly=True, ondelete="restrict")
@@ -128,6 +129,10 @@ class BilloTerminalPayment(models.Model):
         "(order_uuid, kind) WHERE state IN ('created', 'pending', 'unknown')",
         "An unfinished terminal payment of this sale already exists.",
     )
+    # closing the day: the attempts of one cash desk in a period
+    _desk_period_idx = models.Index("(pos_config_id, create_date)")
+    # Integrations page: the few attempts a manager must look at
+    _review_idx = models.Index("(company_id) WHERE needs_review IS TRUE")
 
     # Other payment channels (billo_pay: Click, Payme) reuse this attempt
     # logic on their own tables through these three hooks.

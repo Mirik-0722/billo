@@ -19,6 +19,9 @@ class PosOrder(models.Model):
     _inherit = "pos.order"
 
     billo_loyalty_done = fields.Boolean("Bonus booked", default=False, copy=False, readonly=True)
+    # The bonus cron looks for paid orders that are not booked yet: a handful
+    # among all the orders ever made.
+    _billo_loyalty_todo_idx = models.Index("(id) WHERE billo_loyalty_done IS NOT TRUE")
     billo_bonus_earned = fields.Integer(compute="_compute_billo_bonus")
     billo_bonus_spent = fields.Integer(compute="_compute_billo_bonus")
 

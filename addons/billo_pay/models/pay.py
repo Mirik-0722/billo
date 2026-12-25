@@ -131,7 +131,8 @@ class BilloPayPayment(models.Model):
                                  ondelete="restrict")
     provider = fields.Char(readonly=True, index=True)
     environment = fields.Char(readonly=True)
-    refund_of_id = fields.Many2one("billo.pay.payment", "Refund of", readonly=True, ondelete="restrict")
+    refund_of_id = fields.Many2one("billo.pay.payment", "Refund of", readonly=True, ondelete="restrict",
+                                   index="btree_not_null")
     event_ids = fields.One2many("billo.pay.event", "payment_id", readonly=True)
 
     # ---------------------------------------------------------------- hooks of the shared logic
