@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 21:56+0000\n"
-"PO-Revision-Date: 2026-12-24 21:56+0000\n"
+"POT-Creation-Date: 2026-12-25 16:32+0000\n"
+"PO-Revision-Date: 2026-12-25 16:32+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: uz_UZ\n"
@@ -237,6 +237,7 @@ msgstr "Chekdagi filial va manzil"
 #. module: billo_pos
 #. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/customer_dialog.xml:0
+#: code:addons/billo_pos/static/src/epos/note_dialog.xml:0
 #: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
 msgid "Cancel"
 msgstr "Bekor qilish"
@@ -770,6 +771,12 @@ msgstr "Internet yo‘q. Savdo shu kompyuterda saqlanadi va internet qaytganda y
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/note_dialog.xml:0
+msgid "No onion, sauce apart…"
+msgstr "Piyozsiz, sous alohida…"
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
 msgid "No sales yet today."
 msgstr "Bugun hali sotuv yo‘q."
@@ -799,6 +806,13 @@ msgstr "Hali serverga yuborilmagan: internet qaytganda avtomatik yuboriladi."
 #: code:addons/billo_pos/static/src/epos/shift_popups.xml:0
 msgid "Note (optional)"
 msgstr "Izoh (ixtiyoriy)"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/note_dialog.xml:0
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "Note for the kitchen"
+msgstr "Oshxona uchun izoh"
 
 #. module: billo_pos
 #. odoo-javascript
@@ -1005,6 +1019,12 @@ msgstr "Mijozni olib tashlash"
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/note_dialog.xml:0
+msgid "Remove the note"
+msgstr "Izohni olib tashlash"
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
 #: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
 msgid "Restore"
@@ -1076,6 +1096,7 @@ msgstr "Sotuvlar: %(count)s ta, jami %(total)s. Keyingi kun “Kunni ochish” b
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/note_dialog.xml:0
 #: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
 #: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
 msgid "Save"

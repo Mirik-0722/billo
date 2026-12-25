@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 21:56+0000\n"
-"PO-Revision-Date: 2026-12-24 21:56+0000\n"
+"POT-Creation-Date: 2026-12-25 16:32+0000\n"
+"PO-Revision-Date: 2026-12-25 16:32+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -236,6 +236,7 @@ msgstr ""
 #. module: billo_pos
 #. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/customer_dialog.xml:0
+#: code:addons/billo_pos/static/src/epos/note_dialog.xml:0
 #: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
 msgid "Cancel"
 msgstr ""
@@ -769,6 +770,12 @@ msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/note_dialog.xml:0
+msgid "No onion, sauce apart…"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/day_dialog.xml:0
 msgid "No sales yet today."
 msgstr ""
@@ -797,6 +804,13 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_pos/static/src/epos/shift_popups.xml:0
 msgid "Note (optional)"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/note_dialog.xml:0
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "Note for the kitchen"
 msgstr ""
 
 #. module: billo_pos
@@ -1004,6 +1018,12 @@ msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/note_dialog.xml:0
+msgid "Remove the note"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
 #: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
 #: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
 msgid "Restore"
@@ -1075,6 +1095,7 @@ msgstr ""
 
 #. module: billo_pos
 #. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/note_dialog.xml:0
 #: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.xml:0
 #: code:addons/billo_pos/static/src/pages/receipt/receipt_page.xml:0
 msgid "Save"

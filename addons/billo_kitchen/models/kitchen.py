@@ -44,6 +44,18 @@ class PosOrder(models.Model):
             if not order.lines.filtered(lambda l: l.qty > 0):
                 continue
             order.write({"billo_kitchen_state": "new", "billo_kitchen_at": fields.Datetime.now()})
+            self.env["billo.kitchen"]._desks_changed(order.company_id)
+
+
+class PosSession(models.Model):
+    _inherit = "pos.session"
+
+    def write(self, vals):
+        res = super().write(vals)
+        if vals.get("state") == "closed":
+            # the tickets of a closed day leave the screens
+            self.env["billo.kitchen"]._desks_changed(self.company_id)
+        return res
 
 
 class BilloKitchen(models.AbstractModel):
@@ -147,6 +159,7 @@ class BilloKitchen(models.AbstractModel):
         if state not in NEXT_STATES[order.billo_kitchen_state]:
             raise ValidationError(self.env._("The order has already been moved: the screen is refreshed."))
         order.write({"billo_kitchen_state": state, "billo_kitchen_at": fields.Datetime.now()})
+        self._desks_changed(company)
         return self._kitchen_data(company)
 
     @api.model
@@ -163,3 +176,65 @@ class BilloKitchen(models.AbstractModel):
             "offline": _("No connection. Trying again…"), "sound": _("Sound"),
             "min": _("min"),
         }
+
+
+class BilloKitchenDesk(models.AbstractModel):
+    """Orders of the kitchen on the cash desk: the cashier sees what is being
+    prepared and what is ready, and marks an order as handed over."""
+
+    _inherit = "billo.kitchen"
+
+    @api.model
+    def _desk_company(self, config_id):
+        config = self.env["billo.pos"]._check_desk(config_id)
+        if config.billo_mode != "food":
+            raise AccessError(self.env._("This cash desk is not a fast-food cash desk."))
+        return config.company_id
+
+    @api.model
+    def _desk_counts(self, company):
+        states = self._orders(company).mapped("billo_kitchen_state")
+        return {"ready": states.count("ready"), "active": len(states)}
+
+    @api.model
+    def _desks_changed(self, companies):
+        """Tell the open fast-food cash desks of ``companies`` that the kitchen
+        orders changed: once per transaction, with the counters after it."""
+        pending = self.env.cr.precommit.data.setdefault("billo.kitchen.desks", set())
+        if not pending:
+            self.env.cr.precommit.add(self._desks_flush)
+        pending.update(companies.ids)
+
+    @api.model
+    def _desks_flush(self):
+        ids = self.env.cr.precommit.data.pop("billo.kitchen.desks", set())
+        for company in self.env["res.company"].sudo().browse(sorted(ids)).exists():
+            desks = self.env["pos.session"].sudo().search([
+                ("company_id", "=", company.id), ("state", "!=", "closed"),
+                ("config_id.billo_mode", "=", "food")]).config_id
+            if desks:
+                # Counters only: the list is loaded by the cash desk's own, checked call.
+                counts = self._desk_counts(company)
+                for desk in desks:
+                    desk._notify("BILLO_KITCHEN", counts)
+
+    @api.model
+    def get_desk_orders(self, config_id, brief=False):
+        """Active orders of the branch for the cash desk ``config_id``.
+
+        ``brief`` gives only the counters: the cash screen asks for them when
+        it opens and when live messages may have been missed.
+        """
+        company = self._desk_company(config_id)
+        if brief:
+            return self._desk_counts(company)
+        return dict(self._kitchen_data(company), **self._desk_counts(company))
+
+    @api.model
+    def set_desk_state(self, config_id, order_id, state):
+        """The cashier moves an order forward only: to "ready" or to "handed over"."""
+        company = self._desk_company(config_id)
+        if state not in ("ready", "served"):
+            raise ValidationError(self.env._("The cash desk can only mark an order as ready or handed over."))
+        self._set_state(company, order_id, state)
+        return self.get_desk_orders(config_id)

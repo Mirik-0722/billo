@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 12:45+0000\n"
-"PO-Revision-Date: 2026-12-25 12:45+0000\n"
+"POT-Creation-Date: 2026-12-25 16:32+0000\n"
+"PO-Revision-Date: 2026-12-25 16:32+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -36,6 +36,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/billo_kitchen/static/src/backend/kitchen_screens.js:0
 #: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.xml:0
 msgid "Close"
 msgstr ""
 
@@ -45,8 +46,10 @@ msgid "Companies"
 msgstr ""
 
 #. module: billo_kitchen
+#. odoo-javascript
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.js:0
 #: model:ir.model.fields.selection,name:billo_kitchen.selection__pos_order__billo_kitchen_state__cooking
 msgid "Cooking"
 msgstr ""
@@ -71,15 +74,19 @@ msgid "Display Name"
 msgstr ""
 
 #. module: billo_kitchen
+#. odoo-javascript
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.js:0
 #: model:ir.model.fields.selection,name:billo_kitchen.selection__pos_order__billo_kitchen_state__served
 msgid "Handed over"
 msgstr ""
 
 #. module: billo_kitchen
+#. odoo-javascript
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.js:0
 msgid "Here"
 msgstr ""
 
@@ -126,10 +133,13 @@ msgstr ""
 #. module: billo_kitchen
 #. odoo-javascript
 #: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.xml:0
 msgid "Loading…"
 msgstr ""
 
 #. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.js:0
 #: model:ir.model.fields.selection,name:billo_kitchen.selection__pos_order__billo_kitchen_state__new
 msgid "New"
 msgstr ""
@@ -147,8 +157,10 @@ msgid "No branch has a fast-food cash desk yet."
 msgstr ""
 
 #. module: billo_kitchen
+#. odoo-javascript
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.js:0
 msgid "No connection. Trying again…"
 msgstr ""
 
@@ -156,6 +168,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
 msgid "No orders"
+msgstr ""
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.xml:0
+msgid "No orders in the kitchen now."
 msgstr ""
 
 #. module: billo_kitchen
@@ -184,9 +202,17 @@ msgid "Order board key"
 msgstr ""
 
 #. module: billo_kitchen
+#. odoo-javascript
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.xml:0
 msgid "Orders"
+msgstr ""
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.xml:0
+msgid "Orders of the kitchen"
 msgstr ""
 
 #. module: billo_kitchen
@@ -195,8 +221,10 @@ msgid "Point of Sale Orders"
 msgstr ""
 
 #. module: billo_kitchen
+#. odoo-javascript
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.js:0
 #: model:ir.model.fields.selection,name:billo_kitchen.selection__pos_order__billo_kitchen_state__ready
 msgid "Ready"
 msgstr ""
@@ -215,6 +243,12 @@ msgid "Replace the links"
 msgstr ""
 
 #. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.js:0
+msgid "Something went wrong, try again."
+msgstr ""
+
+#. module: billo_kitchen
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
 msgid "Sound"
@@ -227,9 +261,17 @@ msgid "Start"
 msgstr ""
 
 #. module: billo_kitchen
+#. odoo-javascript
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.js:0
 msgid "Take away"
+msgstr ""
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "The cash desk can only mark an order as ready or handed over."
 msgstr ""
 
 #. module: billo_kitchen
@@ -255,6 +297,12 @@ msgstr ""
 #. module: billo_kitchen
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "This cash desk is not a fast-food cash desk."
+msgstr ""
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
 msgid "This order is no longer in the kitchen."
 msgstr ""
 
@@ -265,7 +313,9 @@ msgid "Your number appears here when the order is ready"
 msgstr ""
 
 #. module: billo_kitchen
+#. odoo-javascript
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.xml:0
 msgid "min"
 msgstr ""

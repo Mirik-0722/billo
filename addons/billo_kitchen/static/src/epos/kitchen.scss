@@ -1,0 +1,114 @@
+// Fast-food cash desk: "Orders" button of the header and the list of kitchen orders.
+.billo-epos-header__kitchen {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 10px;
+    background: transparent;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    &:hover,
+    &:focus-visible {
+        background: rgba(255, 255, 255, 0.08);
+    }
+    @media (max-width: 991.98px) {
+        padding: 0 12px;
+        span {
+            display: none;
+        }
+    }
+}
+.billo-epos-header__kitchen-badge {
+    min-width: 26px;
+    height: 26px;
+    padding: 0 7px;
+    border-radius: 13px;
+    background: #91EFC3;
+    color: #103F36;
+    font-size: 14px;
+    line-height: 26px;
+    text-align: center;
+}
+.billo-kitchen-orders {
+    .billo-kitchen-orders__empty {
+        margin: 28px 0;
+        color: #61747B;
+        font-size: 16px;
+        text-align: center;
+    }
+    .billo-kitchen-orders__list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    .billo-kitchen-orders__row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 12px 14px;
+        border: 1px solid #E2EAF0;
+        border-radius: 12px;
+        background: #fff;
+    }
+    .billo-kitchen-orders__row--ready {
+        border-color: #9FDDBE;
+        background: #E7F9EF;
+    }
+    .billo-kitchen-orders__number {
+        flex-shrink: 0;
+        min-width: 72px;
+        color: #182B2A;
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1;
+    }
+    .billo-kitchen-orders__body {
+        flex: 1;
+        min-width: 0;
+    }
+    .billo-kitchen-orders__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        margin-bottom: 4px;
+        color: #61747B;
+        font-size: 14px;
+    }
+    .billo-kitchen-orders__state {
+        color: #182B2A;
+        font-weight: 600;
+    }
+    .billo-kitchen-orders__row--ready .billo-kitchen-orders__state {
+        color: #087F5B;
+    }
+    .billo-kitchen-orders__lines {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 14px;
+        font-size: 15px;
+        em {
+            color: #8D590B;
+        }
+    }
+    .billo-kitchen-orders__move {
+        flex-shrink: 0;
+        min-width: 132px;
+        min-height: 54px;
+    }
+    @media (max-width: 575.98px) {
+        .billo-kitchen-orders__row {
+            flex-wrap: wrap;
+        }
+        .billo-kitchen-orders__move {
+            width: 100%;
+        }
+    }
+}

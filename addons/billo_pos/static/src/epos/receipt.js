@@ -68,6 +68,7 @@ patch(OrderReceipt.prototype, {
                     ? line.displayPrice / line.getQuantity() / (1 - (line.discount || 0) / 100) : 0, false),
                 total: formatSom(line.displayPrice, false),
                 discount: line.discount || 0,
+                note: line.customer_note || "",
             }));
     },
     get billoTotal() {

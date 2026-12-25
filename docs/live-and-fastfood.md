@@ -42,8 +42,12 @@ Fast food kassasida:
 - savat "Buyurtma" deb ataladi;
 - har bir buyurtmada **Shu yerda / Olib ketish** tanlanadi
   (`pos.order.billo_order_type`);
+- har bir taomga **izoh** yoziladi (satrdagi izoh tugmasi: “piyozsiz”, “sous alohida”). Izoh oshxona
+  ekranida va chekda taom ostida chiqadi; shu kassada avval yozilgan izohlar bir bosishda tanlanadi.
+  Izohli va izohsiz bir xil taom alohida satr bo‘ladi;
 - to‘lovdan keyin ekranda va chekda katta **buyurtma raqami** va buyurtma turi
   chiqadi (mijozni chaqirish uchun);
+- sarlavhadagi **“Buyurtmalar”** tugmasi oshxonadagi buyurtmalarni ko‘rsatadi (quyiga qarang);
 - Chek sozlamalari sahifasidagi namuna taomlar bilan ko‘rsatiladi.
 
 Taomlar uchun mahsulot formasida "Qoldiq hisobini yuritish" belgisini olib
@@ -53,7 +57,7 @@ Ichimlik kabi tayyor mahsulotlarni qoldiq bilan yuritish mumkin.
 Umumiy matnlar ham moslashtirildi: kirish sahifasi "Billo’ga xush kelibsiz!",
 misollar neytral (ichimliklar).
 
-Hali yo‘q (keyingi bosqich uchun): stollar, oshxona ekrani / oshxona cheki,
+Hali yo‘q (keyingi bosqich uchun): stollar, oshxona cheki (printer),
 retsept bo‘yicha xomashyo hisobdan chiqarish, kombo to‘plamlar.
 
 ## Oshxona ekrani va buyurtmalar tablosi (`billo_kitchen`)
@@ -76,6 +80,13 @@ Fast food kassasida to‘langan buyurtma o‘z raqami bilan oshxonaga tushadi va
 - **Kun.** Faqat ochiq kunlarning buyurtmalari ko‘rinadi: kun yopilganda ekranlar tozalanadi.
 - **Yangilanish.** Ekranlar har 4 soniyada serverdan so‘raydi; aloqa uzilsa, yuqorida ogohlantirish chiqadi va
   o‘zi qayta ulanadi. Oshxona ekranida “Ovoz” yoqilsa, yangi buyurtmada signal chalinadi.
-- **Hozircha yo‘q:** bir nechta oshxona bo‘limi (masalan, bar va grill alohida), kassir ekranida holatni ko‘rish,
-  mijozga SMS/Telegram xabari.
+- **Kassada.** Fast food kassasi sarlavhasidagi “Buyurtmalar” tugmasi topshirishga tayyor buyurtmalar sonini
+  ko‘rsatadi va ro‘yxatni ochadi: raqam, holat, taomlar va izohlar, kutish vaqti. Kassir tayyor buyurtmani
+  **“Berildi”** deb belgilaydi; oshxonada planshet bo‘lmasa, buyurtmani o‘zi **“Tayyor”** qiladi. Kassa holatni
+  faqat oldinga suradi. Ro‘yxat filialning barcha fast food kassalari buyurtmalarini ko‘rsatadi.
+- **Kassa qanday xabar oladi.** Oshxonada yoki boshqa kassada holat o‘zgarsa, server ochiq fast food kassalariga
+  jonli xabar (`BILLO_KITCHEN`, faqat hisoblagichlar) yuboradi: belgi va ochiq ro‘yxat darhol yangilanadi.
+  Websocket ishlamasa, kassa har 45 soniyada va oynaga qaytilganda o‘zi so‘raydi. Oshxona ekrani va tablo
+  tizimga kirmasdan ochilgani uchun jonli kanalga ulanmaydi va 4 soniyalik so‘rov bilan ishlaydi.
+- **Hozircha yo‘q:** bir nechta oshxona bo‘limi (masalan, bar va grill alohida), mijozga SMS/Telegram xabari.
 

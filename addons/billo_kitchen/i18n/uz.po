@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261215\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 12:45+0000\n"
-"PO-Revision-Date: 2026-12-25 12:45+0000\n"
+"POT-Creation-Date: 2026-12-25 16:32+0000\n"
+"PO-Revision-Date: 2026-12-25 16:32+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: uz_UZ\n"
@@ -37,6 +37,7 @@ msgstr "Billo oshxona ekranlari"
 #. odoo-javascript
 #: code:addons/billo_kitchen/static/src/backend/kitchen_screens.js:0
 #: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.xml:0
 msgid "Close"
 msgstr "Yopish"
 
@@ -46,8 +47,10 @@ msgid "Companies"
 msgstr "Kompaniyalar"
 
 #. module: billo_kitchen
+#. odoo-javascript
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.js:0
 #: model:ir.model.fields.selection,name:billo_kitchen.selection__pos_order__billo_kitchen_state__cooking
 msgid "Cooking"
 msgstr "Tayyorlanmoqda"
@@ -72,15 +75,19 @@ msgid "Display Name"
 msgstr "Ko‘rsatiladigan nom"
 
 #. module: billo_kitchen
+#. odoo-javascript
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.js:0
 #: model:ir.model.fields.selection,name:billo_kitchen.selection__pos_order__billo_kitchen_state__served
 msgid "Handed over"
 msgstr "Berildi"
 
 #. module: billo_kitchen
+#. odoo-javascript
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.js:0
 msgid "Here"
 msgstr "Shu yerda"
 
@@ -127,10 +134,13 @@ msgstr "Oshxona holati vaqti"
 #. module: billo_kitchen
 #. odoo-javascript
 #: code:addons/billo_kitchen/static/src/backend/kitchen_screens.xml:0
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.xml:0
 msgid "Loading…"
 msgstr "Yuklanmoqda…"
 
 #. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.js:0
 #: model:ir.model.fields.selection,name:billo_kitchen.selection__pos_order__billo_kitchen_state__new
 msgid "New"
 msgstr "Yangi"
@@ -148,8 +158,10 @@ msgid "No branch has a fast-food cash desk yet."
 msgstr "Hali hech bir filialda fast-food kassasi yo‘q."
 
 #. module: billo_kitchen
+#. odoo-javascript
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.js:0
 msgid "No connection. Trying again…"
 msgstr "Aloqa yo‘q. Qayta urinilmoqda…"
 
@@ -158,6 +170,12 @@ msgstr "Aloqa yo‘q. Qayta urinilmoqda…"
 #: code:addons/billo_kitchen/models/kitchen.py:0
 msgid "No orders"
 msgstr "Buyurtma yo‘q"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.xml:0
+msgid "No orders in the kitchen now."
+msgstr "Hozir oshxonada buyurtma yo‘q."
 
 #. module: billo_kitchen
 #. odoo-javascript
@@ -185,10 +203,18 @@ msgid "Order board key"
 msgstr "Buyurtmalar tablosi kaliti"
 
 #. module: billo_kitchen
+#. odoo-javascript
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.xml:0
 msgid "Orders"
 msgstr "Buyurtmalar"
+
+#. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.xml:0
+msgid "Orders of the kitchen"
+msgstr "Oshxonadagi buyurtmalar"
 
 #. module: billo_kitchen
 #: model:ir.model,name:billo_kitchen.model_pos_order
@@ -196,8 +222,10 @@ msgid "Point of Sale Orders"
 msgstr "Kassa buyurtmalari"
 
 #. module: billo_kitchen
+#. odoo-javascript
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.js:0
 #: model:ir.model.fields.selection,name:billo_kitchen.selection__pos_order__billo_kitchen_state__ready
 msgid "Ready"
 msgstr "Tayyor"
@@ -216,6 +244,12 @@ msgid "Replace the links"
 msgstr "Havolalarni almashtirish"
 
 #. module: billo_kitchen
+#. odoo-javascript
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.js:0
+msgid "Something went wrong, try again."
+msgstr "Xatolik yuz berdi, qayta urinib ko‘ring."
+
+#. module: billo_kitchen
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
 msgid "Sound"
@@ -228,10 +262,18 @@ msgid "Start"
 msgstr "Boshlash"
 
 #. module: billo_kitchen
+#. odoo-javascript
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.js:0
 msgid "Take away"
 msgstr "Olib ketish"
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "The cash desk can only mark an order as ready or handed over."
+msgstr "Kassa buyurtmani faqat “Tayyor” yoki “Berildi” deb belgilay oladi."
 
 #. module: billo_kitchen
 #. odoo-python
@@ -256,6 +298,12 @@ msgstr "Bu filialda fast-food kassasi yo‘q."
 #. module: billo_kitchen
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
+msgid "This cash desk is not a fast-food cash desk."
+msgstr "Bu kassa fast food kassasi emas."
+
+#. module: billo_kitchen
+#. odoo-python
+#: code:addons/billo_kitchen/models/kitchen.py:0
 msgid "This order is no longer in the kitchen."
 msgstr "Bu buyurtma endi oshxonada emas."
 
@@ -266,7 +314,9 @@ msgid "Your number appears here when the order is ready"
 msgstr "Buyurtmangiz tayyor bo‘lganda raqamingiz shu yerda chiqadi"
 
 #. module: billo_kitchen
+#. odoo-javascript
 #. odoo-python
 #: code:addons/billo_kitchen/models/kitchen.py:0
+#: code:addons/billo_kitchen/static/src/epos/orders_dialog.xml:0
 msgid "min"
 msgstr "daq"

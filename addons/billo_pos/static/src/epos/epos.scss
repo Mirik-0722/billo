@@ -1160,6 +1160,55 @@ body .modal-footer {
     color: $billo-primary;
 }
 
+// fast food: note for a dish
+.billo-epos-line__note {
+    margin: -10px 0 12px;
+    color: #8D590B;
+    font-size: 14px;
+    font-style: italic;
+    overflow-wrap: anywhere;
+}
+.billo-epos-line__note-btn {
+    width: 54px;
+    height: 54px;
+    border: 1px dashed $billo-border;
+    border-radius: $billo-radius-sm;
+    background: $billo-surface;
+    color: $billo-muted;
+    font-size: 18px;
+}
+.billo-epos-line__note-btn--on {
+    border-style: solid;
+    border-color: #E0B25A;
+    background: #FFF8E1;
+    color: #8D590B;
+}
+.billo-epos-note__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+.billo-epos-note__chip {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 0 14px;
+    border: 1px solid $billo-border;
+    border-radius: 999px;
+    background: $billo-surface;
+    color: $billo-text;
+    font-size: 15px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    &:active {
+        background: $billo-tint;
+    }
+}
+.billo-receipt__note {
+    font-style: italic;
+}
+
 // offline rules
 .billo-epos-offline {
     display: flex;

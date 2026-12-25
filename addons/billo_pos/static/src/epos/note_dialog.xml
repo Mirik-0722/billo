@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_pos.BilloNoteDialog">
+        <Dialog title.translate="Note for the kitchen" size="'md'" contentClass="'billo-epos-dialog billo-epos-note'">
+            <form class="billo-epos-form" t-on-submit.prevent="save">
+                <label class="billo-epos-form__label" for="billo_epos_note" t-esc="props.product"/>
+                <input id="billo_epos_note" type="text" class="billo-epos-form__input" autofocus="1" autocomplete="off"
+                       t-att-maxlength="max" placeholder="No onion, sauce apart…" t-model="state.note"/>
+                <div t-if="recent.length" class="billo-epos-note__chips">
+                    <button t-foreach="recent" t-as="note" t-key="note_index" type="button" class="billo-epos-note__chip"
+                            t-on-click="() => this.pick(note)" t-esc="note"/>
+                </div>
+                <button type="submit" class="d-none" aria-hidden="true" tabindex="-1"/>
+            </form>
+            <t t-set-slot="footer">
+                <button type="button" class="billo-epos-btn billo-epos-btn--light" t-on-click="props.close">Cancel</button>
+                <button t-if="props.value" type="button" class="billo-epos-btn billo-epos-btn--light billo-epos-note__clear" t-on-click="clear">Remove the note</button>
+                <button type="button" class="billo-epos-btn billo-epos-btn--primary ms-auto billo-epos-note__save" t-on-click="save">Save</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

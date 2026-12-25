@@ -4,6 +4,7 @@ import { _t } from "@web/core/l10n/translation";
 import { ProductScreen } from "@point_of_sale/app/screens/product_screen/product_screen";
 import { NumberPopup } from "@point_of_sale/app/components/popups/number_popup/number_popup";
 import { BilloCustomerDialog } from "./customer_dialog";
+import { BilloNoteDialog } from "./note_dialog";
 import { categoryColor, formatQty, formatSom } from "./utils";
 
 /**
@@ -47,6 +48,14 @@ patch(ProductScreen.prototype, {
         if (this.currentOrder) {
             this.currentOrder.billo_order_type = type;
         }
+    },
+    /** Fast food: a note for one dish, shown in the kitchen and on the receipt. */
+    billoNote(line) {
+        this.dialog.add(BilloNoteDialog, {
+            product: line.getFullProductName(),
+            value: line.getCustomerNote() || "",
+            onSave: (note) => line.setCustomerNote(note),
+        });
     },
     billoTemplates() {
         return this.pos.models["product.template"].getAll();

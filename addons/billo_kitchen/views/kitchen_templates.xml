@@ -27,7 +27,7 @@
                 <div class="billo-kds__list"/>
             </section>
         </main>
-        <script src="/billo_kitchen/static/src/screens/kitchen.js?v=1"/>
+        <script src="/billo_kitchen/static/src/screens/kitchen.js?v=2"/>
     </body>
 </html>
     </template>

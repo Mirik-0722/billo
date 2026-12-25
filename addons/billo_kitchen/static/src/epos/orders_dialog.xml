@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="billo_kitchen.OrdersDialog">
+        <Dialog title.translate="Orders" size="'lg'" contentClass="'billo-epos-dialog billo-kitchen-orders'">
+            <div t-if="state.error" class="alert alert-warning" role="alert" t-esc="state.error"/>
+            <p t-if="state.loading" class="billo-kitchen-orders__empty">Loading…</p>
+            <p t-elif="!state.orders.length" class="billo-kitchen-orders__empty">No orders in the kitchen now.</p>
+            <ul t-else="" class="billo-kitchen-orders__list">
+                <li t-foreach="state.orders" t-as="o" t-key="o.id" class="billo-kitchen-orders__row"
+                    t-att-class="'billo-kitchen-orders__row--' + o.state" t-att-data-number="o.number">
+                    <div class="billo-kitchen-orders__number" t-esc="o.number"/>
+                    <div class="billo-kitchen-orders__body">
+                        <div class="billo-kitchen-orders__meta">
+                            <span class="billo-kitchen-orders__state" t-esc="stateLabel(o)"/>
+                            <span t-if="typeLabel(o)" t-esc="typeLabel(o)"/>
+                            <span><t t-esc="minutes(o)"/> min</span>
+                        </div>
+                        <div class="billo-kitchen-orders__lines">
+                            <span t-foreach="o.lines" t-as="l" t-key="l_index"><t t-esc="l.qty"/> × <t t-esc="l.name"/><em t-if="l.note"> (<t t-esc="l.note"/>)</em></span>
+                        </div>
+                    </div>
+                    <button type="button" class="billo-epos-btn billo-kitchen-orders__move"
+                            t-att-class="o.state === 'ready' ? 'billo-epos-btn--primary' : 'billo-epos-btn--light'"
+                            t-att-disabled="state.busy ? 'disabled' : None" t-on-click="() => this.move(o)" t-esc="nextLabel(o)"/>
+                </li>
+            </ul>
+            <t t-set-slot="footer">
+                <button type="button" class="billo-epos-btn billo-epos-btn--light" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-inherit="point_of_sale.Navbar" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('billo-epos-header__day')]" position="before">
+            <button t-if="billoKitchenOn" type="button" class="billo-epos-header__kitchen"
+                    t-on-click="billoKitchenOrders" title="Orders of the kitchen">
+                <i class="fa fa-cutlery" aria-hidden="true"/>
+                <span>Orders</span>
+                <b t-if="billoKitchenReady" class="billo-epos-header__kitchen-badge" t-esc="billoKitchenReady"/>
+            </button>
+        </xpath>
+    </t>
+</templates>

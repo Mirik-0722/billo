@@ -87,10 +87,16 @@
                                 <button type="button" class="billo-epos-line__remove" t-on-click="() => this.billoRemoveLine(line)"
                                         aria-label="Remove" title="Remove"><i class="fa fa-trash-o" aria-hidden="true"/></button>
                             </div>
+                            <div t-if="line.customer_note" class="billo-epos-line__note" t-esc="line.customer_note"/>
                             <div class="billo-epos-line__row">
                                 <button type="button" class="billo-epos-qty" t-on-click="() => this.billoChangeQty(line, -1)" aria-label="Less">−</button>
                                 <span class="billo-epos-line__qty qty" t-esc="billoLineQty(line)"/>
                                 <button type="button" class="billo-epos-qty" t-on-click="() => this.billoChangeQty(line, 1)" aria-label="More">+</button>
+                                <button t-if="billoFood" type="button" class="billo-epos-line__note-btn"
+                                        t-att-class="line.customer_note ? 'billo-epos-line__note-btn--on' : ''"
+                                        t-on-click="() => this.billoNote(line)" title="Note for the kitchen" aria-label="Note for the kitchen">
+                                    <i class="fa fa-commenting-o" aria-hidden="true"/>
+                                </button>
                                 <button t-if="billoCanDiscount" type="button" class="billo-epos-line__discount"
                                         t-att-class="line.discount ? 'billo-epos-line__discount--on' : ''"
                                         t-on-click="() => this.billoDiscount(line)" title="Discount" aria-label="Discount">

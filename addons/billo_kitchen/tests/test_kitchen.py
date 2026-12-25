@@ -126,3 +126,34 @@ class TestBilloKitchen(HttpCase):
         self.assertEqual(self.url_open("/billo/kitchen/" + "x" * 32).status_code, 404)
         self.assertEqual(self.url_open("/billo/kitchen/" + board_base.rsplit("/", 1)[1]).status_code, 404,
                          "the board key does not open the kitchen")
+
+    def test_cashier_sees_the_orders_and_hands_them_over(self):
+        order = self.sale(self.food)
+        desk = self.kitchen.with_user(self.cashier)
+        self.assertEqual(desk.get_desk_orders(self.food.id, True), {"ready": 0, "active": 1})
+        data = desk.get_desk_orders(self.food.id)
+        self.assertEqual([(o["id"], o["state"]) for o in data["orders"]], [(order.id, "new")])
+        self.assertEqual(data["orders"][0]["lines"][0]["note"], "achchiqsiz", "the note of the dish reaches the kitchen")
+        with self.assertRaises(ValidationError, msg="the cash desk moves forward only"):
+            desk.set_desk_state(self.food.id, order.id, "cooking")
+        with self.assertRaises(ValidationError, msg="not ready yet"):
+            desk.set_desk_state(self.food.id, order.id, "served")
+        last = self.env["bus.bus"].sudo().search([], order="id desc", limit=1).id or 0
+        data = desk.set_desk_state(self.food.id, order.id, "ready")
+        self.assertEqual((data["ready"], data["active"], order.billo_kitchen_state), (1, 1, "ready"))
+        # The open fast-food cash desks hear about it at once, with the new counters.
+        self.env.cr.precommit.run()
+        live = self.env["bus.bus"].sudo().search([("id", ">", last), ("message", "like", "BILLO_KITCHEN")])
+        self.assertEqual(len(live), 1, "one message for the one open fast-food cash desk")
+        payload = json.loads(live.message)["payload"]
+        self.assertEqual((payload["ready"], payload["active"]), (1, 1))
+        data = desk.set_desk_state(self.food.id, order.id, "served")
+        self.assertEqual((data["active"], order.billo_kitchen_state), (0, "served"))
+        with self.assertRaises(ValidationError, msg="already handed over"):
+            desk.set_desk_state(self.food.id, order.id, "served")
+        with self.assertRaises(AccessError, msg="a shop cash desk has no kitchen"):
+            desk.get_desk_orders(self.shop.id)
+        stranger = new_test_user(self.env, login="billo_kds_stock", groups="billo_core.group_billo_storekeeper",
+                                 company_id=self.company.id, company_ids=[self.company.id])
+        with self.assertRaises(AccessError):
+            self.kitchen.with_user(stranger).get_desk_orders(self.food.id)

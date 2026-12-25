@@ -31,6 +31,7 @@
                                 <t t-esc="line.qtyLabel"/> × <t t-esc="line.unit"/>
                                 <t t-if="line.discount"> · −<t t-esc="line.discount"/>%</t>
                             </div>
+                            <div t-if="line.note" class="billo-receipt__small billo-receipt__note" t-esc="line.note"/>
                         </div>
                         <div class="billo-receipt__amount" t-esc="line.total"/>
                     </div>

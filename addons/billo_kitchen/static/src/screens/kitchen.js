@@ -34,7 +34,12 @@
     }
     function clockText(seconds) {
         const minutes = Math.floor(seconds / 60);
-        return minutes + ":" + String(seconds % 60).padStart(2, "0");
+        const tail = ":" + String(seconds % 60).padStart(2, "0");
+        if (minutes < 60) {
+            return minutes + tail;
+        }
+        // an hour and more: "3:31:32", not "211:32"
+        return Math.floor(minutes / 60) + ":" + String(minutes % 60).padStart(2, "0") + tail;
     }
     function ring() {
         if (!audio) {

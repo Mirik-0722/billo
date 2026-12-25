@@ -790,6 +790,16 @@ try {
     await page.screenshot("head-accounting-receipt");
     await page.eval("document.querySelector('.billo-receipt-dialog .modal-footer .btn-light').click()");
     check("accounting: the bank receipt dialog closes", await page.waitFor("!document.querySelector('.billo-receipt-dialog')", 5000));
+    // Supplier invoice of a stock receipt (Invoices tab). Nothing is saved here.
+    await page.eval("document.querySelector('.billo-accounting__tab[data-tab=invoices]').click()");
+    check("accounting: receipts without a supplier invoice are listed", await page.waitFor(
+        "!!document.querySelector('.billo-accounting__bills .billo-accounting__bill-add')", 8000));
+    await page.eval("document.querySelector('.billo-accounting__bill-add').click()");
+    check("accounting: the supplier invoice dialog opens with the receipt lines and VAT", await page.waitFor(
+        "document.querySelectorAll('.billo-bill-dialog .billo-bill-dialog__price').length > 0 && document.querySelector('.billo-bill-dialog select[name=tax]').value !== ''", 8000));
+    await page.screenshot("accounting-vendor-bill");
+    await page.eval("document.querySelector('.billo-bill-dialog .modal-footer .btn-light').click()");
+    check("accounting: the supplier invoice dialog closes", await page.waitFor("!document.querySelector('.billo-bill-dialog')", 5000));
     await page.eval("document.querySelector('[data-tab=statements]').click()");
     check("accounting: balance sheet matches (assets = liabilities + equity)", await page.waitFor(
         "!!document.querySelector('[data-statement=balance]') && !document.querySelector('[data-statement=balance] .text-danger')", 5000));
@@ -1105,6 +1115,14 @@ try {
         await page.eval("[...document.querySelectorAll('.billo-epos-product')].find(c => !/^0\\s|^1\\s/.test(c.querySelector('.billo-epos-product__price').textContent))?.click()");
         await page.waitFor("document.querySelectorAll('.billo-epos-line').length === 1", 5000);
         check("food: “Take away” chosen", await page.eval("document.querySelectorAll('.billo-epos-ordertype__btn')[1].classList.contains('billo-epos-ordertype__btn--on')"));
+        // a note for the dish: the kitchen and the receipt show it
+        const foodNote = `izoh ${Math.floor(1000 + Math.random() * 8999)}`;
+        await page.eval("document.querySelector('.billo-epos-line__note-btn').click()");
+        await page.waitFor("!!document.querySelector('#billo_epos_note')", 5000);
+        await page.eval(`(() => { const el = document.querySelector('#billo_epos_note'); el.value = ${JSON.stringify(foodNote)};
+            el.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('.billo-epos-note__save').click(); })()`);
+        check("food: a note for the dish is shown on the order line", await page.waitFor(
+            `(document.querySelector('.billo-epos-line__note')?.textContent || '') === ${JSON.stringify(foodNote)}`, 5000));
         const foodUuid = await page.eval("odoo.__WOWL_DEBUG__.root.env.services.pos.getOrder().uuid");
         await page.eval("document.querySelector('.billo-epos-cart__pay').click()");
         await page.waitFor("document.querySelectorAll('.billo-epos-mode').length === 3", 8000);
@@ -1127,6 +1145,24 @@ try {
         const foodOrder = await liveHead("pos.order", "search_read", [[["uuid", "=", foodUuid]], ["state", "billo_order_type", "tracking_number"]]);
         check("food: the sale is saved with its order type", foodOrder.length === 1 && foodOrder[0].state === "paid"
             && foodOrder[0].billo_order_type === "takeaway", JSON.stringify(foodOrder));
+        check("food: the note is on the receipt", await page.eval(
+            `(document.querySelector('.billo-receipt__note')?.textContent || '') === ${JSON.stringify(foodNote)}`));
+        // the cashier follows the kitchen: "Orders" lists the order, marks it ready and hands it over
+        const foodRow = `[...document.querySelectorAll('.billo-kitchen-orders__row')].find(r => r.innerText.includes(${JSON.stringify(foodNote)}))`;
+        await page.eval("document.querySelector('.billo-epos-header__kitchen').click()");
+        check("food: “Orders” lists the paid order with its note as new", await page.waitFor(
+            `/Yangi/.test(${foodRow}?.querySelector('.billo-kitchen-orders__state')?.textContent || '')`, 10000),
+            await page.eval("document.querySelector('.billo-kitchen-orders')?.innerText.replace(/\\n+/g, ' | ').slice(0, 200) || 'no dialog'"));
+        const readyBefore = await page.eval("Number(document.querySelector('.billo-epos-header__kitchen-badge')?.textContent || 0)");
+        await page.eval(`${foodRow}.querySelector('.billo-kitchen-orders__move').click()`);
+        check("food: the cashier marks the order ready and the header counts it", await page.waitFor(
+            `/Tayyor/.test(${foodRow}?.querySelector('.billo-kitchen-orders__state')?.textContent || '')
+                && Number(document.querySelector('.billo-epos-header__kitchen-badge')?.textContent || 0) === ${readyBefore} + 1`, 8000));
+        await page.screenshot("epos-food-orders");
+        await page.eval(`${foodRow}.querySelector('.billo-kitchen-orders__move').click()`);
+        check("food: handed over, the order leaves the list", await page.waitFor(`!${foodRow}`, 8000));
+        await page.eval("document.querySelector('.billo-kitchen-orders .modal-footer .billo-epos-btn').click()");
+        await page.waitFor("!document.querySelector('.billo-kitchen-orders')", 5000);
         await page.eval("document.querySelector('.billo-epos-done__next').click()");
         await page.waitFor("!!document.querySelector('.billo-epos-sale') && !document.querySelector('.billo-epos-line')", 10000);
     } catch (error) {
