@@ -50,7 +50,7 @@
                         <t t-elif="billoForm.mode === 'cash'">
                             <label class="billo-epos-pay__sub" for="billo_epos_received">Cash received</label>
                             <input id="billo_epos_received" class="billo-epos-pay__input" inputmode="numeric" autocomplete="off"
-                                   t-att-placeholder="formatSom(billoToPay, false)" t-att-value="billoForm.received" t-on-input="billoOnReceived"/>
+                                   t-att-placeholder="formatSom(billoToPay, false)" t-att-value="billoForm.received" t-on-input="billoOnReceived" t-on-keydown="billoOnPayKey"/>
                             <div class="billo-epos-pay__quick">
                                 <button t-foreach="billoQuickAmounts" t-as="amount" t-key="amount" type="button" class="billo-epos-chip"
                                         t-on-click="() => this.billoQuick(amount)" t-esc="formatSom(amount)"/>
@@ -68,7 +68,7 @@
                         <t t-elif="billoForm.mode === 'mixed'">
                             <label class="billo-epos-pay__sub" for="billo_epos_cash_part">Cash part</label>
                             <input id="billo_epos_cash_part" class="billo-epos-pay__input" inputmode="numeric" autocomplete="off"
-                                   placeholder="0" t-att-value="billoForm.cashPart" t-on-input="billoOnCashPart"/>
+                                   placeholder="0" t-att-value="billoForm.cashPart" t-on-input="billoOnCashPart" t-on-keydown="billoOnPayKey"/>
                             <div class="billo-epos-pay__split">
                                 <span>Terminal part</span>
                                 <strong t-esc="formatSom(billoCardPart)"/>

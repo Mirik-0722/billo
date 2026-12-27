@@ -1492,3 +1492,51 @@ msgstr ""
 #: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
 msgid "“%(name)s” will be hidden and its cashiers unassigned."
 msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "Enter the quantity"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.js:0
+msgid "Quantity"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.js:0
+msgid "Enter a quantity greater than 0."
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/error_handlers.js:0
+msgid "No connection"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/error_handlers.js:0
+msgid "The cash desk keeps working: sales are saved on this computer and sent when the connection is back."
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/error_handlers.js:0
+msgid "Continue"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/error_handlers.js:0
+msgid "The server could not do this"
+msgstr ""
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/error_handlers.js:0
+msgid "Try again. If it repeats, tell the manager."
+msgstr ""

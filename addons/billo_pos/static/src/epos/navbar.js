@@ -47,7 +47,17 @@ patch(Navbar.prototype, {
         this.dialog.add(BilloDayDialog, {});
     },
     billoOrders() {
-        this.pos.navigate("TicketScreen");
+        // the paid sales first: that is what a receipt copy or a return needs
+        this.pos.navigate("TicketScreen", { stateOverride: { filter: "SYNCED" } });
+    },
+    /**
+     * Cash in / out: every cash desk with a cash drawer. Not Odoo's flag
+     * "_has_cash_move_perm": the browser keeps the settings of the cash desk
+     * between visits, so the flag stays as it was before an update. The
+     * server checks the right on every movement anyway.
+     */
+    get billoCashMove() {
+        return Boolean(this.pos.config.cash_control);
     },
     billoSell() {
         this.onClickRegister();

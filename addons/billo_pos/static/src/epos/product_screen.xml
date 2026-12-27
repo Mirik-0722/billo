@@ -90,7 +90,8 @@
                             <div t-if="line.customer_note" class="billo-epos-line__note" t-esc="line.customer_note"/>
                             <div class="billo-epos-line__row">
                                 <button type="button" class="billo-epos-qty" t-on-click="() => this.billoChangeQty(line, -1)" aria-label="Less">−</button>
-                                <span class="billo-epos-line__qty qty" t-esc="billoLineQty(line)"/>
+                                <button type="button" class="billo-epos-line__qty qty" t-on-click="() => this.billoSetQty(line)"
+                                        title="Enter the quantity" aria-label="Enter the quantity" t-esc="billoLineQty(line)"/>
                                 <button type="button" class="billo-epos-qty" t-on-click="() => this.billoChangeQty(line, 1)" aria-label="More">+</button>
                                 <button t-if="billoFood" type="button" class="billo-epos-line__note-btn"
                                         t-att-class="line.customer_note ? 'billo-epos-line__note-btn--on' : ''"

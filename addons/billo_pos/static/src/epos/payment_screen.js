@@ -1,4 +1,4 @@
-import { useState } from "@odoo/owl";
+import { useEffect, useState } from "@odoo/owl";
 import { patch } from "@web/core/utils/patch";
 import { _t } from "@web/core/l10n/translation";
 import { PaymentScreen } from "@point_of_sale/app/screens/payment_screen/payment_screen";
@@ -21,6 +21,13 @@ patch(PaymentScreen.prototype, {
         this.billoCash = cash;
         this.billoCard = card;
         this.billoForm = useState({ mode: cash ? "cash" : "card", received: "", cashPart: "", busy: false, error: "" });
+        // the cashier types the cash at once, without clicking the field first
+        useEffect(
+            () => {
+                document.querySelector(".billo-epos-pay__input")?.focus();
+            },
+            () => [this.billoForm.mode]
+        );
     },
     formatSom(amount, withCurrency = true) {
         return formatSom(amount, withCurrency);
@@ -53,8 +60,20 @@ patch(PaymentScreen.prototype, {
         this.billoForm.error = "";
     },
     billoNumber(value) {
-        const n = Number(String(value || "").replace(/[^\d.,]/g, "").replace(",", "."));
+        let text = String(value || "").replace(/[^\d.,]/g, "");
+        // "200.000" and "1,200,000" are thousands, not 200 so‘m
+        if (/^\d{1,3}([.,]\d{3})+$/.test(text)) {
+            text = text.replace(/[.,]/g, "");
+        }
+        const n = Number(text.replace(",", "."));
         return Number.isFinite(n) ? n : 0;
+    },
+    /** Enter in the amount field completes the payment (when it can be completed). */
+    billoOnPayKey(ev) {
+        if (ev.key === "Enter") {
+            ev.preventDefault();
+            this.billoComplete();
+        }
     },
     billoOnReceived(ev) {
         this.billoForm.received = ev.target.value;

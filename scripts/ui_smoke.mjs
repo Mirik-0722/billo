@@ -948,7 +948,7 @@ try {
     check("epos: product added to the cart", await page.waitFor("document.querySelectorAll('.billo-epos-line').length === 1", 5000));
     await page.eval("[...document.querySelectorAll('.billo-epos-line .billo-epos-qty')].pop().click()");
     check("epos: + raises the quantity", await page.waitFor("document.querySelector('.billo-epos-line__qty')?.textContent.trim() === '2'", 3000));
-    // line discount: a cashier is limited by the cash desk (default 10%)
+    // the quantity is typed in (24 packs are not 24 taps), then set back to 2
     const pressPopup = async (digits) => {
         for (const d of digits) {
             await page.eval(`[...document.querySelectorAll('.modal button')].find(b => b.textContent.trim() === ${JSON.stringify(d)})?.click()`);
@@ -956,6 +956,23 @@ try {
         await page.eval("document.querySelector('.modal-footer .btn-primary').click()");
         await sleep(300);
     };
+    for (const digits of ["24", "2"]) {
+        await page.eval("document.querySelector('.billo-epos-line__qty').click()");
+        await page.waitFor("!!document.querySelector('.modal .modal-footer .btn-primary')", 5000);
+        await pressPopup([...digits]);
+        if (digits === "24") {
+            check("epos: the quantity is typed in", await page.waitFor("document.querySelector('.billo-epos-line__qty')?.textContent.trim() === '24' && !document.querySelector('.modal')", 4000),
+                await page.eval("document.querySelector('.billo-epos-line__qty')?.textContent"));
+        }
+    }
+    await page.waitFor("document.querySelector('.billo-epos-line__qty')?.textContent.trim() === '2' && !document.querySelector('.modal')", 4000);
+    await page.eval("document.querySelector('.billo-epos-header__menu').click()");
+    await sleep(400);
+    check("epos: the menu offers cash in / out to the cashier", await page.eval(
+        "[...document.querySelectorAll('.o-dropdown-item, .dropdown-item')].some(i => /kirim|chiqim|cash in/i.test(i.textContent))"));
+    await page.eval("document.querySelector('.billo-epos-header__menu').click()");
+    await sleep(300);
+    // line discount: a cashier is limited by the cash desk (default 10%)
     await page.eval("document.querySelector('.billo-epos-line__discount').click()");
     await page.waitFor("!!document.querySelector('.modal .modal-footer .btn-primary')", 5000);
     await pressPopup(["5", "0"]);

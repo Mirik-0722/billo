@@ -85,10 +85,34 @@ patch(ProductScreen.prototype, {
     billoClearSearch() {
         this.pos.searchProductWord = "";
     },
+    /**
+     * Enter in the search field. A scanner "types" the barcode and presses
+     * Enter: when the cursor stands in the field the product still goes
+     * straight to the cart (as a scan anywhere else on the screen does).
+     */
     billoOnSearchKey(ev) {
-        if (ev.key === "Enter" && this.billoSearch.trim()) {
-            this.onPressEnterKey();
+        if (ev.key !== "Enter") {
+            return;
         }
+        const word = this.billoSearch.trim();
+        if (!word) {
+            return;
+        }
+        if (this.billoLooksLikeBarcode(word)) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            this.pos.searchProductWord = "";
+            this.barcodeReader.scan(word);
+            return;
+        }
+        this.onPressEnterKey();
+    },
+    billoLooksLikeBarcode(word) {
+        if (/\s/.test(word)) {
+            return false;
+        }
+        // digits only (EAN-8 … GS1) or exactly the barcode of a known product
+        return /^\d{6,}$/.test(word) || Boolean(this.pos.models["product.product"].getBy("barcode", word));
     },
     get billoProducts() {
         const word = this.billoSearch.trim();
@@ -150,6 +174,28 @@ patch(ProductScreen.prototype, {
         if (result && result !== true && result.title) {
             this.notification.add(result.body || result.title, { type: "warning" });
         }
+    },
+    /** Quantity typed in: 24 packs are not 24 taps; kilograms may have decimals. */
+    billoSetQty(line) {
+        if (line.refunded_orderline_id) {
+            return; // a return: the quantity is chosen on the sale being returned
+        }
+        this.dialog.add(NumberPopup, {
+            title: _t("Quantity"),
+            subtitle: line.getFullProductName(),
+            startingValue: "",
+            getPayload: (value) => {
+                const qty = parseFloat(String(value).replace(",", "."));
+                if (isNaN(qty) || qty <= 0 || qty > 99999) {
+                    this.notification.add(_t("Enter a quantity greater than 0."), { type: "danger" });
+                    return;
+                }
+                const result = line.setQuantity(qty);
+                if (result && result !== true && result.title) {
+                    this.notification.add(result.body || result.title, { type: "warning" });
+                }
+            },
+        });
     },
     /** Line discount: cashiers up to the limit of the cash desk, managers up to 100%. */
     get billoCanDiscount() {

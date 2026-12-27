@@ -30,6 +30,26 @@ ma’lumotni o‘zining odatdagi, ruxsat tekshiriladigan so‘rovi bilan qayta o
   ishlaydi: har 45 soniyada, internet qaytganda va oynaga qaytilganda
   `billo.live.pos_changes` orqali o‘zgargan mahsulotlar so‘raladi.
 
+## Kassa ekranida kundalik ish (do‘kon va fast food)
+
+- **Miqdor.** Savatdagi satrda `−` / `+` yoki miqdor raqamining o‘zini bosib, kerakli sonni terish mumkin
+  (24 ta — 24 marta bosish emas; kilogramm uchun kasr ham yoziladi). Qaytarish satrida miqdor o‘zgartirilmaydi.
+- **Skaner.** Skaner ekranning istalgan joyida ishlaydi. Kursor qidiruv maydonida tursa ham, skanerlangan
+  shtrix-kod mahsulotni darhol savatga qo‘shadi va maydon tozalanadi. Nom bo‘yicha qidiruv avvalgidek.
+- **To‘lov.** To‘lov ekrani ochilganda kursor “Olingan naqd pul” maydonida turadi: summa teriladi, `Enter`
+  to‘lovni yakunlaydi. `200 000`, `200.000` va `200,000` bir xil — ikki yuz ming so‘m.
+- **Kassaga kirim / chiqim** (menyu ☰). Inkassatsiya, mayda xarajat yoki kassaga qo‘yilgan pul: summa va sabab.
+  Odoo buni faqat o‘z POS menejeri va buxgalteriga beradi; Billo’da kassada ishlaydigan har bir xodim yozadi
+  (`res.users._has_cash_move_permission`). Har bir harakat kassir nomi va sababi bilan saqlanadi va
+  Buxgalteriya → Xarajatlar bo‘limida rahbar uni belgilamaguncha kutadi (`docs/accounting.md`, 2.4).
+- **Savdolar va qaytarish** (menyu ☰). To‘langan savdolar ro‘yxati bilan ochiladi; chek nusxasi va qaytarish
+  shu yerdan. Odoo back-office’ga olib kiradigan “Tafsilotlar” va Odoo hisob-fakturasi tugmalari yashirilgan.
+- **Aloqa uzilsa.** Kassa ishlayveradi: savdo shu kompyuterda saqlanadi va aloqa tiklanganda yuboriladi;
+  xabarlar Billo nomidan chiqadi (`epos/error_handlers.js`), mijoz “Odoo” so‘zini ko‘rmaydi.
+- **Qoldiq.** Mahsulot kartasidagi qoldiq — kassirga ko‘rsatma. Qoldiq 0 yoki manfiy bo‘lsa ham savdo
+  to‘xtatilmaydi (ombor hisobi hali kiritilmagan do‘kon sotishdan to‘xtab qolmasin); bunday qoldiqlar
+  Ombor sahifasida ko‘rinadi.
+
 ## Fast food rejimi
 
 Billo do‘konlar bilan birga fast food va kafelarda ham ishlatiladi. Farq

@@ -35,6 +35,17 @@ class ResUsers(models.Model):
     def _load_pos_data_fields(self, config):
         return super()._load_pos_data_fields(config) + ["billo_discount_unlimited"]
 
+    def _has_cash_move_permission(self):
+        """Cash in / out on the cash screen (collection, small expenses).
+
+        Odoo allows it to its own POS managers and accountants only; Billo
+        staff has neither right, so nobody at the cash desk could record that
+        cash left the drawer. Every movement keeps the cashier and the reason
+        and waits on the accounting page until the head says what it was.
+        """
+        self.ensure_one()
+        return super()._has_cash_move_permission() or self.has_group("billo_core.group_billo_cashier")
+
 
 class PosOrder(models.Model):
     _inherit = "pos.order"

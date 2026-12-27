@@ -508,10 +508,24 @@ $billo-radius-sm: 11px;
     }
 }
 .billo-epos-line__qty {
-    min-width: 28px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 6px;
+    border: 0;
+    border-bottom: 2px dotted #c9d6d2;
+    border-radius: 6px 6px 0 0;
+    background: transparent;
+    color: inherit;
     text-align: center;
     font-size: 19px;
     font-weight: 600;
+    cursor: pointer;
+    &:hover,
+    &:focus-visible {
+        background: #eef6f2;
+        border-bottom-color: #087f5b;
+        outline: none;
+    }
 }
 .billo-epos-line__total {
     margin-left: auto;
@@ -1438,5 +1452,14 @@ body .modal-footer {
     .billo-epos-header__lock {
         min-width: 0;
         padding: 0 14px;
+    }
+}
+
+// Sales and returns (Odoo's screen in Billo's frame): no way into the Odoo
+// back office or to an Odoo invoice from the cash desk.
+.ticket-screen {
+    .edit-order-payment,
+    .control-buttons .control-button:has(.fa-file-pdf-o) {
+        display: none !important;
     }
 }

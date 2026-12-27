@@ -89,6 +89,21 @@ class TestBilloDay(TransactionCase):
         self.assertEqual(res["totals"]["sales"], 0)
         self.assertEqual(res["orders"], [])
 
+    def test_cashier_records_cash_taken_from_the_drawer(self):
+        """Cash in / out is open to Billo cashiers (Odoo: its own POS managers and accountants)."""
+        session = self.open_day()
+        self.assertTrue(self.cashier._has_cash_move_permission())
+        session.with_user(self.cashier).try_cash_in_out("out", 50000, "inkassatsiya", False, {"translatedType": "out"})
+        line = self.env["account.bank.statement.line"].sudo().search([("pos_session_id", "=", session.id)])
+        self.assertEqual(len(line), 1)
+        self.assertEqual(line.amount, -50000)
+        self.assertIn("inkassatsiya", line.payment_ref)
+        outsider = new_test_user(self.env, login="billo_day_outsider", groups="base.group_user",
+                                 company_id=self.company.id, company_ids=[self.company.id])
+        self.assertFalse(outsider._has_cash_move_permission())
+        with self.assertRaises(AccessError):
+            session.with_user(outsider).try_cash_in_out("out", 1000, "x", False, {"translatedType": "out"})
+
     def test_only_staff_of_the_branch(self):
         other = self.env["res.company"].create({"name": "Day other company"})
         stranger = new_test_user(self.env, login="billo_day_stranger", groups="billo_core.group_billo_cashier",

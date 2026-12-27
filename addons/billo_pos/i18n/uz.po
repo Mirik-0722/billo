@@ -1493,3 +1493,51 @@ msgstr "“%(name)s” yana ishlatilishi mumkin bo‘ladi."
 #: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
 msgid "“%(name)s” will be hidden and its cashiers unassigned."
 msgstr "“%(name)s” yashiriladi va kassirlari undan ajratiladi."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "Enter the quantity"
+msgstr "Miqdorni kiritish"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.js:0
+msgid "Quantity"
+msgstr "Miqdor"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.js:0
+msgid "Enter a quantity greater than 0."
+msgstr "0 dan katta miqdor kiriting."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/error_handlers.js:0
+msgid "No connection"
+msgstr "Aloqa yo‘q"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/error_handlers.js:0
+msgid "The cash desk keeps working: sales are saved on this computer and sent when the connection is back."
+msgstr "Kassa ishlashda davom etadi: savdolar shu kompyuterda saqlanadi va aloqa tiklanganda yuboriladi."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/error_handlers.js:0
+msgid "Continue"
+msgstr "Davom etish"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/error_handlers.js:0
+msgid "The server could not do this"
+msgstr "Server bu amalni bajara olmadi"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/error_handlers.js:0
+msgid "Try again. If it repeats, tell the manager."
+msgstr "Qayta urinib ko‘ring. Takrorlansa, menejerga ayting."

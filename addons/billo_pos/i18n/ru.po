@@ -1493,3 +1493,51 @@ msgstr "«%(name)s» снова будет доступна."
 #: code:addons/billo_pos/static/src/pages/cash_desks/cash_desks_page.js:0
 msgid "“%(name)s” will be hidden and its cashiers unassigned."
 msgstr "«%(name)s» будет скрыта, кассиры откреплены от неё."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.xml:0
+msgid "Enter the quantity"
+msgstr "Ввести количество"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.js:0
+msgid "Quantity"
+msgstr "Количество"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/product_screen.js:0
+msgid "Enter a quantity greater than 0."
+msgstr "Введите количество больше 0."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/error_handlers.js:0
+msgid "No connection"
+msgstr "Нет связи"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/error_handlers.js:0
+msgid "The cash desk keeps working: sales are saved on this computer and sent when the connection is back."
+msgstr "Касса продолжает работать: продажи сохраняются на этом компьютере и отправляются, когда связь восстановится."
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/error_handlers.js:0
+msgid "Continue"
+msgstr "Продолжить"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/error_handlers.js:0
+msgid "The server could not do this"
+msgstr "Сервер не смог выполнить действие"
+
+#. module: billo_pos
+#. odoo-javascript
+#: code:addons/billo_pos/static/src/epos/error_handlers.js:0
+msgid "Try again. If it repeats, tell the manager."
+msgstr "Попробуйте ещё раз. Если повторится, сообщите менеджеру."
