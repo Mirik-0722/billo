@@ -62,6 +62,11 @@ jobs:
             -e BILLO_CI_LOG=/ci-log/odoo-ci.log \
             billo:ci /opt/billo/bin/ci-test.sh
 
+      - name: Make the log readable
+        # the container writes it as its own user with mode 600
+        if: always()
+        run: sudo chmod -R a+rX ci-log || true
+
       - name: Keep the log
         if: always()
         uses: actions/upload-artifact@v4
