@@ -119,3 +119,9 @@ node scripts/ui_smoke.mjs --out /tmp/billo-ui
 ```
 
 Billo ekrani: `/odoo/billo` (yoki Odoo menyusidagi "Billo" ilovasi).
+
+## 8. SaaS va serverga chiqarish
+
+- Har bir firma — alohida baza, boshqaruv paneli, firma ochish / bloklash / zaxira: `docs/saas.md`.
+- Coolify orqali deploy va CI/CD (`Dockerfile`, `deploy/coolify/`, `.github/workflows/ci.yml`): `docs/coolify.md`.
+- Production talablari va ochiq qarorlar: `docs/production.md`.

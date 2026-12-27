@@ -26,8 +26,14 @@
 #                                 (default: this checkout)
 #              BILLO_URL_TEMPLATE address of a tenant, %s = code (default https://%s.$BILLO_DOMAIN)
 #              BILLO_COMPANY_NAME name of the firm for "create" (default: the code)
+#              BILLO_COUNTRY      country of a new firm (default UZ): its currency and chart of accounts
+#              BILLO_RUNTIME      "container": the script runs INSIDE the Billo image (Coolify, the
+#                                 worker service) and calls odoo / psql directly; PostgreSQL is reached
+#                                 over the network as BILLO_PG_ADMIN_USER / BILLO_PG_ADMIN_PASSWORD.
+#                                 Default "host": the commands go through "docker compose".
 set -euo pipefail
-cd "${BILLO_COMPOSE_DIR:-$(dirname "$0")/../..}"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+cd "${BILLO_COMPOSE_DIR:-$HERE/../..}"
 
 ODOO_SERVICE="${ODOO_SERVICE:-odoo}"
 PG_SERVICE="${PG_SERVICE:-postgres}"
@@ -40,21 +46,47 @@ die() { echo "error: $*" >&2; exit 1; }
 code_ok() { [[ "$1" =~ ^[a-z][a-z0-9]{1,30}$ ]] || die "tenant code: lowercase letters and digits, 2–31 characters"; }
 db_of() { echo "tenant_$1"; }
 
+RUNTIME="${BILLO_RUNTIME:-host}"
+[[ "$RUNTIME" == host || "$RUNTIME" == container ]] || die "BILLO_RUNTIME: host or container"
+ODOO_CONF="${ODOO_RC:-/etc/odoo/odoo.conf}"
+
+pg() {  # pg <psql|pg_dump|pg_restore> <args…>: the tool as the PostgreSQL administrator
+    if [[ "$RUNTIME" == container ]]; then
+        PGHOST="${HOST:-postgres}" PGPORT="${PORT:-5432}" PGUSER="${BILLO_PG_ADMIN_USER:-postgres}" \
+            PGPASSWORD="${BILLO_PG_ADMIN_PASSWORD:?BILLO_PG_ADMIN_PASSWORD is not set}" "$@"
+    else
+        docker compose exec -T "$PG_SERVICE" sh -c 'tool="$1"; shift; exec "$tool" -U "$POSTGRES_USER" "$@"' _ "$@"
+    fi
+}
+in_odoo() {  # in_odoo [KEY=value…] -- <sh script> [args…]: a shell that has the Odoo program and its data volume
+    local envs=()
+    while [[ "$1" != "--" ]]; do envs+=("$1"); shift; done
+    shift
+    if [[ "$RUNTIME" == container ]]; then
+        env ${envs[@]+"${envs[@]}"} BILLO_ODOO_CONF="$ODOO_CONF" sh -c "$@"
+    else
+        local flags=() pair
+        for pair in ${envs[@]+"${envs[@]}"}; do flags+=(-e "$pair"); done
+        docker compose run --rm --no-deps -T ${flags[@]+"${flags[@]}"} -e BILLO_ODOO_CONF=/etc/odoo/odoo.conf \
+            --entrypoint sh "$ODOO_SERVICE" -c "$@"
+    fi
+}
 psql_db() {  # psql_db <db> <sql>
-    docker compose exec -T "$PG_SERVICE" sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$1" -At -c "$2"' _ "$1" "$2"
+    pg psql -v ON_ERROR_STOP=1 -d "$1" -At -c "$2"
 }
 db_exists() {
     [[ "$(psql_db postgres "SELECT 1 FROM pg_database WHERE datname = '$1'")" == "1" ]]
 }
 odoo_run() {  # odoo_run <db> <args...>  (db password from the container environment, never printed)
     local db="$1"; shift
-    docker compose run --rm --no-deps --entrypoint sh "$ODOO_SERVICE" -c '
-        umask 077; cp /etc/odoo/odoo.conf /tmp/o.conf; printf "db_password = %s\n" "$PASSWORD" >> /tmp/o.conf
-        db="$1"; shift; exec odoo -c /tmp/o.conf -d "$db" --db-filter="^$db\$" "$@"' _ "$db" "$@"
+    in_odoo -- '
+        umask 077; conf="$(mktemp)"; trap "rm -f \"$conf\"" EXIT
+        cp "$BILLO_ODOO_CONF" "$conf"; printf "db_password = %s\n" "$PASSWORD" >> "$conf"
+        db="$1"; shift; odoo -c "$conf" -d "$db" --db-filter="^$db\$" "$@"' _ "$db" "$@"
 }
 odoo_files() {  # odoo_files <script> [args]: a short-lived container on the Odoo data volume
     local script="$1"; shift
-    docker compose run --rm --no-deps -T --entrypoint sh "$ODOO_SERVICE" -c "$script" _ "$@"
+    in_odoo -- "$script" _ "$@"
 }
 set_state() {  # set_state <code> <state> [reason]
     local db; db="$(db_of "$1")"
@@ -78,17 +110,27 @@ cmd_create() {
     [[ "$email" =~ ^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$ ]] || die "admin e-mail"
     local db; db="$(db_of "$code")"
     db_exists "$db" && die "$db already exists"
+    local country="${BILLO_COUNTRY:-UZ}"
+    [[ "$country" =~ ^[A-Za-z]{2}$ ]] || die "BILLO_COUNTRY: a two-letter country code"
     echo "installing $db (several minutes)…"
+    # the country first: the accounting module then loads that country's currency and chart of accounts
+    # (the languages already here: the first one becomes the language of the firm)
+    odoo_run "$db" -i base --without-demo=all --load-language=uz_UZ,ru_RU --stop-after-init --no-http >/dev/null
+    in_odoo BILLO_COUNTRY="$country" -- '
+        umask 077; conf="$(mktemp)"; trap "rm -f \"$conf\"" EXIT
+        cp "$BILLO_ODOO_CONF" "$conf"; printf "db_password = %s\n" "$PASSWORD" >> "$conf"
+        odoo shell -c "$conf" -d "$0" --db-filter="^$0\$" --no-http' "$db" < "$HERE/country.py" >/dev/null
     odoo_run "$db" -i "$MODULES" --without-demo=all --load-language=uz_UZ,ru_RU --stop-after-init --no-http >/dev/null
     local password; password="$(openssl rand -base64 18 | tr -d '/+=' | cut -c1-20)"
     mkdir -p secrets/tenants && chmod 700 secrets secrets/tenants
     local url; url="$(url_of "$code")"
     (umask 077; printf 'TENANT=%s\nDATABASE=%s\nURL=%s\nADMIN_LOGIN=%s\nADMIN_PASSWORD=%s\n' \
         "$code" "$db" "$url" "$email" "$password" > "secrets/tenants/$code.env")
-    docker compose run --rm --no-deps -T -e BILLO_TENANT="$code" -e BILLO_EMAIL="$email" -e BILLO_PW="$password" \
-        -e BILLO_URL="$url" -e BILLO_COMPANY_NAME="${BILLO_COMPANY_NAME:-}" --entrypoint sh "$ODOO_SERVICE" -c '
-        umask 077; cp /etc/odoo/odoo.conf /tmp/o.conf; printf "db_password = %s\n" "$PASSWORD" >> /tmp/o.conf
-        odoo shell -c /tmp/o.conf -d "$0" --no-http' "$db" >/dev/null <<'PY'
+    in_odoo BILLO_TENANT="$code" BILLO_EMAIL="$email" BILLO_PW="$password" \
+        BILLO_URL="$url" BILLO_COMPANY_NAME="${BILLO_COMPANY_NAME:-}" -- '
+        umask 077; conf="$(mktemp)"; trap "rm -f \"$conf\"" EXIT
+        cp "$BILLO_ODOO_CONF" "$conf"; printf "db_password = %s\n" "$PASSWORD" >> "$conf"
+        odoo shell -c "$conf" -d "$0" --db-filter="^$0\$" --no-http' "$db" >/dev/null <<'PY'
 import os
 admin = env.ref("base.user_admin")
 admin.write({"login": os.environ["BILLO_EMAIL"], "email": os.environ["BILLO_EMAIL"], "password": os.environ["BILLO_PW"]})
@@ -112,7 +154,7 @@ cmd_backup() {
     local db; db="$(db_of "$code")"; db_exists "$db" || die "no tenant $code"
     local dir; dir="backups/tenants/$code/$(date +%Y%m%d-%H%M%S)"
     mkdir -p "$dir" && chmod 700 "$dir"
-    docker compose exec -T "$PG_SERVICE" sh -c 'pg_dump -U "$POSTGRES_USER" -Fc "$1"' _ "$db" > "$dir/$db.dump"
+    pg pg_dump -Fc "$db" > "$dir/$db.dump"
     odoo_files 'cd /var/lib/odoo/filestore 2>/dev/null && [ -d "$1" ] && tar -czf - "$1" || true' "$db" > "$dir/filestore.tgz"
     (cd "$dir" && shasum -a 256 ./* > SHA256SUMS)
     echo "$dir"
@@ -135,7 +177,7 @@ cmd_restore() {
         echo "previous database kept as $keep"
     fi
     psql_db postgres "CREATE DATABASE \"$db\" OWNER odoo;" >/dev/null
-    docker compose exec -T "$PG_SERVICE" sh -c 'pg_restore -U "$POSTGRES_USER" --no-owner --role=odoo -d "$1"' _ "$db" < "$dir/$db.dump"
+    pg pg_restore --no-owner --role=odoo -d "$db" < "$dir/$db.dump"
     if [[ -s "$dir/filestore.tgz" ]]; then
         odoo_files 'mkdir -p /var/lib/odoo/filestore && cd /var/lib/odoo/filestore && tar -xzf -' < "$dir/filestore.tgz"
     fi
@@ -189,10 +231,10 @@ cmd_import() {
     mkdir -p "$dir" && chmod 700 "$dir"
     echo "copying $src to $db (the source is only read)…"
     # a dump file first: a broken dump never becomes a half-filled tenant
-    (umask 077; docker compose exec -T "$PG_SERVICE" sh -c 'pg_dump -U "$POSTGRES_USER" -Fc "$1"' _ "$src" > "$dir/$src.dump")
+    (umask 077; pg pg_dump -Fc "$src" > "$dir/$src.dump")
     [[ -s "$dir/$src.dump" ]] || die "empty dump of $src"
     psql_db postgres "CREATE DATABASE \"$db\" OWNER odoo;" >/dev/null
-    docker compose exec -T "$PG_SERVICE" sh -c 'pg_restore -U "$POSTGRES_USER" --no-owner --role=odoo -d "$1"' _ "$db" < "$dir/$src.dump"
+    pg pg_restore --no-owner --role=odoo -d "$db" < "$dir/$src.dump"
     odoo_files 'cd /var/lib/odoo/filestore 2>/dev/null && [ -d "$1" ] && [ ! -e "$2" ] && cp -a "$1" "$2" || true' "$src" "$db"
     finish_import "$code" "$mode" "$dir" "$src"
 }
@@ -213,7 +255,7 @@ cmd_import_file() {  # a dump (pg_dump -Fc) and the filestore archive of a Billo
     mkdir -p "$dir" && chmod 700 "$dir"
     echo "restoring $dump as ${db}…"
     psql_db postgres "CREATE DATABASE \"$db\" OWNER odoo;" >/dev/null
-    docker compose exec -T "$PG_SERVICE" sh -c 'pg_restore -U "$POSTGRES_USER" --no-owner --role=odoo -d "$1"' _ "$db" < "$dump" \
+    pg pg_restore --no-owner --role=odoo -d "$db" < "$dump" \
         || die "pg_restore failed ($db is kept, nothing is deleted)"
     if [[ -n "$files" ]]; then
         # the archive holds one folder (the name of the source database): it becomes the folder of the tenant

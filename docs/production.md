@@ -3,6 +3,8 @@
 Holat 2026-12-21: kod va sinovlar **faqat test serverida** (8071, `billo_test`) tayyor.
 Asosiy server (8070, `mirik0722`) rahbarning alohida ruxsati va zaxiradan keyin yangilanadi (6-bo‘lim).
 
+SaaS serverini Coolify orqali chiqarish va CI/CD (GitHub Actions → Coolify): `docs/coolify.md`.
+
 ## 1. Tayyor narsalar va qaror kutayotganlar
 
 | Talab | Holat | Fayl / qaror |

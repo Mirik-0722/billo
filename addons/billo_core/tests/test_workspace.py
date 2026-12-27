@@ -63,5 +63,7 @@ class TestBilloWorkspace(TransactionCase):
         ws = self._ws(self.cashier, self.company_a)
         with self.assertRaises(ValidationError):
             ws.set_user_language("xx_XX")
-        ws.set_user_language("en_US")
-        self.assertEqual(self.cashier.lang, "en_US")
+        # a firm's database has Uzbek and Russian only: the test installs what it switches to
+        self.env["res.lang"]._activate_lang("ru_RU")
+        ws.set_user_language("ru_RU")
+        self.assertEqual(self.cashier.lang, "ru_RU")

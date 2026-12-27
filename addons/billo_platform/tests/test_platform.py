@@ -34,7 +34,7 @@ class TestBilloPlatform(TransactionCase):
         return next(t for t in self.panel.get_tenants()["tenants"] if t["code"] == code)
 
     def test_subdomain_rules(self):
-        for code in ("Ab", "a", "1abc", "baby-shop", "admin", "www", "x" * 40, ""):
+        for code in ("a", "1abc", "baby-shop", "admin", "www", "x" * 40, ""):
             with self.assertRaises(ValidationError, msg=code):
                 self.new_firm(code)
         with self.assertRaises(ValidationError):

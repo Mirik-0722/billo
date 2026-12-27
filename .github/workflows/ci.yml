@@ -1,0 +1,89 @@
+# CI/CD of Billo.
+#   test    builds the image Coolify builds, makes a database the way a new firm gets one,
+#           installs every Billo module into it and runs their tests.
+#   deploy  only for a push to main and only after the tests pass: asks Coolify to deploy.
+#           Needs two repository secrets (Settings → Secrets and variables → Actions):
+#             COOLIFY_WEBHOOK  the deploy webhook of the application (Coolify → Webhooks)
+#             COOLIFY_TOKEN    a Coolify API token that may deploy
+#           Without them nothing is deployed from here. docs/coolify.md, section 6.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Shell scripts parse
+        run: |
+          for f in scripts/saas/*.sh deploy/coolify/bin/*.sh; do bash -n "$f"; done
+
+      - name: The compose file of Coolify parses
+        env:
+          SERVICE_PASSWORD_64_ODOODB: ci
+          SERVICE_PASSWORD_64_ODOOMASTER: ci
+          SERVICE_PASSWORD_64_PGADMIN: ci
+          BILLO_DOMAIN: billo.test
+          BILLO_OPERATOR_EMAIL: operator@billo.test
+        run: docker compose --project-directory . -f deploy/coolify/docker-compose.yml config --quiet
+
+      - name: Build the image
+        run: docker build -t billo:ci .
+
+      - name: Start PostgreSQL
+        run: |
+          docker network create billo-ci
+          docker run -d --name postgres --network billo-ci \
+            -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD=billo-ci -e POSTGRES_DB=postgres postgres:16
+          for i in $(seq 1 30); do
+            docker exec postgres pg_isready -U odoo -d postgres >/dev/null 2>&1 && break
+            sleep 2
+          done
+
+      - name: Install every module and run the tests
+        # the database is made the way a new firm gets one: deploy/coolify/bin/ci-test.sh
+        run: |
+          mkdir -p ci-log && chmod 777 ci-log
+          docker run --rm --network billo-ci -v "$PWD/ci-log:/ci-log" \
+            -e HOST=postgres -e USER=odoo -e PASSWORD=billo-ci -e BILLO_MASTER_PASSWORD=billo-ci \
+            -e BILLO_CI_LOG=/ci-log/odoo-ci.log \
+            billo:ci /opt/billo/bin/ci-test.sh
+
+      - name: Keep the log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: odoo-ci-log
+          path: ci-log/odoo-ci.log
+          retention-days: 7
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask Coolify to deploy
+        env:
+          COOLIFY_WEBHOOK: ${{ secrets.COOLIFY_WEBHOOK }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+        run: |
+          if [ -z "$COOLIFY_WEBHOOK" ] || [ -z "$COOLIFY_TOKEN" ]; then
+            echo "COOLIFY_WEBHOOK / COOLIFY_TOKEN are not set: nothing is deployed from here."
+            exit 0
+          fi
+          curl --fail --silent --show-error --request POST "$COOLIFY_WEBHOOK" \
+            --header "Authorization: Bearer $COOLIFY_TOKEN"

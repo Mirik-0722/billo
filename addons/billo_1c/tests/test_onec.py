@@ -21,6 +21,10 @@ class TestBilloOnec(TransactionCase):
         cls.income = Account.search([("account_type", "=", "income")], limit=1)
         cls.cash_journal = cls.env["account.journal"].search(
             [("type", "=", "cash"), ("company_id", "in", (cls.company | cls.company.root_id).ids)], limit=1)
+        if not cls.cash_journal:
+            # a firm that has no cash desk yet has no cash journal either
+            cls.cash_journal = cls.env["account.journal"].create(
+                {"name": "Test cash", "type": "cash", "code": "TCSH", "company_id": cls.company.id})
         cls.misc = cls.env["account.journal"].search([("type", "=", "general"), ("company_id", "=", cls.company.id)], limit=1)
         cls.period = "2026-09"
 

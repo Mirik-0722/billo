@@ -3,7 +3,7 @@
 # (database platform_admin, module billo_platform).
 #
 #   scripts/saas/platform.sh init <operator-email>   panel database, operator account, worker token
-#   scripts/saas/platform.sh update                  update the panel module
+#   scripts/saas/platform.sh update [modules]        update the panel module (or the given modules of the panel)
 #   scripts/saas/platform.sh token                   new worker token (the old one stops working)
 #   scripts/saas/platform.sh serve [port]            LOCAL trial server: http://<code>.localhost:<port>
 #   scripts/saas/platform.sh stop                    stop the local trial server
@@ -16,6 +16,8 @@
 #              BILLO_PLATFORM_CONNECT host:port of Odoo for the worker (the server: 127.0.0.1:8069)
 #              BILLO_URL_TEMPLATE address of a firm, %s = code (default https://%s.billo.uz;
 #                                 the local trial server uses http://%s.localhost:<port>)
+#              BILLO_RUNTIME      "container": the script runs INSIDE the Billo image (Coolify) and
+#                                 calls odoo / psql directly (see scripts/saas/tenant.sh)
 # Secrets go to secrets/platform.env and secrets/platform-worker.env (mode 600, never in Git).
 set -euo pipefail
 SCRIPTS="$(cd "$(dirname "$0")" && pwd)"
@@ -29,22 +31,40 @@ ADDONS_DIR="${BILLO_ADDONS_DIR:-$PWD/addons}"
 LOCAL_NAME="billo-saas-odoo"
 
 die() { echo "error: $*" >&2; exit 1; }
+RUNTIME="${BILLO_RUNTIME:-host}"
+[[ "$RUNTIME" == host || "$RUNTIME" == container ]] || die "BILLO_RUNTIME: host or container"
 db_exists() {
-    [[ "$(docker compose exec -T "$PG_SERVICE" sh -c 'psql -U "$POSTGRES_USER" -d postgres -At -v db="$1" <<SQL
-SELECT 1 FROM pg_database WHERE datname = :'"'"'db'"'"';
-SQL' _ "$DB")" == "1" ]]
+    local sql="SELECT 1 FROM pg_database WHERE datname = '$DB'" found
+    if [[ "$RUNTIME" == container ]]; then
+        found="$(PGHOST="${HOST:-postgres}" PGPORT="${PORT:-5432}" PGUSER="${BILLO_PG_ADMIN_USER:-postgres}" \
+            PGPASSWORD="${BILLO_PG_ADMIN_PASSWORD:?BILLO_PG_ADMIN_PASSWORD is not set}" psql -d postgres -At -c "$sql")"
+    else
+        found="$(docker compose exec -T "$PG_SERVICE" sh -c 'psql -U "$POSTGRES_USER" -d postgres -At -c "$1"' _ "$sql")"
+    fi
+    [[ "$found" == "1" ]]
 }
-# The database password comes from the container environment and is never printed.
-ODOO_CONF='umask 077; cp /etc/odoo/odoo.conf /tmp/o.conf; printf "db_password = %s\n" "$PASSWORD" >> /tmp/o.conf'
+# The database password comes from the container environment and is never printed; the
+# private copy of the configuration is removed when the command ends.
+ODOO_CONF='umask 077; conf="$(mktemp)"; trap "rm -f \"$conf\"" EXIT
+           cp "${ODOO_RC:-/etc/odoo/odoo.conf}" "$conf"; printf "db_password = %s\n" "$PASSWORD" >> "$conf"'
+in_odoo() {  # in_odoo [KEY=value…] -- <sh script> [args…]
+    local envs=()
+    while [[ "$1" != "--" ]]; do envs+=("$1"); shift; done
+    shift
+    if [[ "$RUNTIME" == container ]]; then
+        env ${envs[@]+"${envs[@]}"} sh -c "$@"
+    else
+        local flags=() pair
+        for pair in ${envs[@]+"${envs[@]}"}; do flags+=(-e "$pair"); done
+        docker compose run --rm --no-deps -T -v "$ADDONS_DIR:/mnt/extra-addons:ro" ${flags[@]+"${flags[@]}"} \
+            --entrypoint sh "$ODOO_SERVICE" -c "$@"
+    fi
+}
 odoo_server() {  # odoo_server <odoo args...>
-    docker compose run --rm --no-deps -T -v "$ADDONS_DIR:/mnt/extra-addons:ro" --entrypoint sh "$ODOO_SERVICE" -c \
-        "$ODOO_CONF"'; exec odoo -c /tmp/o.conf -d platform_admin --db-filter="^platform_admin\$" "$@"' _ "$@"
+    in_odoo -- "$ODOO_CONF"'; odoo -c "$conf" -d platform_admin --db-filter="^platform_admin\$" "$@"' _ "$@"
 }
 odoo_shell() {  # odoo_shell KEY=value...   (python on stdin; the values reach it as environment variables)
-    local envs=() pair
-    for pair in "$@"; do envs+=(-e "$pair"); done
-    docker compose run --rm --no-deps -T -v "$ADDONS_DIR:/mnt/extra-addons:ro" "${envs[@]}" --entrypoint sh "$ODOO_SERVICE" -c \
-        "$ODOO_CONF"'; exec odoo shell -c /tmp/o.conf -d platform_admin --db-filter="^platform_admin\$" --no-http --log-level=warn'
+    in_odoo "$@" -- "$ODOO_CONF"'; odoo shell -c "$conf" -d platform_admin --db-filter="^platform_admin\$" --no-http --log-level=warn'
 }
 
 set_token() {
@@ -113,9 +133,12 @@ cmd_serve() {
 
 case "${1:-}" in
     init) [[ $# -eq 2 ]] || die "init <operator-email>"; cmd_init "$2" ;;
-    update) db_exists || die "no $DB: run init first"; odoo_server -u billo_platform --i18n-overwrite --stop-after-init --no-http >/dev/null; echo "updated" ;;
+    update) db_exists || die "no $DB: run init first"
+            [[ "${2:-billo_platform}" =~ ^[a-z0-9_,]+$ ]] || die "update [module,module…]"
+            odoo_server -u "${2:-billo_platform}" --i18n-overwrite --stop-after-init --no-http >/dev/null; echo "updated" ;;
     token) db_exists || die "no $DB: run init first"; set_token; echo "restart the worker" ;;
     serve) cmd_serve "${2:-}" ;;
     stop) docker stop "$LOCAL_NAME" >/dev/null && echo "stopped" ;;
+    exists) db_exists ;;
     *) sed -n '2,19p' "$0"; exit 1 ;;
 esac

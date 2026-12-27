@@ -39,6 +39,12 @@ scripts/saas/tenant.sh archive babyshop                     # avval zaxira, keyi
 scripts/saas/tenant.sh list
 ```
 
+Yangi firma **O‘zbekiston** firmasi sifatida ochiladi: valyuta so‘m, hisoblar rejasi — milliy reja (`l10n_uz`),
+tillar o‘zbek va rus. Buning uchun `create` avval bo‘sh bazaga mamlakatni yozadi (`scripts/saas/country.py`),
+keyin modullarni o‘rnatadi. Boshqa mamlakat: `BILLO_COUNTRY=KZ scripts/saas/tenant.sh create …`.
+(2026-12-27 gacha `create` bilan ochilgan firmalar USD va umumiy hisoblar rejasi bilan yaratilgan — ular faqat
+lokal sinovda bo‘lgan; bunday bazani tuzatish emas, qayta ochish kerak.)
+
 - Bloklangan mijozning foydalanuvchisi tizimga kira olmaydi. Boshqa mijozlarga bu ta’sir qilmaydi.
 - Bazani o‘chirish obuna jarayoniga **bog‘lanmagan**. Arxivlangan bazani o‘chirish uchun alohida qaror kerak, u qo‘lda bajariladi:
   1. zaxira tekshiriladi;
@@ -142,6 +148,8 @@ scripts/saas/tenant.sh update --all billo_pos      # faqat bitta modul
 2026-12-21 natijasi: **17/17 PASS**. Sinov vaqtinchalik server orqali o‘tkazildi: `dbfilter=^tenant_%d$`, `list_db=False`, 8072-port.
 
 ## 7. Serverga o‘rnatish (VPS, Cloudflare)
+
+> Coolify ishlatilsa — `docs/coolify.md` (image, compose, CI/CD). Quyidagi yo‘l Coolify’siz, nginx + systemd bilan.
 
 Server: Ubuntu, Docker va nginx. Serverda boshqa saytlar bo‘lishi mumkin: Billo ularning fayllariga tegmaydi,
 `default_server` qo‘shmaydi, Odoo faqat `127.0.0.1` da tinglaydi.

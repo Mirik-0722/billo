@@ -20,12 +20,21 @@ KEEP="${BILLO_BACKUP_KEEP_DAYS:-0}"
 STAMP='20[0-9][0-9][01][0-9][0-3][0-9]-[0-2][0-9][0-5][0-9][0-5][0-9]'
 failed=0
 say() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*"; }
-query() { docker compose exec -T "$PG_SERVICE" sh -c 'psql -U "$POSTGRES_USER" -d postgres -At -c "$1"' _ "$1"; }
+RUNTIME="${BILLO_RUNTIME:-host}"   # "container": inside the Billo image (Coolify), see tenant.sh
+pg() {  # pg <psql|pg_dump> <args…>: the tool as the PostgreSQL administrator
+    if [[ "$RUNTIME" == container ]]; then
+        PGHOST="${HOST:-postgres}" PGPORT="${PORT:-5432}" PGUSER="${BILLO_PG_ADMIN_USER:-postgres}" \
+            PGPASSWORD="${BILLO_PG_ADMIN_PASSWORD:-}" "$@"
+    else
+        docker compose exec -T "$PG_SERVICE" sh -c 'tool="$1"; shift; exec "$tool" -U "$POSTGRES_USER" "$@"' _ "$@"
+    fi
+}
+query() { pg psql -d postgres -At -c "$1"; }
 
 if [[ "$(query "SELECT 1 FROM pg_database WHERE datname = 'platform_admin'")" == "1" ]]; then
     dir="backups/platform/$(date +%Y%m%d-%H%M%S)"
     mkdir -p "$dir" && chmod 700 backups backups/platform "$dir"
-    if (umask 077; docker compose exec -T "$PG_SERVICE" sh -c 'pg_dump -U "$POSTGRES_USER" -Fc platform_admin' > "$dir/platform_admin.dump") \
+    if (umask 077; pg pg_dump -Fc platform_admin > "$dir/platform_admin.dump") \
         && [[ -s "$dir/platform_admin.dump" ]]; then
         (cd "$dir" && shasum -a 256 ./*.dump > SHA256SUMS)
         say "panel: $dir"

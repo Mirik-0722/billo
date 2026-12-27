@@ -1,0 +1,26 @@
+# Only what the image needs goes into the build: addons, the SaaS scripts and deploy/coolify.
+# Secrets, local configuration and backups must never reach an image.
+.git
+.github
+.env
+.env.*
+!.env.example
+config/odoo.conf
+config/.master-password
+secrets
+backups
+*.dump
+*.sql.gz
+*.tgz
+*.pem
+*.key
+*.fig
+docs
+task-2.md
+README.md
+**/__pycache__
+**/*.py[co]
+.idea
+.vscode
+.DS_Store
+scripts/figma
